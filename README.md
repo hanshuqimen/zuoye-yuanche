@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `428f991`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `7776eec`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -300,3 +300,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [零分纪录修复](docs/crisis-zero-records-2026-11-28.md) · [原版快照合同](docs/crisis-native-snapshots-2026-11-28.md) · [验证摘要](validation/crisis-zero-record-20261128.json)。
 
 [本次完整历史增量](history/source-updates-428f991.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 原版成绩快照与历史队伍
+
+原版危机合约成绩快照已接入：冻结消费者确认赛季ID/detail优先/Shared别名/leftHp来源，新开战捕获历史队伍，最小事实收据v2支持旧档简略回退和HP冲突重试拒绝。186当前相关检查（28新）/Ruff、真实旧v1两新副本57源文件保持、S4实际614/20表永久图10TLS/冷启/新恢复通过。初稿31回归已纠正，夹具及过期QA登录失败保留。原版历史页面/真实危机战斗/购买、season.coin、全部模式成熟Windows/断网Golden/两小时/性能/HarmonyOS尚未完成，本轮0 Android输入且未构建EXE。
+
+[实现与失败范围](docs/crisis-native-snapshots-2026-12-02.md) · [冻结合同](docs/crisis-native-snapshots-2026-11-28.md) · [验证摘要](validation/crisis-native-snapshots-20261202.json)。
+
+[本次完整历史增量](history/source-updates-7776eec.bundle)仅需原始d40完整包；所有旧检查点保持。

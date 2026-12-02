@@ -225,3 +225,13 @@ history/source-updates-b638093.bundle为731710字节，SHA-256 7b80880be1f447836
 包含被动计数研究工具/22人工解析检查与已知失败正对照、三个原版输入会话正常收尾、四个赛季消费者2,572字节REA及未证明语义；不把有效producer当有效原版输入，也不把阴性选定方法当全客户端无使用。真实滚动/购买、season.coin合同、全部模式/新成熟EXE和完整交付仍未完成。首次Node闲置重置明确未执行代码、未上传，事件保留；不为记录重跑未受影响游戏检查。
 
 证据`.cache/crisis-20261128/public-checkpoint-072032b-20261128-v1/`保存全部准备/对象/目录树/提交/实际回读、readback-verification.json及anonymous-public-clone、restored-development。两latest只在恢复成功后轮换，previous-*-latest.json保留原字节。本节晚于072源码包，下一实质检查点收录，不重复纯回执包。
+
+## 2026-11-28 零分纪录修复与原版快照合同
+
+源码`428f99108d1a878e793b5b0f7ed37cd41b75162c`已发布至[main96a4365](https://github.com/hanshuqimen/zuoye-yuanche/commit/96a43654946806c4926f01fc1417cf4c996f6915)，父a610ee80、树`e000ace5613021b6fde5097cf7cb61a997d5f98f`。26上传Blob逐项Git SHA一致、目录树由新项目内bare索引独立重建，25新增源码Blob凭据格式检查通过。已授权连接器以force=false/expected旧头更新main，实际回读Public/MIT/ref/commit，没有修改权限或声称普通源码分支推送成功。
+
+匿名下载874公开文件，完整SHA-256/Git对象相同；下载的原d40完整包加新增量，在新项目子目录恢复797源码和406开发提交，全源码SHA/Git一致、两份严格fsck/干净，74583实际退出0。新`history/source-updates-428f991.bundle`为1,158,544字节，SHA-256 `b52f2dbf58ebb1e0355fdf64a242ebfd494eef75a8420d8ee43b20f6eb640d67`、Git Blob `50c14fb883e817b54d0de91ee450b0805e904c18`，只需原d40包；所有旧包、失败、存档与Windows发行保持。
+
+包含首次零分/单调更新标记及v1回放兼容，190不同当前检查11新、真实修改前v1两副本恢复和当前S4两实际开放地图0分核对；另有8方法4232字节REA、getSnapshot真实绑定与七别名。原版快照路由未实现，原版危机战斗/滚动/购买、其他模式和成熟全交付仍未完成，不把ASGI协议检查称为原版游玩。
+
+证据`.cache/crisis-20261128/public-checkpoint-428f991-20261128-v1/`中的readback-verification.json及anonymous-public-clone/restored-development。两latest在恢复后轮换、previous-*-latest.json保留原字节。本节晚于源码包，下次实质检查点收录，不造纯回执递归包。

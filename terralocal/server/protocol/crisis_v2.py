@@ -11,12 +11,14 @@ from terralocal.server.domain import (
     crisis_v2_native,
     crisis_v2_native_shop,
     crisis_v2_shop,
+    crisis_v2_snapshots,
     crisis_v2_unlocks,
 )
 from terralocal.server.protocol.battles import BattleSquad
 from terralocal.server.protocol.crisis_v2_codec import CrisisFinishRequest
 from terralocal.server.protocol.crisis_v2_missions import ConfirmMissions, handle_confirm_missions
 from terralocal.server.protocol.crisis_v2_shop import BuyGood, GetGoodList
+from terralocal.server.protocol.crisis_v2_snapshots import GetSnapshot
 from terralocal.server.protocol.crisis_v2_state import Key
 
 
@@ -54,6 +56,13 @@ def router(runtime):
 
         return runtime.mutate(*credentials(request), request.headers.get("seqnum", ""),
                               "crisis-v2-get-info", payload.model_dump(), crisis_v2.get_info)
+
+    @api.post("/crisisV2/getSnapshot")
+    def get_snapshot(payload: GetSnapshot, request: Request):
+        from terralocal.server.main import credentials
+
+        return runtime.mutate(*credentials(request), request.headers.get("seqnum", ""),
+                              "crisis-v2-get-snapshot", payload.model_dump(), crisis_v2_snapshots.view)
 
     @api.post("/crisisV2/battleStart")
     def start(payload: StartRequest, request: Request):

@@ -1,5 +1,7 @@
 # 既有检查点记录索引
 
+2026-11-28 source428f991完整公开至main 96a43654946806c4926f01fc1417cf4c996f6915/treee000ace5613021b6fde5097cf7cb61a997d5f98f；26对象/独立tree/25新blob格式扫描、Public/MIT/ref/commit/非强推CAS核过。874公开文件、797源码406历史实际匿名新下载/新恢复，全SHA/Git/双fsck/干净，74583实际0。1158544字节增量SHAb52f2dbf58ebb1e0355fdf64a242ebfd494eef75a8420d8ee43b20f6eb640d67，仅需原d40完整包；两latest实证后轮换、旧索引/包保持。本回执晚于428源码包，下一实质检查点收录，不重复纯回执包。
+
 2026-11-28 source072032b完整公开至main a610ee80845d76ed2b151c8bf2fd1daa4cc9ab52/tree7dfc9b07174e0ed3fab9f1754d9c332d68d3fd90；21对象与独立tree、19新blob凭据格式扫描、Public/MIT/ref/commit及force=false/expected旧头核对通过。867公开文件、793源码/404历史实际匿名下载及项目内新恢复，全部SHA/Git/双fsck/干净，51125实际0。1087563字节增量SHA2c1dc5da6ab8b740e9c9698639edff275e95d34dfce2295461f0ce1b10caca6e，只需原d40完整包；两latest实证后轮换，旧索引/旧包/失败/发行保持。本回执晚于072源码包，下一实质检查点收录，不造纯回执递归包。
 
 2026-11-27 完整公开source b638093→main602fef3/treed6d9c9a：830公开、771源码395历史，匿名下载/新目录恢复/全部SHA和Git/双fsck/干净，54309实际0；32对象与实际远程路径回读、31新增blob审查通过。两索引实证后轮换，旧件保持。证据.cache/crisis-20261127/public-checkpoint-b638093-20261127-v1/readback-verification.json，[详细回执](../github-checkpoints.md#2026-11-27-原版商店公开检查点)。本段晚于源码包。

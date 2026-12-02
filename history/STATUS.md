@@ -1,5 +1,9 @@
 # 实际状态
 
+2026-12-02 已接原版成绩快照、开战队伍捕获、HP最小事实收据和旧档简略回退；186相关检查（28新）/Ruff、真实旧v1两新副本57源文件保持及S4/614/20表永久图10TLS/冷启/新恢复通过。31初稿回归已纠正并保留，原版页面/真实游玩/完整发行未验；下一公开实质源码并核恢复。[当前报告](docs/crisis-native-snapshots-2026-12-02.md)
+
+2026-11-28 source428f991完整公开至main 96a43654946806c4926f01fc1417cf4c996f6915/treee000ace5613021b6fde5097cf7cb61a997d5f98f；26对象/独立tree/25新blob格式扫描、Public/MIT/ref/commit/非强推CAS核过。874公开文件、797源码406历史实际匿名新下载/新恢复，全SHA/Git/双fsck/干净，74583实际0。1158544字节增量SHAb52f2dbf58ebb1e0355fdf64a242ebfd494eef75a8420d8ee43b20f6eb640d67，仅需原d40完整包；两latest实证后轮换、旧索引/包保持。本回执晚于428源码包，下一实质检查点收录，不重复纯回执包。
+
 2026-11-28 修复危机合约首次零分不建立纪录及同秒/回拨更新不失效：新增通关v2并保留v1原样重放，190不同检查11新/Ruff、真实旧档新目录恢复、614实际开放两图0分核对通过；未进行新原版游玩。getSnapshot真实合同已取得但路由/完整快照仍未实现。[修复](docs/crisis-zero-records-2026-11-28.md) · [合同](docs/crisis-native-snapshots-2026-11-28.md)
 
 2026-11-28 source072032b完整公开至main a610ee80845d76ed2b151c8bf2fd1daa4cc9ab52/tree7dfc9b07174e0ed3fab9f1754d9c332d68d3fd90；21对象与独立tree、19新blob凭据格式扫描、Public/MIT/ref/commit及force=false/expected旧头核对通过。867公开文件、793源码/404历史实际匿名下载及项目内新恢复，全部SHA/Git/双fsck/干净，51125实际0。1087563字节增量SHA2c1dc5da6ab8b740e9c9698639edff275e95d34dfce2295461f0ce1b10caca6e，只需原d40完整包；两latest实证后轮换，旧索引/旧包/失败/发行保持。本回执晚于072源码包，下一实质检查点收录，不造纯回执递归包。

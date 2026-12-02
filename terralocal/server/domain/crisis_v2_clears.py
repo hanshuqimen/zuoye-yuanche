@@ -177,6 +177,8 @@ def finish(ctx, request):
 
 def finish_prepared(ctx, pending, submission):
     """Internal participant after the common owned/versioned admission step."""
+    from terralocal.server.domain import crisis_v2_snapshots
+
     facts = crisis_v2_exits.normalize(submission.facts)
     parent = pending.battle
     if parent.state != "STARTED":
@@ -187,6 +189,7 @@ def finish_prepared(ctx, pending, submission):
         counters = decode_counters(submission.facts.battleData.stats, codec=parent.settlement["counters"]["codec"])
         if parent.request_hash != request_hash(facts, counters):
             raise DomainError("CRISIS_V2_FINISH_CONFLICT", "危机合约战斗已按不同结果或计数结算", 409)
+        crisis_v2_snapshots.check_retry(ctx, pending, submission)
         return deepcopy(parent.settlement["result"])
     inputs = crisis_v2_clear.admit(ctx.data, pending, submission)
     key = (pending.crisis.season_id, pending.crisis.map_id)
@@ -209,8 +212,14 @@ def finish_prepared(ctx, pending, submission):
     candidate = crisis_v2_battles._values(parent) | {"state": "FINISHED", "finished_at": ctx.now,
         "request_hash": request_hash(facts, inputs.counters), "settlement": body | {"hash": fingerprint(body)}}
     validate_terminal(ctx.data, candidate, crisis_v2_battles._values(pending.crisis), pending.evaluation)
+    try:
+        snapshot = crisis_v2_snapshots.prepare(ctx, pending, submission, candidate)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise DomainError("CRISIS_V2_SNAPSHOT_UNSUPPORTED", "危机合约成绩快照无法保存；本次修改已回滚", 503) from exc
     crisis_v2_objectives.apply(row, after)
     account.new_record_ts = record_at
     for field in ("state", "finished_at", "request_hash", "settlement"):
         setattr(parent, field, candidate[field])
+    if snapshot is not None:
+        ctx.session.add(snapshot)
     return deepcopy(result.model_dump())

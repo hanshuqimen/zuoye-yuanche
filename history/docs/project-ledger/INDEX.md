@@ -847,3 +847,8 @@
 2026-11-28 [零分首通与缓存更新](../crisis-zero-records-2026-11-28.md)：通关v2/旧v1保持、190不同检查11新、真实旧保存新目录恢复及当前S4两具体开放地图。原生游玩/全部模式未完成。
 
 2026-11-28 [原版成绩快照合同](../crisis-native-snapshots-2026-11-28.md)：M162590真实getSnapshot/MsgBundle/SendRequest泛型/回调绑定、七JsonProperty别名及六方法3528字节REA/20961实际0。当前未接路由；后续按四具体消费者和历史状态捕获实现。
+
+2026-11-28 [零分纪录修复公开回滚点](../github-checkpoints.md#2026-11-28-零分纪录修复与原版快照合同)：source428f991/main96a4365，874公开/797源码406历史匿名新恢复，74583实际0；旧包和失败保持，本次回执晚于源码包。
+
+
+2026-12-02 [原版成绩快照实现与失败修复](../crisis-native-snapshots-2026-12-02.md)：15处12292字节REA、赛季字典/detail优先、SharedChar/leftHp来源；186检查28新、旧档真实恢复、S4冻结10TLS。31初稿回归/两夹具错误/过期登录失败保持，原版页面未验。前版STATE在[state-archive/STATE-2026-12-02-before-native-snapshot-routing.md](state-archive/STATE-2026-12-02-before-native-snapshot-routing.md)。

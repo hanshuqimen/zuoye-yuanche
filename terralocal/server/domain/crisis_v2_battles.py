@@ -25,6 +25,7 @@ from terralocal.server.gamedata.crisis_v2 import MapEvaluation
 from terralocal.server.gamedata.repository import SHA256, fingerprint
 from terralocal.server.persistence import models as m
 from terralocal.server.protocol.crisis_v2_battle import ScoreAxes
+from terralocal.server.protocol.crisis_v2_snapshots import SharedSquadCapture
 from terralocal.server.protocol.crisis_v2_state import Count, Key, NodeState, RuneState
 
 POLICY = "cn-2.7.71-crisis-v2-battle-session-v1"
@@ -70,6 +71,7 @@ class _NativeContext(Command):
     formation_mode: Literal["CRISIS_V2"]
     login_time: LoginTime
     session_binding: str = Field(pattern=r"^[0-9a-f]{64}$")
+    snapshot_squad: SharedSquadCapture | None = None
 
 
 @dataclass(frozen=True)
@@ -117,6 +119,9 @@ def validate_record(data, parent, saved):
     if (not 1 <= len(members) <= 12 or len({row.charInstId for row in members}) != len(members)
             or [row.slot for row in members] != sorted({row.slot for row in members})):
         raise ValueError("危机合约战斗编队快照非法")
+    from terralocal.server.domain import crisis_v2_snapshots
+
+    crisis_v2_snapshots.validate_capture(data, parent)
     selection = _Selection.model_validate(saved["selection"])
     if any(not rule.nodes[key].lockable for key in selection.map_inputs.exRunes if key in rule.nodes):
         raise ValueError("危机合约战斗附加符文引用非法")
@@ -143,15 +148,21 @@ def preflight(connection, data):
     # SQLite is already open read-only, before any migration or WAL setup.
     import sqlite3
 
-    from terralocal.server.domain import crisis_v2_journals, crisis_v2_native
+    from terralocal.server.domain import (
+        crisis_v2_clears,
+        crisis_v2_journals,
+        crisis_v2_native,
+        crisis_v2_snapshots,
+    )
 
     connection.row_factory = sqlite3.Row
     try:
-        if connection.execute("""SELECT 1 FROM receipts r LEFT JOIN crisis_v2_battles c
+        for prefix in (crisis_v2_native.PREFIX, crisis_v2_snapshots.PREFIX):
+            if connection.execute("""SELECT 1 FROM receipts r LEFT JOIN crisis_v2_battles c
                 ON c.battle_id=substr(r.key,?) AND c.account_id=r.account_id
                 WHERE substr(r.key,1,?)=? AND c.battle_id IS NULL LIMIT 1""",
-                (len(crisis_v2_native.PREFIX) + 1, len(crisis_v2_native.PREFIX), crisis_v2_native.PREFIX)).fetchone():
-            raise ValueError("危机合约原生响应缺少所属战斗")
+                    (len(prefix) + 1, len(prefix), prefix)).fetchone():
+                raise ValueError("危机合约原生响应或成绩快照缺少所属战斗")
         if connection.execute("""SELECT 1 FROM battle_sessions b
                 WHERE json_extract(b.native_context,'$.formation_mode')='CRISIS_V2'
                 AND NOT EXISTS (SELECT 1 FROM crisis_v2_battles c WHERE c.battle_id=b.id) LIMIT 1""").fetchone():
@@ -177,6 +188,15 @@ def preflight(connection, data):
                 record = dict(response)
                 record["result"] = json.loads(record["result"])
                 crisis_v2_native.validate(data, parent, saved, evaluation, record)
+            snapshot = connection.execute("SELECT account_id,key,request_hash,result,created_at FROM receipts WHERE account_id=? AND key=?",
+                (parent["account_id"], crisis_v2_snapshots.PREFIX + parent["id"])).fetchone()
+            if snapshot is not None:
+                record = dict(snapshot)
+                record["result"] = json.loads(record["result"])
+                crisis_v2_snapshots.validate(data, parent, saved, evaluation, record)
+            elif ("snapshot_squad" in parent["native_context"] and isinstance(parent["settlement"], dict)
+                  and crisis_v2_clears.is_clear_version(parent["settlement"].get("version"))):
+                raise ValueError("危机合约通关成绩快照收据缺失")
         crisis_v2_journals.preflight(connection)
     except (sqlite3.DatabaseError, ValueError, KeyError, TypeError) as exc:
         raise ValueError("危机合约战斗保存不兼容；请保留原配置和存档") from exc
@@ -304,11 +324,18 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
         formation.append({"slot": member.slot, "charInstId": op.id, "charId": op.char_id,
             "skillIndex": member.skill_index, "level": op.level, "evolvePhase": op.evolve_phase,
             "skillLevel": op.skill_level, "potentialRank": op.potential, "trust": op.trust, "skinId": op.skin})
+    from terralocal.server.domain import crisis_v2_snapshots
+
+    try:
+        captured = crisis_v2_snapshots.capture_squad(ctx, members)
+    except (ValueError, KeyError, TypeError, IndexError) as exc:
+        raise DomainError("CRISIS_V2_BATTLE_INCOMPATIBLE", "危机合约开战队伍无法保存历史快照", 503) from exc
     parent = m.BattleSession(id=str(uuid.uuid4()), account_id=ctx.account_id, stage_id=stage["stageId"],
         state="STARTED", sanity_cost=0, practice=False, started_at=ctx.now, finished_at=None,
         seed=secrets.randbelow(2**31), squad_snapshot=formation, request_hash=None, settlement=None,
         native_context={"codec_version": POLICY, "formation_mode": "CRISIS_V2",
-            "login_time": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at), "session_binding": binding})
+            "login_time": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at), "session_binding": binding,
+            "snapshot_squad": captured})
     saved = m.CrisisV2Battle(battle_id=parent.id, account_id=ctx.account_id, season_id=season, map_id=map_id,
         level_id=stage["levelId"], policy_version=POLICY, gamedata_hash=ctx.data.manifest["hash"],
         catalog_hash=catalog.fingerprint, map_hash=rule.fingerprint,
