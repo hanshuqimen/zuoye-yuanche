@@ -1701,3 +1701,9 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-02 resource-text-cli-tests-v1/junit.xml为18本次过，resource-text-cli-summary-v1.json与先前26按ID合并37/19未复跑；resource-text-cli-smoke-v1/verification.json为已安装Python console入口四命令0/46源SHA，非打包EXE。CLI错误不泄传输信息，缺失冻结文本按旧收据恢复与CDN变化拒绝均过。
 
 2026-12-02 resource-cli-release-v1/{prebuild,build-result}.json/build.log为bc2167f干净源码/旧包保持/61365实际0。resource-cli-frozen-check-v2/verification.json核无Python PATH七真实EXE命令0/1预期码、1083全SHA/46源保持/0DB初始化/真实公开下载；v1/verification-failure.json保留环境键大小写错误、0EXE输入，初补丁语法错误0写入。无窗口或Android验收声称。
+
+2026-12-02 public-checkpoint-7ba6b4e-20261202-v1/readback-verification.json：908公开/819源码415历史匿名新下载/新恢复/全SHA与Git/双fsck/干净，21275实际0；latest-rotation-verification.json、previous-*-latest.json核两索引恢复后轮换、旧bytes与candidate源码一致。37新增Blob审查/29上传对象和独立tree相等；二进制只本地，原版未验。
+
+2026-12-02 frozen-game-service-v1/verification.json为17真实EXE HTTPS/429干员/编队重试与跨进程保留/46源/1083发行/SQLite与外键过。first-stop-readback.json核外层1且首EXE码未保留；cold-child-completion.json直接Popen确认子20736实际0，外层1152退出1。两端口收停，0管理页/原版/Android；私有session/reference不发布。
+
+2026-12-03 .cache/crisis-20261202/frozen-crisis-battle-v1/verification.json及continuation/cold-verification.json：16真实EXE HTTPS/唯一人工战斗/两预期409回滚全表一致/冷启快照与journal相同；两个Popen实际0、外层86049/95014均1，44源SHA及1083发行保持、端口关闭。first-probe-failure.json保留错误跨seq完整答复断言；continuation实际0、cold实际0。私有响应/reference、日志/DB/原文只本地。

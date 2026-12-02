@@ -26,3 +26,7 @@
 初次工具调用的补丁字符串转义错误使函数未执行，0文件写入。之后v1验证脚本将Windows环境复制到普通字典后误用SystemRoot大小写，在0条EXE命令前KeyError；候选及源文件未改，原目录/脚本保留。v2从os.environ读取规范键、核系统目录后，在全新目录完成7条命令。两次均未当成产品缺陷或通过证据。
 
 `.cache/crisis-20261202/resource-cli-release-v1/{prebuild,build-result}.json`和build.log保留完整构建。`.cache/crisis-20261202/resource-cli-frozen-check-v1/verification-failure.json`保留首错误，v2/verification.json与progress.json为实际命令/清单/源一致性；子进程PATH不含Python是可携带运行证明，不表示卸载过系统Python。37不同自动检查与4HTTPS/两冷进程范围沿用未受影响结果，没有为了记录重跑。公开源码检查点应另行回读恢复，当前此报告晚于构建源码提交。
+
+## 公开源码与完整恢复
+
+2026-12-02 资源命令与Windows候选记录source7ba6b4e43a57317eff2c9b0ab2b7fd32cc710ffe已完整公开main ea99d44105f5a0423a12aef5ff77fe360bf949d8/tree0cd4a0026037cebe2272b06f5ad751a880cbd02e，父89085f8。29Blob与独立tree一致、37新增Blob格式扫描、Public/MIT/ref/commit/非强推CAS通过。908公开文件匿名下载、819源码415完整开发历史在项目新目录恢复，全SHA/Git/双fsck/干净通过，21275实际退出0。增量1,354,259字节，SHA-256 ab8151e9782ca8a87be73bab7edd2e5a12b5a245be6ef7c0a9ad497e94ebde8c，只需原d40完整包；恢复后才轮换两latest、旧索引原字节和旧包保持。候选源码bc2167f与所发源码terralocal/tools/tests无差异，7真实EXE命令/1083发行文件校验在记录中；二进制及官方数据仅本地。37当前检查/4HTTPS及历史通过结果未重跑，原版展示/战斗和完整交付仍未验。本回执晚于源码包，下次实质检查点纳入，不发布纯回执递归包。

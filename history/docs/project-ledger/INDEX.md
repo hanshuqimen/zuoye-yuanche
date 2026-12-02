@@ -872,3 +872,9 @@
 2026-12-02 [提示资源CLI与冻结恢复](../client-text-resources-2026-12-02.md)：核心模块打包入口、只读check/预演/显式准备、37当前检查及四真实Python console命令；新EXE尚待验证。
 
 2026-12-02 [Windows资源命令候选](../windows-resource-cli-candidate-2026-12-02.md)：sourcebc2167f/buildc9ef655b、1083全SHA与7真实EXE命令；旧721发行保留，原版未验。
+
+2026-12-02 [资源CLI与候选公开恢复](../github-checkpoints.md#2026-12-02-资源命令与windows候选公开回滚点)：source7ba6b4e/mainea99d44，908公开/819源码415历史、21275实际0；候选7命令与1083文件证据，原版未验。
+
+2026-12-02 [Windows真实游戏服务](../windows-game-service-2026-12-02.md)：17TLS/SDK-U8-游戏/429干员/编队与首次答复冷恢复，区分PTY退出1与EXE0，未原生战斗。
+
+2026-12-03 [冻结Windows危机服务](../windows-crisis-service-2026-12-03.md)：16真实HTTPS、唯一人工结算/原始战报/幂等/冲突全表回滚/冷启，区别跨seq框架增量和原生答复；两子EXE0/外层1、44源及1083发行保持，非原生战斗或可播放录像。

@@ -1,0 +1,69 @@
+{
+  "game_service": {
+    "https_requests": 17,
+    "successful_status_200": 16,
+    "expected_invalid_session_401": 1,
+    "roster": 429,
+    "formation_cold_restart": true,
+    "same_seq_cached_reply": true,
+    "source_files_preserved": 46,
+    "battles": 0,
+    "first_exe_exit_not_directly_captured": true,
+    "cold_exe_exit": 0
+  },
+  "crisis_service": {
+    "https_requests": 16,
+    "successful_status_200": 14,
+    "expected_conflicting_hp_409": 2,
+    "only_one_authored_battle": true,
+    "new_seq_original_native_fields_and_ts": true,
+    "new_seq_delta_empty_revision_new": true,
+    "same_seq_full_reply_after_cold_restart": true,
+    "snapshot_hp": 3,
+    "score": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "null_current_equip": true,
+    "raw_journal_exact": true,
+    "playable_replay": false,
+    "conflicting_request_whole_database_unchanged": true,
+    "source_files_preserved": 44,
+    "owned_exe_exit_codes": [
+      0,
+      0
+    ],
+    "outer_pty_exit_codes": [
+      1,
+      1
+    ],
+    "unknown_routes": 0,
+    "first_checker_failure_retained": true
+  },
+  "release": {
+    "verified": true,
+    "build_id": "20261202T110805.430392Z-c9ef655b",
+    "version": "0.1.0",
+    "schema_version": 2,
+    "files": 1083
+  },
+  "frozen_source_commit": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "executable_sha256": "485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784",
+  "gamedata_hash": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+  "fixed_historical_time": 1755182228,
+  "mode": "PERMANENT",
+  "season": "crisis_v2_season_4_1",
+  "map": "crisis_v2_04-01",
+  "tables": 20,
+  "native_gameplay_verified": false,
+  "ui_resumed_after_user_escape": false,
+  "admin_page_requested": false,
+  "all_modes_or_mature_delivery": false,
+  "old_releases_and_saves_retained": true,
+  "no_official_authentication": true,
+  "source_commit": "5d23cec73c3246a8dc6083f194e306200154c83c"
+}

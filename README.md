@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `7ba6b4e`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `5d23cec`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -332,3 +332,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [实现与失败范围](docs/client-text-resources-2026-12-02.md) · [冻结合同](docs/windows-resource-cli-candidate-2026-12-02.md) · [验证摘要](validation/client-text-cli-20261202.json)。
 
 [本次完整历史增量](history/source-updates-7ba6b4e.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 独立Windows游戏服务与危机结算冷启
+
+新Windows候选sourcebc2167f在两个独立QA副本完成17次游戏服务HTTPS与16次危机HTTPS：本地SDK/U8/游戏登录、429干员、编队和同seq冷启保留；唯一人工AES/ZIP危机结算、HP3零分null队伍快照、原始战报及跨进程恢复。两次预期409冲突前后全表逻辑摘要相同；跨seq原生结算及ts不变，只有框架revision/空增量更新。44/46源SHA、1083发行文件、SQLite及外键均保持。保留首次跨seq整响应比较检查器失败及首游戏进程退出码未直接捕获的界限；危机两个Popen子EXE实际0、外层PTY均1。0原版/Android/管理页面调用，人工payload与原始归档不能证明自然战斗、可播放录像、全模式或成熟成品；原版操作仍停在用户Esc处。
+
+[实现与失败范围](docs/windows-game-service-2026-12-02.md) · [冻结合同](docs/windows-crisis-service-2026-12-03.md) · [验证摘要](validation/windows-game-crisis-20261203.json)。
+
+[本次完整历史增量](history/source-updates-5d23cec.bundle)仅需原始d40完整包；所有旧检查点保持。

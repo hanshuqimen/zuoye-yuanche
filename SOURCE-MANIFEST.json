@@ -1,5 +1,5 @@
 {
-  "source_commit": "7ba6b4e43a57317eff2c9b0ab2b7fd32cc710ffe",
+  "source_commit": "5d23cec73c3246a8dc6083f194e306200154c83c",
   "baseline_source_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
   "license": "MIT",
   "files": [
@@ -33,9 +33,9 @@
     },
     {
       "source_path": "CHANGELOG.md",
-      "original_git_blob": "b9bd210b119848b1a3b23fd695062b67d6b3f86f",
+      "original_git_blob": "e1c1ea4020e3b4cc2678ba79c229e5559b774a5a",
       "published_path": "history/CHANGELOG.md",
-      "public_sha256": "d17ed968035e3eab5e3b17eadcd6760641dd7837d5578ccadb0e40e9132713be",
+      "public_sha256": "9b0e69a7ff294348eeb960415efdd0074477eb0ba330003759304a841df97a2a",
       "modified_for_publication": false
     },
     {
@@ -56,21 +56,21 @@
       "source_path": "README.md",
       "original_git_blob": "4343a5d0a802c2a18880871de6dadde248f85630",
       "published_path": "README.md",
-      "public_sha256": "76fd12520fd4fc6cef632f1a2ab900c0941afce030b759fe7d258396eccfcabc",
+      "public_sha256": "a3370deafb49c2fc4e62ec1f793fa702c429aa47ea889166434e37d370da469f",
       "modified_for_publication": true
     },
     {
       "source_path": "ROADMAP.md",
-      "original_git_blob": "1b9c2322b977e1b5006fc62bc744cf2108df639d",
+      "original_git_blob": "542a545f1958019a113dea84d66534f0445fcd06",
       "published_path": "history/ROADMAP.md",
-      "public_sha256": "c9563ffde310fda1254b5502f779ea81decf7049b75ac5ec70e8f1a7d5f65a3a",
+      "public_sha256": "15e1079f52fc20c995615759248f75b2da8f2cabfcc74cee5a8fa967c3009d54",
       "modified_for_publication": false
     },
     {
       "source_path": "STATUS.md",
-      "original_git_blob": "17e35ad5a1ddff5f1d90131ed3d226156fdc30c6",
+      "original_git_blob": "1e9e467866e5dc0cd4a792e1b46139c2cad4738b",
       "published_path": "history/STATUS.md",
-      "public_sha256": "0b2085722946d0ec327d3a26b9f53e856baabd5b70100a64517b772d31bb2b5a",
+      "public_sha256": "3c0adc4b547f2033208071cad04a70626b963804acdbd50eaedc416ff45b4e55",
       "modified_for_publication": false
     },
     {
@@ -299,9 +299,9 @@
     },
     {
       "source_path": "docs/client-text-resources-2026-12-02.md",
-      "original_git_blob": "7a805257b9e87ac2380328e58748640f1d463be7",
+      "original_git_blob": "0635568b4a55feb0f5f9f8e855d6cba9dc3a7bd6",
       "published_path": "docs/client-text-resources-2026-12-02.md",
-      "public_sha256": "6cf61dd20e8f4c2369afc795ccbfb3779a526775669ea06555f81bd848f1a13f",
+      "public_sha256": "0922540be4bdd23fbde1e8d86c0106765320fdf7cfcdb587a360e9d1468afb45",
       "modified_for_publication": false
     },
     {
@@ -565,9 +565,9 @@
     },
     {
       "source_path": "docs/github-checkpoints.md",
-      "original_git_blob": "83954c661bef8676098bb2d92d4fc1f07e8319ab",
+      "original_git_blob": "18f930724b1662a86fc0526e353e4e14e118739f",
       "published_path": "history/docs/github-checkpoints.md",
-      "public_sha256": "3bf28effcefb46464061146f2e6911f99d7b4024552e690249bd41f0f48da059",
+      "public_sha256": "e7ecddd7c58b169d47416ddebce882742b34754b667f7202bdcb2b20c5354b45",
       "modified_for_publication": false
     },
     {
@@ -733,30 +733,30 @@
     },
     {
       "source_path": "docs/project-ledger/CHECKPOINTS.md",
-      "original_git_blob": "2d4ef4b209152edc1129dee934594581a578c82f",
+      "original_git_blob": "2baa08e25d635de6489ab7d219738347b22c9289",
       "published_path": "history/docs/project-ledger/CHECKPOINTS.md",
-      "public_sha256": "85ad228afa43b974df6393211de8d58bbcab42ef42adf9ca03408542c46ca99e",
+      "public_sha256": "6762e4808bdc24f5aa30249aee8ae6afbdb9fa84d5b323def68997c80bf3f7b2",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/EVIDENCE.md",
-      "original_git_blob": "ff590788830ba726288b2c94a637806a63c35b59",
+      "original_git_blob": "b1ccca702f62205d0342e409b5c70b1e97db6696",
       "published_path": "history/docs/project-ledger/EVIDENCE.md",
-      "public_sha256": "906fa39bc87784d458800b77c07d157d49cafda6cf8fa8bcd8f37fe5a623a409",
+      "public_sha256": "5600c71919da639f9c75eacfab0400bdc5cb4c84ff204659eb4b7c7c333d1e2f",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/HISTORY.md",
-      "original_git_blob": "eb0238d26ec739fc43ffe9a189b088969b0d47c7",
+      "original_git_blob": "5aa7ee985f9e68f2a567613c0c9b100fecb13df3",
       "published_path": "history/docs/project-ledger/HISTORY.md",
-      "public_sha256": "911cc03fd766b925a3a9beed37506023c6e4cfbecdf30a72be3f9133cfdc3696",
+      "public_sha256": "840a56358def5edb5821485b662130fccecf6ef09cc5341e58161ea35b385046",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/INDEX.md",
-      "original_git_blob": "3e2a42a3160036281b171ec6fe00c80590c44f20",
+      "original_git_blob": "3a49e8510076374215f0fcf93252d23687a761fe",
       "published_path": "history/docs/project-ledger/INDEX.md",
-      "public_sha256": "349c1ccb865a412eaa738dd9f8d54e8b3386d47aa4ec24e7218ea6564377b673",
+      "public_sha256": "c68c2be8993b8644a8b54a77d9e922564c2e9953295414987adc5f82d05df4ab",
       "modified_for_publication": false
     },
     {
@@ -789,9 +789,9 @@
     },
     {
       "source_path": "docs/project-ledger/STATE.md",
-      "original_git_blob": "04e847e6f921918ade9726379ee744cca7f5ce1a",
+      "original_git_blob": "6d5f32bfcede8be6610458afaf910aa2bac1c077",
       "published_path": "history/docs/project-ledger/STATE.md",
-      "public_sha256": "e979a1d2c90c71101da89e176c1a7198d139d414f2871a97421a16a9ed2adb0f",
+      "public_sha256": "194d9d0c6da0a8ff82fd8ed69b2f526f1c46ae5b03f69cd8a8fdc60ec51cc506",
       "modified_for_publication": false
     },
     {
@@ -1166,6 +1166,13 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-2026-12-02-before-frozen-game-service.md",
+      "original_git_blob": "47f9ee8a37cb4e8837fc9d6e97d8ef6d29c58475",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-02-before-frozen-game-service.md",
+      "public_sha256": "32210d845e61ca3abc78df514921f6082484c35396aa76132297d18652419311",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-2026-12-02-before-native-battle-representative.md",
       "original_git_blob": "cb41e43ab024115f41d2fe1343952ae09cec26df",
       "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-02-before-native-battle-representative.md",
@@ -1201,6 +1208,13 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-2026-12-02-before-resource-cli-public-receipt.md",
+      "original_git_blob": "04e847e6f921918ade9726379ee744cca7f5ce1a",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-02-before-resource-cli-public-receipt.md",
+      "public_sha256": "e979a1d2c90c71101da89e176c1a7198d139d414f2871a97421a16a9ed2adb0f",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-2026-12-02-before-resource-cli-windows-candidate.md",
       "original_git_blob": "41b0c49a62756e65a9cfd377469302fdeeeeb936",
       "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-02-before-resource-cli-windows-candidate.md",
@@ -1212,6 +1226,13 @@
       "original_git_blob": "c020f3e88b8567b7154f6970d399beb5026b0e77",
       "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-02-before-resource-text-cli.md",
       "public_sha256": "f62e6a9cd3cf5cbfba68da065896bfd491b374f03561e1b500feef7035435f94",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-2026-12-03-before-frozen-crisis-clear.md",
+      "original_git_blob": "a3c63b1a2b2bcab63fe283724251c724d96d377d",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-2026-12-03-before-frozen-crisis-clear.md",
+      "public_sha256": "4fdc81f9ead4311aaa0fe041d48282a642eb059c9fa091de45f90e011c91bc58",
       "modified_for_publication": false
     },
     {
@@ -2230,10 +2251,24 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "docs/windows-crisis-service-2026-12-03.md",
+      "original_git_blob": "8082f30f71eee7f306eff3ec25e7728e550a99c2",
+      "published_path": "docs/windows-crisis-service-2026-12-03.md",
+      "public_sha256": "ab3bc77a75a55f504805a238bcbbfb4585fb450553f8097c3289287040323b3d",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/windows-game-service-2026-12-02.md",
+      "original_git_blob": "862335f595c7a0a563a7c8bd292e5ffca11add34",
+      "published_path": "docs/windows-game-service-2026-12-02.md",
+      "public_sha256": "e02df2516246d716234483d13ff390c128ad799027850436a5b07b23512d7a64",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "docs/windows-resource-cli-candidate-2026-12-02.md",
-      "original_git_blob": "15c17b73f75f6f1784d3e87ba0838457c8be2d4c",
+      "original_git_blob": "9c552e298cdae9d3b1db5d86b9755cfe45caf616",
       "published_path": "docs/windows-resource-cli-candidate-2026-12-02.md",
-      "public_sha256": "a31327a67ff7a023585a365c278d72f2e5f382921dc960ed8451c0825c4f12f2",
+      "public_sha256": "35863afab78fec7a987a62c77488b32f7f76c9f9dae433b7e6ffc00f7ea14355",
       "modified_for_publication": false
     },
     {
@@ -5738,14 +5773,14 @@
     }
   ],
   "latest_history_bundle": {
-    "path": "history/source-updates-7ba6b4e.bundle",
-    "bytes": 1354259,
-    "sha256": "ab8151e9782ca8a87be73bab7edd2e5a12b5a245be6ef7c0a9ad497e94ebde8c",
-    "git_blob": "dd86957bd27467ddee15e6e9b0e25d5360da61cf",
-    "source_commit": "7ba6b4e43a57317eff2c9b0ab2b7fd32cc710ffe",
+    "path": "history/source-updates-5d23cec.bundle",
+    "bytes": 1391891,
+    "sha256": "69df5f63a79399e78d66d40fa9b882c129696b5743a54cf7fb9a8b163a1d8967",
+    "git_blob": "11c0aaf132bf0252e4bcf2c19075e8a10d4e5302",
+    "source_commit": "5d23cec73c3246a8dc6083f194e306200154c83c",
     "branch": "codex/development",
-    "source_files": 819,
-    "source_history_commits": 415,
+    "source_files": 824,
+    "source_history_commits": 417,
     "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
     "base_bundle": "history/source-history-d40aee9.bundle",
     "base_bundle_sha256": "b4888ed42cd987b5e7531c8d49a5123b1ecb835f04526bf1d483c35d34784f83"

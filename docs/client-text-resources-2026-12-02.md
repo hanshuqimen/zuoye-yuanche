@@ -25,3 +25,7 @@ TerraLocal.exe --data-dir D:\CODE\VibeCoding\test\TerraLocal\已准备的数据�
 ## Windows候选补验
 
 2026-12-02 新Windows候选已构建并验证资源命令：sourcebc2167f、build20261202T110805.430392Z-c9ef655b，构建61365实际0。1083发行文件/全部SHA及边界校验过，旧包保持；去Python PATH/环境后7次真实EXE命令过，中文/缺目录只读/预演/公开HTTPS下载/指纹/复用均过，46源SHA保持、0DB初始化且发行物不变。候选EXE SHA485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784；窗口/游戏未启动，原版展示和自然战斗仍未验，非全游戏成品。v1检查环境键大小写错误在0EXE命令前失败、此前工具字符串转义失败0写入均保留，v2实际0。下一公开当前源码/发行证据并新恢复，不重复37检查或旧关。
+
+## 本次公开回滚点
+
+2026-12-02 资源命令与Windows候选记录source7ba6b4e43a57317eff2c9b0ab2b7fd32cc710ffe已完整公开main ea99d44105f5a0423a12aef5ff77fe360bf949d8/tree0cd4a0026037cebe2272b06f5ad751a880cbd02e，父89085f8。29Blob与独立tree一致、37新增Blob格式扫描、Public/MIT/ref/commit/非强推CAS通过。908公开文件匿名下载、819源码415完整开发历史在项目新目录恢复，全SHA/Git/双fsck/干净通过，21275实际退出0。增量1,354,259字节，SHA-256 ab8151e9782ca8a87be73bab7edd2e5a12b5a245be6ef7c0a9ad497e94ebde8c，只需原d40完整包；恢复后才轮换两latest、旧索引原字节和旧包保持。候选源码bc2167f与所发源码terralocal/tools/tests无差异，7真实EXE命令/1083发行文件校验在记录中；二进制及官方数据仅本地。37当前检查/4HTTPS及历史通过结果未重跑，原版展示/战斗和完整交付仍未验。本回执晚于源码包，下次实质检查点纳入，不发布纯回执递归包。
