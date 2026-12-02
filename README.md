@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `8a9b019`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `7ba6b4e`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -324,3 +324,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [实现与失败范围](docs/crisis-native-battle-2026-12-02.md) · [冻结合同](docs/crisis-season-coin-2026-11-28.md) · [验证摘要](validation/crisis-age-text-20261202.json)。
 
 [本次完整历史增量](history/source-updates-8a9b019.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 资源命令与独立Windows候选
+
+提示资源准备已进入可打包核心模块及resources check-texts/prepare-texts命令，含无网络/写入预演、显式准备、有效文件复用及按原SHA恢复丢失文件；CDN变化拒绝，旧清单保留。37不同文本/SDK/CLI检查（18本次受影响、19未影响沿用、9新）/Ruff，4真实HTTPS与两冷进程0保持存档。新Windows候选sourcebc2167f/buildc9ef655b构建实际0，去Python PATH后7条真实EXE命令及公开文本下载过，1083发行文件SHA/边界与46源文件保持，旧发行不覆盖。原版窗口、文本显示、自然战斗及全部模式成熟交付仍未验；用户Esc后未继续电脑操作，失败记录完整保留。候选和官方数据只在本地，公开源码、工具、测试及发行验证记录。
+
+[实现与失败范围](docs/client-text-resources-2026-12-02.md) · [冻结合同](docs/windows-resource-cli-candidate-2026-12-02.md) · [验证摘要](validation/client-text-cli-20261202.json)。
+
+[本次完整历史增量](history/source-updates-7ba6b4e.bundle)仅需原始d40完整包；所有旧检查点保持。

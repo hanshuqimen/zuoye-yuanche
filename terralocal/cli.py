@@ -15,6 +15,33 @@ def output(value):
     print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
 
 
+def resource_text_command(args) -> int:
+    import httpx
+
+    from terralocal.server.services.bootstrap_texts import check_bootstrap_texts, prepare_bootstrap_texts
+
+    try:
+        settings = load_settings(args.data_dir)
+        if args.resource_command == "check-texts":
+            report = check_bootstrap_texts(settings)
+            output(report)
+            return 0 if report["ready"] else 1
+        texts = prepare_bootstrap_texts(settings, dry_run=args.dry_run)
+        output({"client_profile": settings.client_profile, "scope": "bootstrap_texts", "texts": texts,
+                "ready": all(item["status"] in {"retained-frozen", "prepared", "restored-frozen"}
+                             for item in texts.values()), "dry_run": args.dry_run,
+                "network_used": any(item["status"] in {"prepared", "restored-frozen"} for item in texts.values())})
+        return 0
+    except DomainError as exc:
+        code, message = exc.code, exc.message
+    except httpx.HTTPError:
+        code, message = "RESOURCE_DOWNLOAD_FAILED", "提示文本下载失败；已保存的文件保持原样"
+    except (ValueError, OSError):
+        code, message = "RESOURCE_PREPARATION_FAILED", "提示资源配置或指纹无效，请检查冻结记录"
+    print(json.dumps({"error": {"code": code, "message": message}}, ensure_ascii=False), file=sys.stderr)
+    return 2
+
+
 def main() -> int:
     # Frozen Windows interpreters can use ANSI for pipes even when PYTHONUTF8
     # is set. Keep redirected JSON and diagnostics readable across machines.
@@ -29,6 +56,11 @@ def main() -> int:
     commands.add_parser("serve", help="启动游戏和管理服务；Ctrl+C 安全停止")
     commands.add_parser("launcher", help="打开 Windows 启动窗口")
     commands.add_parser("doctor", help="只读检查启动端口、存档和静态数据，输出 JSON")
+    resources = commands.add_parser("resources", help="检查和准备客户端提示文本；输出 JSON")
+    resource_commands = resources.add_subparsers(dest="resource_command", required=True)
+    resource_commands.add_parser("check-texts", help="只读检查冻结提示文本，不下载或创建存档目录")
+    text_prepare = resource_commands.add_parser("prepare-texts", help="显式下载缺失文本，保留已有文件和指纹")
+    text_prepare.add_argument("--dry-run", action="store_true", help="只验证准备计划，不联网或写入")
     dp = commands.add_parser("gamedata", help="导入和比较静态游戏表")
     dc = dp.add_subparsers(dest="data_command", required=True)
     importer = dc.add_parser("import", help="校验并冻结解码后的 excel 表")
@@ -89,6 +121,8 @@ def main() -> int:
             parser.error("请选择含 settings.json 或 terralocal.sqlite3 的 TerraLocal 存档目录")
         arguments = ["--data-dir", str(folder)]
     args = parser.parse_args(arguments)
+    if args.command == "resources":
+        return resource_text_command(args)
     if args.command == "doctor":
         from terralocal.server.services.doctor import diagnose
 

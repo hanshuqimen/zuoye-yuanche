@@ -30,7 +30,7 @@ def _download(monkeypatch, body, *, status=200, content_type="text/plain; charse
             yield httpx.Response(status, content=body, headers={"content-type": content_type},
                                  request=httpx.Request(method, url))
 
-    monkeypatch.setattr("tools.client.bootstrap_texts.httpx.Client", PublicClient)
+    monkeypatch.setattr("terralocal.server.services.bootstrap_texts.httpx.Client", PublicClient)
     return calls
 
 
@@ -79,3 +79,35 @@ def test_existing_unrecorded_text_is_preserved_without_download(runtime, bootstr
     with pytest.raises(ValueError, match="unrecorded existing"):
         prepare_bootstrap_texts(runtime.settings)
     assert not calls and path.read_bytes() == b"unrecorded existing text"
+
+
+def test_dry_run_plans_a_missing_text_without_network_or_writes(runtime, bootstrap, monkeypatch):
+    root, _ = bootstrap
+    before = {p.name: p.read_bytes() for p in root.iterdir()}
+    calls = _download(monkeypatch, b"synthetic")
+    result = prepare_bootstrap_texts(runtime.settings, dry_run=True)
+    assert result["cadpa_age"]["status"] == "would-download"
+    assert not calls and before == {p.name: p.read_bytes() for p in root.iterdir()}
+
+
+@pytest.mark.parametrize("changed_public_body", [False, True])
+def test_missing_frozen_file_uses_the_saved_fingerprint_without_rewriting_manifest(runtime, bootstrap, monkeypatch, changed_public_body):
+    from test_bootstrap_auth import _freeze_age_text
+
+    root, _ = bootstrap
+    body = b"synthetic frozen notice"
+    _freeze_age_text(root, body)
+    original = (root / "sources.json").read_bytes()
+    (root / "cadpa-age.txt").unlink()
+    calls = _download(monkeypatch, b"changed public notice" if changed_public_body else body)
+    assert prepare_bootstrap_texts(runtime.settings, dry_run=True)["cadpa_age"]["status"] == "would-restore-frozen"
+    assert not calls
+    if changed_public_body:
+        with pytest.raises(ValueError, match="saved fingerprint"):
+            prepare_bootstrap_texts(runtime.settings)
+        assert not (root / "cadpa-age.txt").exists()
+    else:
+        assert prepare_bootstrap_texts(runtime.settings)["cadpa_age"]["status"] == "restored-frozen"
+        assert (root / "cadpa-age.txt").read_bytes() == body
+    assert (root / "sources.json").read_bytes() == original
+    assert not list(root.glob("sources.before-text-*.json"))

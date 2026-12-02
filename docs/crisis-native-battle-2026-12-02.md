@@ -39,3 +39,15 @@ v2有五次公开启动配置HTTP200，没有cadpa-age请求、游戏登录或�
 证据`.cache/crisis-20261202/crisis-battle-native-controller-v2/{user-input-stop,completion,verification}.json`、crisis-battle-native-v2/preparation.json；新薄基线官方文本/来源收据和33原输入保护在cadpa-age-contract-v1/product-preparation.json。公开仅自有源码、工具、合成检查和文档，实际下载/原文、数据库、收据、日志、图片与REA原始结果不发布。
 
 当前代码已完成26检查和Ruff，原版展示仍须后续有界验收。资源准备由既有tools/client/prepare_resources.py显式调用prepare_bootstrap_texts；有效冻结复用且不下载，缺项才从唯一公开HTTPS源取64KiB以内纯文本，关闭环境认证/代理和重定向，保留旧sources原字节；服务端只读校验本地文件。旧基线未自动写入文本，本次只在全新项目内薄基线准备、复制到新QA，不能据此说现有所有发行目录已更新。
+
+## 源码公开与匿名完整恢复
+
+2026-12-02 适龄文本修复source8a9b019ad464f890fbda39d05b0567e87c9a6617已完整公开至main89085f8e7340a32916fb24ec1a7fc7f28e1b04f6/tree3e3038a127f11bcef1e0709badea021ae566ea9d，父ce33f69。29上传Blob与独立tree吻合、27新增Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过。896公开文件匿名下载，810源码/412完整开发历史在项目内新目录恢复，全SHA/Git、双fsck与干净工作区通过，90583实际退出0。增量1,325,602字节，SHA-256 8b9e69b7e84160239d7d59a9f1088ce8706454ad92497f1c21131118ca8fdcd8，只需原d40完整包。两latest在恢复后轮换，旧索引原bytes及旧包保持。首次恢复脚本漏改指针，安全断言在网络/写入前拒绝使用旧恢复副本，原错误/脚本保留；新v2断言输出/source/remote后通过。26定向检查17新/7REA1844字节沿用已有结果，原版文本展示/自然战斗未验，未构建新EXE；本回执晚于该源码包，下次实质检查点纳入，不造纯回执递归包。
+
+## 真实HTTPS与冷进程补验
+
+2026-12-02 同8a源码又通过4次真实HTTPS（200/预期503/200/冷启200），两个独立服务进程均正常0；本地CA及真实ak.hycdn.cn SNI校验开启，1747正文SHA相同，复制存档全逻辑行和46源文件SHA保持、监听收停。首v1检查脚本证书函数关键字不兼容失败保留，v2改位置参数后18298实际0；非产品错误。未启动模拟器或Computer Use，原版展示/战斗仍未验。证据.cache/crisis-20261202/cadpa-real-https-v2/verification.json。下一核独立启动器显式准备，避免必要文本只可通过开发脚本取得。
+
+4请求使用实际S4/614/20表、固定1755182228和新数据副本；验证证书链与ak.hycdn.cn SNI，关闭环境代理/认证且只连接loopback，0外网请求。测试修改仅新副本文本，损坏返回BOOTSTRAP_TEXT_INVALID后恢复；两进程0退出、新存档全逻辑行相等，源46文件保持。首v1已取得HTTP200后在低层_SSLObject证书元数据的关键字参数处报TypeError，finally正常收停；失败helper/输出保留，新v2记录每进程终态，未用后台HTTP代替原版画面。
+
+本段实测晚于公开8a检查点；以Git核terralocal/tools/tests与8a无代码差异，不重跑26已过检查。详细证据含TLS版本/端点证书摘要、请求状态和存档一致性，原始文本与私钥仍仅本地。

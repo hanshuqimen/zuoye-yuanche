@@ -1539,3 +1539,11 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-02 v1原版12+文本501反例/未开战，82315正常收停与独立停机回读；撤回启动必经分类。7新REA1844字节实际13646/public close/源保持；文本冻结路由/显式准备/QA复制、26检查17新通过。新薄基线33源SHA保持与Native2准备actual0，原版展示/战斗待验；原下载解码、pytest父目录和Ruff失败保留。
 
 2026-12-02 补原版12+适龄文本路由及冻结资源准备/QA复制，26定向检查17新/Ruff过，7新REA1844字节实际0；两修复前501、setup和解码错误保留。用户Esc停止本次界面操作后0额外界面调用，v2/91281正常退出0，回调/index0/59源SHA保持、index1停/51199监听0，四次瞬时重试保留。两战斗表0，原版文本展示及自然战斗仍未验；旧基线/发行未更新，完整目标保持。 本次源代码晚于7aa公开包，未声称远程备份完成；当前STATE压缩前原文在state-archive/STATE-2026-12-02-before-age-text-checkpoint.md。
+
+2026-12-02 适龄文本修复source8a9b019ad464f890fbda39d05b0567e87c9a6617已完整公开至main89085f8e7340a32916fb24ec1a7fc7f28e1b04f6/tree3e3038a127f11bcef1e0709badea021ae566ea9d，父ce33f69。29上传Blob与独立tree吻合、27新增Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过。896公开文件匿名下载，810源码/412完整开发历史在项目内新目录恢复，全SHA/Git、双fsck与干净工作区通过，90583实际退出0。增量1,325,602字节，SHA-256 8b9e69b7e84160239d7d59a9f1088ce8706454ad92497f1c21131118ca8fdcd8，只需原d40完整包。两latest在恢复后轮换，旧索引原bytes及旧包保持。首次恢复脚本漏改指针，安全断言在网络/写入前拒绝使用旧恢复副本，原错误/脚本保留；新v2断言输出/source/remote后通过。26定向检查17新/7REA1844字节沿用已有结果，原版文本展示/自然战斗未验，未构建新EXE；本回执晚于该源码包，下次实质检查点纳入，不造纯回执递归包。 原STATE完整保存在state-archive/STATE-2026-12-02-before-age-text-public-receipt.md。
+
+2026-12-02 同8a源码又通过4次真实HTTPS（200/预期503/200/冷启200），两个独立服务进程均正常0；本地CA及真实ak.hycdn.cn SNI校验开启，1747正文SHA相同，复制存档全逻辑行和46源文件SHA保持、监听收停。首v1检查脚本证书函数关键字不兼容失败保留，v2改位置参数后18298实际0；非产品错误。未启动模拟器或Computer Use，原版展示/战斗仍未验。证据.cache/crisis-20261202/cadpa-real-https-v2/verification.json。下一核独立启动器显式准备，避免必要文本只可通过开发脚本取得。
+
+2026-12-02 提示资源准备已移入可打包核心模块，旧开发脚本兼容导入保留；新增resources check-texts/prepare-texts及--dry-run。检查/预演不联网、无目录/DB初始化，显式准备下载缺项；已冻结但丢失的文本仅按原size/SHA恢复且不改sources，远程内容变化拒绝。37不同当前文本/SDK/CLI检查（本次18受影响过、19未影响沿用，9新）/Ruff；既有Python入口在项目新子目录四真实命令0、46源文件SHA保持，非独立EXE证明。下一生成新候选Windows发行并核打包后CLI，旧721包不覆盖；原版展示/自然战斗仍未验。 前STATE在state-archive/STATE-2026-12-02-before-resource-text-cli.md。
+
+2026-12-02 新Windows候选已构建并验证资源命令：sourcebc2167f、build20261202T110805.430392Z-c9ef655b，构建61365实际0。1083发行文件/全部SHA及边界校验过，旧包保持；去Python PATH/环境后7次真实EXE命令过，中文/缺目录只读/预演/公开HTTPS下载/指纹/复用均过，46源SHA保持、0DB初始化且发行物不变。候选EXE SHA485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784；窗口/游戏未启动，原版展示和自然战斗仍未验，非全游戏成品。v1检查环境键大小写错误在0EXE命令前失败、此前工具字符串转义失败0写入均保留，v2实际0。下一公开当前源码/发行证据并新恢复，不重复37检查或旧关。 前STATE在state-archive/STATE-2026-12-02-before-resource-cli-windows-candidate.md。

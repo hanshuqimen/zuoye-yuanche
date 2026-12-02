@@ -1693,3 +1693,11 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-02 cadpa-age-contract-v1/{download-failure,download-v2,post-failure-cleanup-readback,product-preparation}.json；mcp-cadpa-age-20261202-v1/analysis-summary.json七体1844/public close/13646实际0；cadpa-before-fix-v1 setup两错/v2两预期501及cadpa-after-fix-v1/junit.xml26过。crisis-battle-native-controller-v1/launch-failure-before-fix.json保留原版501，无CC战斗。Native2 preparation与protected-before核文本已复制及受保护旧输入。
 
 2026-12-02 v2最终证据crisis-battle-native-controller-v2/{user-input-stop,completion,verification}.json：91281实际0/59源SHA/独立停机、index0、51199监听0/两战斗表0/五启动200，四瞬时重试。首Node重置未执行，次工具用户Esc，之后0GUI调用，原版文本展示不宣称完成。源范围对应报告及26检查，旧187/203/473不重跑。
+
+2026-12-02 `.cache/crisis-20261202/public-checkpoint-8a9b019-20261202-v1/readback-verification.json`：896公开/810源码412历史匿名全SHA/Git/双fsck/干净新恢复，90583实际0；latest-rotation-verification.json和previous-*-latest.json核两索引恢复后轮换及旧bytes。preparation-events.json记录首次错指针assert实际1/0网络写入，v2修正通过；无GUI操作或原版展示成功声称。
+
+2026-12-02 cadpa-real-https-v1/verification-failure.json保留检查脚本低层getpeercert参数错误；v2/verification.json、completion-first/cold.json为4TLS/2进程0/46源/全存档逻辑行保持、18298实际0，原版未验。
+
+2026-12-02 resource-text-cli-tests-v1/junit.xml为18本次过，resource-text-cli-summary-v1.json与先前26按ID合并37/19未复跑；resource-text-cli-smoke-v1/verification.json为已安装Python console入口四命令0/46源SHA，非打包EXE。CLI错误不泄传输信息，缺失冻结文本按旧收据恢复与CDN变化拒绝均过。
+
+2026-12-02 resource-cli-release-v1/{prebuild,build-result}.json/build.log为bc2167f干净源码/旧包保持/61365实际0。resource-cli-frozen-check-v2/verification.json核无Python PATH七真实EXE命令0/1预期码、1083全SHA/46源保持/0DB初始化/真实公开下载；v1/verification-failure.json保留环境键大小写错误、0EXE输入，初补丁语法错误0写入。无窗口或Android验收声称。
