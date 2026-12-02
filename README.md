@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `7776eec`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `7aa1b2d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -308,3 +308,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [实现与失败范围](docs/crisis-native-snapshots-2026-12-02.md) · [冻结合同](docs/crisis-native-snapshots-2026-11-28.md) · [验证摘要](validation/crisis-native-snapshots-20261202.json)。
 
 [本次完整历史增量](history/source-updates-7776eec.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 历史详情空模组修复与原版代表
+
+修复原版危机合约历史详情的空模组崩溃：SharedChar线上currentEquip使用null，保留已保存的空字符串捕获及开始/通关/HP收据摘要。187不同最新检查（77受影响复验、110未影响未重跑，29快照）/Ruff通过；同一合成战绩在原版S4已显示八人编队、C级0分、剩余生命值3并返回，37原版请求均200/getSnapshot82.76ms。新增10函数2492字节REA；公用关闭一次失败的独立无进程审计、48次收尾ADB重试和入口白图均保留。未游玩新战斗或构建新EXE，完整后台/全部玩法/成熟断网交付目标继续。
+
+[实现与失败范围](docs/crisis-native-snapshots-2026-12-02.md) · [冻结合同](docs/crisis-native-snapshots-2026-11-28.md) · [验证摘要](validation/crisis-no-module-wire-20261202.json)。
+
+[本次完整历史增量](history/source-updates-7aa1b2d.bundle)仅需原始d40完整包；所有旧检查点保持。

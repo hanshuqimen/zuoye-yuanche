@@ -30,7 +30,8 @@ class SharedChar(Command):
     skillIndex: int = Field(ge=-1, le=2)
     skinId: Key
     skills: list[SharedSkill] = Field(max_length=3)
-    currentEquip: Literal[""]
+    # Accept the earlier stored capture without rewriting its start hash.
+    currentEquip: Literal[""] | None
     equip: dict[Key, dict] = Field(max_length=0)
     mainSkillLvl: int = Field(ge=1, le=7)
     evolvePhase: int = Field(ge=0, le=2)
@@ -43,6 +44,13 @@ class SharedChar(Command):
 class SharedSquadCapture(Command):
     version: Literal[CAPTURE_VERSION]
     squad: list[SharedChar | None] = Field(min_length=12, max_length=12)
+
+
+class SharedCharWire(SharedChar):
+    # BasicDataBuilder checks for null before requesting selected equip info.
+    # An empty string is non-null there, but GetSelectEquipInfo returns null
+    # for that string, causing a native NullReferenceException.
+    currentEquip: None
 
 
 class SnapshotBase(Command):
@@ -66,7 +74,7 @@ class SimpleSnapshot(SnapshotBase):
 class DetailSnapshot(SnapshotBase):
     leftHp: Count
     scoreRecord: Scores
-    squad: list[SharedChar | None] = Field(min_length=12, max_length=12)
+    squad: list[SharedCharWire | None] = Field(min_length=12, max_length=12)
     assistFriend: None
 
 

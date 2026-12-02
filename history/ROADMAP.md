@@ -1,5 +1,9 @@
 # Roadmap
 
+2026-12-02 修复原版历史详情卡住：REA确认无模组ID必须为null，保留旧空字符串捕获/原战绩摘要；187不同最新检查（77受影响复验、110未影响不重跑）/Ruff过。真实原版S4测试战绩已显示八人队伍、C级0分、剩余生命值3并返回；37原版请求均200/getSnapshot82.76ms，12914实际0/回调及源/index0保持/index1停。收尾48次ADB瞬时重试与入口白图仍保留，未作真实战斗或新EXE/全模式完成声称。[范围与证据](docs/crisis-native-snapshots-2026-12-02.md)
+
+2026-12-02 source7776eec3dafd199f5c4fc84a753ea64817acf1ad已公开mainae18dcd130763db027c4df518b851ce93507cdfb/tree34c1ad100502c8b89ff24ade234fa88d035d03e6（parent96a4365）；25对象与独立Git tree一致，24新blob凭据格式扫描、Public/MIT/ref/commit/非强推CAS核过。883公开/803源码408历史匿名全SHA/Git/双fsck/干净新恢复，58301实际0。1183551字节增量SHA9de6a65bdf60ad0892a5a22074cb6198bef3adfef70e5e13f8219133767f6a25，仅需原d40完整包；两latest实证后轮换、旧索引和包保持。命令行dry-run因没有既有登录128，未取凭据，改授权连接器。独立tree初次Windows CRLF及Node缺文件错误保留，LF新目录重建后通过。回执晚于本源码包，下一实质检查点收录，不造纯回执递归包。
+
 2026-12-02 已接原版成绩快照、开战队伍捕获、HP最小事实收据和旧档简略回退；186相关检查（28新）/Ruff、真实旧v1两新副本57源文件保持及S4/614/20表永久图10TLS/冷启/新恢复通过。31初稿回归已纠正并保留，原版页面/真实游玩/完整发行未验；下一公开实质源码并核恢复。[当前报告](docs/crisis-native-snapshots-2026-12-02.md)
 
 2026-11-28 source428f991完整公开至main 96a43654946806c4926f01fc1417cf4c996f6915/treee000ace5613021b6fde5097cf7cb61a997d5f98f；26对象/独立tree/25新blob格式扫描、Public/MIT/ref/commit/非强推CAS核过。874公开文件、797源码406历史实际匿名新下载/新恢复，全SHA/Git/双fsck/干净，74583实际0。1158544字节增量SHAb52f2dbf58ebb1e0355fdf64a242ebfd494eef75a8420d8ee43b20f6eb640d67，仅需原d40完整包；两latest实证后轮换、旧索引/包保持。本回执晚于428源码包，下一实质检查点收录，不重复纯回执包。

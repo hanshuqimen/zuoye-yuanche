@@ -1,6 +1,6 @@
 # 原版成绩快照实现与验收范围
 
-已新增 `POST /crisisV2/getSnapshot`，采用冻结2.7.71的空请求和 `simple` / `detail` 响应。它与本地分页历史接口分别保留。此处完成的是源码、后台事务和冻结数据验证，尚未通过原版历史页面验收。
+已新增 `POST /crisisV2/getSnapshot`，采用冻结2.7.71的空请求和 `simple` / `detail` 响应。它与本地分页历史接口分别保留。源码、后台事务和冻结数据验证已完成本节范围；随后原版S4无模组历史详情及返回代表通过，详情见文末反例修复。采用自有合成战绩，未游玩危机合约战斗，不代表全部模式或成熟发行已完成。
 
 ## 冻结依据
 
@@ -33,3 +33,33 @@ SharedCharData五个私有字段通过字符串构造275697映射为 `skillIndex
 本地限定证据：`.cache/crisis-20261128/mcp-native-snapshot-controllers-20261128-v2/analysis-summary.json`；`mcp-native-snapshot-selection-20261202-v3/{analysis-summary,selection-type-bindings-resolved,shared-alias-bindings}.json`；`native-snapshot-shared-v2/`保存字段/属性来源。新检查和全部失败在 `.cache/crisis-20261202/`：snapshot-tests-v1/v2/v3、snapshot-affected-v1/v2、snapshot-check-summary-v1.json、snapshot-legacy-upgrade-v1/v2和snapshot-frozen-s4-tls-v1/verification.json。原始客户端、官方表、数据库、日志及私有结果不进入公开源码。
 
 下一先公开本次实质源码并完成回读/匿名新恢复，再做原版历史页面的一次新代表消费；season.coin、旧季entry/atlas、滚动/购买/危机战斗、全部其他模式及成熟Windows/断网Golden/两小时/性能/HarmonyOS仍未完成。本轮0 Android输入，没有新EXE。
+
+
+## 本次源码公开回执
+
+2026-12-02 source7776eec3dafd199f5c4fc84a753ea64817acf1ad已公开mainae18dcd130763db027c4df518b851ce93507cdfb/tree34c1ad100502c8b89ff24ade234fa88d035d03e6（parent96a4365）；25对象与独立Git tree一致，24新blob凭据格式扫描、Public/MIT/ref/commit/非强推CAS核过。883公开/803源码408历史匿名全SHA/Git/双fsck/干净新恢复，58301实际0。1183551字节增量SHA9de6a65bdf60ad0892a5a22074cb6198bef3adfef70e5e13f8219133767f6a25，仅需原d40完整包；两latest实证后轮换、旧索引和包保持。命令行dry-run因没有既有登录128，未取凭据，改授权连接器。独立tree初次Windows CRLF及Node缺文件错误保留，LF新目录重建后通过。回执晚于本源码包，下一实质检查点收录，不造纯回执递归包。
+
+
+## 原版反例：未选模组的空字符串
+
+首次原版S4回顾已真实请求getSnapshot（200/74ms），显示C级0分和评饰，但点击“回顾焦点”后未进入详情。受控日志只提取519行中的异常/类型摘要，见NullReferenceException及FromSharedCharacter、_GenSkillEquipPatchBuilder、ConvertToCharacterCardViewModel链；没有保存原始日志或把HTTP200当作详情通过。
+
+纯冻结v4准备在M28669的200字节中解码前缀0即拒绝，另有受保护体，失败原文保持。v3使用同一已校验测试实例和拥有者transport，按进程/启动tick/硬件/ELF/资源/TLS/离线/每命令8秒守卫，仅从匹配进程读取四个预先限定代码页16,384字节，一次取得八完整函数2168字节，无挂钩、玩家/认证/活动Hotfix对象读取。随后模拟器正常收停；旧档、index0及两回调保持。
+
+REA v5八方法28669/28670/30991/30992/30994/30995/30996/33196，容器SHA-256 `6b070dd509d5a6f5c8c70f23dd9eeb9c8ed329c13d2dfd74abd0ff84e5d54961`，30134实际退出0，公用close及输入保持。v6补31003和30988两方法324字节，容器SHA-256 `6d0f29b2ba51fb64eaf82274078e86a11aa2904837646f6ca40ff46ad313da9d`，两分析的主体/入口/结果均核，但55075实际1：provider退出0，公用close报cleanup_incomplete（当时launcher身份只见java）。独立当前审计所报PID496和项目内runtime root均已不存在，未杀进程、删除或重复分析；原错误、初版摘要及纠正事实均保留。累计快照25不同函数14,784字节，不能称完整客户端逆向。
+
+根因明确：RawGet在无override时原样返回m_selectEquip；BasicDataBuilder对这个ID只判是否null。传空字符串会进入模组读取分支，而GetSelectEquipInfo对空字符串返回null，随后读取其字段触发异常。SafeTmpl则显式处理空模板映射；没有依据把模板改成默认对象。
+
+修复将保存模型与线上SharedChar DTO分开：新无模组捕获使用null；早期v1捕获里的空字符串继续接受，不重写开始/通关/HP收据或其摘要；组装线上DTO时统一为null。实际支持范围仍是默认模板、未选择模组、无助战的已有开战流程。部署时重新连接客户端以丢弃旧内存快照；本轮已重启客户端和本地连接。原始战斗日志的uniequipId是另一个接口字段，不依此改其语义。
+
+新增针对原始空字符串捕获的回归先实际失败，修复后77受影响检查全部通过，29项为快照检查；与先前186合并去重187个当前不同检查，110个未受影响检查未为记录重跑。Ruff通过。实际source7776eec八人旧捕获冷启/新getSnapshot200，开始上下文、通关和snapshot收据原始摘要全部保持。
+
+## 修复后的原版代表及收尾
+
+同一CrisisSnapshotNative1、S4/614/20表、固定历史时刻1755182228，原版详情已显示八人队伍（山、煌、艾雅法拉、能天使、塞雷娅、闪灵、推进之王、蓝毒）、C级0分、剩余生命值3及日期；Android返回按钮通过Computer Use实际返回赛季回顾页。没有重打战斗、抽卡或购买，仍仅一场自有合成战绩。详情/返回图片只保存在项目.cache，不进入Git。
+
+最新一次原版游戏登录后37个请求均200，getSnapshot一次82.76ms。新进程600行有限诊断中NullReferenceException计数0、Lua nil计数0；Java/资源等其他摘要告警仍保持，未声称全客户端没有异常。赛季入口仍有白色图片占位，旧季入口/资源问题未被此代表解决。
+
+v1首次APK指纹8秒超时失败保留，v2/v3用于实际反例和限定代码读取；v4实际12914退出0，两个回调SHA恢复、源和旧档保持、index1已停/index0保持，并有独立当前清单/55426零监听核对。v4收尾经历48次瞬时ADB重试后才完成，不以最后空cleanup_errors掩盖这段不稳定性。
+
+证据：`.cache/crisis-20261202/no-module-regression-before-v1/`、`no-module-regression-after-v1/`、`no-module-final-summary-v1.json`；`no-module-real-capture-before-v1.json` / after-v1.json；`crisis-snapshot-native-controller-v1/v2/v3/v4/`（v4的verification.json、native-visual-verdict.json、两张私有jpg和diagnostic-summary.json）；`rea-shared-snapshot-builders-20261202-v4/preparation-failure.json`、v5/v6的static-methods和mcp对应analysis-summary。下一公开本次修复及实证恢复，再推进season.coin/入口资源和剩余玩法，完整交付目标保持。

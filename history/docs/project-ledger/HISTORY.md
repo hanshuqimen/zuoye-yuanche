@@ -1511,3 +1511,21 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 
 
 2026-12-02 补原版成绩快照：按冻结消费者确认赛季ID键、detail优先再simple、newRecordTs缓存与Shared字符串别名/leftHp来源；15处12292字节累计，新增四方法旧会话已公用close/child0，续五方法93052实际0。实现空请求/最佳永久图/独立队伍捕获/只保留HP的事务收据v2/重试绑定/只读启动拒绝。初稿过早依赖格式化造成31回归失败，纠正后186（28新）全部过；两夹具构造错误和Ruff导入错误保持。真实旧v1两新副本57源文件保持；首次会话过期401另存失败，再新复制本地登录核过。S4/614/20表/crisis_v2_04-01/1755182228，10真实TLS（9成功/1预期409）、冷启/新恢复及21源文件保持；没有原版游玩或Android，原版历史显示仍待验。详细证据见crisis-native-snapshots-2026-12-02.md；公开检查点尚待本轮源码提交和实证恢复。
+
+
+2026-12-02 source7776eec3dafd199f5c4fc84a753ea64817acf1ad已公开mainae18dcd130763db027c4df518b851ce93507cdfb/tree34c1ad100502c8b89ff24ade234fa88d035d03e6（parent96a4365）；25对象与独立Git tree一致，24新blob凭据格式扫描、Public/MIT/ref/commit/非强推CAS核过。883公开/803源码408历史匿名全SHA/Git/双fsck/干净新恢复，58301实际0。1183551字节增量SHA9de6a65bdf60ad0892a5a22074cb6198bef3adfef70e5e13f8219133767f6a25，仅需原d40完整包；两latest实证后轮换、旧索引和包保持。命令行dry-run因没有既有登录128，未取凭据，改授权连接器。独立tree初次Windows CRLF及Node缺文件错误保留，LF新目录重建后通过。回执晚于本源码包，下一实质检查点收录，不造纯回执递归包。
+
+
+2026-12-02 原版快照代表前置：prepare工具创建独立CrisisSnapshotNative1/S4/614/固定1755182228，原source/current原档受保护；四ASGI200以自有合成日志生成0分/HP3/八人历史，仅作界面消费夹具。v1控制器2043启动APK sha256sum触发8秒EMULATOR_TIMEOUT，随后清理完整identify通过/正常停index1/错误空/source保持，实际1；Sky返回窗口在清理期间消失，0输入动作。保留failure.json，v2只为初次同一身份调用加有界瞬时重试，每Android命令仍8秒，未放宽APK/硬件/资源/TLS/离线守卫。
+
+
+2026-12-02 SnapshotNative1 v2：全部固定APK/资源/硬件/TLS/离线/8秒守卫通过、connected。首次模组引导原版完成并见4模组数据块弹窗/story finish200（仅独立QA），随后进入终端/S4作战回顾；原版getInfo200与getSnapshot200/74ms，0分/评饰/C级及回顾焦点入口已见。点击焦点后仍停留，受控诊断519行只提取摘要，无原始日志；NullReferenceException 1及FromSharedCharacter/_GenSkillEquipPatchBuilder/ConvertToCharacterCardViewModel/快照详情链被观察，尚不归因为输入或标详情通过。当前48878活跃，先冻结REA定位8个构建/读取方法，不重打战斗/修改原档。
+
+
+2026-12-02 原版详情续查：v2按请求停止，48878实际0/两回调恢复/index0与保护源保持。纯冻结v4在M28669解码前缀0/200处准入失败，v4/preparation-failure.json保留八体情况，不以加密垃圾造REA结论。v3同QA重新守卫/connected，第二次焦点点击被Sky用户输入检测拒绝后已重新观察，没有宣称点击已执行；四限定代码页16,384字节在一次匹配进程/启动tick/硬件/ELF/资源/TLS/离线/8秒守卫中读取，八体2168字节完整、0 hook/玩家对象/认证/Hotfix读取。随后48921实际0/正常清理，输入不再继续。v5固定容器24,576字节由这一次捕获组成，实际30134已启动并排队八函数/status/close；分析尚待回读。用户暂停后随即恢复ACTIVE，按最新恢复继续同一修复。
+
+
+2026-12-02 无模组根因修复：v5八方法2168字节REA实际30134退出0；GenSkillEquipPatchBuilder对选中模组ID只判非null，GetSelectEquipInfo对空字符串返回null。v6 RawGet/SafeTmpl两体324字节确认原始m_selectEquip返回及null模板映射安全；55075实际1因public close cleanup_incomplete（provider实际0），独立审计所报PID496/Root临时资源已不存在，无杀进程/删除/重做分析。旧分析摘要误写资源保留已另存initial并纠正实际不存在。新增预期回归先实际失败，再线上DTO currentEquip=null/保存兼容空字符串与null，77受影响全部过；与186基线去重187，110未影响不重跑。真实source7776eec八人捕获冷启/HTTP200且开始/通关/快照收据摘要原样。未改模板为默认对象，正在同QA原版v4复验（12914已启动）。
+
+
+2026-12-02 修复原版历史详情卡住：REA确认无模组ID必须为null，保留旧空字符串捕获/原战绩摘要；187不同最新检查（77受影响复验、110未影响不重跑）/Ruff过。真实原版S4测试战绩已显示八人队伍、C级0分、剩余生命值3并返回；37原版请求均200/getSnapshot82.76ms，12914实际0/回调及源/index0保持/index1停。收尾48次ADB瞬时重试与入口白图仍保留，未作真实战斗或新EXE/全模式完成声称。[范围与证据](docs/crisis-native-snapshots-2026-12-02.md) 原版画面使用合成战绩，0新原生战斗；v3焦点点击被用户输入检测拒绝后仅重新观察，没有补造动作。v4首次重新观察已为主页，未声称模型投递了本次登录操作。详细流程/旧失败/10新REA和v6 close失败独立无进程审计见当前报告；待本次源码提交及公开恢复。

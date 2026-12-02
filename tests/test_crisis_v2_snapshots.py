@@ -117,7 +117,7 @@ def test_detail_keeps_start_time_squad_mastery_holes_and_encrypted_hp(ready):
     char = detail["squad"][2]
     assert char["level"] == 1 and char["favorPoint"] == 0 and char["potentialRank"] == 0
     assert char["skills"][0] == {"skillId": skill_id, "specializeLevel": 1}
-    assert char["currentEquip"] == "" and char["equip"] == {}
+    assert char["currentEquip"] is None and char["equip"] == {}
     assert not any(key.startswith("m_") or key.startswith("override") for key in char)
     assert "authored-unused-private-marker" not in json.dumps(rows(runtime.database.path))
     assert snapshot(get(client, token, "after-upgrade")) == result
@@ -209,6 +209,40 @@ def test_missing_historic_detail_uses_simple_without_fabricating_hp(ready, monke
         repeated = finish(client, token, request(ident, payload, stats=stats(99)), "legacy-retry")
         assert repeated.status_code == 200 and native(repeated.json()) == native(response.json())
         assert snapshot(get(client, token, "legacy-remains-simple")) == first
+
+
+def test_no_module_wire_null_preserves_earlier_empty_string_capture(ready, monkeypatch):
+    runtime, client, token, payload = ready
+    capture = crisis_v2_snapshots.capture_squad
+
+    def earlier_capture(*args):
+        value = capture(*args)
+        for char in value["squad"]:
+            if char is not None:
+                char["currentEquip"] = ""
+        return value
+
+    with monkeypatch.context() as patch:
+        patch.setattr(crisis_v2_snapshots, "capture_squad", earlier_capture)
+        ident, _, _ = clear(client, token, payload, "earlier-capture")
+    with sqlite3.connect(runtime.database.path) as db:
+        original = db.execute("SELECT native_context,settlement FROM battle_sessions WHERE id=?", (ident,)).fetchone()
+        receipt = db.execute("SELECT request_hash,result FROM receipts WHERE key=?",
+                             (crisis_v2_snapshots.PREFIX + ident,)).fetchone()
+    assert json.loads(original[0])["snapshot_squad"]["squad"][0]["currentEquip"] == ""
+    result = snapshot(get(client, token))
+    assert result["detail"]["season_a"]["squad"][0]["currentEquip"] is None
+    runtime.database.close()
+    restored = Runtime(runtime.settings)
+    try:
+        with TestClient(create_game_app(restored)) as new_client:
+            assert snapshot(get(new_client, token, "after-cold-start")) == result
+        with sqlite3.connect(restored.database.path) as db:
+            assert db.execute("SELECT native_context,settlement FROM battle_sessions WHERE id=?", (ident,)).fetchone() == original
+            assert db.execute("SELECT request_hash,result FROM receipts WHERE key=?",
+                              (crisis_v2_snapshots.PREFIX + ident,)).fetchone() == receipt
+    finally:
+        restored.database.close()
 
 
 @pytest.mark.parametrize("hp", [True, -1, 2**31, "3", 2.0, None, {}])

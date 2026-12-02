@@ -1679,3 +1679,9 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 
 
 2026-12-02 [原版成绩快照](../crisis-native-snapshots-2026-12-02.md)：.cache/crisis-20261128/mcp-native-snapshot-controllers-20261128-v2/analysis-summary.json为旧provider0/公用close/输入保持；mcp-native-snapshot-selection-20261202-v3/{analysis-summary,selection-type-bindings-resolved,shared-alias-bindings}.json为五新方法/93052实际0和两泛型/五字符串别名。.cache/crisis-20261202/snapshot-affected-v2/junit.xml与snapshot-check-summary-v1.json为186当前不同检查28新/72260实际0；snapshot-tests-v1/v2/v3与snapshot-affected-v1保留夹具和31回归失败。snapshot-legacy-upgrade-v1/failure.json保留401，v2/verification.json为真实旧v1两新副本57源文件SHA/原上下文和首响应保持；snapshot-frozen-s4-tls-v1/verification.json为614/20表/具体永久图10TLS与新恢复，68729实际0，21源文件保持。原生输入/游玩0，不作为原版页面已消费证明。
+
+
+2026-12-02 公开源码7776eec证据根.cache/crisis-20261202/public-checkpoint-7776eec-20261202-v1/：prepared、expected-tree、upload-progress、created-tree、created-commit-readback、published、remote-readback、readback-verification记录25对象、非强推mainae18dcd、883公开/803源码408历史匿名完整新恢复，58301实际0。preparation-events及独立tree-v1保留CRLF失败（新v2 LF已过）和Node缺文件，git-push-dry-run.txt为无登录128；LICENSE不支持入口400后以允许的contents/LICENSE实际核MIT，未扩权。两旧latest原bytes保持，成功后才轮换。
+
+
+2026-12-02 无模组快照反例/修复证据根.cache/crisis-20261202/：crisis-snapshot-native-controller-v2/history-focus-failure.json与diagnostic-summary.json；v3/shared-builders-code/capture.json为四预定页/八完整函数单次读取/全守卫/0对象认证Hotfix挂钩，48921实际0。mcp-shared-snapshot-builders-20261202-v5/analysis-summary.json八体2168/30134实际0；v6两体324/55075实际1(provider0/public close未确认)，independent-cleanup-audit.json为所报PID和runtime root均不存在、0signal/delete；原错误和初版摘要保留。no-module-regression-before-v1预期1失败，after-v1为77过/46812实际0，与186去重187；no-module-real-capture-before/after-v1.json核真实7776eec开始/通关/收据原SHA保持。v4/verification.json与两私有jpg记录原版八人/0分C/HP3及返回、37HTTP200/82.76ms、12914实际0、源/index0/两回调保持、index1停及48清理瞬时重试；入口白图/其他摘要告警保持，非原生通关。

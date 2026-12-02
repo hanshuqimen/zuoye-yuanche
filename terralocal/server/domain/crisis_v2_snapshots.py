@@ -19,6 +19,7 @@ from terralocal.server.protocol.crisis_v2_snapshots import (
     DetailSnapshot,
     LeftHp,
     SharedChar,
+    SharedCharWire,
     SharedSquadCapture,
     SimpleSnapshot,
     SnapshotResponse,
@@ -49,7 +50,7 @@ def capture_squad(ctx, members):
                   for skill in ctx.data.character(op.char_id)["skills"]]
         # saved_squad has rejected selected modules and assists before here.
         squad[member.slot] = SharedChar(charId=op.char_id, potentialRank=op.potential,
-            skillIndex=member.skill_index, skinId=op.skin, skills=skills, currentEquip="", equip={},
+            skillIndex=member.skill_index, skinId=op.skin, skills=skills, currentEquip=None, equip={},
             mainSkillLvl=op.skill_level, evolvePhase=op.evolve_phase, level=op.level, favorPoint=op.trust,
             currentTmpl=None, tmpl=None)
     return SharedSquadCapture(version=CAPTURE_VERSION, squad=squad).model_dump()
@@ -109,7 +110,8 @@ def project(data, parent, saved, evaluation, left_hp):
     simple = SimpleSnapshot(**common, squad=simple_squad, assistSkinId=None)
     captured = validate_capture(data, parent)
     detail = (DetailSnapshot(**common, leftHp=left_hp, scoreRecord=result.axisRecordsBefore,
-                            squad=captured.squad, assistFriend=None)
+                            squad=[SharedCharWire(**(char.model_dump() | {"currentEquip": None})) if char else None
+                                   for char in captured.squad], assistFriend=None)
               if captured is not None and left_hp is not None else None)
     return simple, detail
 

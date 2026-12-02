@@ -235,3 +235,10 @@ history/source-updates-b638093.bundle为731710字节，SHA-256 7b80880be1f447836
 包含首次零分/单调更新标记及v1回放兼容，190不同当前检查11新、真实修改前v1两副本恢复和当前S4两实际开放地图0分核对；另有8方法4232字节REA、getSnapshot真实绑定与七别名。原版快照路由未实现，原版危机战斗/滚动/购买、其他模式和成熟全交付仍未完成，不把ASGI协议检查称为原版游玩。
 
 证据`.cache/crisis-20261128/public-checkpoint-428f991-20261128-v1/`中的readback-verification.json及anonymous-public-clone/restored-development。两latest在恢复后轮换、previous-*-latest.json保留原字节。本节晚于源码包，下次实质检查点收录，不造纯回执递归包。
+
+
+## 2026-12-02 原版成绩快照与历史队伍
+
+2026-12-02 source7776eec3dafd199f5c4fc84a753ea64817acf1ad已公开mainae18dcd130763db027c4df518b851ce93507cdfb/tree34c1ad100502c8b89ff24ade234fa88d035d03e6（parent96a4365）；25对象与独立Git tree一致，24新blob凭据格式扫描、Public/MIT/ref/commit/非强推CAS核过。883公开/803源码408历史匿名全SHA/Git/双fsck/干净新恢复，58301实际0。1183551字节增量SHA9de6a65bdf60ad0892a5a22074cb6198bef3adfef70e5e13f8219133767f6a25，仅需原d40完整包；两latest实证后轮换、旧索引和包保持。命令行dry-run因没有既有登录128，未取凭据，改授权连接器。独立tree初次Windows CRLF及Node缺文件错误保留，LF新目录重建后通过。回执晚于本源码包，下一实质检查点收录，不造纯回执递归包。
+
+实际证据位于`.cache/crisis-20261202/public-checkpoint-7776eec-20261202-v1/`。readback-verification.json核883公开文件及803开发文件/408提交；anonymous-public-clone、restored-development均为本次新目录。原生页面、完整游戏及成熟发行没有被本回滚点标为完成。

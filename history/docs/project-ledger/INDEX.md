@@ -852,3 +852,9 @@
 
 
 2026-12-02 [原版成绩快照实现与失败修复](../crisis-native-snapshots-2026-12-02.md)：15处12292字节REA、赛季字典/detail优先、SharedChar/leftHp来源；186检查28新、旧档真实恢复、S4冻结10TLS。31初稿回归/两夹具错误/过期登录失败保持，原版页面未验。前版STATE在[state-archive/STATE-2026-12-02-before-native-snapshot-routing.md](state-archive/STATE-2026-12-02-before-native-snapshot-routing.md)。
+
+
+2026-12-02 [原版成绩快照公开回滚点](../github-checkpoints.md#2026-12-02-原版成绩快照与历史队伍)：source7776eec/mainae18dcd，883公开/803源码408历史匿名新恢复58301实际0；当前回执晚于源码包，原版页面仍待验。
+
+
+2026-12-02 [原版SharedChar无模组反例、修复和代表验收](../crisis-native-snapshots-2026-12-02.md#原版反例未选模组的空字符串)：10新REA/2492字节、v6关闭失败独立无进程审计、187当前检查/77复验、真实旧捕获SHA保持、S4八人0分C/HP3及返回。48清理瞬时重试/入口白图未掩盖；[前状态](state-archive/STATE-2026-12-02-before-no-module-wire-fix.md)。
