@@ -242,3 +242,9 @@ history/source-updates-b638093.bundle为731710字节，SHA-256 7b80880be1f447836
 2026-12-02 source7776eec3dafd199f5c4fc84a753ea64817acf1ad已公开mainae18dcd130763db027c4df518b851ce93507cdfb/tree34c1ad100502c8b89ff24ade234fa88d035d03e6（parent96a4365）；25对象与独立Git tree一致，24新blob凭据格式扫描、Public/MIT/ref/commit/非强推CAS核过。883公开/803源码408历史匿名全SHA/Git/双fsck/干净新恢复，58301实际0。1183551字节增量SHA9de6a65bdf60ad0892a5a22074cb6198bef3adfef70e5e13f8219133767f6a25，仅需原d40完整包；两latest实证后轮换、旧索引和包保持。命令行dry-run因没有既有登录128，未取凭据，改授权连接器。独立tree初次Windows CRLF及Node缺文件错误保留，LF新目录重建后通过。回执晚于本源码包，下一实质检查点收录，不造纯回执递归包。
 
 实际证据位于`.cache/crisis-20261202/public-checkpoint-7776eec-20261202-v1/`。readback-verification.json核883公开文件及803开发文件/408提交；anonymous-public-clone、restored-development均为本次新目录。原生页面、完整游戏及成熟发行没有被本回滚点标为完成。
+
+## 2026-12-02 原版历史详情无模组修复
+
+2026-12-02 source7aa1b2d03d40da6592c7d0fedbc4bde077242224已完整公开至maince33f693821880b3e11c7121603b3b5a4610bd0f/tree40ea139fe3d7e5f7fcaa54530466b49252aa7181，父ae18dcd；22上传Blob及独立tree匹配、23新增Blob格式扫描，Public/MIT与非强推CAS/ref/commit核过。887公开文件及804源码/410历史已匿名下载、新项目目录恢复，全部SHA/Git、双fsck及干净工作区通过。1,294,455字节增量SHA-256 0214c912ec8e9e7fafc02bd15273a4f0dc2e9d46798477c8170f57d8d975b6fe，仅需原d40完整包。两latest在恢复后轮换、旧索引原字节及旧包保持。最终20270句柄已丢失，未保留该包装器退出码；已回读完成证明及两库HEAD/干净状态，无运行中验证进程，未重跑下载或已过检查。含无模组null修复及原版八人历史详情/返回证据；187当前检查中77受影响复验、110未影响沿用，不等于全模式或新EXE完成。本回执晚于该源码包，下次实质检查点收录，不造纯回执递归包。
+
+[公开提交](https://github.com/hanshuqimen/zuoye-yuanche/commit/ce33f693821880b3e11c7121603b3b5a4610bd0f)。本地证据`.cache/crisis-20261202/public-checkpoint-7aa1b2d-20261202-v1/`，readback-verification.json、latest-rotation-verification.json、previous-*-latest.json及新匿名克隆/开发恢复目录。当前未再尝试普通源码分支推送；同会话先前无交互Git探测因缺既有登录失败，继续已授权连接器。

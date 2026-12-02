@@ -6,12 +6,18 @@ address selection; server startup never fetches official documents or authentica
 
 import hashlib
 import json
+from types import MappingProxyType
 
 from fastapi import APIRouter
 from fastapi.responses import Response
 
 from terralocal.server.compatibility.profile import ClientCompatibilityProfile
 from terralocal.server.domain.errors import DomainError
+
+TEXT_DOCUMENTS = MappingProxyType({
+    "cadpa_age": ("cadpa-age.txt", "https://ak.hycdn.cn/protocol/cadpa-age.txt"),
+})
+TEXT_DOCUMENT_LIMIT = 64 * 1024
 
 
 class Bootstrap:
@@ -40,6 +46,41 @@ class Bootstrap:
             raise DomainError("BOOTSTRAP_INVALID", "启动配置指纹校验失败", 503)
         return json.loads(body)
 
+    def text_document(self, name: str) -> bytes:
+        """Return exact frozen UTF-8 bytes; never fetch or generate a substitute."""
+        self.profile()
+        filename, source_url = TEXT_DOCUMENTS[name]
+        root = self.root.resolve()
+        path, sources_path = self.root / filename, self.root / "sources.json"
+        try:
+            if any(not candidate.resolve().is_relative_to(root) for candidate in (path, sources_path)):
+                raise ValueError("Frozen text leaves its bootstrap directory")
+            with sources_path.open("rb") as stream:
+                source_bytes = stream.read(256 * 1024 + 1)
+            if len(source_bytes) > 256 * 1024:
+                raise ValueError("Oversized bootstrap manifest")
+            sources = json.loads(source_bytes)
+            if not isinstance(sources, dict):
+                raise ValueError("Invalid bootstrap manifest")
+            if name not in sources:
+                raise DomainError("BOOTSTRAP_TEXT_MISSING", "尚未准备原版适龄提示文本", 503)
+            source = sources[name]
+            if (not isinstance(source, dict) or source.get("url") != source_url
+                    or type(source.get("size")) is not int
+                    or not 0 < source["size"] <= TEXT_DOCUMENT_LIMIT):
+                raise ValueError("Invalid frozen text source")
+            with path.open("rb") as stream:
+                body = stream.read(TEXT_DOCUMENT_LIMIT + 1)
+            if (len(body) != source["size"]
+                    or hashlib.sha256(body).hexdigest() != source.get("sha256")):
+                raise ValueError("Frozen text fingerprint mismatch")
+            body.decode("utf-8-sig")
+            return body
+        except FileNotFoundError as exc:
+            raise DomainError("BOOTSTRAP_TEXT_MISSING", "尚未准备原版适龄提示文本", 503) from exc
+        except (OSError, ValueError, TypeError) as exc:
+            raise DomainError("BOOTSTRAP_TEXT_INVALID", "原版适龄提示文本校验失败", 503) from exc
+
     def check_version(self, client: str, resource: str, network: str) -> None:
         profile = self.profile()
         config = json.loads(self.document("network")["content"])
@@ -51,6 +92,13 @@ class Bootstrap:
 def router(runtime) -> APIRouter:
     api = APIRouter()
     bootstrap = Bootstrap(runtime.settings)
+
+    @api.get("/protocol/cadpa-age.txt")
+    def age_tip():
+        # UIAgeTipsDetailView consumes SendGet/MIMEObject, then splits the
+        # returned text. A protocol success envelope is not valid content.
+        return Response(bootstrap.text_document("cadpa_age"), media_type="text/plain",
+                        headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"})
 
     @api.get("/favicon.ico")
     def favicon():

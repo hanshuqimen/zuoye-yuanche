@@ -35,3 +35,9 @@ PlayerSeason构造M29077冻结248字节、线性解码0字节，拒绝当作已�
 新M162601/M162600共704字节已完成REA，48046实际退出0/public status与close、主体/入口/输入保持已核。总分读取永久图state及scoreTotal，未通关为-1，通关后为六维记录之和；这条明确路径没有读取season.coin。评级逆序遍历阈值列表，取第一个<=输入分数的条目，不擅自给未核枚举0补语义。
 
 这一区分揭示首个0分纪录被当成无变化的后台缺陷，现以明确v2策略修正并保留v1投影，[验证及范围](crisis-zero-records-2026-11-28.md)。season.coin整体用途仍未知，不因六个选定函数未读它而删字段或跟shop.coin增减。接着取得原版[getSnapshot绑定与消费者](crisis-native-snapshots-2026-11-28.md)，接口尚未实现；未知货币字段不阻碍继续补齐已确定的成绩展示合同。
+
+## 2026-12-02 引用调查与当前边界
+
+冻结声明1428个CrisisV2/PlayerCrisisV2Season方法共374732字节的静态调用调查，仅1089体完全线性可解；找到LoadCurrentSeason→set_playerSeason、IsEmpty→get_playerSeason两个候选。未做完整字段使用、内联或动态分支分析，不能据此认定season.coin无用或跟shop.coin联动。证据`.cache/crisis-20261202/season-coin-xrefs-v1/survey.json`，未改币。
+
+前节getSnapshot“尚未实现”是当时状态：现已实现并原版显示八人历史详情，见[快照](crisis-native-snapshots-2026-12-02.md)。当前转自然战斗代表，发现并补12+文本路由，用户Esc停止界面后已正常收尾；[范围](crisis-native-battle-2026-12-02.md)。旧季资源仍缺，阴性搜索不代表任何来源均无资产。

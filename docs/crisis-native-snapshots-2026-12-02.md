@@ -63,3 +63,7 @@ REA v5八方法28669/28670/30991/30992/30994/30995/30996/33196，容器SHA-256 `
 v1首次APK指纹8秒超时失败保留，v2/v3用于实际反例和限定代码读取；v4实际12914退出0，两个回调SHA恢复、源和旧档保持、index1已停/index0保持，并有独立当前清单/55426零监听核对。v4收尾经历48次瞬时ADB重试后才完成，不以最后空cleanup_errors掩盖这段不稳定性。
 
 证据：`.cache/crisis-20261202/no-module-regression-before-v1/`、`no-module-regression-after-v1/`、`no-module-final-summary-v1.json`；`no-module-real-capture-before-v1.json` / after-v1.json；`crisis-snapshot-native-controller-v1/v2/v3/v4/`（v4的verification.json、native-visual-verdict.json、两张私有jpg和diagnostic-summary.json）；`rea-shared-snapshot-builders-20261202-v4/preparation-failure.json`、v5/v6的static-methods和mcp对应analysis-summary。下一公开本次修复及实证恢复，再推进season.coin/入口资源和剩余玩法，完整交付目标保持。
+
+## 公开修复与恢复回执
+
+2026-12-02 source7aa1b2d03d40da6592c7d0fedbc4bde077242224已完整公开至maince33f693821880b3e11c7121603b3b5a4610bd0f/tree40ea139fe3d7e5f7fcaa54530466b49252aa7181，父ae18dcd；22上传Blob及独立tree匹配、23新增Blob格式扫描，Public/MIT与非强推CAS/ref/commit核过。887公开文件及804源码/410历史已匿名下载、新项目目录恢复，全部SHA/Git、双fsck及干净工作区通过。1,294,455字节增量SHA-256 0214c912ec8e9e7fafc02bd15273a4f0dc2e9d46798477c8170f57d8d975b6fe，仅需原d40完整包。两latest在恢复后轮换、旧索引原字节及旧包保持。最终20270句柄已丢失，未保留该包装器退出码；已回读完成证明及两库HEAD/干净状态，无运行中验证进程，未重跑下载或已过检查。含无模组null修复及原版八人历史详情/返回证据；187当前检查中77受影响复验、110未影响沿用，不等于全模式或新EXE完成。本回执晚于该源码包，下次实质检查点收录，不造纯回执递归包。

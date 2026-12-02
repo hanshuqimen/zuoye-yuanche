@@ -1,5 +1,7 @@
 # 既有检查点记录索引
 
+2026-12-02 source7aa1b2d03d40da6592c7d0fedbc4bde077242224已完整公开至maince33f693821880b3e11c7121603b3b5a4610bd0f/tree40ea139fe3d7e5f7fcaa54530466b49252aa7181，父ae18dcd；22上传Blob及独立tree匹配、23新增Blob格式扫描，Public/MIT与非强推CAS/ref/commit核过。887公开文件及804源码/410历史已匿名下载、新项目目录恢复，全部SHA/Git、双fsck及干净工作区通过。1,294,455字节增量SHA-256 0214c912ec8e9e7fafc02bd15273a4f0dc2e9d46798477c8170f57d8d975b6fe，仅需原d40完整包。两latest在恢复后轮换、旧索引原字节及旧包保持。最终20270句柄已丢失，未保留该包装器退出码；已回读完成证明及两库HEAD/干净状态，无运行中验证进程，未重跑下载或已过检查。含无模组null修复及原版八人历史详情/返回证据；187当前检查中77受影响复验、110未影响沿用，不等于全模式或新EXE完成。本回执晚于该源码包，下次实质检查点收录，不造纯回执递归包。 [详细回执](../github-checkpoints.md#2026-12-02-原版历史详情无模组修复)。
+
 2026-11-28 source428f991完整公开至main 96a43654946806c4926f01fc1417cf4c996f6915/treee000ace5613021b6fde5097cf7cb61a997d5f98f；26对象/独立tree/25新blob格式扫描、Public/MIT/ref/commit/非强推CAS核过。874公开文件、797源码406历史实际匿名新下载/新恢复，全SHA/Git/双fsck/干净，74583实际0。1158544字节增量SHAb52f2dbf58ebb1e0355fdf64a242ebfd494eef75a8420d8ee43b20f6eb640d67，仅需原d40完整包；两latest实证后轮换、旧索引/包保持。本回执晚于428源码包，下一实质检查点收录，不重复纯回执包。
 
 2026-11-28 source072032b完整公开至main a610ee80845d76ed2b151c8bf2fd1daa4cc9ab52/tree7dfc9b07174e0ed3fab9f1754d9c332d68d3fd90；21对象与独立tree、19新blob凭据格式扫描、Public/MIT/ref/commit及force=false/expected旧头核对通过。867公开文件、793源码/404历史实际匿名下载及项目内新恢复，全部SHA/Git/双fsck/干净，51125实际0。1087563字节增量SHA2c1dc5da6ab8b740e9c9698639edff275e95d34dfce2295461f0ce1b10caca6e，只需原d40完整包；两latest实证后轮换，旧索引/旧包/失败/发行保持。本回执晚于072源码包，下一实质检查点收录，不造纯回执递归包。

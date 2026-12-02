@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from terralocal.config import load_settings  # noqa: E402
 from terralocal.server.protocol.bootstrap import Bootstrap  # noqa: E402
 from terralocal.server.services.assets import resource_entries, verify_archive  # noqa: E402
+from tools.client.bootstrap_texts import prepare_bootstrap_texts  # noqa: E402
 
 
 def inventory(path: Path) -> dict[str, int]:
@@ -67,6 +68,7 @@ def main() -> None:
     selected = {n: e for n, e in entries.items() if e["name"] in names}
     if {e["name"] for e in selected.values()} != names:
         parser.error("Some selected resources are absent from the frozen manifest")
+    print(json.dumps({"bootstrap_texts": prepare_bootstrap_texts(settings)}), flush=True)
     root = settings.data_dir / "client/assets" / profile.resource_version
     root.mkdir(parents=True, exist_ok=True)
     target_manifest = root / "hot_update_list.json"

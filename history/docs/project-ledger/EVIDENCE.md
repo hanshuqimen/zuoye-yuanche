@@ -1685,3 +1685,11 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 
 
 2026-12-02 无模组快照反例/修复证据根.cache/crisis-20261202/：crisis-snapshot-native-controller-v2/history-focus-failure.json与diagnostic-summary.json；v3/shared-builders-code/capture.json为四预定页/八完整函数单次读取/全守卫/0对象认证Hotfix挂钩，48921实际0。mcp-shared-snapshot-builders-20261202-v5/analysis-summary.json八体2168/30134实际0；v6两体324/55075实际1(provider0/public close未确认)，independent-cleanup-audit.json为所报PID和runtime root均不存在、0signal/delete；原错误和初版摘要保留。no-module-regression-before-v1预期1失败，after-v1为77过/46812实际0，与186去重187；no-module-real-capture-before/after-v1.json核真实7776eec开始/通关/收据原SHA保持。v4/verification.json与两私有jpg记录原版八人/0分C/HP3及返回、37HTTP200/82.76ms、12914实际0、源/index0/两回调保持、index1停及48清理瞬时重试；入口白图/其他摘要告警保持，非原生通关。
+
+2026-12-02 无模组修复公开回读：`.cache/crisis-20261202/public-checkpoint-7aa1b2d-20261202-v1/readback-verification.json`与latest-rotation-verification.json，887公开/804源码410历史匿名全SHA/Git/双fsck/干净；20270最终句柄丢失但已完成证明及HEAD独立回读，不补造包装器退出码。previous-*-latest.json保留旧bytes；22目录当前引用证明`.cache/workspace-move-readback-20261202T101242663496Z/verification.json`，不重复已过完整SHA/游戏检查。
+
+2026-12-02 静态引用范围.cache/crisis-20261202/season-coin-xrefs-v1/survey.json（1428/1089可解，非完整field-use）；新QA在crisis-battle-native-v1/{preparation,protected-before}.json，准备器实际0，无原生开始证据。
+
+2026-12-02 cadpa-age-contract-v1/{download-failure,download-v2,post-failure-cleanup-readback,product-preparation}.json；mcp-cadpa-age-20261202-v1/analysis-summary.json七体1844/public close/13646实际0；cadpa-before-fix-v1 setup两错/v2两预期501及cadpa-after-fix-v1/junit.xml26过。crisis-battle-native-controller-v1/launch-failure-before-fix.json保留原版501，无CC战斗。Native2 preparation与protected-before核文本已复制及受保护旧输入。
+
+2026-12-02 v2最终证据crisis-battle-native-controller-v2/{user-input-stop,completion,verification}.json：91281实际0/59源SHA/独立停机、index0、51199监听0/两战斗表0/五启动200，四瞬时重试。首Node重置未执行，次工具用户Esc，之后0GUI调用，原版文本展示不宣称完成。源范围对应报告及26检查，旧187/203/473不重跑。

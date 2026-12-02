@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `7aa1b2d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `8a9b019`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -316,3 +316,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [实现与失败范围](docs/crisis-native-snapshots-2026-12-02.md) · [冻结合同](docs/crisis-native-snapshots-2026-11-28.md) · [验证摘要](validation/crisis-no-module-wire-20261202.json)。
 
 [本次完整历史增量](history/source-updates-7aa1b2d.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 原版12+文本读取与资源准备
+
+补齐原版12+说明页cadpa-age.txt的明确纯文本接口，校验来源、大小、SHA与UTF-8，并接显式资源准备和QA复制；服务器运行不联网，官方原文仅本地。26项启动/SDK定向检查（17新）和Ruff通过，7函数1844字节REA及公开源1747字节文本取得。修复前原版501和两预期回归失败、首次编码名/pytest目录及导入排序错误均保留。用户Esc停止原版输入后正常收尾，59源文件SHA、两回调、index0保持，index1停和HTTPS监听0；四次瞬时重试保留。原版文本显示和危机自然战斗尚未验，未更新旧基线或Windows发行；完整后台/全部模式/成熟断网交付目标保持。
+
+[实现与失败范围](docs/crisis-native-battle-2026-12-02.md) · [冻结合同](docs/crisis-season-coin-2026-11-28.md) · [验证摘要](validation/crisis-age-text-20261202.json)。
+
+[本次完整历史增量](history/source-updates-8a9b019.bundle)仅需原始d40完整包；所有旧检查点保持。

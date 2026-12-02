@@ -96,3 +96,59 @@ def test_u8_validates_extension_and_logs_neither_secrets_nor_devices(client, run
     assert value not in response.text
     for path in (runtime.settings.data_dir / "logs").glob("*.jsonl"):
         assert value not in path.read_text("utf-8")
+
+
+def _freeze_age_text(root, body):
+    sources = json.loads((root / "sources.json").read_bytes())
+    sources["cadpa_age"] = {"url": "https://ak.hycdn.cn/protocol/cadpa-age.txt",
+                            "size": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+    (root / "cadpa-age.txt").write_bytes(body)
+    (root / "sources.json").write_text(json.dumps(sources), "utf-8")
+
+
+def test_native_age_tip_serves_the_exact_frozen_plain_text(client, bootstrap):
+    root, _ = bootstrap
+    body = "适龄提示测试\n\n这是自有合成文本。\n".encode()
+    _freeze_age_text(root, body)
+    response = client.get("/protocol/cadpa-age.txt")
+    assert response.status_code == 200
+    assert response.content == body
+    assert response.headers["content-type"] == "text/plain; charset=utf-8"
+    assert client.get("/protocol/unknown-age.txt").status_code == 501
+    (root / "cadpa-age.txt").write_bytes(body.replace("合成".encode(), "改变".encode()))
+    assert client.get("/protocol/cadpa-age.txt").status_code == 503
+
+
+def test_native_age_tip_reports_missing_preparation_instead_of_an_unknown_route(client, bootstrap):
+    response = client.get("/protocol/cadpa-age.txt")
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "BOOTSTRAP_TEXT_MISSING"
+
+
+@pytest.mark.parametrize("fault", ["invalid-utf8", "empty", "oversized", "size-bool",
+                                  "wrong-source", "manifest-array", "manifest-truncated", "missing-file"])
+def test_native_age_tip_rejects_incomplete_or_corrupt_frozen_text(client, bootstrap, fault):
+    root, _ = bootstrap
+    body = b"synthetic age notice"
+    if fault == "invalid-utf8":
+        body = b"\xff"
+    elif fault == "empty":
+        body = b""
+    elif fault == "oversized":
+        body = b"x" * (64 * 1024 + 1)
+    _freeze_age_text(root, body)
+    sources_path = root / "sources.json"
+    sources = json.loads(sources_path.read_bytes())
+    if fault == "size-bool":
+        sources["cadpa_age"]["size"] = True
+    elif fault == "wrong-source":
+        sources["cadpa_age"]["url"] = "https://untrusted.invalid/age"
+    elif fault == "manifest-array":
+        sources = []
+    elif fault == "missing-file":
+        (root / "cadpa-age.txt").unlink()
+    sources_path.write_text("{" if fault == "manifest-truncated" else json.dumps(sources), "utf-8")
+    response = client.get("/protocol/cadpa-age.txt")
+    assert response.status_code == 503
+    expected = "BOOTSTRAP_TEXT_MISSING" if fault == "missing-file" else "BOOTSTRAP_TEXT_INVALID"
+    assert response.json()["error"]["code"] == expected

@@ -35,7 +35,7 @@ from terralocal.server.domain.errors import DomainError  # noqa: E402
 from terralocal.server.gamedata import GameData  # noqa: E402
 from terralocal.server.gamedata.crisis_v2_shop import read_catalog  # noqa: E402
 from terralocal.server.persistence import models as m  # noqa: E402
-from terralocal.server.protocol.bootstrap import Bootstrap  # noqa: E402
+from terralocal.server.protocol.bootstrap import TEXT_DOCUMENTS, Bootstrap  # noqa: E402
 from terralocal.server.services.runtime import Runtime  # noqa: E402
 
 HOME_GUIDES = tuple(f"obt/guide/l0-0/{name}" for name in (
@@ -95,10 +95,16 @@ def prepare(args):
     installed = json.loads(receipt.read_bytes())
     if installed.get("apk_sha256") != expected_apk(args.profile) or installed.get("official_authentication_copied") is not False:
         raise ValueError("The baseline installation record does not identify the prepared local client")
-    bootstrap = baseline / "client/bootstrap" / args.baseline_profile
+    source_bootstrap = Bootstrap(baseline_settings)
+    bootstrap = source_bootstrap.root
     bootstrap_names = ("network", "network_android", "remote", "remote_android", "sdk_app", "sdk_products")
     for name in bootstrap_names:
-        Bootstrap(baseline_settings).document(name)
+        source_bootstrap.document(name)
+    sources = json.loads((bootstrap / "sources.json").read_bytes())
+    text_names = [name for name, (filename, _) in TEXT_DOCUMENTS.items()
+                  if name in sources or (bootstrap / filename).exists()]
+    for name in text_names:
+        source_bootstrap.text_document(name)
     shop = None
     if args.shop_catalog:
         shop_path = args.shop_catalog.resolve(strict=True)
@@ -112,7 +118,8 @@ def prepare(args):
     if catalog.current(at) != args.season:
         raise ValueError("The explicit QA time must be inside the selected season")
     cache_files = [cache / "manifest.json", *(cache / f"{name}.json" for name in data.manifest["tables"])]
-    bootstrap_files = [bootstrap / "sources.json", *(bootstrap / f"{name}.json" for name in bootstrap_names)]
+    bootstrap_files = [bootstrap / "sources.json", *(bootstrap / f"{name}.json" for name in bootstrap_names),
+                       *(bootstrap / TEXT_DOCUMENTS[name][0] for name in text_names)]
     protected_paths = [baseline / "settings.json", receipt, Bootstrap(baseline_settings).profile_path,
                        *cache_files, *bootstrap_files, *(baseline / "certs").glob("*"),
                        *(baseline / name for name in ("terralocal.sqlite3", "terralocal.sqlite3-wal", "terralocal.sqlite3-shm"))]
@@ -147,6 +154,8 @@ def prepare(args):
     settings.save()
     for name in bootstrap_names:
         Bootstrap(settings).document(name)
+    for name in text_names:
+        Bootstrap(settings).text_document(name)
     transport = AndroidTransport(settings, threading.Event())
     try:
         transport.validate_configuration()  # Static admission only; no process or ADB command.
@@ -189,6 +198,7 @@ def prepare(args):
         "qa_preset": "Sandbox", "qa_guides_flagged_seen": list(guides), "qa_stage_clear": "main_02-10",
         "qa_ready_challenge": args.ready_challenge, "qualification_is_seeded_not_played": True,
         "reward_granted": False, "shop_catalog_hash": shop.fingerprint if shop else None,
+        "bootstrap_texts_copied": text_names,
         "native_client_started": False, "native_gameplay_verified": False, "source_and_current_save_unchanged": True,
         "official_authentication_copied": False, "installation_receipt_reused_not_new_installation": True,
         "game_host_port": port, "android_https_port": 8443}
