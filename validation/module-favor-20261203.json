@@ -1,0 +1,53 @@
+{
+  "scope": "trust curve validation and native module eligibility evidence; no new game API",
+  "current_distinct_checks_passed": 91,
+  "new_distinct_checks": 42,
+  "affected_existing_checks_rerun": 49,
+  "previous_34_literal_checks_unaffected_not_rerun": true,
+  "ruff_passed": true,
+  "actual_gamedata_versions": [
+    "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+    "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406"
+  ],
+  "actual_favor_frames_per_version": 201,
+  "actual_points_checked_per_version": 25571,
+  "actual_threshold_comparisons_per_version": 76713,
+  "source_sha256_counts_held": [
+    21,
+    19
+  ],
+  "source_only_not_new_windows_release": true,
+  "rea_methods": 13,
+  "rea_body_bytes": 4700,
+  "owned_rea_children_actual_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rea_outer_exit_codes_preserved": [
+    0,
+    0,
+    0,
+    null,
+    0
+  ],
+  "rea_public_close_confirmed_for_five_current_sessions": true,
+  "rea_skipped_incomplete": 1,
+  "retained_decompiler_limit": "shared frame lookup exception path falls through beyond metadata body; not adjacent function proof",
+  "retained_inference_correction": "module UI converts both trust point values to frame percentages before comparison; raw comparison not generally equivalent",
+  "retained_regression_failures": [
+    "before-v1 missing fixture setup, not product evidence",
+    "before-v2 actual DID NOT RAISE and exit 1"
+  ],
+  "new_success_routes": 0,
+  "native_gameplay_inputs": 0,
+  "database_or_server_opened": false,
+  "module_mission_templates_declared_not_supported": 32,
+  "module_mission_definitions_not_current_assignments": 956,
+  "module_unlock_select_battle_and_assist_completed": false,
+  "full_goal_complete": false,
+  "existing_windows_candidate_source": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "source_commit": "9778234fd00f9525a1a04be6ba79bf66c008b35a"
+}

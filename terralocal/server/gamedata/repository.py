@@ -85,6 +85,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         from terralocal.server.gamedata.modules import ModuleCatalog
 
         ModuleCatalog(tables["uniequip_table"], chars, items)
+    if "favor_table" in tables:
+        from terralocal.server.gamedata.favor import FavorCurve
+
+        FavorCurve(tables["favor_table"])
     for char_id, char in chars.items():
         if not char_id.startswith("char_"):
             continue  # Tokens, traps and enemies use a separate client schema.
@@ -301,6 +305,12 @@ class GameData:
         from terralocal.server.gamedata.modules import ModuleCatalog
 
         return ModuleCatalog(self.table("uniequip_table"), self.characters, self.items)
+
+    @cached_property
+    def favor_curve(self):
+        from terralocal.server.gamedata.favor import FavorCurve
+
+        return FavorCurve(self.table("favor_table"))
 
     @cached_property
     def characters(self) -> dict:

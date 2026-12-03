@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `05dfc07`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `9778234`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -356,3 +356,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-route-research-2026-12-03.md) · [验证摘要](validation/literal-recovery-20261203.json)。
 
 [本次完整历史增量](history/source-updates-05dfc07.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 信赖曲线校验与模组资格依据
+
+新增不可变FavorCurve及GameData导入/verify校验，修复乱序信赖表可导入；按当前客户端REA核实的端点/区间选择及双方百分比比较，保留原始点数。91相关检查/Ruff（42新、49受影响复验）和614/f44199两个实际版本通过，各25,571点/76,713阈值比较、21/19源SHA保持。13新REA/4,700字节，五子进程0/public close；一个外层缺码、异常路径限制及未完整候选/夹具错误/原失败保留。0DB/Android/原版/管理操作，未新增游戏成功接口或EXE，任务来源和完整目标仍未完成。
+
+[静态依据、工具和失败](docs/module-eligibility-contract-2026-12-03.md) · [验证摘要](validation/module-favor-20261203.json)。
+
+[本次完整历史增量](history/source-updates-9778234.bundle)仅需原始d40完整包；所有旧检查点保持。
