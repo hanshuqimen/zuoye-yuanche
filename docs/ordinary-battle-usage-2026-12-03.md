@@ -33,3 +33,11 @@ Ruff首次仅一处测试import空行错误，修后对变更文件通过，其�
 ## 未完成范围
 
 本次没有Android/模拟器/原版/管理输入，没有打开现用或官方保存，没有新发行物。旧bc2167f Windows候选不含本实现。模组任务target、所有权/模板/助战及模式资格、成功/放弃/演习累计条件与材料事务尚须独立接通；伤害/击杀/额外事件/顺序等其他统计不由这两个池代替。下一基于保存的编队与数据版本核这些准入，再实现明确任务族的持久进度，不把计数可存视为任务完成。全部模式、离线Golden、两小时、性能和HarmonyOS交付目标保持未完成。
+
+## 公开检查点与完整恢复
+
+2026-12-03 source51fe140d368ac6d58533fc19e2e15246bfae0230已完整公开main04a5c42d14070a210f368f3fb72b7843de712b16/treeee5a1837196e1893796dd8e784959ae1e5c4ce19（parent31c0bcc692de0be23a5fc992bf85f9ed44204216）；26对象/独立Git tree/24新Blob格式扫描、Public/MIT/ref/commit及非强推CAS实际核过。963公开文件匿名全SHA/Git核对，856源码/428开发历史在项目内新目录完整恢复、全SHA/Git/双库严格fsck/干净，44380实际0。增量history/source-updates-51fe140.bundle为1429688字节、SHA91eb334616a0fe7ecdfaa0b7d7517c5b3bf22018673d51cbf09225aaabb20d36、blobaf97016c14daa55606ddee54f9122af39b25064e，仅需原d40完整包；两latest在实际恢复后轮换，旧索引原字节/全部旧包/保存/失败/发行物保持。
+
+本包包含普通战斗两个使用池的版本保存/规范hash、缓存模式守卫修复与旧上下文错误优先级，129不同相关检查具通过证据（47新/82受影响，首127/1后仅3相关复验，总131执行）及两真实前置失败、格式/聚合错误；3新REA/1676初始化字节、22选定字段与偏移依据及相邻异常路径限制保持。没有模组任务资格/进度/材料实现、新路由/schema、原版输入或新EXE，完整目标仍未完成；官方数据/原始或派生代码/工具/QA保存/日志不进Git。Node首空闲重置明确未执行，一次纯文件重试后才上传；正常分支推送本次未尝试，授权连接器无重复ref更新。
+
+完整证据.cache/crisis-20261203/public-checkpoint-51fe140-20261203-v1/{prepared,expected-tree,upload-progress,created-tree,created-commit,published,remote-readback,readback-verification,verifier-exec-result,latest-rotation-verification,preparation-events}.json与anonymous-public-clone/、restored-development/；previous-heartbeat-latest.json和previous-local-latest.json为原始旧bytes。本回执晚于源码包，下一实质检查点收录，不为纯回执再上传。

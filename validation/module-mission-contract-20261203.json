@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-03",
+  "latest_targeted_passed": 119,
+  "new_checks": 39,
+  "affected_existing_checks": 80,
+  "unaffected_http_deselected": 16,
+  "ruff": "passed",
+  "tests": {
+    "module_missions": 33,
+    "module_catalog": 22,
+    "gamedata": 2,
+    "gamedata_integrity": 25,
+    "battle_usage": 36,
+    "encrypted_native_battle_usage": 1
+  },
+  "real_versions": [
+    {
+      "hash": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "tables": 20,
+      "missions": 956,
+      "templates": 32,
+      "source_files_held": 21
+    },
+    {
+      "hash": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "tables": 18,
+      "missions": 956,
+      "templates": 32,
+      "source_files_held": 19
+    }
+  ],
+  "skill_keys": 1811,
+  "bracketed_skill_keys": 26,
+  "longest_skill_key": 23,
+  "real_skill_stage_missions": 79,
+  "stage_type_counts": {
+    "MAIN_NORMAL_NONE": 31,
+    "ACTIVITY_NORMAL_NONE": 33,
+    "SUB_NORMAL_NONE": 4,
+    "MAIN_NORMAL_NORMAL": 11
+  },
+  "catalog_counts_are_not_availability_or_progress": true,
+  "rea_distinct_method_ids": [
+    27568,
+    27569,
+    27570,
+    27571,
+    28650,
+    117185,
+    117186,
+    117731,
+    33078
+  ],
+  "rea_candidate_boundary_bytes": 3700,
+  "rea_v2_initial_timeout_preserved": true,
+  "rea_v3_only_failed_target_result_obtained": true,
+  "rea_owned_sessions_publicly_closed": true,
+  "rea_fallback_semantics_incomplete": true,
+  "source_material_private": true,
+  "module_progress_implemented": false,
+  "module_unlock_implemented": false,
+  "new_database_schema": false,
+  "native_client_verified_this_stage": false,
+  "new_windows_exe": false,
+  "complete_goal": false,
+  "source_commit": "6bbb7c85dbc78caeaeba12c71374e197bd4e6eed"
+}

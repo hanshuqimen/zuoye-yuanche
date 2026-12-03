@@ -47,6 +47,20 @@ def test_native_finish_retains_selected_usage_without_private_telemetry(battle_r
         assert "synthetic-ignored-usage-telemetry" not in str(row.native_context)
 
 
+def test_bracketed_skill_id_survives_encrypted_settlement_and_storage(battle_runtime):
+    runtime = battle_runtime
+    token = login(runtime)
+    stats = authored_stats()
+    stats["skillTrigStats"][0]["Key"]["skillId"] = "skill_authored[2]"
+    with TestClient(create_game_app(runtime)) as client:
+        ident = start_native(client, runtime, token)
+        response = complete(client, token, encoded(ident, state=3, trace_changes={"stats": stats}))
+        assert response.status_code == 200
+    with runtime.database.transaction(write=False) as session:
+        assert session.get(m.BattleSession, ident).native_context["usage_stats"]["skills"] == [
+            ["char_synthetic", "skill_authored[2]", 3]]
+
+
 def test_cached_native_finish_still_checks_the_battle_mode(battle_runtime):
     runtime = battle_runtime
     token = login(runtime)

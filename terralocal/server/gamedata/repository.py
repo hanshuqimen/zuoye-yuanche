@@ -82,9 +82,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
     if "uniequip_table" in tables:
+        from terralocal.server.gamedata.module_missions import ModuleMissionCatalog
         from terralocal.server.gamedata.modules import ModuleCatalog
 
-        ModuleCatalog(tables["uniequip_table"], chars, items)
+        modules = ModuleCatalog(tables["uniequip_table"], chars, items)
+        ModuleMissionCatalog(tables["uniequip_table"], modules, stages, skills)
     if "favor_table" in tables:
         from terralocal.server.gamedata.favor import FavorCurve
 
@@ -305,6 +307,13 @@ class GameData:
         from terralocal.server.gamedata.modules import ModuleCatalog
 
         return ModuleCatalog(self.table("uniequip_table"), self.characters, self.items)
+
+    @cached_property
+    def module_missions(self):
+        from terralocal.server.gamedata.module_missions import ModuleMissionCatalog
+
+        return ModuleMissionCatalog(self.table("uniequip_table"), self.modules, self.stages,
+                                    self.table("skill_table"))
 
     @cached_property
     def favor_curve(self):

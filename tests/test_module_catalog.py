@@ -19,7 +19,10 @@ def module_table():
                     "2": [{"id": "4001", "count": 7, "type": "GOLD"}]}),
             },
             "missionList": {"module_mission": {"uniEquipMissionId": "module_mission",
-                                               "uniEquipId": "module_owned"}}}
+                "uniEquipId": "module_owned", "template": "EquipmentSkillCastStage",
+                "paramList": ["3", "test_1", "skill", "2", "char_synthetic"],
+                "desc": "Authored stage and skill condition", "jumpStageId": "test_1",
+                "uniEquipMissionSort": 2}}}
 
 
 def definition(ident, *, category="ADVANCED", costs=None):
@@ -147,6 +150,7 @@ def test_template_index_uses_declared_template_not_character_primary_key(tmp_pat
     value = tables()
     module = value["uniequip_table"]["equipDict"]["module_owned"]
     module["tmplId"] = "template_synthetic"
+    value["uniequip_table"]["missionList"]["module_mission"]["paramList"][-1] = "template_synthetic"
     value["uniequip_table"]["charEquip"] = {
         "char_synthetic": ["module_initial"], "template_synthetic": ["module_owned"]}
     source = tmp_path / "source"

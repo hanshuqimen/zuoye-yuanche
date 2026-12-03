@@ -30,6 +30,17 @@ def test_actor_and_skill_identity_are_preserved_sorted_without_merging():
     assert facts.characters is None
 
 
+def test_bracketed_shared_skill_identifier_is_preserved():
+    facts = decode_usage({"skillTrigStats": [skill(name="skill_authored[2]")]})
+    assert facts.skills == (("char_authored", "skill_authored[2]", 2),)
+
+
+@pytest.mark.parametrize("name", ["skill[]", "skill[-1]", "skill[2]suffix", "skill[1][2]"])
+def test_malformed_skill_suffixes_are_not_accepted_as_shared_skills(name):
+    with pytest.raises(DomainError):
+        decode_usage({"skillTrigStats": [skill(name=name)]})
+
+
 def test_decoding_is_immutable_and_discards_unselected_telemetry():
     source = {"skillTrigStats": [skill()], "access": "authored-unused", "clientAntiCheatLog": ["unused"]}
     facts = decode_usage(source)

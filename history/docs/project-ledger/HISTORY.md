@@ -1585,3 +1585,11 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-03 d5a19b0→public31c0bcc/tree dfc0d926检查点完成，27对象/39新Blob/独立tree/CAS/Public-MIT回读，953公开/849源码426历史匿名新恢复全SHA/Git/双fsck/干净，41882实际0。两latest实证后轮换，旧bytes/包保持；完整索引见CHECKPOINTS及protected-code-reader报告。含24工具检查/本批REA与失败，0新游戏API/EXE，模组任务/完整目标仍未完成；本回执下次实质点收录，不递归纯回执包。
 
 2026-12-03 普通原生结算接选定角色/技能计数版本保存/独立hash，缓存路径补非危机守卫并保持旧错误优先级；129不同相关例通过证据（47新/82受影响，共131执行），首127/1失败和三例复验分开记录，Ruff/聚合错误保留。43655三体1676/正常关闭、22命名字段交叉核。无新路由/schema/发行/原版输入或模组任务奖励，旧24/91/34不重跑。详ordinary-battle-usage-2026-12-03.md及.cache/crisis-20261203/battle-usage-{before-v1,before-v2,after-v1,after-v2}。
+
+2026-12-03 51fe140→public04a5c42/treeee5a1837检查点完成：26对象/24新Blob/独立tree/CAS/Public-MIT实际回读，963公开/856源码428历史匿名新恢复全SHA/Git/双fsck/干净，44380实际0。两latest恢复后轮换、旧bytes/包保持。普通计数/守卫修复与129不同检查/限制已在包内；本最新回执下次实质点收录，不递归纯回执发布。模组任务/新EXE/完整目标仍未完成。详CHECKPOINTS及ordinary-battle-usage-2026-12-03.md。
+
+2026-12-03 本次用户22个目录迁入请求已核当前实物：用户名称与映射完全一致，22原路径均不存在、22目标均为项目.cache/moved内实际目录且被Git忽略；六个Junction当前目标/原始对象、本地源码恢复origin历史包引用有效。0重复移动/归档改写/程序或游戏操作，80,926文件/2,910,429,928字节的完整哈希与五Git严格检查沿用迁移时证据，未重跑。当前回执.cache/workspace-move-readback-20261203T0809232992425Z/verification.json，复核脚本.cache/workspace-move-readback-20261203-v1.ps1；更新前STATE原字节保存在state-archive/STATE-2026-12-03T080923-before-directory-readback.md。已有未提交模组目录/技能ID源码和测试保持，本次未验证或提交。目录任务完成，完整后台目标不变。[迁入设计及范围](../workspace-directory-move-2026-11-19.md#2026-12-03当前请求的实物核对)
+
+本次记录首次git diff --check实际失败1：PowerShell追加的三条记录含CRLF，Git将行尾CR判作空白。仅修正这三条新增记录为LF；旧内容及迁入归档保持。
+
+2026-12-03 修复普通结算合法方括号共享技能ID误拒，新增不可变32模板任务参数及导入/verify校验。最新119定向过（39新/80既有，16未受影响HTTP例不复跑）/Ruff，两实际614/20表和f44199/18表各956/32及21/19源SHA保持；1811技能键/26括号变体全过。先行坏阈值未拒、旧ID拒绝、首22过1夹具失败及实际有效选择器误拒保留，撤回标量/所属推断。REA共9不同方法/3700候选边界字节，v2首M33078 provider_timeout、v3仅该目标取得结果，8188实际0/子0/public close/片段保持，当前本批无活会话；未绑定回退，不猜累计资格。无新DB/任务进度/游戏成功路由/原版输入/发行，待源码提交与新公开恢复；完整目标ACTIVE。详[模组任务合同](../module-mission-contract-2026-12-03.md)，证据.cache/crisis-20261203/module-missions-after-v3/、module-missions-real-v1/v2及rea/mcp-module-mission-admission/qualification各批。原STATE完整归档before-module-mission-contract。

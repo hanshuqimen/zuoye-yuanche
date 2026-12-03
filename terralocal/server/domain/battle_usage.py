@@ -8,6 +8,8 @@ mode and GameData before using them. Unknown pools remain distinct from zero.
 import re
 from dataclasses import dataclass
 
+from terralocal.server.gamedata.identifiers import is_skill_identifier
+
 CODEC = "cn-android-2.7.71-usage-counters-v1"
 MAX_ROWS, MAX_TOTAL = 4096, 100_000  # Local admission budgets, per pool.
 CHARACTER_KINDS = frozenset({"SPAWN", "DEAD", "WITHDRAW"})
@@ -26,7 +28,7 @@ def _rows(value, *, characters):
         actor, kind, count = row
         if (type(actor) is not str or IDENTIFIER.fullmatch(actor) is None
                 or type(kind) is not str
-                or (kind not in CHARACTER_KINDS if characters else IDENTIFIER.fullmatch(kind) is None)
+                or (kind not in CHARACTER_KINDS if characters else not is_skill_identifier(kind))
                 or type(count) is not int or not 0 <= count <= MAX_TOTAL):
             raise ValueError("Invalid usage counter values")
         key = (actor, kind)
