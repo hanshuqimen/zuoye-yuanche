@@ -35,3 +35,7 @@ M117558 CheckEquipAvail比较展示与解锁的两组精英阶段/等级条件�
 证据均在.cache/crisis-20261203/：module-eligibility-v1记录字段/方法、任务模板、信赖表和边界及撤回推断；rea-module-eligibility-20261203-v1..v5保存冻结片段/种子/probe，mcp对应目录保留原始RPC/伪代码/限制/completion及analysis-summary。favor-curve-before-v1保留setup错误，favor-curve-before-v2保留真实失败，favor-curve-after-v1/junit.xml及exit-code.txt记录91通过/实际0，favor-curve-real-v1/verification.json记录两实际版本及逐文件SHA。官方代码、表、完整字面量、原始工具、存档及日志只本地，不进Git。
 
 下一保存本次源码公开恢复点，继续模组任务target与战斗事实来源、所有权/模板资格和材料事务，再接选择、编队和战斗快照。13方法研究和新曲线是必要依据，不等于上述接口已经可用；完整模式、离线Golden、两小时、性能与HarmonyOS目标保持未完成。
+
+## 源码公开与完整新恢复
+
+2026-12-03 source9778234fd00f9525a1a04be6ba79bf66c008b35a已完整公开main27f99203c45130fa8e116291175149461c0aac82/tree4fdddf9bbed1f77ec5ffaaece938cefe2acfda05（parent8757d88）。23对象/独立Git tree/21新Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过；940公开/839源码422历史实际匿名全SHA/Git/双fsck/干净新恢复，44404实际0。1359721字节增量SHA d8ed509b645b368ac2a698978eb440c6eba069b04111cc2fc175eca0792ad1f7，仅需原d40完整包；两latest恢复后轮换、旧索引原bytes/包保持。包含FavorCurve导入修复、91相关检查/两实际数据/13REA及单位推断纠正、旧失败/限制；不含官方表/代码页/派生视图/工具或二进制。未新增游戏成功接口、原版验收或新EXE。正常分支推送本次未尝试，使用已授权连接器；本轮无重复发布/准备失败。本回执晚于源码包，下一实质检查点收录，不造纯回执递归发布。

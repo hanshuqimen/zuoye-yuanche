@@ -264,3 +264,7 @@ history/source-updates-b638093.bundle为731710字节，SHA-256 7b80880be1f447836
 ## 2026-12-03 完整字面量静态还原公开回滚点
 
 2026-12-03 source05dfc079a40d55838143275b32f39e31725c1747已完整公开至main8757d88b7d5a78b8e2bf4107ff29ca7123813bd4/treec5303958094f7ce7be9036dffd3693f53091b2c3（parent35a9ba4）。22对象/独立Git tree/19新Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过；932公开/834源码420历史实际匿名全SHA/Git/双fsck/干净新恢复，53439实际0。增量1495931字节/SHA0aff994e11f6fe978b5a76854e792f61ddccaa8709e444dfb6fcf391d886371e，仅需原d40完整包；两latest恢复后轮换、旧索引原bytes/包保持。含只读字面量工具、34检查/实际CLI和解锁绑定、失败/REA超时未public close边界，不含官方表/原始库/派生视图或二进制。Node首次空闲重置明确未执行、一次纯文件重试过；update_ref实际返回success:true，包装器误按object.sha断言失败，后续ref/commit/Public/MIT回读证实更新成功，未重复提交/更新。本回执晚于源码包，下一实质检查点收录，不做纯回执递归发布。
+
+## 2026-12-03 信赖曲线与模组资格公开回滚点
+
+2026-12-03 source9778234fd00f9525a1a04be6ba79bf66c008b35a已完整公开main27f99203c45130fa8e116291175149461c0aac82/tree4fdddf9bbed1f77ec5ffaaece938cefe2acfda05（parent8757d88）。23对象/独立Git tree/21新Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过；940公开/839源码422历史实际匿名全SHA/Git/双fsck/干净新恢复，44404实际0。1359721字节增量SHA d8ed509b645b368ac2a698978eb440c6eba069b04111cc2fc175eca0792ad1f7，仅需原d40完整包；两latest恢复后轮换、旧索引原bytes/包保持。包含FavorCurve导入修复、91相关检查/两实际数据/13REA及单位推断纠正、旧失败/限制；不含官方表/代码页/派生视图/工具或二进制。未新增游戏成功接口、原版验收或新EXE。正常分支推送本次未尝试，使用已授权连接器；本轮无重复发布/准备失败。本回执晚于源码包，下一实质检查点收录，不造纯回执递归发布。

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `9778234`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `d5a19b0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -364,3 +364,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-eligibility-contract-2026-12-03.md) · [验证摘要](validation/module-favor-20261203.json)。
 
 [本次完整历史增量](history/source-updates-9778234.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 常规保护块阅读工具与统计代码研究
+
+新增自有离线常规分块阅读工具，24新自有检查/Ruff通过；新工具复现两个独立旧启动4页16KiB，与9主体9024字节独立按页结果一致。两统计REA会话12主体/12220字节、外层/子0与public close；保护链59860真实cleanup_incomplete/外1/子0/当前进程已无及首准备RVA错误均保留。完整描述/种子/AES首区、字段布局/身份、模组任务与全部游戏目标仍未完成；0新增游戏成功接口/DB/Android/UI/EXE。旧源码/历史/失败/发行物保持，仅自有源码/工具/测试/文档公开，原官方材料只本地。
+
+[静态依据、工具和失败](docs/protected-code-reader-2026-12-03.md) · [验证摘要](validation/code-blocks-20261203.json)。
+
+[本次完整历史增量](history/source-updates-d5a19b0.bundle)仅需原始d40完整包；所有旧检查点保持。

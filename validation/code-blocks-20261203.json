@@ -1,0 +1,43 @@
+{
+  "scope": "read-only regular block research helper and static battle statistics evidence; no new game API",
+  "current_distinct_checks_passed": 24,
+  "new_distinct_checks": 24,
+  "affected_existing_checks_rerun": 0,
+  "previous_91_favor_gamedata_checks_unaffected_not_rerun": true,
+  "previous_34_literal_checks_unaffected_not_rerun": true,
+  "ruff_passed": true,
+  "independent_captured_code_files": 2,
+  "captured_code_bytes_equal": 16384,
+  "independent_method_bodies_equal": 9,
+  "independent_method_bytes_equal": 9024,
+  "rea_statistics_methods": 12,
+  "rea_statistics_body_bytes": 12220,
+  "rea_statistics_outer_exit_codes": [
+    0,
+    0
+  ],
+  "rea_statistics_children_exit_codes": [
+    0,
+    0
+  ],
+  "rea_statistics_public_close_confirmed": [
+    true,
+    true
+  ],
+  "retained_protection_v6_outer_exit": 1,
+  "retained_protection_v6_child_exit": 0,
+  "retained_protection_v6_public_close_confirmed": false,
+  "retained_protection_v6_current_owned_processes": [],
+  "retained_preparation_failure": "RVA incorrectly used as file offset; rejected before fragment creation; corrected through ELF mapping",
+  "full_region_and_runtime_seed_bound": false,
+  "aes_prefix_decoded": false,
+  "live_hotfix_objects_read": false,
+  "source_only_not_new_windows_release": true,
+  "new_success_routes": 0,
+  "native_gameplay_inputs": 0,
+  "database_or_server_opened": false,
+  "module_unlock_select_battle_and_assist_completed": false,
+  "full_goal_complete": false,
+  "existing_windows_candidate_source": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "source_commit": "d5a19b0a71003c115108f482ce177a25fe0c3236"
+}
