@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `1a371e8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `05dfc07`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -348,3 +348,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [数据合同与实际反例](docs/module-data-contract-2026-12-03.md) · [验证摘要](validation/module-data-20261203.json)。
 
 [本次完整历史增量](history/source-updates-1a371e8.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 完整字面量还原与真实模组解锁地址
+
+已为冻结2.7.71新增自有只读托管字面量工具：完整36,250条及此前2,048条特殊定义还原，34项自有夹具检查/Ruff、真实CLI退出0，三输入SHA保持。M117522已按静态slot/tag确认/charBuild/unlockEquipment；选择/升级仍仅字面量，未新增游戏成功接口、未更新旧EXE或完成全游戏逆向。首对齐断言失败及REA超时清理未确认保留；当前无该分析进程，0原版/Android/管理输入。
+
+[静态依据、工具和失败](docs/module-route-research-2026-12-03.md) · [验证摘要](validation/literal-recovery-20261203.json)。
+
+[本次完整历史增量](history/source-updates-05dfc07.bundle)仅需原始d40完整包；所有旧检查点保持。

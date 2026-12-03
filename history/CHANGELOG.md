@@ -1,5 +1,9 @@
 # Changelog
 
+2026-12-03 新增自有只读inspect_client_literals：按冻结metadata/保护库SHA和REA调用参数还原全字面量，默认摘要、指定索引、项目.cache新JSON及不覆盖。34自有夹具检查/Ruff、真实CLI及完整视图/输入SHA核对通过；确认M117522解锁路径，未新增服务器接口。保留首原型1字节对齐断言失败、三次REA查询失败及到时清理身份校验失败，当前无其分析进程；旧数据/存档/发行及用户Esc停止状态保持。[证据](docs/module-route-research-2026-12-03.md)
+
+2026-12-03 source1a371e83e64fa5efb2137ff2a6dc5a67fc9d9ef6已公开main35a9ba4994a695245da6cdab4e2af0e1919a8c65/tree5da6662db180c5a54cef7c3bf860d59594c1850d（parentc885079c）；20对象/独立Git tree/12新增Blob格式扫描、Public/MIT/ref/commit/非强推CAS均核。923公开/828源码418历史实际匿名全SHA/Git/双fsck/干净新恢复，58786实际0；1405820字节增量SHA074fe17e899ed8e8323fda2b3b40ac58017a4509bf53d64cb030154a4245fa6e，仅需原d40完整包。两latest实证恢复后轮换、旧索引原bytes/旧包保持。包含49定向检查、真实614/f44199两版本、19REA及模板反例；模组选择/解锁/战斗/助战仍未完成，旧bc EXE未更新。首次Node只读包工具返回错误，上游文本未被首包装器保留；独立ready和一次只读重试过后才开始上传，没有重复分支推送，不补造错误原因。详证.cache/crisis-20261203/public-checkpoint-1a371e8-20261203-v1/；本回执晚于该源码包，下一实质检查点收录，不重复纯回执包。
+
 2026-12-03 修复模组费用孤儿引用可导入，新增不可变目录及导入/verify校验；49定向检查/Ruff和实际614/20表、主配置f44199/18表只读过，21/19源SHA保持。19新REA/9308字节、两实际会话0/public close/输入保持，12不完整候选排除；首失败、夹具错误及真实模板反例均保留，过严主键假设已撤回。905目录/406缺费用/4模板/21特殊及负时间不改默认，不等于已解锁/当前开放；选择/解锁/战斗和助战接口仍未完成，旧EXE不含本轮代码。详见docs/module-data-contract-2026-12-03.md。
 
 2026-12-03 source5d23cec73c3246a8dc6083f194e306200154c83c已公开至mainc885079ce527e22b582d96abb191aea9679d1d7a/tree17672b15d638f2821434ec7748c9e365274af305（parent ea99d441）；23对象/独立tree/21新Blob格式扫描、Public/MIT/ref/commit与非强推CAS核过。916公开/824源码417历史实际匿名全SHA/Git/双fsck/干净新恢复，10096实际0；增量1391891字节/SHA69df5f63a79399e78d66d40fa9b882c129696b5743a54cf7fb9a8b163a1d8967，仅需原d40完整包。两latest恢复后轮换、旧索引原bytes/包保持；两组33HTTPS和限制已收录，本回执及后续模组修改晚于该源码包。证据.cache/crisis-20261203/public-checkpoint-5d23cec-20261203-v1/，不重复纯回执包。

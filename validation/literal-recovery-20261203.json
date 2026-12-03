@@ -1,0 +1,38 @@
+{
+  "scope": "frozen managed-literal reader and module unlock route evidence only",
+  "authored_checks_passed": 34,
+  "ruff_passed": true,
+  "real_cli_exit": 0,
+  "literal_count": 36250,
+  "previously_unparsed_definitions_recovered": 2048,
+  "literal_heap_zero_alignment_padding_bytes": 1,
+  "full_header_sections_match_previous_reader": true,
+  "original_metadata_library_and_elf_sha256_held": true,
+  "derived_view_sha256": "aeeab25b2ce64d291809c17758901906643e770e1d5c362b590c95f62ab2b213",
+  "module_unlock_sender": 117522,
+  "unlock_route": "/charBuild/unlockEquipment",
+  "unlock_request_fields": [
+    "charInstId",
+    "templateId",
+    "equipId"
+  ],
+  "other_route_sender_bindings_verified": false,
+  "new_server_success_routes": 0,
+  "official_raw_data_in_publication": false,
+  "rea_session": {
+    "commands": 63,
+    "rpc_responses": 65,
+    "validated_schemas": 10,
+    "query_failures_retained": 3,
+    "actual_wrapper_exit": 1,
+    "actual_child_exit": 1,
+    "public_close_confirmed": false,
+    "post_exit_analysis_processes_found": 0
+  },
+  "retained_failure": "prototype rejected the heap alignment byte; corrected to exact zero padding only",
+  "ui_android_management_inputs": 0,
+  "prior_unaffected_module_checks_not_rerun": 49,
+  "existing_windows_candidate_source": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "native_module_workflows_and_full_delivery": "incomplete",
+  "source_commit": "05dfc079a40d55838143275b32f39e31725c1747"
+}
