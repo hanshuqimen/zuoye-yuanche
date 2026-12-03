@@ -143,6 +143,9 @@ class StartupInputs:
         native_shop_preflight(self.crisis_v2_native_shop, database_path)
         if self.data:
             self.data.crisis_v2_native_shop = self.crisis_v2_native_shop
+        from terralocal.server.domain.module_missions import preflight as module_mission_preflight
+
+        module_mission_preflight(self.data, database_path)
 
     def require_data(self):
         if not self.data:

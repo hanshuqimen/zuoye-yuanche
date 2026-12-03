@@ -28,6 +28,8 @@ from terralocal.server.persistence.models import (
     LocalPackClaim,
     LocalPackOrder,
     LowShopProgress,
+    ModuleMissionEvent,
+    ModuleMissionProgress,
     OperatorAcquisition,
     OwnedFurniture,
     RogueBankVisit,
@@ -92,9 +94,12 @@ ROGUE_BANK_REVISION = "0035_rogue_bank_journals"
 ROGUE_BANK_AWARDS_REVISION = "0036_rogue_bank_awards"
 ROGUE_LOOT_REVISION = "0037_rogue_battle_loot_plans"
 CRISIS_V2_REVISION = "0038_crisis_v2_state"
-REVISION = "0039_crisis_v2_battles"
+CRISIS_V2_BATTLE_REVISION = "0039_crisis_v2_battles"
+MODULE_MISSION_REVISION = "0040_module_mission_progress"
+REVISION = MODULE_MISSION_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
-                     ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, REVISION)
+                     ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
+                     CRISIS_V2_BATTLE_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -105,7 +110,19 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_SHOP_REVISION, ROGUE_FLOOR_REVISION, ROGUE_TRAINING_REVISION, ROGUE_PAID_REVISION,
                        ROGUE_FREE_REVISION, ROGUE_ELITE_REVISION, ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION,
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
-                       CRISIS_V2_REVISION, REVISION}
+                       CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, REVISION}
+
+
+def revision_at_least(value, minimum):
+    """Only known version stamps can establish an already-required feature."""
+    return (type(value) is str and type(minimum) is str
+            and value in SUPPORTED_REVISIONS and minimum in SUPPORTED_REVISIONS
+            and value[:4] >= minimum[:4])
+
+
+def _module_mission_tables(connection):
+    for entity in (ModuleMissionProgress, ModuleMissionEvent):
+        entity.__table__.create(connection, checkfirst=True)
 
 
 def _crisis_v2_tables(connection):
@@ -319,6 +336,7 @@ def upgrade(engine) -> None:
                     RogueBankVisit.__table__.create(connection, checkfirst=True)
                     RogueBattleLootPlan.__table__.create(connection, checkfirst=True)
                     _crisis_v2_tables(connection)
+                    _module_mission_tables(connection)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 version = Table("alembic_version", MetaData(),
@@ -330,7 +348,8 @@ def upgrade(engine) -> None:
                     connection.execute(version.insert().values(version_num=REVISION))
                 elif current in SUPPORTED_REVISIONS - {REVISION}:
                     _crisis_v2_tables(connection)
-                    if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION):
+                    _module_mission_tables(connection)
+                    if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION):
                         connection.execute(version.update().values(version_num=REVISION))
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

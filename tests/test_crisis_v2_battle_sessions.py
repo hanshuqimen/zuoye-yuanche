@@ -350,6 +350,9 @@ def test_0038_upgrade_adds_only_battle_table_and_preserves_every_existing_row(re
     runtime, _, _ = ready
     runtime.database.close()
     with sqlite3.connect(runtime.database.path) as connection:
+        from schema_legacy import remove_module_mission_tables
+
+        remove_module_mission_tables(connection)
         connection.execute("DROP TABLE crisis_v2_battles")
         connection.execute("UPDATE alembic_version SET version_num=?", (migrations.CRISIS_V2_REVISION,))
     before = rows(runtime.database.path)
@@ -367,7 +370,8 @@ def test_0038_upgrade_adds_only_battle_table_and_preserves_every_existing_row(re
     restarted = Runtime(runtime.settings)
     try:
         after = rows(restarted.database.path)
-        assert set(after) - set(before) == {"crisis_v2_battles"}
+        assert set(after) - set(before) == {"crisis_v2_battles", "module_mission_progress", "module_mission_events"}
+        assert after["module_mission_progress"] == after["module_mission_events"] == []
         for table, values in before.items():
             assert after[table] == ([(migrations.REVISION,)] if table == "alembic_version" else values)
         assert after["crisis_v2_battles"] == []

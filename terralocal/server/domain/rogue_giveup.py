@@ -283,20 +283,16 @@ def preflight(data, path):
         return
     from terralocal.server.domain.rogue_completion_rewards import GIVEUP_POLICY
     from terralocal.server.persistence.migrations import (
-        REVISION,
-        ROGUE_BANK_AWARDS_REVISION,
-        ROGUE_BANK_REVISION,
         ROGUE_CLOSURE_REVISION,
+        revision_at_least,
     )
-
-    versions = (ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, REVISION)
 
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as con:
         con.row_factory = sqlite3.Row
         tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         version = con.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
         if 'rlv2_run_closures' not in tables:
-            if version and version[0] in versions or ('rlv2_runs' in tables and con.execute(
+            if version and revision_at_least(version[0], ROGUE_CLOSURE_REVISION) or ('rlv2_runs' in tables and con.execute(
                     'SELECT 1 FROM rlv2_runs WHERE policy_version IN (?,?) LIMIT 1', tuple(CLOSURE_RUN_POLICIES)).fetchone()):
                 raise ValueError(invalid().message)
             return
@@ -307,7 +303,7 @@ def preflight(data, path):
             pending_accounts = set()
             for raw in con.execute('SELECT run_id FROM rlv2_run_closures'):
                 saved = con.execute('SELECT * FROM rlv2_runs WHERE id=?', (raw[0],)).fetchone()
-                if saved is None or data is None or not version or version[0] not in versions:
+                if saved is None or data is None or not version or not revision_at_least(version[0], ROGUE_CLOSURE_REVISION):
                     raise invalid()
                 run = SimpleNamespace(**dict(saved))
                 row = read_row(con, run.id)

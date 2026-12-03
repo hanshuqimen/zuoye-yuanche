@@ -311,6 +311,23 @@ def test_0036_closure_survives_0037_upgrade_pending_or_confirmed(ending_runtime,
         reopened.database.close()
 
 
+@pytest.mark.parametrize("version", ["0037_rogue_battle_loot_plans", "0038_crisis_v2_state"])
+def test_coherent_closed_ledger_remains_readable_in_later_known_versions(ending_runtime, version):
+    from terralocal.server.domain.rogue_giveup import preflight
+
+    runtime, token = ending_runtime
+    prepared(runtime, token)
+    with TestClient(create_game_app(runtime)) as client:
+        assert post(client, token, "giveUpGame", {}, "previous-close").status_code == 200
+    runtime.database.close()
+    with sqlite3.connect(runtime.database.path) as con:
+        con.execute("UPDATE alembic_version SET version_num=?", (version,))
+    con.close()
+    before = runtime.database.path.read_bytes()
+    preflight(runtime.data, runtime.database.path)
+    assert runtime.database.path.read_bytes() == before
+
+
 def test_0033_upgrade_adds_only_empty_closure_ledger_and_preserves_existing_rows(ending_runtime):
     runtime, token = ending_runtime
     before = runtime.sync(token)["user"]

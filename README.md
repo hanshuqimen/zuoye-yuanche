@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `6bbb7c8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1c1c9fd`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -388,3 +388,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-mission-contract-2026-12-03.md) · [验证摘要](validation/module-mission-contract-20261203.json)。
 
 [本次完整历史增量](history/source-updates-6bbb7c8.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 指定关卡技能任务进度与保存恢复
+
+指定关卡技能任务已接入开始准入、事务进度/唯一来源和equipment.missions同步，新增0040两表。当前327不同相关例有通过证据（58新、269既有，分阶段475执行，非一次最终全套），Ruff通过。只读启动/恢复核来源/归属/计数hash，坏档拒绝保持原bytes，备份恢复和DDL失败回滚已验。功能引入下界保留旧版本守卫并兼修0037/0038遗漏；无技能无关队员误拒已真实复现后修正。两实际配置各956规则键相同/互异、79技能任务在自有上下文绑定、各4源SHA保持；结构分类不证明当前开放或原生可玩。初始模组E2/1/getTime作为本地累计准入解释，尚无官方后台/原生累计证明。其余任务族、模板/其他模式、模组材料与选择升级、原生及新EXE仍未完成；全部模式、离线Golden、两小时、性能和HarmonyOS完整目标继续。只发布自有MIT源码、工具、测试和文档，官方材料/派生视图、保存、日志和第三方工具仅本地；旧检查点/存档/发行物保持。
+
+[静态依据、工具和失败](docs/module-skill-progress-2026-12-03.md) · [验证摘要](validation/module-skill-progress-20261203.json)。
+
+[本次完整历史增量](history/source-updates-1c1c9fd.bundle)仅需原始d40完整包；所有旧检查点保持。

@@ -386,18 +386,24 @@ def preflight(data, path):
         tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         names = {"rlv2_bank_visits", "rlv2_bank_wallets"}
         if not names <= tables:
-            from terralocal.server.persistence.migrations import REVISION, ROGUE_BANK_AWARDS_REVISION
+            from terralocal.server.persistence.migrations import (
+                ROGUE_BANK_REVISION,
+                revision_at_least,
+            )
 
             v = con.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
-            if tables & names or v and v[0] in (ROGUE_BANK_AWARDS_REVISION, REVISION):
+            if tables & names or v and revision_at_least(v[0], ROGUE_BANK_REVISION):
                 raise ValueError(invalid().message)
             return
         try:
-            from terralocal.server.persistence.migrations import REVISION, ROGUE_BANK_AWARDS_REVISION
+            from terralocal.server.persistence.migrations import (
+                ROGUE_BANK_AWARDS_REVISION,
+                revision_at_least,
+            )
 
             version = con.execute('SELECT version_num FROM alembic_version').fetchone()
             columns = {row[1] for row in con.execute('PRAGMA table_info(rlv2_bank_wallets)')}
-            if version and version[0] in (ROGUE_BANK_AWARDS_REVISION, REVISION) and "awards" not in columns:
+            if version and revision_at_least(version[0], ROGUE_BANK_AWARDS_REVISION) and "awards" not in columns:
                 raise invalid()
             by_account = {}
             for raw in con.execute('SELECT DISTINCT run_id FROM rlv2_bank_visits'):

@@ -10,6 +10,7 @@ from terralocal.server.domain.crisis_v2 import available as crisis_available
 from terralocal.server.domain.crisis_v2 import snapshot as crisis_snapshot
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.headhunting import snapshot as headhunting_snapshot
+from terralocal.server.domain.module_missions import snapshot as module_mission_snapshot
 from terralocal.server.domain.operators import check_condition
 from terralocal.server.domain.progress import main_stage_progress
 from terralocal.server.domain.recruitment import snapshot as recruit_snapshot
@@ -116,7 +117,7 @@ class SyncDataAssembler:
                   "classicTenGachaTicket": inventory.get("classic_gacha_10", 0),
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
                   "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
-        return {"status": status,
+        return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
                 # PlayerDataModel.campaign has JsonProperty("campaignsV2").
                 **({"campaignsV2": campaign} if campaign is not None else {}),
                 **({"rlv2": rogue_snapshot(ctx)} if rogue_available(ctx.data) else {}),

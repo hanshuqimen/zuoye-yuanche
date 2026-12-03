@@ -43,3 +43,11 @@ qualification-v3在v2实际终止后只重查失败目标M33078，取得该740�
 ## 本地证据
 
 均在项目.cache/crisis-20261203：module-missions-before-v1、usage-skill-ids-before-v1、module-missions-after-v1/v2/v3（pytest、JUnit、退出码、全技能及测试分组摘要）、module-missions-real-v1（错误假设及真实反例、原文件）、module-missions-real-v2（两实际版本verify和SHA）、module-mission-admission-v1（完整模板参数调查/字段声明）；rea/mcp-module-mission-admission-20261203-v1、rea/mcp-module-mission-qualification-20261203-v2及后续v3为REA片段/原始RPC/失败/收尾。官方材料、完整或派生代码、GameData、日志及第三方工具仅本地，不入公开Git。
+
+## 本阶段公开恢复点
+
+源码6bbb7c85dbc78caeaeba12c71374e197bd4e6eed已发布到[公开MIT提交d461ae4](https://github.com/hanshuqimen/zuoye-yuanche/commit/d461ae44cb3cd27df39eaeab78251af572fb3f8c)，树19f40425033ec6d9875b5be258c9569a25e55595，父04a5c42。29对象逐一核Git blob、27新增源码Blob扫描、独立树与非强推expected-SHA更新及Public/MIT/ref/commit回读通过。973公开文件、863源码和430完整开发提交实际匿名下载到项目内新目录并恢复，逐文件SHA-256/Git、双strict fsck和干净工作区通过，44622实际退出0。
+
+增量history/source-updates-6bbb7c8.bundle为1,530,725字节，SHA-256 da36de476f83f1178587045de3793718bac373847b25514f9d74ecb88cd6b920，Git blob75f92b20a4e4e7e8a19225d903d8984cd9fe7304，仅需原始source-history-d40aee9.bundle。证据.cache/crisis-20261203/public-checkpoint-6bbb7c8-20261203-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification；两latest在真实恢复后轮换，旧原字节/历史/发行物保持。正常分支推送本次未尝试，使用已授权连接器，当前无发布准备失败或重复ref更新。
+
+本点包含解析修复及119项检查、两真实版本、首反例和研究限制；没有新增任务进度、模组解锁成功接口、原版/模拟器输入或新EXE。此回执晚于本源码包，下一实质检查点收录，不发布纯回执递归包。

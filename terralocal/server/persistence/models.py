@@ -328,6 +328,39 @@ class StageReplay(Base):
     created_at: Mapped[int] = mapped_column(Integer)
 
 
+class ModuleMissionProgress(Base):
+    __tablename__ = "module_mission_progress"
+    __table_args__ = (CheckConstraint("progress >= 0 AND target > 0 AND progress <= target"),
+                      CheckConstraint("updated_at >= 0 AND length(rule_hash)=64 AND length(data_hash)=64"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    mission_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    rule_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    module_id: Mapped[str] = mapped_column(String(160))
+    operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id"))
+    progress: Mapped[int] = mapped_column(Integer)
+    target: Mapped[int] = mapped_column(Integer)
+    battle_id: Mapped[str] = mapped_column(ForeignKey("battle_sessions.id"))
+    updated_at: Mapped[int] = mapped_column(Integer)
+    data_hash: Mapped[str] = mapped_column(String(64))
+
+
+class ModuleMissionEvent(Base):
+    __tablename__ = "module_mission_events"
+    __table_args__ = (
+        ForeignKeyConstraint(["account_id", "mission_id", "rule_hash"],
+                             ["module_mission_progress.account_id", "module_mission_progress.mission_id",
+                              "module_mission_progress.rule_hash"], ondelete="CASCADE"),
+        CheckConstraint("observed_count >= 0 AND observed_count <= 100000 AND credited_at >= 0"),
+    )
+    battle_id: Mapped[str] = mapped_column(ForeignKey("battle_sessions.id"), primary_key=True)
+    mission_id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    rule_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id"))
+    observed_count: Mapped[int] = mapped_column(Integer)
+    credited_at: Mapped[int] = mapped_column(Integer)
+
+
 class MissionProgress(Base):
     __tablename__ = "mission_progress"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

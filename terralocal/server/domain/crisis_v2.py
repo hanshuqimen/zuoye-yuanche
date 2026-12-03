@@ -28,7 +28,11 @@ def available(data):
 
 
 def preflight(data, path, *, require_existing_binding=False):
-    from terralocal.server.persistence.migrations import CRISIS_V2_REVISION, REVISION
+    from terralocal.server.persistence.migrations import (
+        CRISIS_V2_BATTLE_REVISION,
+        CRISIS_V2_REVISION,
+        revision_at_least,
+    )
 
     catalog = data.crisis_v2 if available(data) else None
     if not path.exists():
@@ -44,8 +48,9 @@ def preflight(data, path, *, require_existing_binding=False):
         # or partially damaged save must fail before any writable initialization.
         if ((present and present != expected) or (has_battles and present != expected)
                 or (require_existing_binding and present and "accounts" not in tables)
-                or (not present and any((version,) in revisions for version in (CRISIS_V2_REVISION, REVISION)))
-                or ((REVISION,) in revisions and not has_battles)):
+                or (not present and any(revision_at_least(version, CRISIS_V2_REVISION) for version, in revisions))
+                or (any(revision_at_least(version, CRISIS_V2_BATTLE_REVISION) for version, in revisions)
+                    and not has_battles)):
             raise ValueError("危机合约存档表不完整；请保留原存档并从已验证备份恢复")
         from terralocal.server.domain.crisis_v2_missions import preflight as preflight_missions
 

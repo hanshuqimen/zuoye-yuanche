@@ -50,7 +50,9 @@ def test_0037_additive_upgrade_preserves_every_old_row(runtime, monkeypatch, rol
         database.initialize()
     after = rows(path)
     assert set(after) - set(before) == {
-        "crisis_v2_accounts", "crisis_v2_seasons", "crisis_v2_maps", "crisis_v2_battles"}
+        "crisis_v2_accounts", "crisis_v2_seasons", "crisis_v2_maps", "crisis_v2_battles",
+        "module_mission_progress", "module_mission_events"}
+    assert after["module_mission_progress"] == after["module_mission_events"] == []
     for name, values in before.items():
         assert after[name] == ([(migrations.REVISION,)] if name == "alembic_version" else values)
     assert after["crisis_v2_accounts"] == after["crisis_v2_seasons"] == after["crisis_v2_maps"] == after["crisis_v2_battles"] == []

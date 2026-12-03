@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03",
+  "distinct_current_checks_with_pass_evidence": 327,
+  "new_checks": 58,
+  "affected_existing_checks": 269,
+  "total_executions": 475,
+  "test_modules": {
+    "tests.test_module_progress": 56,
+    "tests.test_native_battle_start": 19,
+    "tests.test_native_battle_finish": 32,
+    "tests.test_native_battle_usage": 17,
+    "tests.test_backup_recovery": 31,
+    "tests.test_backup_retention": 17,
+    "tests.test_rogue_temporary_migration": 10,
+    "tests.test_rogue_paid_training_migration": 10,
+    "tests.test_rogue_elite_migration": 10,
+    "tests.test_rogue_direct_migration": 10,
+    "tests.test_crisis_v2_persistence": 10,
+    "tests.test_crisis_v2_battle_sessions": 37,
+    "tests.test_rogue_banks": 15,
+    "tests.test_rogue_bank_awards": 20,
+    "tests.test_rogue_giveup": 33
+  },
+  "not_a_single_final_full_suite_run": true,
+  "ruff": "passed",
+  "schema": "0040_module_mission_progress",
+  "family": "EquipmentSkillCastStage",
+  "source_progress_and_sync_implemented": true,
+  "first_affected_run": {
+    "passed": 148,
+    "failed": 8,
+    "actual_exit": 1
+  },
+  "corrected_fixture_scope": "84 tables, both new tables empty; old rows and rollback assertions retained",
+  "retained_no_skill_failure": {
+    "first_setup_error": "authored new character voice entry missing",
+    "second_actual_http_status": 503,
+    "expected": 200,
+    "affected_followup_passed": 13
+  },
+  "readonly_corruption_rejections_before_writable_init": 13,
+  "standalone_backup_recovery_verified": true,
+  "ddl_failure_rollback_verified": true,
+  "coherent_0037_0038_closure_preflight_verified": true,
+  "rule_change_and_time_advance_do_not_recredit": true,
+  "real_versions": [
+    {
+      "version": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "tables": 20,
+      "all_mission_rule_keys": 956,
+      "distinct_rule_keys": 956,
+      "skill_stage_bound_with_owned_synthetic_context": 79,
+      "excluded": [],
+      "structural_native_categories": {
+        "('MAIN', 'NORMAL', 'NONE')": 31,
+        "('ACTIVITY', 'NORMAL', 'NONE') AP protection": 33,
+        "('SUB', 'NORMAL', 'NONE')": 4,
+        "('MAIN', 'NORMAL', 'NORMAL') AP protection": 5,
+        "('MAIN', 'NORMAL', 'NORMAL')": 6
+      },
+      "source_files_held": 4,
+      "not_server_or_native_playability_test": true,
+      "availability_and_open_state_not_tested": true
+    },
+    {
+      "version": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "tables": 18,
+      "all_mission_rule_keys": 956,
+      "distinct_rule_keys": 956,
+      "skill_stage_bound_with_owned_synthetic_context": 79,
+      "excluded": [],
+      "structural_native_categories": {
+        "('MAIN', 'NORMAL', 'NONE')": 31,
+        "('ACTIVITY', 'NORMAL', 'NONE') AP protection": 33,
+        "('SUB', 'NORMAL', 'NONE')": 4,
+        "('MAIN', 'NORMAL', 'NORMAL') AP protection": 5,
+        "('MAIN', 'NORMAL', 'NORMAL')": 6
+      },
+      "source_files_held": 4,
+      "not_server_or_native_playability_test": true,
+      "availability_and_open_state_not_tested": true
+    }
+  ],
+  "same_rule_keys_across_two_frozen_profiles": true,
+  "actual_obtainable_characters_without_active_skills": 17,
+  "admission_policy": "module-skill-stage-initial-admission-v1",
+  "admission_official_server_and_native_verification": false,
+  "source_only_no_new_success_routes": true,
+  "other_module_missions_complete": false,
+  "module_unlock_and_upgrade_complete": false,
+  "native_playability_verified_this_stage": false,
+  "new_rea_or_android_calls": 0,
+  "new_windows_exe": false,
+  "complete_goal": false,
+  "source_commit": "1c1c9fd5241631aa94888b9b2b8703c0c5e6d111"
+}
