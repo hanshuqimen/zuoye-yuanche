@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import select
 
+from terralocal.server.domain.battle_usage import BattleUsage, restore_usage
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operator_limits import maximum_trust
@@ -301,7 +302,7 @@ def native_context(ctx: Context, battle_id: str) -> dict:
 
 def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state: int,
                   interrupted: bool, give_up: bool, percent: float, kills: int, valid_kills: int,
-                  duration: int, drop_rules: dict) -> dict:
+                  duration: int, drop_rules: dict, usage: BattleUsage | None = None) -> dict:
     if (type(complete_state) is not int or complete_state not in {1, 2, 3}
             or type(interrupted) is not bool or type(give_up) is not bool
             or type(percent) not in (int, float) or not 0 <= percent <= 100 or not math.isfinite(percent)
@@ -313,8 +314,17 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     percent = float(percent)
     battle = get_session(ctx, battle_id)
     context = native_context(ctx, battle_id)
+    require_non_crisis(ctx, battle)
     if stage_id != battle.stage_id:
         raise DomainError("BATTLE_STAGE_CONFLICT", "结算关卡与战斗记录不一致", 409)
+    usage_value = None
+    if usage is not None:
+        try:
+            if type(usage) is not BattleUsage:
+                raise ValueError()
+            usage_value = restore_usage(usage.canonical()).canonical()
+        except (ValueError, TypeError):
+            raise DomainError("INVALID_BATTLE_USAGE_STATS", "战斗使用计数无效，尚未提交结算") from None
     # This hash covers outcome facts only, not random IVs or private telemetry.
     outcome_hash = fingerprint({"stage": stage_id, "rank": complete_state, "interrupted": interrupted,
                                 "give_up": give_up, "percent": percent, "kills": kills,
@@ -322,6 +332,17 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     if battle.state in {"FINISHED", "ABORTED"}:
         if context.get("settlement_hash") != outcome_hash:
             raise DomainError("SETTLEMENT_CONFLICT", "重复结算的战斗结果不一致", 409)
+        if "usage_stats" in context or "usage_hash" in context:
+            try:
+                stored = restore_usage(context.get("usage_stats")).canonical()
+                if context.get("usage_hash") != fingerprint(stored):
+                    raise ValueError()
+            except (ValueError, TypeError):
+                raise DomainError("INVALID_BATTLE_SETTLEMENT", "存档中的战斗使用计数记录无效", 503) from None
+            if usage_value != stored:
+                raise DomainError("SETTLEMENT_CONFLICT", "重复结算的战斗使用计数不一致", 409)
+        # Legacy settlements have no usage record. Do not backfill them or
+        # manufacture a known zero from an old, unavailable telemetry pool.
         if not isinstance(battle.settlement, dict):
             raise DomainError("INVALID_BATTLE_SETTLEMENT", "存档中的战斗结算记录无效", 503)
         result = battle.settlement
@@ -335,6 +356,9 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
             raise DomainError("BATTLE_DROP_RULE_CHANGED", "战斗期间掉落规则发生变化，尚未提交结算", 503)
         result = finish(ctx, battle_id, stars, drop_rules=drop_rules, kills=kills, duration=duration)
         battle.native_context = {**context, "settlement_hash": outcome_hash}
+        if usage_value is not None:
+            battle.native_context = {**battle.native_context, "usage_stats": usage_value,
+                                     "usage_hash": fingerprint(usage_value)}
     # Expose the verified native response fields. Extra battle modes were
     # excluded at start, so their optional rewards/data are empty here.
     response = {key: value for key, value in result.items() if key != "stars"}

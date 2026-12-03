@@ -1,0 +1,53 @@
+{
+  "scope": "ordinary native finish selected usage persistence and cached mode-boundary fix; no new route or mission progress",
+  "current_distinct_checks_passed": 129,
+  "new_distinct_checks": 47,
+  "affected_existing_checks_rerun": 82,
+  "total_check_executions": 131,
+  "first_check_run": {
+    "passed": 127,
+    "failed": 1,
+    "actual_exit": 1
+  },
+  "changed_guard_followup_checks": 3,
+  "changed_guard_followup_actual_exit": 0,
+  "ruff_passed": true,
+  "unaffected_prior_checks_not_rerun": [
+    24,
+    91,
+    34
+  ],
+  "known_pool_schemas": [
+    "charStats",
+    "skillTrigStats"
+  ],
+  "private_telemetry_not_retained": true,
+  "legacy_settlements_not_backfilled": true,
+  "new_rea_methods": 3,
+  "new_rea_body_bytes": 1676,
+  "new_rea_wrapper_and_child_actual_exit": [
+    0,
+    0
+  ],
+  "new_rea_public_close_confirmed": true,
+  "retained_decompiler_limit": "LogSquadAndRandomSeed bounds-exception path enters adjacent code; no adjacent-body proof",
+  "selected_field_code_crosschecks": 22,
+  "whole_rodata_and_full_runtime_parameters_verified": false,
+  "retained_failures": [
+    "before-v1 missing usage_stats actual KeyError/exit1",
+    "before-v2 cached mode request actual200 expected501/exit1",
+    "after-v1 changed legacy context error priority 127pass1fail/exit1",
+    "one test import style failure",
+    "report aggregation expected bare class names instead of actual tests prefix"
+  ],
+  "source_only_not_new_windows_release": true,
+  "new_success_routes": 0,
+  "database_schema_changed": false,
+  "native_gameplay_inputs": 0,
+  "official_or_current_save_opened": false,
+  "qa_database_transactions_checked": true,
+  "module_mission_progress_implemented": false,
+  "full_goal_complete": false,
+  "existing_windows_candidate_source": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "source_commit": "51fe140d368ac6d58533fc19e2e15246bfae0230"
+}

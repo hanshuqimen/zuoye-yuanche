@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `d5a19b0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `51fe140`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -372,3 +372,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/protected-code-reader-2026-12-03.md) · [验证摘要](validation/code-blocks-20261203.json)。
 
 [本次完整历史增量](history/source-updates-d5a19b0.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 普通战斗计数保存与缓存模式校验
+
+普通结算新增不可变选定角色/技能计数与独立版本/hash保存，修复缓存返回漏非危机守卫，并保持旧上下文错误优先级；旧结算不倒填。129不同相关用例具通过结果（47新、82受影响既有，首127/1后仅3相关复验，总131执行）；Ruff过，前置两真实反例/优先级与聚合/格式错误保留。新REA三目标1676字节正常退出/关闭，22选定字段与代码偏移相符；不读实时对象。0新路由/schema/原版输入/发行物，现用保存不动，模组任务资格/target/进度/材料仍未完成，完整目标保持。
+
+[静态依据、工具和失败](docs/ordinary-battle-usage-2026-12-03.md) · [验证摘要](validation/battle-usage-20261203.json)。
+
+[本次完整历史增量](history/source-updates-51fe140.bundle)仅需原始d40完整包；所有旧检查点保持。
