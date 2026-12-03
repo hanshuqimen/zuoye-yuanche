@@ -81,6 +81,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         counts[name] = len(entries)
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
+    if "uniequip_table" in tables:
+        from terralocal.server.gamedata.modules import ModuleCatalog
+
+        ModuleCatalog(tables["uniequip_table"], chars, items)
     for char_id, char in chars.items():
         if not char_id.startswith("char_"):
             continue  # Tokens, traps and enemies use a separate client schema.
@@ -291,6 +295,12 @@ class GameData:
         from terralocal.server.gamedata.crisis_v2_catalog import CrisisV2Catalog
 
         return CrisisV2Catalog(self)
+
+    @cached_property
+    def modules(self):
+        from terralocal.server.gamedata.modules import ModuleCatalog
+
+        return ModuleCatalog(self.table("uniequip_table"), self.characters, self.items)
 
     @cached_property
     def characters(self) -> dict:

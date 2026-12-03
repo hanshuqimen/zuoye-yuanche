@@ -1,0 +1,66 @@
+{
+  "source_commit": "1a371e83e64fa5efb2137ff2a6dc5a67fc9d9ef6",
+  "source_files_sha256": {
+    "terralocal/server/gamedata/modules.py": "ca42596ea6252ef5a6e09ad474cdbe6b2b9c5481df4bbc54d6eadc51222c3533",
+    "terralocal/server/gamedata/repository.py": "4c63b9dca6083c52e9fe46f19ccd8f90fb80a1acb085957838f49b0fb2702148",
+    "tests/test_module_catalog.py": "f266a4d852bf570260bd46e5e6b8419931eadbd7a790d05f873f9440f4ed2d1f"
+  },
+  "targeted_tests_passed": 49,
+  "new_module_tests": 22,
+  "gamedata_base_and_integrity_tests": 27,
+  "ruff_passed": true,
+  "before_regression_failed": true,
+  "fixture_failure_retained": true,
+  "real_template_counterexample_and_overly_strict_parser_retained": true,
+  "module_cost_missing_is_not_free": true,
+  "signed_show_end_preserved": true,
+  "initial_and_advanced_and_special_and_template_not_interchangeable": true,
+  "real_data_targets": [
+    {
+      "label": "frozen-S4-QA",
+      "gamedata_hash": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "tables": 20,
+      "source_manifest_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+      "module_table_sha256": "684ac26f743bfaf866ac07af0bb35c95219be33f4758a8de72ee7d416380525d",
+      "modules": 905,
+      "character_or_template_indexes": 396,
+      "initial": 396,
+      "advanced": 509,
+      "explicit_cost_maps": 499,
+      "missing_cost_maps_preserved_not_free": 406,
+      "template_entries": 4,
+      "special_entries": 21,
+      "signed_show_end_preserved": true,
+      "all_source_sha256_preserved": true
+    },
+    {
+      "label": "saved-main-configuration-not-process-observation",
+      "gamedata_hash": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "tables": 18,
+      "source_manifest_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+      "module_table_sha256": "684ac26f743bfaf866ac07af0bb35c95219be33f4758a8de72ee7d416380525d",
+      "modules": 905,
+      "character_or_template_indexes": 396,
+      "initial": 396,
+      "advanced": 509,
+      "explicit_cost_maps": 499,
+      "missing_cost_maps_preserved_not_free": 406,
+      "template_entries": 4,
+      "special_entries": 21,
+      "signed_show_end_preserved": true,
+      "all_source_sha256_preserved": true
+    }
+  ],
+  "rea_methods": 19,
+  "rea_bytes": 9308,
+  "rea_skipped_incomplete": 12,
+  "rea_actual_exit_codes": [
+    0,
+    0
+  ],
+  "public_close_confirmed": true,
+  "live_memory_or_android_or_ui_used": false,
+  "new_parser_in_existing_frozen_exe": false,
+  "module_unlock_select_battle_and_assist_completed": false,
+  "full_goal_complete": false
+}

@@ -1707,3 +1707,7 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-02 frozen-game-service-v1/verification.json为17真实EXE HTTPS/429干员/编队重试与跨进程保留/46源/1083发行/SQLite与外键过。first-stop-readback.json核外层1且首EXE码未保留；cold-child-completion.json直接Popen确认子20736实际0，外层1152退出1。两端口收停，0管理页/原版/Android；私有session/reference不发布。
 
 2026-12-03 .cache/crisis-20261202/frozen-crisis-battle-v1/verification.json及continuation/cold-verification.json：16真实EXE HTTPS/唯一人工战斗/两预期409回滚全表一致/冷启快照与journal相同；两个Popen实际0、外层86049/95014均1，44源SHA及1083发行保持、端口关闭。first-probe-failure.json保留错误跨seq完整答复断言；continuation实际0、cold实际0。私有响应/reference、日志/DB/原文只本地。
+
+2026-12-03 模组证据根.cache/crisis-20261203/：mcp-module-contract-20261203-v1/v2/analysis-summary.json与completion为19方法9308字节、实际62042/70858退出0/public close与输入SHA过；rea对应probe为8+4不完整排除。module-catalog-before-v1/junit为实际产品回归失败；after-v1为20过1夹具缺语音（外层Ruff掩盖pytest退出码，未作成功），after-v2为24过但实际表另失败；module-real-data-v1/verification-failure与source-before-template-fix保留模板假设反例及旧源码。after-v3/junit49/Ruff实际0，module-real-data-v2/verification核614/f44199两实际版本及21/19源SHA保持，不打开DB/无发行声称。
+
+2026-12-03 source5d23cec73c3246a8dc6083f194e306200154c83c已公开至mainc885079ce527e22b582d96abb191aea9679d1d7a/tree17672b15d638f2821434ec7748c9e365274af305（parent ea99d441）；23对象/独立tree/21新Blob格式扫描、Public/MIT/ref/commit与非强推CAS核过。916公开/824源码417历史实际匿名全SHA/Git/双fsck/干净新恢复，10096实际0；增量1391891字节/SHA69df5f63a79399e78d66d40fa9b882c129696b5743a54cf7fb9a8b163a1d8967，仅需原d40完整包。两latest恢复后轮换、旧索引原bytes/包保持；两组33HTTPS和限制已收录，本回执及后续模组修改晚于该源码包。证据.cache/crisis-20261203/public-checkpoint-5d23cec-20261203-v1/，不重复纯回执包。

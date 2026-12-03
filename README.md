@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `5d23cec`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1a371e8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -340,3 +340,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [实现与失败范围](docs/windows-game-service-2026-12-02.md) · [冻结合同](docs/windows-crisis-service-2026-12-03.md) · [验证摘要](validation/windows-game-crisis-20261203.json)。
 
 [本次完整历史增量](history/source-updates-5d23cec.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 模组数据导入校验与冻结合同
+
+修复模组费用引用不存在物品仍可导入的问题，新增不可变目录、逐级费用/信赖与材料/任务/索引校验。49定向检查/Ruff及614/20表和主配置f44199/18表只读校验过，21/19源SHA保持；19不同REA/9308字节、两会话实际0与public close过，12不完整候选排除。保留首回归、夹具错误和真实4模板反例，撤回模板ID必须是干员主键的过严假设。905定义/406空费用/4模板/21特殊及负时间均保留，不把缺失费用当免费或据目录推断开放资格。选择、解锁、模组战斗及助战仍未完成；现有bc2167f候选EXE不含本轮代码，完整目标保持未完成。
+
+[数据合同与实际反例](docs/module-data-contract-2026-12-03.md) · [验证摘要](validation/module-data-20261203.json)。
+
+[本次完整历史增量](history/source-updates-1a371e8.bundle)仅需原始d40完整包；所有旧检查点保持。
