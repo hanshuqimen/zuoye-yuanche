@@ -31,3 +31,11 @@
 实际614/20表与f44199/18表各956条规则键均可生成且互异，两配置规则键逐一相同；79条技能关卡任务全部能在自造拥有者上下文绑定技能。结构分类是31 MAIN/NORMAL/NONE、33带理智保护的ACTIVITY、4 SUB、11 MAIN/NORMAL/NORMAL（其中5带理智保护）。这不是实际关卡、时间或模式开放验证，当前普通入口仍只接受既有MAIN/NORMAL/NONE；每配置4份相关源文件SHA保持，不为记录重跑整套GameData.verify。实际表只能支持本地解释，初始模组E2/1及getTime作为累计准入政策尚未获原生/官方后台行为验证。
 
 证据在.cache/crisis-20261203/module-progress-check-summary-v1.json及其12份JUnit/退出码；module-progress-real-v1/verification.json、module-progress-no-skill-source-evidence.json为实际表核对。module-progress-tests-v1、affected-v1、tests-v2、integrity-v1、compatibility-v1、version-guards-v1、no-skill-before-v1/v2、no-skill-after-v1、final-scoped-v1、legacy-closure-v1和version-and-time-v1均保留。旧草稿全文存于module-progress-report-before-validation.md。本阶段待提交、公开回读及新恢复；完整模组/全模式/最终交付未完成。
+
+## 公开恢复点
+
+上述源码1c1c9fd5241631aa94888b9b2b8703c0c5e6d111已发布至[MIT公开提交c4d99bf](https://github.com/hanshuqimen/zuoye-yuanche/commit/c4d99bf1d4e4beefb08949af77bb2a0b98c7f4e6)，树a84949a353fb3a008b1a02804075ddeacb002f51、父d461ae4。38对象逐一核Git SHA，36新增源码Blob扫描、独立Git树、非强推expected-SHA更新与实际Public/MIT/ref/commit回读通过。982公开文件、869源码及432完整开发提交在项目内全新目录匿名下载和恢复，逐文件SHA-256/Git、双strict fsck和干净工作区过，21949实际退出0。
+
+history/source-updates-1c1c9fd.bundle为1,490,239字节，SHA-256 f46e56671dd1a29bd72ab03b83847b85c373b57c9af71ad3dd964fb06be86326，Git blob eede7b1a8977154e00b521475e7d54f74f75e8e6，仅需原始source-history-d40aee9.bundle。证据.cache/crisis-20261203/public-checkpoint-1c1c9fd-20261203-v1/的remote-readback、readback-verification、verifier-exec-result和latest-rotation-verification；恢复后才轮换两latest，旧原字节、旧包、保存及发行物保持。
+
+首Node读取因空闲重置明确未执行，重新初始化后一次纯文件读取成功才开始远程上传，preparation-events保留；无重复ref更新或强推，正常分支推送本次未尝试。前文待提交等为当时记录，现在本段与权威索引为准。包内包含327不同相关检查/58新/269既有、475分阶段执行、首失败及本地准入未证边界；未新增原生验收、模组材料完整事务或EXE。此回执晚于包，下一实质点收录，不发布纯回执递归包。

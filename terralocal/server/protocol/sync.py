@@ -11,6 +11,7 @@ from terralocal.server.domain.crisis_v2 import snapshot as crisis_snapshot
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.headhunting import snapshot as headhunting_snapshot
 from terralocal.server.domain.module_missions import snapshot as module_mission_snapshot
+from terralocal.server.domain.modules import owned_view as module_owned_view
 from terralocal.server.domain.operators import check_condition
 from terralocal.server.domain.progress import main_stage_progress
 from terralocal.server.domain.recruitment import snapshot as recruit_snapshot
@@ -29,7 +30,7 @@ class SyncDataAssembler:
         self.ctx = ctx
         self.period_at = ctx.now if period_at is None else period_at
 
-    def operator(self, op, skills: dict[int, list]) -> dict:
+    def operator(self, op, skills: dict[int, list], equipment: dict | None = None) -> dict:
         definition = self.ctx.data.character(op.char_id)
         progress = {s.skill_id: s for s in skills.get(op.id, [])}
         result = []
@@ -43,7 +44,7 @@ class SyncDataAssembler:
                 "mainSkillLvl": op.skill_level, "skin": op.skin, "level": op.level, "exp": op.exp,
                 "evolvePhase": op.evolve_phase, "defaultSkillIndex": op.default_skill, "gainTime": op.gained_at,
                            "skills": result, "voiceLan": op.voice_language,
-                           "currentEquip": op.current_module, "equip": {},
+                           "currentEquip": op.current_module, "equip": equipment or {},
                 "starMark": int(op.locked)}
 
     def assemble(self) -> dict:
@@ -51,6 +52,7 @@ class SyncDataAssembler:
         account = ctx.session.get(m.Account, ctx.account_id)
         sanity = ctx.session.get(m.SanityState, ctx.account_id)
         operators = ctx.read_rows(m.Operator)
+        equipment = module_owned_view(ctx, operators)
         skills = {}
         if operators:
             for row in ctx.session.execute(select(m.OperatorSkill.__table__).join(
@@ -127,7 +129,7 @@ class SyncDataAssembler:
                 **initial_display(ctx),
                 **({"building": {"furniture": {row.item_id: {"count": row.count, "inUse": 0}
                                                for row in furniture}}} if furniture else {}),
-                "troop": {"chars": {str(o.id): self.operator(o, skills) for o in operators}, "squads": squads,
+                "troop": {"chars": {str(o.id): self.operator(o, skills, equipment.get(o.id)) for o in operators}, "squads": squads,
                           "curCharInstId": max((o.id for o in operators), default=0),
                           "curSquadCount": len(squads), "charGroup": {}},
                 "inventory": inventory, "dungeon": {"stages": stages},

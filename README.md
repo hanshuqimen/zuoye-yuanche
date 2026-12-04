@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `1c1c9fd`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `527cc44`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -396,3 +396,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-skill-progress-2026-12-03.md) · [验证摘要](validation/module-skill-progress-20261203.json)。
 
 [本次完整历史增量](history/source-updates-1c1c9fd.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 模组材料解锁事务与持久所有权
+
+普通非特殊模组材料解锁已接入原版请求，含所属、阶段等级、信赖双边档位、全部任务、明确费用、持久所有权、增量与重试事务；复用0040，不自动选择装备。31新增/277关联当前检查在独立目录单批308过，保留首501、夹具错误、临时目录冲突与全部失败。新增REA绑定选择/升级发送，但两接口/带模组战斗未实现。两真实版本476具备明确一级规则的普通模组均仍要求其他未实现任务，真实自然解锁和原生消费未通过。完整原版后台、全部模式、成熟EXE、离线Golden、两小时、性能与HarmonyOS目标保持未完成。只公开自有MIT源码/检查/工具/记录；官方材料、保存、原始工具、派生代码和缓存仅本地，旧备份/发行保留。
+
+[静态依据、工具和失败](docs/module-unlock-transactions-2026-12-04.md) · [验证摘要](validation/module-unlock-transactions-20261204.json)。
+
+[本次完整历史增量](history/source-updates-527cc44.bundle)仅需原始d40完整包；所有旧检查点保持。

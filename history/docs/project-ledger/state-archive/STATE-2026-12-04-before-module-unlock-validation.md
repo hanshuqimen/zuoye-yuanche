@@ -1,0 +1,17 @@
+# 当前状态与按需入口
+
+2026-12-04 完整原版客户端后台及抽卡、战斗、集成战略、卫戍协议、剿灭、危机合约等目标继续ACTIVE，未交付；成熟Windows、离线Golden、连续两小时、性能与HarmonyOS仍缺。上轮实质修改了模组解锁领域/路由/视图和只读坏档检查、取得REA并关闭，不是无进度等待。
+
+工作区基于9794191（功能1c1c9fd公开回执），新增普通非特殊ADVANCED材料解锁事务：所有权、全部当前任务、信赖双方档位、阶段等级、明确费用、幂等、cold/delta。复用OperatorModule/0040，不新增DDL。仅投影已保存equip，不自动发初始模组或改选择。getTime及解锁不自动选装备是明确本地策略，官方后台/原生未核。选择/升级、初始/模板/特殊模组、带模组编队/战斗/助战及其余任务仍缺。[当前报告](../module-unlock-transactions-2026-12-04.md)。
+
+当前31自有例通过、Ruff过；首501、随后10过1表名断言失败2夹具setup、修正13过及后31过均保留。7类坏档在initialize前拒绝/源bytes保持，独立恢复、故障整笔回滚、并发/重登/回退无重复收费。80662恢复时句柄缺失，保存wrapper exit0/JUnit31过可核，不能补造终态。正补相关同步/恢复/战斗回归；查询失误/重复目标patch拒绝无产品落盘也保留。
+
+两实际配置f44199/18表及614abf4e/20表各905定义、486普通非特殊ADVANCED、476明确一级规则；476中0个只需当前技能关卡任务，所以真实自然解锁仍未过，必须补其他任务族。每版7相关文件SHA保持；计数不证明具体关卡/模式/当前开放/账号资格。上一批956规则/79技能关卡、327不同相关例范围见[技能进度](../module-skill-progress-2026-12-03.md)，不重复全verify。
+
+本批REA23561真实0，4方法/1808字节、status/close/child0/输入SHA保持。绑定M117489 setEquipment和M117474 upgradeEquipment发送与请求/继承delta响应，但未实现两成功接口。默认形态工厂筛选空结果不补猜；来源/原始RPC/限制仅.cache，入口见当前报告。
+
+最新完整公开仍source1c1c9fd5241631aa94888b9b2b8703c0c5e6d111→MIT main c4d99bf1d4e4beefb08949af77bb2a0b98c7f4e6/treea84949a353fb3a008b1a02804075ddeacb002f51（parentd461ae4），982公开/869源码432历史匿名全SHA/Git/双fsck/干净新恢复，21949实际0。当前未在该包，下一实质点完成实际公开回读和项目内新恢复再轮换latest。旧包/latest原bytes/历史保持，不递归纯回执。索引.cache/github-checkpoints/heartbeat-latest.json及CHECKPOINTS。
+
+本批无真实游戏服务/Android/原版/管理输入或新发行；TestClient不等于原生。用户Esc停止Computer Use后未恢复UI；仅可控准备index1/emulator-5556/0063090c，保留index0及APK/资源/数据/硬件/TLS/双栈离线/8秒守卫，不读官方认证/浏览器凭据、不绕管理阻止。原生适龄、入口/atlas白图、购买、自然危机战斗仍待验，season.coin语义未知；各模式具体范围按报告读。
+
+Windows候选sourcebc2167fd915bd9994c3a3a74234d76db7cc3321d/build20261202T110805.430392Z-c9ef655b，EXE SHA485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784，不含后续模组相关代码；旧33HTTPS/cold是人工自有场景。所有新增仅本项目，Python先加载tools/env.ps1，不reset/clean/强推，不覆盖现场保存/失败/发行。22目录已迁.cache/moved/、映射path-map.json，不重复搬/哈希。旧STATE原bytes存state-archive/STATE-2026-12-04-before-module-unlock-transactions.md。

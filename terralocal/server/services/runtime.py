@@ -146,6 +146,9 @@ class StartupInputs:
         from terralocal.server.domain.module_missions import preflight as module_mission_preflight
 
         module_mission_preflight(self.data, database_path)
+        from terralocal.server.domain.modules import preflight as modules_preflight
+
+        modules_preflight(self.data, database_path)
 
     def require_data(self):
         if not self.data:

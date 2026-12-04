@@ -1753,3 +1753,15 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 2026-12-03 指定关卡技能任务开始/结算/同步及两独立0040表已接但未提交，首17自有检查过，之后星级条件变更待补验；关联156例148过8失败，旧迁移82/84数量断言核实中。396初始模组E2/1作为本地准入解释，官方累计起点/原生未证，模板/其他模式未授予，不新增材料解锁/EXE。继续启动/恢复只读校验、0039危机守卫兼容、迁移回滚与备份；证据module-progress-tests-v1和module-progress-affected-v1，详[进行中报告](../module-skill-progress-2026-12-03.md)。原STATE完整归档before-module-progress-implementation，旧成功/失败/存档/发行物保持。
 
 2026-12-03 指定关卡技能任务当前源码验证：327不同当前相关例有通过证据（58新/269既有，475执行，非一次最终全跑），Ruff/空白过；首148/8旧表数失败修正、无技能队员夹具错误/真实503及13复验分开保留。只读启动/恢复核来源/归属/hash，坏档拒绝保持原bytes，独立备份恢复和0040 DDL失败全回滚通过；功能引入下界兼修旧0037/0038守卫。两实际版本各956规则键一致/79技能任务绑定、各4源SHA保持，只是结构/自有上下文，未证当前开放或原生。时间/规则改变不追认，旧行可回到原数据查看。本地E2/1/getTime准入尚无原生后台证明，其他任务/模组材料事务/发行/全目标未完。证据module-progress-check-summary-v1.json及12JUnit、module-progress-real-v1、no-skill-source-evidence；详[当前报告](../module-skill-progress-2026-12-03.md)。旧STATE与初稿保留，当前新代码未提交/公开，不冒称在旧6bbb检查点。
+
+2026-12-03 source1c1c9fd5241631aa94888b9b2b8703c0c5e6d111已完整公开MIT main c4d99bf1d4e4beefb08949af77bb2a0b98c7f4e6/treea84949a353fb3a008b1a02804075ddeacb002f51（parentd461ae4）。38对象/36新Blob扫描/独立tree/CAS/Public-MIT-ref-commit实读过；982公开/869源码432历史在项目内匿名新目录全SHA/Git/双fsck/干净恢复，21949实际0。增量1490239字节/SHA f46e56671dd1a29bd72ab03b83847b85c373b57c9af71ad3dd964fb06be86326、Git blob eede7b1a8977154e00b521475e7d54f74f75e8e6，仅需原d40完整包；两latest实证后轮换、旧原bytes/包保持。Node首空闲重置明确未执行、一次纯文件重试后才上传，未重复ref更新；正常分支推送本次未尝试。含指定关卡技能任务事务/来源/同步、0040迁移、只读恢复/版本下界、327不同通过证据（58新/269既有，475执行）与首失败，本地E2/1/getTime准入尚无官方后台/原生证明。其他任务/模组材料、原生/EXE/完整目标未完。证据.cache/crisis-20261203/public-checkpoint-1c1c9fd-20261203-v1/，本回执晚于包，下一实质点收录，不递归纯回执发布；旧STATE全量归档before-module-progress-publication-receipt。
+
+
+## 2026-12-04 模组材料解锁事务进行中
+
+模组解锁：.cache/crisis-20261203/module-unlock-{before-v1,after-v1,after-v2,integrity-v1}/保存JUnit/输出/退出；首501、10过1断言2setup、13过、31过。REA23561及rea/mcp-module-unlock-20261203-v1，public close和实际0。新增route-bindings与两版7源SHA/0自然完整前置位于.cache/crisis-20261204/module-unlock-{contract-v1,real-v1}/；见事务报告。80662句柄已缺不能补造终态；STATE更新前原bytes归档保留。
+
+
+## 2026-12-04 最终相关验证
+
+新增31与既有277共308不同当前例，在独立阶段目录单批全部通过，90612实际退出0，Ruff/空白通过。七阶段共644执行，原失败不删除。新增断言明确战后17点小于19要求、双方同50%档仍可解锁；cold新seq并发后只留1条解锁事件。原关联277实际过；但同时启动新增反例误用tools/env.ps1的全局pytest-tmp，发生FileExistsError和rm_rf临时清理警告，属于执行失误，不是产品缺陷，也未访问现场保存。等32001真实终态0后，用全新的module-unlock-final-v1/pytest-temp单批308复验；以后每个pytest必须显式指定新的本阶段basetemp，不能共享或重用失败目录。两实际版本各6语义表指纹与manifest再绑定，7个原始文件SHA继续保持；只补版本证据，不重跑全verify。首次STATE重复目标patch拒绝的全部内容未落盘，后使用独立归档及单次写入纠正。验证汇总脚本首次把JUnit的tests.test_module_unlock误认短名，断言先于任何输出写入失败；核实真实classname后仅重读XML纠正，未重跑检查。完整阶段证据和每个test模块数量在module-unlock-check-summary-v1.json，原生/自然完整解锁及所有完整交付缺口保持。

@@ -1,10 +1,10 @@
-"""Frozen UpgradeCharRequest / EvolveCharRequest, returning inherited player delta only."""
+"""Frozen operator growth/unlock requests; responses inherit player delta only."""
 
 from fastapi import APIRouter, Request
 from pydantic import Field
 
 from terralocal.server.api.schemas import Command, ItemAmount
-from terralocal.server.domain import operators
+from terralocal.server.domain import modules, operators
 from terralocal.server.domain.errors import DomainError
 
 
@@ -16,6 +16,12 @@ class UpgradeChar(Command):
 class EvolveChar(Command):
     charInstId: int = Field(ge=1)
     destEvolvePhase: int = Field(ge=1, le=2)
+
+
+class UnlockEquipment(Command):
+    charInstId: int = Field(ge=1, le=2**31 - 1)
+    templateId: str | None = Field(default=None, max_length=160)
+    equipId: str = Field(min_length=1, max_length=160)
 
 
 def router(runtime):
@@ -47,5 +53,10 @@ def router(runtime):
             return {}
 
         return mutate(request, payload, "native-operator-evolve", action)
+
+    @api.post("/charBuild/unlockEquipment")
+    def unlock_equipment(payload: UnlockEquipment, request: Request):
+        return mutate(request, payload, "native-module-unlock", lambda ctx:modules.unlock(
+            ctx, payload.charInstId, payload.equipId, payload.templateId))
 
     return api
