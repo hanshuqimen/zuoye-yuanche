@@ -2,7 +2,7 @@
 
 2026-12-04 完整原版客户端后台、抽卡/战斗/集成战略/卫戍协议/剿灭/危机合约目标ACTIVE，未交付。成熟Windows、离线Golden、连续两小时、性能与HarmonyOS仍缺。22目录已迁.cache/moved，不重复；全新增仅项目内，Python先tools/env.ps1，每pytest独立新basetemp，不reset/clean/强推/覆盖旧保存失败发行。
 
-当前基于bcee151在做模组升级：已接严格四字段upgradeEquipment，已拥有普通ADVANCED按当前+1到目标逐级材料累计/先核后扣、目标百分比信赖、明确0分支、不重执行初始任务时间阶段；同/新seq/并发已达目标单调幂等，不降级/重复买。事件含from/level/数据hash，0040无DDL；默认/编队ID和旧战斗/回放等级保持。[当前报告](../module-upgrade-transactions-2026-12-04.md)。尚未提交/公开本轮升级，无新原生/EXE。
+当前普通模组升级源码0151e6e已完成本阶段事务实现：已接严格四字段upgradeEquipment，已拥有普通ADVANCED按当前+1到目标逐级材料累计/先核后扣、目标百分比信赖、明确0分支、不重执行初始任务时间阶段；同/新seq/并发已达目标单调幂等，不降级/重复买。事件含from/level/数据hash，0040无DDL；默认/编队ID和旧战斗/回放等级保持。[当前报告](../module-upgrade-transactions-2026-12-04.md)。功能源码0151e6e已公开并完整新恢复；本次新Windows候选已完成有限后台验收，原版验收仍停。
 
 122单批过（31新/91关联），20133实际0；四阶段153执行，原501和无曲线夹具在前置战斗合法503的失败均保留。后者改成明确无任务/零信赖的自有模组源，不给战斗补曲线或假成功。严格认证/隔离、跨级/重复物料、目标信赖、零与缺项区别、并发、cold/恢复、晚期回滚和旧等级回放已核。证据.cache/crisis-20261204/module-upgrade-check-summary-v1.json。
 
@@ -14,6 +14,6 @@
 
 用户Esc停止Computer Use后未恢复；本批0Android/原版/管理输入，不能因目标active自动重启模拟器。仅准备index1/emulator-5556/0063090c，保留index0和APK/资源/数据/硬件/TLS/双栈离线/8秒守卫。不读认证/浏览器凭据、不绕管理阻止，不打开官方/现用保存。Crisis season.coin语义、适龄/入口atlas白图/购买/自然战斗仍待验。
 
-最近完整公开source8b2f8f7f57135bc54a58915e0f437a922b85abdf→MIT main1b114768b8b17684bfc3c3ea83d306b32e41685c/tree95950769d0c293c9ca58b63bb7d80b2806f4a729（parentd1e1ff6f）。1012公开/890源码/438历史匿名新目录全SHA/Git/双strict fsck/干净，59724实际0；41对象/39Blob/55新对象扫描，非强推CAS/实读后两latest轮换。1744461字节增量SHA05d53dbf0dedfb0d66545b4003af34c21e862881deec61c18defaec690760abd，仅需原d40包；旧原bytes和包留。Node未执行重试及一次提交响应误判/未引用对象的失败详CHECKPOINTS，不重复ref。权威.cache/github-checkpoints/heartbeat-latest.json，本轮升级尚未核远程。
+最近完整公开source0151e6eb1927f2199418f213e9bb08bdc5d711a4→MIT maina6086ba96624aae9aff869a9de0dbfed4e1c8aae/tree45f008d3b0c6f792b3cc3882b3e7eb322fd3c17a（parent1b114768）。24对象/22新Blob/37新Git对象扫描、独立tree和非强推CAS、Public-MIT-ref-commit真实回读；1020公开/895源码/440历史在项目内匿名新目录完整恢复，全SHA/Git/双strict fsck/干净，87514实际0。增量1777078字节/SHA42b9bf51a14ecfe99d8344e1b1341e5829873e6484f5d96f52f701239a0152b3，blob4431a2fb8cd021904268a000931db90696244594，仅需原d40完整包；两latest恢复后轮换，旧原bytes/包/保存/发行保持。正常分支push本轮未尝试，授权连接器发布；本轮无Node重置、重复提交创建或重复ref更新，简略SHA响应经完整Git提交实读核对。回执晚于源码包，下个实质点收录，不递归纯回执发布。 权威.cache/github-checkpoints/heartbeat-latest.json和CHECKPOINTS。
 
-Windows仍bc2167fd915bd9994c3a3a74234d76db7cc3321d/build20261202T110805.430392Z-c9ef655b，EXE SHA485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784，不含后续模组源码，旧33HTTPS/cold是人工自有场景。下一先公开升级并新恢复，再继续初始/模板/特殊和新Windows候选，保持全目标。更新前STATE bytes见state-archive/STATE-2026-12-04-before-module-upgrade-validation.md。
+当前Windows候选build20261204T075920.787318Z-556fc1a0/sourceb8364545dae8f4b5b165e6bcd8bbe5ce3eb1e721，业务源码等同已公开0151e6e；EXE SHA4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb，14262745字节/1083成员清单SHA过，13620实际0。旧bc2167f候选EXE/manifest和旧目录保持。新QA人工已拥有一级，2个独立CLI、首11/cold5真实loopback HTTPS过；16请求核严格CA/SNI、升级delta、两次精确费用/事件、重试/401/422和冷回执，两个EXE实际均0，5b526c最终0、端口关闭/SQLite完整/源19 SHA/发行物保持。外层PTY因Ctrl+C为1，不能混同child退出。首v1版本输出断言错误/未serve，原失败保留，v2新目录完成。不新原生/Android/管理/战斗、现用保存不动；无绑定返回守卫和不存在Android工具路径实证。详[Windows阶段报告](../windows-module-candidate-2026-12-04.md)，私有windows-module-service-v2/verification-with-preservation.json。两latest仅Windows字段在验收后轮换，源码公开0151回执不变；新验收文档待实质检查点公开。下一保存该证据公开恢复，再从冻结REA推进初始/模板/特殊分支；成熟发行与全目标保持未完成。更新前STATE原bytes见state-archive/STATE-2026-12-04-before-windows-module-validation.md，先前准备/失败/档案均保留。

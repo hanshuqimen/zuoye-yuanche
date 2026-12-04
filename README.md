@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `0151e6e`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `bb439f1`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -428,3 +428,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-upgrade-transactions-2026-12-04.md) · [验证摘要](validation/module-upgrade-transactions-20261204.json)。
 
 [本次完整历史增量](history/source-updates-0151e6e.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## Windows模组候选的实际后台验收
+
+2026-12-04 Windows候选b836454（业务等同0151e6e）已构建到新的发行目录，1083成员/SHA、2个独立CLI及16次真实loopback HTTPS/cold检查通过；两子EXE实际0，精确升级费用/两事件/全量delta/旧seq回执/数据库完整性及原始输入保持。首版本输出断言错误与外层Ctrl+C状态完整保留，无Android/UI/管理/新战斗，不重跑未变化的122例。候选不是成熟交付，完整游戏、自然/原生、初始/模板/特殊及离线Golden/两小时/性能/HarmonyOS仍未完成。
+
+[静态依据、工具和失败](docs/windows-module-candidate-2026-12-04.md) · [验证摘要](validation/windows-module-candidate-20261204.json)。
+
+[本次完整历史增量](history/source-updates-bb439f1.bundle)仅需原始d40完整包；所有旧检查点保持。

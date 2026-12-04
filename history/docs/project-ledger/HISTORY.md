@@ -1668,3 +1668,11 @@ source8b2f8f7f57135bc54a58915e0f437a922b85abdf已完整公开至MIT main 1b11476
 ## 2026-12-04 模组升级事务与逐级来源
 
 新增upgradeEquipment、明确逐级材料/目标信赖百分比、单调幂等及同事务事件/cold/恢复，原快照等级保持，0040无DDL。122单批通过（31新/91关联，153执行，20133实际0）；原501与无曲线夹具前置战斗503保留。两REA11方法3952字节/实际5119及90461终态0。双版本476规则，具体plosis两新QA副本4HTTP升级/2cold核费用delta、19/21原文件SHA保持，45346实际0，已有一级为自有前提。无新原生/EXE/本轮公开，完整目标ACTIVE。见[报告](../module-upgrade-transactions-2026-12-04.md)，私有module-upgrade-check-summary-v1.json、module-upgrade-real{-api}-v1和rea/mcp两组；旧STATE原bytes见state-archive/STATE-2026-12-04-before-module-upgrade-validation.md。
+
+## 2026-12-04 模组升级公开与Windows候选准备
+
+source0151e6e已公开maina6086ba/tree45f008d，1020公开/895源码/440历史匿名新目录全SHA/Git/双fsck/干净恢复，87514实际0，两latest实证后轮换，详CHECKPOINTS。下一新目录Windows候选，原版/Android仍停止。见[升级报告](../module-upgrade-transactions-2026-12-04.md)与[候选报告](../windows-module-candidate-2026-12-04.md)，未把准备当构建/验收完成。
+
+## 2026-12-04 Windows模组候选构建及真实HTTPS/cold
+
+干净b836454（业务等同0151e6e）构建20261204T075920.787318Z-556fc1a0，1083成员/SHA、EXE14262745字节/SHA4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb过，13620实际0。新人工已拥有一级QA、空Unicode cwd/无Python PATH、2CLI+11首/5cold真实loopback严格CA/SNI HTTPS过；精确二/三级费用和2事件、完整delta/同步、旧同seq回执/cold幂等、401/422/不降级。两自有EXE实际0、外层Ctrl+C为1，最终5b526c实际0，端口关闭/SQLite完整/源19SHA/发行成员/旧候选保持；0Android/UI/管理/新战斗。v1版本输出断言错误f75860实际1且未serve，旧脚本/保存留存，v2新目录修正断言完成，未重建或重跑旧122例。[报告](../windows-module-candidate-2026-12-04.md)，本地windows-module-service-v2/verification-with-preservation.json及前置build-result；raw STATE另存state-archive/STATE-2026-12-04-before-windows-module-validation.md。仅Windows候选索引在验证后轮换，当前源码公开仍0151→a608；本阶段文档待公开，完整目标/原版/其他分支仍未完成。

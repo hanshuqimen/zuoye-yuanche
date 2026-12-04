@@ -51,3 +51,9 @@ f44199…18表、614abf4e…20表仍为v077/rel77.0 Change123576/2026-09-17/VC77
 .cache/crisis-20261204/module-upgrade-check-summary-v1.json汇总当前31新/91关联和所有JUnit/退出；module-upgrade-{before,after,expanded,related}-v1保留各阶段。module-upgrade-real-v1/verification.json为双版本规则只读范围，module-upgrade-real-api-v1/verification.json及verify_module_upgrade_real_api_20261204_v1.py为两独立副本的具体费用/cold证明；这些含原始数据/保存的目录均不进Git。report、服务器源码、合成检查可以MIT公开，REA原始库/元数据/派生代码/工具和认证/日志仅本地。
 
 下一先保存源码公开检查点并匿名完整恢复，接着研究初始/模板/特殊分支并更新Windows候选；原生仍停，不重新跑未受影响的旧流程，也不以部分检查缩减全游戏交付目标。
+
+## 公开回滚点（实际完成）
+
+source0151e6eb1927f2199418f213e9bb08bdc5d711a4→MIT maina6086ba96624aae9aff869a9de0dbfed4e1c8aae/tree45f008d3b0c6f792b3cc3882b3e7eb322fd3c17a（parent1b114768）。24对象/22新Blob/37新Git对象扫描、独立tree和非强推CAS、Public-MIT-ref-commit真实回读；1020公开/895源码/440历史在项目内匿名新目录完整恢复，全SHA/Git/双strict fsck/干净，87514实际0。增量1777078字节/SHA42b9bf51a14ecfe99d8344e1b1341e5829873e6484f5d96f52f701239a0152b3，blob4431a2fb8cd021904268a000931db90696244594，仅需原d40完整包；两latest恢复后轮换，旧原bytes/包/保存/发行保持。正常分支push本轮未尝试，授权连接器发布；本轮无Node重置、重复提交创建或重复ref更新，简略SHA响应经完整Git提交实读核对。回执晚于源码包，下个实质点收录，不递归纯回执发布。
+
+[公开检查点](https://github.com/hanshuqimen/zuoye-yuanche/commit/a6086ba96624aae9aff869a9de0dbfed4e1c8aae)。source完整分支在history/source-updates-0151e6e.bundle和原d40包，不冒称正常codex/development推送成功。
