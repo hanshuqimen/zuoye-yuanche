@@ -122,17 +122,21 @@ def selected_default(ctx, op, selection):
         row.default_skill = skill
 
 
-def view(ctx, slot):
-    base = {"charInstId": slot.operator_id, "skillIndex": slot.skill_index, "currentEquip": slot.module_id}
+def read(ctx, slot):
     if slot.template_state is None:
-        return base
+        return None
     try:
         op = ctx.operator(slot.operator_id)
         templates, equipment = _owned(ctx, op)
-        selection = _parse(ctx.data, op, slot.template_state, templates, equipment)
-        return {**base, **selection.wire()}
+        return _parse(ctx.data, op, slot.template_state, templates, equipment)
     except (DomainError, ValueError, KeyError, TypeError) as error:
         raise _invalid() from error
+
+
+def view(ctx, slot):
+    base = {"charInstId": slot.operator_id, "skillIndex": slot.skill_index, "currentEquip": slot.module_id}
+    selection = read(ctx, slot)
+    return {**base, **selection.wire()} if selection else base
 
 
 def preflight(data, path):

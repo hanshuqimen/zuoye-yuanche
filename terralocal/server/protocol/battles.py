@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Request
 from pydantic import Field, field_validator
 
-from terralocal.server.api.schemas import Command, Identifier, SquadSlot
+from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain import battle, replays
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -11,12 +11,16 @@ from terralocal.server.domain.sessions import authenticate_session
 from terralocal.server.protocol.battle_codec import FinishRequest, decode_finish, signature_battle_id
 from terralocal.server.protocol.battle_usage import decode_usage
 from terralocal.server.protocol.replay_codec import MAX_WIRE, decode_replay
+from terralocal.server.protocol.squad_slots import NativeSquadSlot
 
 
 class BattleSquad(Command):
     squadId: str = Field(min_length=1, max_length=16)
     name: str | None = Field(max_length=64)
-    slots: list[SquadSlot | None] = Field(max_length=12)
+    slots: list[NativeSquadSlot | None] = Field(max_length=12)
+
+    def wire(self):
+        return {**self.model_dump(exclude={"slots"}), "slots": [slot.wire() if slot else None for slot in self.slots]}
 
 
 class StartRequest(Command):
@@ -66,6 +70,7 @@ def router(runtime) -> APIRouter:
 
         token, uid = credentials(request)
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
+        command = {**payload.model_dump(exclude={"squad"}), "squad": payload.squad.wire() if payload.squad else None}
 
         def begin(ctx):
             # Enum constants are frozen metadata: Common=0, Continuous=1,
@@ -78,11 +83,11 @@ def router(runtime) -> APIRouter:
             # The frozen proxy UI sends name:null and an independent squad.
             # Display labels/startTs do not change formation or server time.
             return battle.native_start(ctx, payload.stageId, payload.squad.squadId if payload.squad else None,
-                                       [slot.model_dump() if slot else None
+                                       [slot.wire() if slot else None
                                         for slot in payload.squad.slots] if payload.squad else None,
                                        drop_rules=runtime.drop_rules, replay=payload.isReplay)
 
-        return runtime.mutate(token, uid, key, "native-battle-start", payload.model_dump(), begin)
+        return runtime.mutate(token, uid, key, "native-battle-start", command, begin)
 
     @api.post("/quest/battleFinish")
     def finish(payload: FinishRequest, request: Request):

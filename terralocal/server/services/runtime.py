@@ -149,6 +149,9 @@ class StartupInputs:
         from terralocal.server.domain.squad_templates import preflight as squad_template_preflight
 
         squad_template_preflight(self.data, database_path)
+        from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
+
+        battle_template_preflight(self.data, database_path)
         from terralocal.server.domain.module_missions import preflight as module_mission_preflight
 
         module_mission_preflight(self.data, database_path)

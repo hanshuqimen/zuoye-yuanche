@@ -17,6 +17,7 @@ from terralocal.server.persistence import models as m
 
 LEGACY_POLICY = "owned-advanced-equipment-snapshot-v1"
 POLICY = "owned-ordinary-equipment-snapshot-v2"
+TEMPLATE_POLICY = "owned-template-equipment-snapshot-v3"
 KEY = "equipment_snapshot"
 
 
@@ -30,7 +31,12 @@ class Equipment:
         return {"uniequipId": self.id, "uniequipLevel": self.level} if self.id else {}
 
 
-def resolve(ctx, op, module_id, *, level=None):
+def resolve(ctx, op, module_id, *, level=None, template_id=None):
+    scope = None if template_id in (None, op.char_id) else template_id
+    if scope is not None:
+        from terralocal.server.domain.battle_templates import form
+
+        form(ctx, op, scope)
     if module_id in (None, ""):
         if level not in (None, 0):
             raise DomainError("INVALID_MODULE_LEVEL", "没有模组时不能指定模组等级", 409)
@@ -40,7 +46,11 @@ def resolve(ctx, op, module_id, *, level=None):
     definition = ctx.data.modules.modules.get(module_id)
     if definition is None or definition.char_id != op.char_id:
         raise DomainError("UNKNOWN_MODULE", "所选模组不属于该干员", 404)
-    if definition.template_id is not None or definition.category not in {"INITIAL", "ADVANCED"} or definition.special:
+    if definition.template_id != scope:
+        if scope is None and definition.template_id is not None:
+            raise NotImplementedFeature("未指定替换形态的模组选择")
+        raise DomainError("MODULE_TEMPLATE_MISMATCH", "所选模组不属于此形态", 409)
+    if definition.category not in {"INITIAL", "ADVANCED"} or definition.special:
         raise NotImplementedFeature("替换形态或特殊模式模组的装备条件")
     row = ctx.session.scalar(select(m.OperatorModule).where(
         m.OperatorModule.operator_id == op.id, m.OperatorModule.module_id == module_id))
@@ -67,17 +77,24 @@ def set_default(ctx, operator_id, module_id, template_id=None):
     return {}
 
 
-def client_default_id(ctx, op):
-    if op.current_module:
-        return resolve(ctx, op, op.current_module).id
+def client_default_id(ctx, op, *, template_id=None):
+    scope = None if template_id in (None, op.char_id) else template_id
+    current = op.current_module
+    if scope is not None:
+        from terralocal.server.domain.battle_templates import form
+
+        form(ctx, op, scope)
+        current = ctx.session.get(m.OperatorTemplate, (op.id, scope)).current_module
+    if current:
+        return resolve(ctx, op, current, template_id=template_id).id
     # Frozen M107083 takes dictionary index zero, and only if that row is
     # unlocked. Its fallback does not search for another unlocked entry.
     first = next((row for row in ctx.session.scalars(select(m.OperatorModule).where(
         m.OperatorModule.operator_id == op.id).order_by(m.OperatorModule.id))
-        if ctx.data.modules.modules[row.module_id].template_id is None), None)
+        if ctx.data.modules.modules[row.module_id].template_id == scope), None)
     if first is None or not first.unlocked:
         return None
-    return resolve(ctx, op, first.module_id).id
+    return resolve(ctx, op, first.module_id, template_id=template_id).id
 
 
 def validate_reference(data, char_id, module_id, equipment, *, template_id=None):
@@ -105,7 +122,9 @@ def from_snapshot(data, row):
             or not module_missions.available(data)):
         raise ValueError("模组战斗快照等级或数据无效")
     definition = data.modules.modules.get(module_id)
-    if (definition is None or definition.char_id != row.get("charId") or definition.template_id is not None
+    template = row.get("tmplId")
+    scope = None if template in (None, row.get("charId")) else template
+    if (definition is None or definition.char_id != row.get("charId") or definition.template_id != scope
             or definition.category not in {"INITIAL", "ADVANCED"} or definition.special
             or (definition.category == "INITIAL" and level != 1)):
         raise ValueError("模组战斗快照的角色或普通装备范围不匹配")
@@ -113,12 +132,19 @@ def from_snapshot(data, row):
 
 
 def bind_battle(source):
+    from terralocal.server.domain import battle_templates
+
+    battle_templates.bind(source)
     if any("uniequipId" in row for row in source.squad_snapshot):
         source.native_context = {**(source.native_context or {}), KEY: {
-            "policy": POLICY, "hash": fingerprint(source.squad_snapshot)}}
+            "policy": TEMPLATE_POLICY if any(battle_templates.has_form(row) for row in source.squad_snapshot) else POLICY,
+            "hash": fingerprint(source.squad_snapshot)}}
 
 
 def validate_battle(data, source):
+    from terralocal.server.domain import battle_templates
+
+    battle_templates.validate(data, source)
     context, squad = source.native_context, source.squad_snapshot
     marker = context.get(KEY) if isinstance(context, dict) else None
     has_fields = isinstance(squad, list) and any(
@@ -132,9 +158,11 @@ def validate_battle(data, source):
     crisis = isinstance(context, dict) and context.get("formation_mode") == "CRISIS_V2"
     if not crisis:
         if (not any(choice.id for choice in choices) or type(marker) is not dict
-                or marker.get("policy") not in (LEGACY_POLICY, POLICY)
+                or marker.get("policy") not in (LEGACY_POLICY, POLICY, TEMPLATE_POLICY)
                 or marker != {"policy": marker["policy"], "hash": fingerprint(squad)}):
             raise ValueError("模组战斗快照与开战绑定不匹配")
+        if any(battle_templates.has_form(row) for row in squad) != (marker["policy"] == TEMPLATE_POLICY):
+            raise ValueError("形态模组快照必须使用独立版本")
         if marker["policy"] == LEGACY_POLICY and any(
                 choice.id and data.modules.modules[choice.id].category == "INITIAL" for choice in choices):
             raise ValueError("旧高级模组快照版本不包含初始装备")
@@ -157,13 +185,14 @@ def preflight(db, data):
         owned.setdefault(row["operator_id"], {})[row["module_id"]] = {
             "locked": not bool(row["unlocked"]), "level": row["level"]}
 
-    def check(operator_id, module_id, account_id):
+    def check(operator_id, module_id, account_id, template_id=None):
         if module_id in (None, ""):
             return
         op = operators.get(operator_id)
         if op is None or op["account_id"] != account_id:
             raise ValueError("编队模组干员不属于当前账号")
-        validate_reference(data, op["char_id"], module_id, owned.get(operator_id, {}))
+        validate_reference(data, op["char_id"], module_id, owned.get(operator_id, {}),
+                           template_id=None if template_id in (None, op["char_id"]) else template_id)
 
     for op in operators.values():
         check(op["id"], op["current_module"], op["account_id"])
@@ -186,6 +215,6 @@ def preflight(db, data):
         for member in squad:
             choice = from_snapshot(data, member)
             if choice.id:
-                check(member["charInstId"], choice.id, row["account_id"])
+                check(member["charInstId"], choice.id, row["account_id"], member.get("tmplId"))
                 if owned[member["charInstId"]][choice.id]["level"] < choice.level:
                     raise ValueError("历史模组等级高于已拥有等级")

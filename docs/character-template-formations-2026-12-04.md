@@ -13,3 +13,7 @@
 当前仅编队后台读写已接；形态编队进入旧战斗暂仍501（并核未扣费/未建会话），原版battleStart的形态槽位/有效定义/独立技能皮肤/装备快照、代理回放、Crisis共享捕获仍待继续；未取消保护或用主形态假成功。main_14-20的ALL准入差异保持，未篡改为NONE。0新增原版/Android/管理/REA/EXE，复用上轮40436的13方法2636静态字节依据；原版Esc停止保持。旧b836 EXE不含本批，成熟Windows、断网Golden/两小时/性能/HarmonyOS及完整目标均未完成。
 
 原版消费者依据见[静态编队协议](character-template-squads-2026-12-04.md)，角色页保存见[0041阶段](character-templates-2026-12-04.md)。本地证据为.cache/crisis-20261204/template-formation-check-summary-v1.json、template-formation-*.xml、template-formation-real-api-v1/v2/verification.json；raw GameData、QA数据库及令牌只留本地，不进入Git。两个猜测测试文件名的读取失败已改用rg文件清单定位，没有执行这些不存在的检查，也不计入通过数。
+
+## 本阶段源码已公开并完整恢复
+
+source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78a6cae4c5c9fba090ebb8cde/treea970732f9c871907195ff74a352e32f7c5b7ae9b（parent88a84ec）。40上传对象/45新Blob/67新Git对象扫描、独立tree与全Blob ID、Public/MIT/ref/commit/父项实读及非强推expected-SHA更新过；1059公开文件/922源码/450完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，72161实际0/终态0a24e1。新增量2048593字节，SHA e276fd3795a1ef735da2d70df98b27b94cf783a0c488b80bbfdb33292bd633fe，blob a0d4a6001909e0900feb4eb669dc8cd31e7e2258，仅需原d40完整包；旧检查点/包/保存/发行保持，两latest在实际恢复后轮换，旧raw指针保存在pointers-before-rotation。正常源码分支push本轮未尝试，授权连接器发布。Node首次空闲重置明确未执行，仅纯文件读取重试一次，无Git变更重试。上轮b65c9b8回执、168d1dd编队研究与本批0042均已收录；本回执晚于源码包，下个实质点收录，不递归发布纯回执。

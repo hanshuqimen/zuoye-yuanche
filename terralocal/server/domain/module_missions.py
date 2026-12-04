@@ -56,6 +56,8 @@ def _entries(ctx, battle):
     for member in battle.squad_snapshot:
         if type(member) is not dict:
             raise DomainError("INVALID_MODULE_MISSION_STATE", "战斗编队记录无效", 503)
+        if member.get("tmplId") not in (None, member.get("charId")):
+            continue  # Template missions have their own unresolved admission contract.
         # Unrelated members can legitimately have no active skills. The battle
         # admission already validates their ownership; a task must not impose
         # its skill requirements on every other member of that formation.

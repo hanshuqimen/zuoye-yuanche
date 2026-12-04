@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from terralocal.server.domain.battle_usage import BattleUsage, restore_usage
 from terralocal.server.domain.context import Context
-from terralocal.server.domain.errors import DomainError, NotImplementedFeature
+from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
 from terralocal.server.gamedata.conditions import required_stars
@@ -31,18 +31,26 @@ class BattleMember:
     module_id: str | None = None
     module_level: int | None = None
     slot: int | None = None
+    template_id: str | None = None
 
 
 def member_snapshot(ctx, member):
+    from terralocal.server.domain import battle_templates, squad_templates
     from terralocal.server.domain.module_equipment import resolve
 
     op = ctx.operator(member.operator_id)
-    if op.current_template is not None or getattr(member, "template_state", None) is not None:
-        raise NotImplementedFeature("替换形态的独立编队和战斗快照")
-    equipment = resolve(ctx, op, member.module_id, level=getattr(member, "module_level", None))
-    return {"charInstId": op.id, "skillIndex": member.skill_index,
+    template, skill, module_id = getattr(member, "template_id", None), member.skill_index, member.module_id
+    if getattr(member, "template_state", None) is not None:
+        selected = squad_templates.read(ctx, member)
+        template, skill, module_id = selected.current, selected.entries[selected.current].skill_index, selected.entries[selected.current].module_id
+    equipment = resolve(ctx, op, module_id, level=getattr(member, "module_level", None), template_id=template)
+    value = {"charInstId": op.id, "skillIndex": skill,
             "charId": op.char_id, "level": op.level, "evolvePhase": op.evolve_phase,
             **equipment.snapshot()}
+    if template is not None:
+        value.update(battle_templates.snapshot(ctx, op, template, skill))
+        battle_templates.verify_member(ctx.data, value)
+    return value
 
 
 def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None) -> bool:
@@ -280,6 +288,7 @@ def _start_saved_squad(ctx, stage_id, squad_id, slots):
 def saved_squad(ctx, squad_id, slots):
     """Validate a native formation without starting a particular battle mode."""
     from terralocal.server.domain.module_equipment import client_default_id, resolve
+    from terralocal.server.domain.squad_templates import read as template_selection
 
     if ctx.session.get(m.Squad, (ctx.account_id, squad_id)) is None:
         raise DomainError("UNKNOWN_SQUAD", "编队不存在", 404)
@@ -292,12 +301,28 @@ def saved_squad(ctx, squad_id, slots):
     for index, (saved, requested) in enumerate(zip(expected, actual, strict=True)):
         if saved is None and requested is None:
             continue
-        if saved is not None and saved.template_state is not None:
-            raise NotImplementedFeature("替换形态编队的战斗与版本化快照")
-        if (saved is None or requested is None or requested["charInstId"] != saved.operator_id
-                or requested["skillIndex"] != saved.skill_index):
+        if saved is None or requested is None or requested["charInstId"] != saved.operator_id:
             raise DomainError("SQUAD_CONFLICT", "战斗编队与已保存编队不一致，请重新保存", 409)
         op = ctx.operator(saved.operator_id)
+        selected = template_selection(ctx, saved)
+        if selected is not None:
+            incoming = requested.get("tmpl")
+            if (requested.get("currentTmpl") != selected.current or type(incoming) is not dict
+                    or set(incoming) != set(selected.entries)):
+                raise DomainError("SQUAD_CONFLICT", "战斗形态与保存编队不一致，请重新保存", 409)
+            for template, choice in selected.entries.items():
+                current = incoming[template]
+                module_id = current.get("currentEquip") or None
+                if (current["skillIndex"] != choice.skill_index or module_id != choice.module_id and not (
+                        template == selected.current and choice.module_id is None and module_id
+                        and module_id == client_default_id(ctx, op, template_id=template))):
+                    raise DomainError("SQUAD_CONFLICT", "战斗形态技能或模组与保存编队不一致", 409)
+            chosen = resolve(ctx, op, incoming[selected.current].get("currentEquip"), template_id=selected.current)
+            members.append(BattleMember(op.id, selected.entries[selected.current].skill_index, chosen.id, chosen.level,
+                                        index, selected.current))
+            continue
+        if requested.get("currentTmpl") is not None or requested.get("tmpl") is not None or requested["skillIndex"] != saved.skill_index:
+            raise DomainError("SQUAD_CONFLICT", "战斗编队与已保存编队不一致，请重新保存", 409)
         module_id = requested.get("currentEquip") or None
         # The native edit model fills a missing selection from the player's
         # default. Preserve the saved row instead of bulk rewriting squads.

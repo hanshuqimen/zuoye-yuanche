@@ -3,7 +3,7 @@
 import hashlib
 from dataclasses import dataclass
 
-from terralocal.server.domain import module_equipment, module_missions
+from terralocal.server.domain import battle_templates, module_equipment, module_missions, squad_templates
 from terralocal.server.domain.battle import BattleMember, get_session, native_context, unlocked
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operators import check_condition
@@ -76,6 +76,7 @@ def _load(ctx, stage_id: str):
     if (battle.stage_id != stage_id or battle.practice or battle.state != "FINISHED"
             or not isinstance(battle.settlement, dict) or battle.settlement.get("stars") != 3):
         raise DomainError("INVALID_REPLAY_STATE", "代理记录缺少对应的成功战斗，已有记录已保留", 503)
+    module_equipment.require_battle(ctx.data, battle)
     from terralocal.server.protocol.replay_codec import decode_replay
 
     try:
@@ -107,9 +108,13 @@ def _members(ctx, record: ReplayRecord, source: m.BattleSession) -> tuple[Battle
             raise DomainError("REPLAY_SQUAD_CONFLICT", "代理干员与原战斗角色身份不一致", 409)
         if member.is_assist:
             raise DomainError("REPLAY_SQUAD_CONFLICT", "普通本地代理不能包含未验证的助战", 409)
-        if member.template_id not in (None, op.char_id):
+        target = saved.get("tmplId") if battle_templates.has_form(saved) else None
+        if (member.template_id or op.char_id) != (target or op.char_id):
+            if target is not None:
+                raise DomainError("REPLAY_TEMPLATE_CONFLICT", "代理形态与原战斗形态不一致", 409)
             raise DomainError("REPLAY_TEMPLATE_UNSUPPORTED", "此代理的替换形态尚未完成适配", 501)
-        skills = ctx.data.character(op.char_id)["skills"]
+        resolved_form = battle_templates.form(ctx, op, target)
+        skills = ctx.data.character_template(op.char_id, target)["skills"]
         skill_index = saved.get("skillIndex", 0)
         if not skills:
             if member.skill_id is not None or member.skill_index not in {-1, 0} or skill_index not in {-1, 0}:
@@ -123,8 +128,9 @@ def _members(ctx, record: ReplayRecord, source: m.BattleSession) -> tuple[Battle
         if (member.module_id or None, member.module_level) != (equipment.id, equipment.level):
             raise DomainError("REPLAY_MODULE_CONFLICT", "代理模组与原战斗模组及等级不一致", 409)
         if equipment.id:
-            module_equipment.resolve(ctx, op, equipment.id, level=equipment.level)
-        selected.append(BattleMember(op.id, skill_index, equipment.id, equipment.level))
+            module_equipment.resolve(ctx, op, equipment.id, level=equipment.level, template_id=target)
+        resolved_form.require_skill(skill_index)
+        selected.append(BattleMember(op.id, skill_index, equipment.id, equipment.level, template_id=target))
     return tuple(selected)
 
 
@@ -148,10 +154,15 @@ def proxy_formation(ctx, stage_id: str, squad_id: str, slots: list[dict | None])
             actual.append(None)
         else:
             op = ctx.operator(slot["charInstId"])
-            index = slot["skillIndex"]
-            if not ctx.data.character(op.char_id)["skills"] and index in {-1, 0}:
+            target = slot.get("currentTmpl")
+            if target is not None:
+                selection = squad_templates.prepare(ctx, op, slot)
+                index, module_id = selection.entries[target].skill_index, selection.entries[target].module_id
+            else:
+                index, module_id = slot["skillIndex"], slot.get("currentEquip")
+            if not ctx.data.character_template(op.char_id, target)["skills"] and index in {-1, 0}:
                 index = 0
-            actual.append((op.id, index, slot.get("currentEquip") or ""))
+            actual.append((op.id, index, module_id or "", target or op.char_id))
     expected = []
     resolved = []
     for index, member in enumerate(members):
@@ -165,10 +176,11 @@ def proxy_formation(ctx, stage_id: str, squad_id: str, slots: list[dict | None])
                 definition = ctx.data.modules.modules.get(candidate) if module_missions.available(ctx.data) else None
                 if definition is None or definition.char_id != op.char_id:
                     raise DomainError("REPLAY_SQUAD_CONFLICT", "代理请求包含无法绑定的模组", 409)
-                chosen = module_equipment.resolve(ctx, op, candidate)
+                chosen = module_equipment.resolve(ctx, op, candidate, template_id=member.template_id)
                 module_id, level = chosen.id, chosen.level
-        expected.append((member.operator_id, member.skill_index, module_id or ""))
-        resolved.append(BattleMember(member.operator_id, member.skill_index, module_id, level))
+        op = ctx.operator(member.operator_id)
+        expected.append((member.operator_id, member.skill_index, module_id or "", member.template_id or op.char_id))
+        resolved.append(BattleMember(member.operator_id, member.skill_index, module_id, level, template_id=member.template_id))
     if actual + [None] * (12 - len(actual)) != expected + [None] * (12 - len(expected)):
         raise DomainError("REPLAY_SQUAD_CONFLICT", "代理开战阵容与所保存记录不一致", 409)
     return ProxyFormation(tuple(resolved), record.sha256, row.battle_id)

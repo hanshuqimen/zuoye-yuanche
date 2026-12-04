@@ -69,9 +69,10 @@ def router(runtime):
         from terralocal.server.main import credentials
 
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
-        return runtime.mutate(*credentials(request), key, "native-crisis-v2-start", payload.model_dump(),
+        command = {**payload.model_dump(exclude={"squad"}), "squad": payload.squad.wire()}
+        return runtime.mutate(*credentials(request), key, "native-crisis-v2-start", command,
             lambda ctx: crisis_v2_battles.start(ctx, payload.mapId, payload.squad.squadId,
-                [slot.model_dump() if slot else None for slot in payload.squad.slots], payload.runeSlots,
+                [slot.wire() if slot else None for slot in payload.squad.slots], payload.runeSlots,
                 assist_friend=payload.assistFriend))
 
     @api.post("/crisisV2/battleFinish")

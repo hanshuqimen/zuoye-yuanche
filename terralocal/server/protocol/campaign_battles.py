@@ -35,11 +35,12 @@ def router(runtime):
             if payload.usePracticeTicket or payload.isReplay or payload.assistFriend is not None:
                 raise DomainError("CAMPAIGN_MODE_UNSUPPORTED", "此剿灭战斗模式尚未实现", 501)
             return campaign_battle.start(ctx, payload.stageId, payload.squad.squadId,
-                [slot.model_dump() if slot else None for slot in payload.squad.slots], drop_rules=runtime.drop_rules)
+                [slot.wire() if slot else None for slot in payload.squad.slots], drop_rules=runtime.drop_rules)
 
         token, uid = credentials(request)
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
-        return runtime.mutate(token, uid, key, "campaign-battle-start", payload.model_dump(), begin)
+        command = {**payload.model_dump(exclude={"squad"}), "squad": payload.squad.wire()}
+        return runtime.mutate(token, uid, key, "campaign-battle-start", command, begin)
 
     @api.post("/campaignV2/battleFinish")
     def finish(payload: FinishRequest, request: Request):

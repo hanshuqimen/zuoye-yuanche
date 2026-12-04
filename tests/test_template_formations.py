@@ -28,8 +28,7 @@ from terralocal.server.services.backups import BackupService, backup_existing_sa
 from terralocal.server.services.runtime import Runtime
 
 
-@pytest.fixture
-def rich_runtime(tmp_path):
+def formation_tables():
     tables = template_tables()
     for char, ident in ((tables["character_table"][BASE], "base_second"),
                         (tables["char_patch_table"]["patchChars"][PATCH], "patch_second")):
@@ -41,6 +40,12 @@ def rich_runtime(tmp_path):
     module["tmplId"] = PATCH
     tables["uniequip_table"]["equipDict"]["module_patch"] = module
     tables["uniequip_table"]["charEquip"][PATCH] = ["module_patch"]
+    return tables
+
+
+@pytest.fixture
+def rich_runtime(tmp_path):
+    tables = formation_tables()
     source = tmp_path / "source"
     write_tables(source, tables)
     manifest = import_data(source, tmp_path / "data/cache")
@@ -367,15 +372,19 @@ def test_template_formation_authentication_and_account_entitlement_are_isolated(
     assert database_rows(runtime) == before
 
 
-def test_template_formation_does_not_start_a_base_battle_or_charge_sanity(rich_runtime):
+def test_local_start_uses_saved_template_instead_of_substituting_base(rich_runtime):
     runtime, token = rich_runtime, ready(rich_runtime)
     with TestClient(create_game_app(runtime)) as client:
         assert save(client, token).status_code == 200
-        before = database_rows(runtime)
-        response = client.post("/local/v1/battle/start", headers={"secret": token, "seqnum": "unsupported-battle"},
+        before = runtime.sync(token)["user"]["status"]["ap"]
+        response = client.post("/local/v1/battle/start", headers={"secret": token, "seqnum": "template-battle"},
                                json={"stageId": "test_1", "squadId": "0"})
-        assert response.status_code == 501, response.text
-    assert database_rows(runtime) == before
+        assert response.status_code == 200, response.text
+    with runtime.database.transaction(write=False) as session:
+        source = session.get(m.BattleSession, response.json()["battleId"])
+        assert source.squad_snapshot[0]["tmplId"] == PATCH
+        assert source.squad_snapshot[0]["templateSnapshot"]["skinId"] == PATCH + "#2"
+        assert session.get(m.SanityState, 1).current == before - runtime.data.stage("test_1")["apCost"]
 
 
 def test_legacy_plain_slot_receipt_retries_after_native_shape_extension(rich_runtime):

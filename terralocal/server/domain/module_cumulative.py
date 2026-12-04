@@ -75,6 +75,8 @@ def _entries(ctx, battle):
     for member in battle.squad_snapshot:
         if type(member) is not dict:
             raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "战斗阵容记录无效", 503)
+        if member.get("tmplId") not in (None, member.get("charId")):
+            continue
         if member.get("charId") not in owners:
             continue
         ident, index = member["charInstId"], member["skillIndex"]

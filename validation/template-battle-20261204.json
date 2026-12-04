@@ -1,0 +1,29 @@
+{
+  "scope": "owned effective forms in ordinary battles, independent replay and shared mode history",
+  "current_test_cases_with_passing_evidence": 442,
+  "new_cases": 36,
+  "related_cases": 406,
+  "executions_across_11_phases": 446,
+  "historical_failures_retained": 3,
+  "historical_unparameterized_shared_case_mapped_to_detailed_true": true,
+  "single_all_green_suite": false,
+  "rea_sessions_actually_exited_zero": 2,
+  "rea_distinct_methods_successfully_analyzed": 13,
+  "static_successful_method_bytes": 1900,
+  "first_query_provider_timeout_retained": true,
+  "imported_data_hashes": [
+    "a90541b4310f3578e370526865ad2a56eef4a579c11fc42000f8233092249d2a",
+    "acbfb7ad1496613c75df7f89b0ba5cb3f526e8ca9ad49d7ef7ea4397661f2ed5"
+  ],
+  "new_owned_asgi_requests": 18,
+  "qa_e2_pass_sanity_and_empty_rewards_explicit": true,
+  "source_inputs_unchanged": true,
+  "native_or_android_inputs": 0,
+  "new_network_tls_checks": 0,
+  "new_windows_builds": 0,
+  "main_14_20_all_gap_retained": true,
+  "complete_goal_delivered": false,
+  "report": "docs/character-template-battles-2026-12-04.md",
+  "workspace_directory_move": "22 already relocated; references verified, no duplicate move",
+  "source_commit": "661d1193f4a2c1f1464d140b5d69cf89d6a13f21"
+}

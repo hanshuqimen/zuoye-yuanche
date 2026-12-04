@@ -1070,3 +1070,12 @@ source4729c7fd99991d970f7491bfeff7692d7484d098→公开MIT main88a84ecaf665b9c5f
 当前仅编队后台读写已接；形态编队进入旧战斗暂仍501（并核未扣费/未建会话），原版battleStart的形态槽位/有效定义/独立技能皮肤/装备快照、代理回放、Crisis共享捕获仍待继续；未取消保护或用主形态假成功。main_14-20的ALL准入差异保持，未篡改为NONE。0新增原版/Android/管理/REA/EXE，复用上轮40436的13方法2636静态字节依据；原版Esc停止保持。旧b836 EXE不含本批，成熟Windows、断网Golden/两小时/性能/HarmonyOS及完整目标均未完成。
 
 [阶段报告](../character-template-formations-2026-12-04.md)及本地template-formation-check-summary-v1.json、九阶段Junit与两真实数据v1/v2。当前源码未提交/公开，下一保存实质检查点再继续战斗。
+
+## 2026-12-04 0042独立形态编队公开与恢复
+
+source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78a6cae4c5c9fba090ebb8cde/treea970732f9c871907195ff74a352e32f7c5b7ae9b（parent88a84ec）。40上传对象/45新Blob/67新Git对象扫描、独立tree与全Blob ID、Public/MIT/ref/commit/父项实读及非强推expected-SHA更新过；1059公开文件/922源码/450完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，72161实际0/终态0a24e1。新增量2048593字节，SHA e276fd3795a1ef735da2d70df98b27b94cf783a0c488b80bbfdb33292bd633fe，blob a0d4a6001909e0900feb4eb669dc8cd31e7e2258，仅需原d40完整包；旧检查点/包/保存/发行保持，两latest在实际恢复后轮换，旧raw指针保存在pointers-before-rotation。正常源码分支push本轮未尝试，授权连接器发布。Node首次空闲重置明确未执行，仅纯文件读取重试一次，无Git变更重试。上轮b65c9b8回执、168d1dd编队研究与本批0042均已收录；本回执晚于源码包，下个实质点收录，不递归发布纯回执。
+
+141不同当前ID分阶段过（39新/102关联、179执行、3失败/33错误保留，非单批全绿），双真实版本v2共14 ASGI/cold/源SHA证明及v1旧执行保持；本地政策、原版停止及战斗/回放未完成边界完整收录。旧b836 EXE不含本批，没有新原版/Android/管理输入。证据.cache/crisis-20261204/public-checkpoint-1af77d5-20261204-v1/{prepared,expected-tree,upload-progress,created-commit-readback,published,remote-readback,readback-verification,verifier-exec-result,latest-rotation-verification,preparation-events}.json与anonymous-public-clone/、restored-development/。[实现与证据](../character-template-formations-2026-12-04.md)。
+
+
+2026-12-04 [有效形态战斗/回放/共享历史](../character-template-battles-2026-12-04.md)：无DDL的新快照/装备v3、真实wire/旧收据、Crisis共享形态/职业评语、只读拒绝；442当前例、双真实数据18 ASGI/cold、两REA13方法1900字节，失败与本地政策保留。0原版/新EXE；形态装备资格/ALL分组及完整模式仍待。

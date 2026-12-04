@@ -17,11 +17,13 @@ from terralocal.server.persistence import models as m
 from terralocal.server.protocol.crisis_v2_snapshots import (
     CAPTURE_VERSION,
     EQUIPMENT_CAPTURE_VERSION,
+    TEMPLATE_CAPTURE_VERSION,
     DetailSnapshot,
     LeftHp,
     SharedChar,
     SharedCharWire,
     SharedSquadCapture,
+    SharedTemplate,
     SimpleSnapshot,
     SnapshotResponse,
 )
@@ -44,6 +46,11 @@ def capture_squad(ctx, members):
     from terralocal.server.domain import module_equipment, modules
 
     has_equipment = any(member.module_id for member in members)
+    if any(member.template_id is not None for member in members):
+        squad = [None] * 12
+        for member in members:
+            squad[member.slot] = _template_character(ctx, member)
+        return SharedSquadCapture(version=TEMPLATE_CAPTURE_VERSION, squad=squad).model_dump()
     owned = modules.owned_view(ctx, ctx.read_rows(m.Operator)) if has_equipment else {}
     squad = [None] * 12
     for member in members:
@@ -64,8 +71,37 @@ def capture_squad(ctx, members):
                               squad=squad).model_dump()
 
 
+def _template_character(ctx, member):
+    from terralocal.server.domain import battle_templates
+
+    op = ctx.operator(member.operator_id)
+    root = battle_templates.form(ctx, op)
+    data = {"charId": op.char_id, "potentialRank": op.potential,
+        "skillIndex": op.default_skill, "skinId": root.skin_id, "skills": [skill.snapshot() for skill in root.skills],
+        "currentEquip": op.current_module, "equip": battle_templates.equipment_view(ctx, op),
+        "mainSkillLvl": op.skill_level, "evolvePhase": op.evolve_phase, "level": op.level, "favorPoint": op.trust,
+        "currentTmpl": member.template_id, "tmpl": None}
+    if member.template_id is None:
+        data.update(skillIndex=member.skill_index, currentEquip=member.module_id)
+    else:
+        templates = [op.char_id, *ctx.session.scalars(select(m.OperatorTemplate.template_id).where(
+            m.OperatorTemplate.operator_id == op.id).order_by(m.OperatorTemplate.template_id))]
+        patches = {}
+        for template in templates:
+            resolved = battle_templates.form(ctx, op, template)
+            row = ctx.session.get(m.OperatorTemplate, (op.id, template)) if template != op.char_id else None
+            skill, module_id = resolved.default_skill, row.current_module if row else op.current_module
+            if template == member.template_id:
+                skill, module_id = member.skill_index, member.module_id
+            patches[template] = SharedTemplate(skillIndex=skill, skinId=resolved.skin_id,
+                skills=[skill.snapshot() for skill in resolved.skills], currentEquip=module_id,
+                equip=battle_templates.equipment_view(ctx, op, template))
+        data["tmpl"] = patches
+    return SharedChar.model_validate(data)
+
+
 def validate_capture(data, parent):
-    from terralocal.server.domain import module_equipment, module_missions
+    from terralocal.server.domain import battle_templates, module_equipment, module_missions
 
     raw = parent["native_context"]
     if "snapshot_squad" not in raw:
@@ -80,23 +116,43 @@ def validate_capture(data, parent):
             continue
         if member is None:
             raise ValueError("危机合约历史队伍多出开战干员")
-        fields = {"charId": "charId", "potentialRank": "potentialRank", "skillIndex": "skillIndex",
-                  "skinId": "skinId", "mainSkillLvl": "skillLevel", "evolvePhase": "evolvePhase",
+        fields = {"charId": "charId", "potentialRank": "potentialRank",
+                  "mainSkillLvl": "skillLevel", "evolvePhase": "evolvePhase",
                   "level": "level", "favorPoint": "trust"}
         if any(getattr(char, field) != member[source] for field, source in fields.items()):
             raise ValueError("危机合约历史队伍与开战快照不一致")
+        target = member.get("tmplId")
+        if char.currentTmpl != target:
+            raise ValueError("危机合约共享角色的形态与开战记录不一致")
+        active = char.tmpl[target] if target is not None else char
+        if active.skillIndex != member["skillIndex"] or active.skinId != member["skinId"]:
+            raise ValueError("危机合约共享角色的有效技能或皮肤不一致")
         equipment = module_equipment.from_snapshot(data, member)
-        if (char.currentEquip or None) != equipment.id:
+        if (active.currentEquip or None) != equipment.id:
             raise ValueError("危机合约历史模组与开战选择不一致")
-        if equipment.id and char.equip[equipment.id].level != equipment.level:
+        if equipment.id and active.equip[equipment.id].level != equipment.level:
             raise ValueError("危机合约历史模组等级与开战选择不一致")
-        for key, value in char.equip.items():
-            definition = data.modules.modules.get(key) if module_missions.available(data) else None
-            if (definition is None or definition.char_id != char.charId or definition.template_id is not None
-                    or value.locked != (value.level == 0)):
-                raise ValueError("危机合约历史模组字典的身份或等级无效")
-        if [skill.skillId for skill in char.skills] != [row["skillId"] for row in data.character(char.charId)["skills"]]:
-            raise ValueError("危机合约历史技能不属于已绑定干员")
+        entries = [(None, char), *(char.tmpl.items() if char.tmpl else [])]
+        for template, entry in entries:
+            scope = None if template in (None, char.charId) else template
+            for key, value in entry.equip.items():
+                definition = data.modules.modules.get(key) if module_missions.available(data) else None
+                if (definition is None or definition.char_id != char.charId or definition.template_id != scope
+                        or value.locked != (value.level == 0)
+                        or definition.category == "INITIAL" and value.level not in (0, 1)):
+                    raise ValueError("危机合约历史模组字典的身份或等级无效")
+            definition = data.character_template(char.charId, template)
+            if [skill.skillId for skill in entry.skills] != [row["skillId"] for row in definition["skills"]]:
+                raise ValueError("危机合约历史技能不属于已绑定形态")
+            if template is not None:
+                battle_templates._skin(data, char.charId, template, entry.skinId, char.evolvePhase)
+        if battle_templates.has_form(member) and [skill.model_dump() for skill in active.skills] != member["templateSnapshot"]["skills"]:
+            raise ValueError("危机合约历史专精与开战形态快照不一致")
+        if battle_templates.has_form(member):
+            frozen = member["templateSnapshot"]
+            if (active.skinId != frozen["skinId"] or char.mainSkillLvl != frozen["mainSkillLvl"]
+                    or char.potentialRank != frozen["potentialRank"] or char.favorPoint != frozen["favorPoint"]):
+                raise ValueError("危机合约共享成长与开战形态快照不一致")
     return captured
 
 
@@ -126,7 +182,7 @@ def project(data, parent, saved, evaluation, left_hp):
               "rune": crisis_v2_native._runes(data, saved, evaluation)}
     simple_squad = [None] * 12
     for row in parent["squad_snapshot"]:
-        simple_squad[row["slot"]] = {"charId": row["charId"], "tmplId": None}
+        simple_squad[row["slot"]] = {"charId": row["charId"], "tmplId": row.get("tmplId")}
     simple = SimpleSnapshot(**common, squad=simple_squad, assistSkinId=None)
     captured = validate_capture(data, parent)
     detail = (DetailSnapshot(**common, leftHp=left_hp, scoreRecord=result.axisRecordsBefore,

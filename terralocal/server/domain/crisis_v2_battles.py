@@ -17,7 +17,7 @@ from typing import Annotated, Literal
 from pydantic import Field, ValidationError
 from sqlalchemy import select
 
-from terralocal.server.api.schemas import Command, SquadSlot
+from terralocal.server.api.schemas import Command
 from terralocal.server.domain import battle, crisis_v2
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operators import check_condition
@@ -28,6 +28,7 @@ from terralocal.server.persistence import models as m
 from terralocal.server.protocol.crisis_v2_battle import ScoreAxes
 from terralocal.server.protocol.crisis_v2_snapshots import SharedSquadCapture
 from terralocal.server.protocol.crisis_v2_state import Count, Key, NodeState, RuneState
+from terralocal.server.protocol.squad_slots import NativeSquadSlot
 
 POLICY = "cn-2.7.71-crisis-v2-battle-session-v1"
 LoginTime = Annotated[int, Field(ge=0, le=253_402_271_999)]
@@ -36,7 +37,7 @@ LoginTime = Annotated[int, Field(ge=0, le=253_402_271_999)]
 class _Start(Command):
     map_id: Key
     squad_id: str = Field(min_length=1, max_length=16)
-    slots: list[SquadSlot | None] = Field(max_length=12)
+    slots: list[NativeSquadSlot | None] = Field(max_length=12)
     rune_slots: list[Key] = Field(max_length=4096)
     assist_friend: dict | None
 
@@ -67,6 +68,8 @@ class _Member(Command):
     skinId: Key
     uniequipId: Key | None = None
     uniequipLevel: int = Field(default=0, ge=0, le=3)
+    tmplId: Key | None = None
+    templateSnapshot: dict | None = None
 
 
 class _NativeContext(Command):
@@ -75,6 +78,7 @@ class _NativeContext(Command):
     login_time: LoginTime
     session_binding: str = Field(pattern=r"^[0-9a-f]{64}$")
     snapshot_squad: SharedSquadCapture | None = None
+    character_template_snapshot: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -258,11 +262,11 @@ def prepare_finish(ctx, request):
         if len(members) != len(expected):
             raise DomainError("CRISIS_V2_LOG_SQUAD_CONFLICT", "危机合约日志编队与开战快照不一致", 409)
         for member, row in zip(members, expected, strict=True):
-            skills = ctx.data.character(row["charId"])["skills"]
+            skills = ctx.data.character_template(row["charId"], row.get("tmplId"))["skills"]
             skill_id = skills[row["skillIndex"]]["skillId"] if skills else None
             equipment = from_snapshot(ctx.data, row)
             if (member.operator_id != row["charInstId"] or member.skill_index != row["skillIndex"]
-                    or member.template_id not in {None, row["charId"]} or member.skill_id != skill_id
+                    or (member.template_id or row["charId"]) != (row.get("tmplId") or row["charId"]) or member.skill_id != skill_id
                     or member.is_assist or (member.module_id or None, member.module_level)
                     != (equipment.id, equipment.level)):
                 raise DomainError("CRISIS_V2_LOG_SQUAD_CONFLICT", "危机合约日志编队与开战快照不一致", 409)
@@ -316,21 +320,24 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
     except (ValueError, TypeError) as exc:
         raise DomainError("CRISIS_V2_SELECTION_INVALID", "危机合约符文选择或条件不受支持") from exc
     try:
-        members = battle.saved_squad(ctx, squad_id, [slot.model_dump() if slot else None for slot in request.slots])
+        members = battle.saved_squad(ctx, squad_id, [slot.wire() if slot else None for slot in request.slots])
     except (IndexError, KeyError, TypeError) as exc:
         raise DomainError("CRISIS_V2_BATTLE_INCOMPATIBLE", "危机合约编队保存字段无效", 503) from exc
     if not members:
         raise DomainError("EMPTY_SQUAD", "请选择有干员的编队")
     formation = []
     for member in members:
+        from terralocal.server.domain.battle_templates import form
+
         op = ctx.operator(member.operator_id)
-        skills = ctx.data.character(op.char_id)["skills"]
+        resolved = form(ctx, op, member.template_id)
+        skills = ctx.data.character_template(op.char_id, member.template_id)["skills"]
         if (skills and (member.skill_index not in range(len(skills))
                         or not check_condition(op, skills[member.skill_index]["unlockCond"]))
                 or not skills and member.skill_index not in {-1, 0}):
             raise DomainError("SKILL_LOCKED", "所选技能尚未解锁")
         formation.append({"slot": member.slot, **battle.member_snapshot(ctx, member),
-            "skillLevel": op.skill_level, "potentialRank": op.potential, "trust": op.trust, "skinId": op.skin})
+            "skillLevel": op.skill_level, "potentialRank": op.potential, "trust": op.trust, "skinId": resolved.skin_id})
     from terralocal.server.domain import crisis_v2_snapshots
 
     try:
@@ -349,6 +356,9 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
         challenge_hash=catalog.challenges(season, map_id).fingerprint,
         selection={"rune_slots": list(evaluation.rune_slots), "map_inputs": inputs,
             "selected_nodes": sorted(evaluation.selected_nodes), "scores": list(evaluation.dimension_scores)})
+    from terralocal.server.domain import battle_templates
+
+    battle_templates.bind(parent)
     saved.start_hash = _start_hash(_values(parent), _values(saved))
     try:
         validate_record(ctx.data, _values(parent), _values(saved))

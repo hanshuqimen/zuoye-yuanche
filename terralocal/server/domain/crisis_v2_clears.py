@@ -117,7 +117,8 @@ def project(data, saved, parent, evaluation, facts, counters, before, record_ts,
     before = _map_image(catalog, key, before)
     objectives = catalog.objectives(*key)
     qualified = objectives.evaluate(evaluation, cleared=True)
-    professions = tuple(data.character(row["charId"])["profession"] for row in parent["squad_snapshot"])
+    professions = tuple(data.character_template(row["charId"], row.get("tmplId"))["profession"]
+                        for row in parent["squad_snapshot"])
     comments = catalog.comments(*key).evaluate(evaluation, counters, professions, cleared=True)
     if comments.unavailable:
         raise ValueError("危机合约通关回执缺少必要计数")
