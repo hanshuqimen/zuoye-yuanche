@@ -36,6 +36,10 @@ def _basis(data, mission):
 
 
 def rule_hash(data, mission):
+    from terralocal.server.domain import module_cumulative
+
+    if mission.template in module_cumulative.TEMPLATES:
+        return module_cumulative.rule_hash(data, mission)
     return fingerprint({"policy":POLICY, "id":mission.id, "module":mission.module_id,
                         "template":mission.template, "parameters":mission.parameters,
                         "owner":mission.owner_id, "target":mission.target, "basis":_basis(data, mission)})
@@ -225,6 +229,11 @@ def preflight(data, path):
                 if row["progress"] == 0:
                     if group:
                         raise ValueError("模组任务零进度存在完成来源")
+                    continue
+                from terralocal.server.domain import module_cumulative
+
+                if module_cumulative.has_entry(json.loads(source["native_context"]),row):
+                    module_cumulative.validate_saved_row(data,db,row,group,actor,mission if current else None)
                     continue
                 if len(group) != 1 or row["progress"] != row["target"] or row["target"] != 1:
                     raise ValueError("模组任务完成来源数量或目标不符")

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-04",
+  "distinct_current_checks_passed": 350,
+  "new_checks": 42,
+  "affected_existing_checks": 308,
+  "total_case_executions": 552,
+  "final_related_batch_passed": 348,
+  "subsequent_clock_scoped_passed": 2,
+  "not_a_single_350_case_final_run": true,
+  "ruff": "passed",
+  "schema": "0040_module_mission_progress",
+  "database_schema_changed": false,
+  "new_game_routes": [],
+  "cumulative_task_templates": [
+    "EquipmentSkillCast",
+    "EquipmentSkillCastBattle"
+  ],
+  "cumulative_progress_source_implemented": true,
+  "old_starts_not_retroactively_admitted": true,
+  "bounded_partial_progress_cold_recovery_verified": true,
+  "late_failure_atomic_rollback_verified": true,
+  "concurrent_new_iv_retry_no_duplicate_source": true,
+  "completed_tasks_receive_no_more_sources": true,
+  "prior_source_corruption_not_only_latest_rejected": true,
+  "actual_latest_source_survives_clock_rewind": true,
+  "retired_rules_preserved_without_applying_completion_to_new_rules": true,
+  "real_profiles": 2,
+  "new_rule_keys_per_profile": 207,
+  "ordinary_cumulative_bindings_per_profile": 205,
+  "unsupported_template_rules_per_profile": 2,
+  "old_non_cumulative_rule_keys_held": 749,
+  "old_stage_rule_keys_held": 79,
+  "structural_modules_with_only_supported_task_templates": 27,
+  "structural_combinations": {
+    "skill_total_and_stage": 21,
+    "battle_count_and_stage": 6
+  },
+  "paired_stage_structures": {
+    "MAIN/NORMAL/NONE": 15,
+    "ACTIVITY/NORMAL/NONE": 9,
+    "MAIN/NORMAL/NORMAL": 2,
+    "SUB/NORMAL/NONE": 1
+  },
+  "same_rule_keys_across_two_profiles": true,
+  "source_files_held_per_profile": 7,
+  "source_only_not_native_or_current_open_state_proof": true,
+  "native_module_unlock_verified": false,
+  "local_policy": "module-skill-cumulative-initial-admission-v1: initial display/release; ordinary owned successful 2/3-star only",
+  "official_failed_practice_other_mode_eligibility_verified": false,
+  "new_rea_sessions": 0,
+  "existing_frozen_rea_usage_binding_reused": true,
+  "new_android_or_native_inputs": 0,
+  "new_windows_exe": false,
+  "all_module_tasks_selection_upgrade_battle_complete": false,
+  "full_goal_complete": false,
+  "retained_failures": [
+    "Two original missing-progress failures",
+    "Two authored cold drop-fixture 503 failures",
+    "Two actual non-object context AttributeErrors, fixed before final verification",
+    "Initial actor survey KeyError on a different template layout"
+  ],
+  "source_commit": "4f594f4afd260e7976ab9bdb35237af6f63f3b67"
+}

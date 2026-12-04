@@ -46,10 +46,12 @@ def unlock_runtime(tmp_path, request):
         value["uniequip_table"]["charEquip"] = {
             "char_synthetic":["module_initial"], "template_synthetic":["module_owned"]}
         value["uniequip_table"]["missionList"]["module_mission"]["paramList"][-1] = "template_synthetic"
-    elif variant == "second-task":
+    elif variant in {"second-task", "battle-count-task"}:
         value["uniequip_table"]["missionList"]["second_task"] = {
             "uniEquipMissionId":"second_task", "uniEquipId":"module_owned",
-            "template":"EquipmentSkillCast", "paramList":["char_synthetic", "skill", "5", "char_synthetic"],
+            "template":"EquipmentSkillCast" if variant == "second-task" else "EquipmentSkillCastBattle",
+            "paramList":(["char_synthetic", "skill", "5", "char_synthetic"] if variant == "second-task"
+                         else ["2", "skill", "2", "char_synthetic"]),
             "desc":"Authored accumulated task", "jumpStageId":None, "uniEquipMissionSort":3}
         advanced["missionList"].append("second_task")
     value["character_table"]["char_synthetic"]["phases"].append({"maxLevel":5, "evolveCost":[]})

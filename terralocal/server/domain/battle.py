@@ -175,12 +175,13 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         get_session(ctx, result["battleId"]).native_context = {
             **get_session(ctx, result["battleId"]).native_context,
             "replay_source_sha256": proxy.sha256, "replay_source_battle_id": proxy.battle_id}
-    from terralocal.server.domain import module_missions
+    from terralocal.server.domain import module_cumulative, module_missions
 
     if module_missions.available(ctx.data):
         source = get_session(ctx, result["battleId"])
         source.native_context = {**source.native_context,
-                                 "module_mission_admission":module_missions.freeze(ctx, source)}
+                                 "module_mission_admission":module_missions.freeze(ctx, source),
+                                 module_cumulative.KEY:module_cumulative.freeze(ctx, source)}
     # DefaultStartBattleResponse declares bool; AP protection above is excluded.
     return {**result, "isApProtect": False}
 
@@ -368,6 +369,9 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         from terralocal.server.domain.module_missions import credit
 
         credit(ctx, battle, usage, stars)
+        from terralocal.server.domain.module_cumulative import credit as cumulative_credit
+
+        cumulative_credit(ctx, battle, usage, stars)
     # Expose the verified native response fields. Extra battle modes were
     # excluded at start, so their optional rewards/data are empty here.
     response = {key: value for key, value in result.items() if key != "stars"}

@@ -1765,3 +1765,26 @@ native-save-audit-v1/31223实际exit0：38完整用户78表真备份恢复/冷�
 ## 2026-12-04 最终相关验证
 
 新增31与既有277共308不同当前例，在独立阶段目录单批全部通过，90612实际退出0，Ruff/空白通过。七阶段共644执行，原失败不删除。新增断言明确战后17点小于19要求、双方同50%档仍可解锁；cold新seq并发后只留1条解锁事件。原关联277实际过；但同时启动新增反例误用tools/env.ps1的全局pytest-tmp，发生FileExistsError和rm_rf临时清理警告，属于执行失误，不是产品缺陷，也未访问现场保存。等32001真实终态0后，用全新的module-unlock-final-v1/pytest-temp单批308复验；以后每个pytest必须显式指定新的本阶段basetemp，不能共享或重用失败目录。两实际版本各6语义表指纹与manifest再绑定，7个原始文件SHA继续保持；只补版本证据，不重跑全verify。首次STATE重复目标patch拒绝的全部内容未落盘，后使用独立归档及单次写入纠正。验证汇总脚本首次把JUnit的tests.test_module_unlock误认短名，断言先于任何输出写入失败；核实真实classname后仅重读XML纠正，未重跑检查。完整阶段证据和每个test模块数量在module-unlock-check-summary-v1.json，原生/自然完整解锁及所有完整交付缺口保持。
+
+
+## 2026-12-04 模组材料解锁公开与新恢复
+
+source527cc44e40dca85e9afb8b97a25255a2ea5c91a6已完整公开至MIT main e0878f1ecee7ac5f82c497435f3331f5e99787f7/tree54071b5850d9e9dd206d0456f612346416c86329（parentc4d99bf1）。26对象/24新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；991公开/875源码/434历史在匿名新目录全SHA/Git/双strict fsck/干净恢复，14620实际0。1527987字节增量SHA ed84ef17d85391baaf967f5867d28955deafbc6eb8a363d6e08a9114664b946b，Git Blob598bc8487ce75d1ff1564d73e260cabcdb881d0d，只需原d40完整包。两latest恢复后轮换，旧指针原bytes/包/发行/保存均保留；正常分支推送本次未尝试，采用授权GitHub连接器。首Node对象显示误按JSON解析，纯文件读取已成功、改JSON.stringify后才上传，无提前或重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+证据.cache/crisis-20261204/public-checkpoint-527cc44-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification；源码31新/277关联单批308过，真实476个普通一级规则仍需要其他任务，原生/选择升级/带模组战斗未完成，无新EXE/现场保存改动，完整目标保持ACTIVE。
+
+
+## 2026-12-04 模组累计技能进行中
+
+EquipmentSkillCast/SkillCastBattle两类独立准入、累计/来源/冷启/材料链已接；首2真实进度失败、2冷启掉落夹具503与统计actor KeyError保留，修正后160相关过、42143实际0。未提交/公开本阶段，完整目标未完成。入口[累计进度](../module-cumulative-progress-2026-12-04.md)，证据.cache/crisis-20261204/module-cumulative-*，旧STATE逐字节归档。
+
+
+## 2026-12-04 累计任务阶段验证
+
+350不同当前例通过（42新/308关联），348相关批次14800实际0后仅补2时钟回退例；不是350一次全跑，七阶段552执行。修复了新分派对非对象上下文.get抛AttributeError的真实回归，旧两失败/栈与后续只读拒绝原bytes保持证据分开保留。最初两0进度反例、两cold掉落夹具503和统计actor KeyError仍保留；无共享pytest临时目录。
+
+当前覆盖部分进度冷启/独立恢复、连续独立战斗、并发新seq/IV不重加、累计封顶/完成后无新来源、低于阈值/未上场/无池/错误技能/失败不累计的本地策略、较早来源损坏、退休规则/缓存不追认、旧开始无新资格、回应故障整笔回滚以及时钟倒退后实际最近来源。复用0040无新DDL或游戏路由。失败/演习和其他模式是否应累计、起点与解锁不自动装备等官方行为仍未证实，不能冒称完全复刻。
+
+两实际版本（f44199/18表、614abf4e/20表）各207新policy键，205普通实际技能绑定、2模板资格明确排除；749其他旧键（含79Stage）与已完整恢复527源码逐条一致，956键跨两配置一致。每版7原文件SHA与6语义表指纹保持，不重跑全verify；旧源码参考文件Blob已核。三种已实现模板覆盖27个普通模组的前置结构：21累计技能+Stage、6累计场次+Stage。配对Stage有15 MAIN/NORMAL/NONE、9 ACTIVITY/NORMAL/NONE、2 MAIN/NORMAL/NORMAL、1 SUB/NORMAL/NONE；当前账号/开放状态和自然原版未验证。main_00-01只是自有上下文绑定场景。
+
+证据.cache/crisis-20261204/module-cumulative-check-summary-v1.json及module-cumulative-real-v1/verification.json；before-v1/after-v1/after-v2/context-before-v1/integrity-v1/final-v1/clock-v1均保存。统计日志沿用原已核REA M66416及字段记录，不重开会话；本批无游戏/Android/管理输入、现场保存或新发行。完整目标继续ACTIVE。下一公开本次实质点并做新恢复，再推进其余任务及选择/升级/战斗，不能由27结构绑定推导可玩。

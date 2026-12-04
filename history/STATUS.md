@@ -995,3 +995,15 @@ C 盘空间审计和迁移实测见 [存储审计](docs/storage-audit.md)。Pyth
 ## 2026-12-04 最终相关验证
 
 新增31与既有277共308不同当前例，在独立阶段目录单批全部通过，90612实际退出0，Ruff/空白通过。七阶段共644执行，原失败不删除。新增断言明确战后17点小于19要求、双方同50%档仍可解锁；cold新seq并发后只留1条解锁事件。原关联277实际过；但同时启动新增反例误用tools/env.ps1的全局pytest-tmp，发生FileExistsError和rm_rf临时清理警告，属于执行失误，不是产品缺陷，也未访问现场保存。等32001真实终态0后，用全新的module-unlock-final-v1/pytest-temp单批308复验；以后每个pytest必须显式指定新的本阶段basetemp，不能共享或重用失败目录。两实际版本各6语义表指纹与manifest再绑定，7个原始文件SHA继续保持；只补版本证据，不重跑全verify。首次STATE重复目标patch拒绝的全部内容未落盘，后使用独立归档及单次写入纠正。验证汇总脚本首次把JUnit的tests.test_module_unlock误认短名，断言先于任何输出写入失败；核实真实classname后仅重读XML纠正，未重跑检查。完整阶段证据和每个test模块数量在module-unlock-check-summary-v1.json，原生/自然完整解锁及所有完整交付缺口保持。
+
+
+## 2026-12-04 模组材料解锁公开与新恢复
+
+source527cc44e40dca85e9afb8b97a25255a2ea5c91a6已完整公开至MIT main e0878f1ecee7ac5f82c497435f3331f5e99787f7/tree54071b5850d9e9dd206d0456f612346416c86329（parentc4d99bf1）。26对象/24新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；991公开/875源码/434历史在匿名新目录全SHA/Git/双strict fsck/干净恢复，14620实际0。1527987字节增量SHA ed84ef17d85391baaf967f5867d28955deafbc6eb8a363d6e08a9114664b946b，Git Blob598bc8487ce75d1ff1564d73e260cabcdb881d0d，只需原d40完整包。两latest恢复后轮换，旧指针原bytes/包/发行/保存均保留；正常分支推送本次未尝试，采用授权GitHub连接器。首Node对象显示误按JSON解析，纯文件读取已成功、改JSON.stringify后才上传，无提前或重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+证据.cache/crisis-20261204/public-checkpoint-527cc44-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification；源码31新/277关联单批308过，真实476个普通一级规则仍需要其他任务，原生/选择升级/带模组战斗未完成，无新EXE/现场保存改动，完整目标保持ACTIVE。
+
+
+## 2026-12-04 模组累计技能与场次
+
+新增两类累计任务独立准入/来源/封顶/保存恢复，与旧指定关卡及材料事务连接；350不同相关例通过（348批次+2时钟补验），保留全部真实/夹具失败。两实际版本205普通绑定/2模板排除、27前置结构接线，尚无真实账号/开放/原生可玩证明。旧79Stage规则哈希保持，0040无新增DDL；模组选择/升级/战斗及完整交付仍未完成。详docs/module-cumulative-progress-2026-12-04.md。
