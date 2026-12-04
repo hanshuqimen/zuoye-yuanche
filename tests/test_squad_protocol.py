@@ -113,7 +113,7 @@ def test_concurrent_retries_and_restart_preserve_one_formation(formation_runtime
 
 
 @pytest.mark.parametrize("kind,status", [("duplicate", 400), ("locked", 400), ("foreign", 404),
-                                          ("module", 501), ("long", 422)])
+                                          ("module", 503), ("long", 422)])
 def test_failed_validation_keeps_prior_slots_and_preferred_skill(formation_runtime, kind, status):
     runtime = formation_runtime
     token = login(runtime)

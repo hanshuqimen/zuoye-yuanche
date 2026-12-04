@@ -3,6 +3,7 @@
 import hashlib
 from dataclasses import dataclass
 
+from terralocal.server.domain import module_equipment, module_missions
 from terralocal.server.domain.battle import BattleMember, get_session, native_context, unlocked
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operators import check_condition
@@ -92,6 +93,7 @@ def _members(ctx, record: ReplayRecord, source: m.BattleSession) -> tuple[Battle
     Replay playback takes current growth and skins. A saved formation can be
     changed or removed without invalidating these independent selections.
     """
+    module_equipment.require_battle(ctx.data, source)
     snapshot = source.squad_snapshot
     if (not isinstance(snapshot, list) or not 1 <= len(snapshot) <= 12
             or any(not isinstance(row, dict) for row in snapshot)):
@@ -117,9 +119,12 @@ def _members(ctx, record: ReplayRecord, source: m.BattleSession) -> tuple[Battle
               or member.skill_index != skill_index or member.skill_id != skills[skill_index]["skillId"]
               or not check_condition(op, skills[skill_index]["unlockCond"])):
             raise DomainError("REPLAY_SKILL_CONFLICT", "代理技能不匹配或尚未解锁", 409)
-        if member.module_id or member.module_level:
-            raise DomainError("REPLAY_MODULE_UNSUPPORTED", "带模组代理仍需完成装备同步适配", 501)
-        selected.append(BattleMember(op.id, skill_index))
+        equipment = module_equipment.from_snapshot(ctx.data, saved)
+        if (member.module_id or None, member.module_level) != (equipment.id, equipment.level):
+            raise DomainError("REPLAY_MODULE_CONFLICT", "代理模组与原战斗模组及等级不一致", 409)
+        if equipment.id:
+            module_equipment.resolve(ctx, op, equipment.id, level=equipment.level)
+        selected.append(BattleMember(op.id, skill_index, equipment.id, equipment.level))
     return tuple(selected)
 
 
@@ -147,10 +152,26 @@ def proxy_formation(ctx, stage_id: str, squad_id: str, slots: list[dict | None])
             if not ctx.data.character(op.char_id)["skills"] and index in {-1, 0}:
                 index = 0
             actual.append((op.id, index, slot.get("currentEquip") or ""))
-    expected = [(member.operator_id, member.skill_index, "") for member in members]
+    expected = []
+    resolved = []
+    for index, member in enumerate(members):
+        module_id, level = member.module_id, member.module_level
+        if module_id is None and index < len(actual) and actual[index] is not None:
+            candidate = actual[index][2]
+            if candidate:
+                # M33283: an empty logged ID falls back to the input slot and
+                # current owned level. A nonempty log keeps its recorded level.
+                op = ctx.operator(member.operator_id)
+                definition = ctx.data.modules.modules.get(candidate) if module_missions.available(ctx.data) else None
+                if definition is None or definition.char_id != op.char_id:
+                    raise DomainError("REPLAY_SQUAD_CONFLICT", "代理请求包含无法绑定的模组", 409)
+                chosen = module_equipment.resolve(ctx, op, candidate)
+                module_id, level = chosen.id, chosen.level
+        expected.append((member.operator_id, member.skill_index, module_id or ""))
+        resolved.append(BattleMember(member.operator_id, member.skill_index, module_id, level))
     if actual + [None] * (12 - len(actual)) != expected + [None] * (12 - len(expected)):
         raise DomainError("REPLAY_SQUAD_CONFLICT", "代理开战阵容与所保存记录不一致", 409)
-    return ProxyFormation(members, record.sha256, row.battle_id)
+    return ProxyFormation(tuple(resolved), record.sha256, row.battle_id)
 
 
 def save_native(ctx, battle_id: str, record: ReplayRecord) -> dict:

@@ -1,7 +1,7 @@
 """Owned, immutable season-best snapshots for the frozen native client.
 
 Record selection follows the versioned local clear policy. Default-template,
-no-assist/no-module starts preserve SharedCharData at admission. Old starts
+owned ordinary equipment starts preserve SharedCharData at admission. Old starts
 retain a simple portrait record; absent historic HP is never synthesized.
 """
 
@@ -16,6 +16,7 @@ from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 from terralocal.server.protocol.crisis_v2_snapshots import (
     CAPTURE_VERSION,
+    EQUIPMENT_CAPTURE_VERSION,
     DetailSnapshot,
     LeftHp,
     SharedChar,
@@ -40,6 +41,10 @@ class SnapshotReceipt(Command):
 
 
 def capture_squad(ctx, members):
+    from terralocal.server.domain import module_equipment, modules
+
+    has_equipment = any(member.module_id for member in members)
+    owned = modules.owned_view(ctx, ctx.read_rows(m.Operator)) if has_equipment else {}
     squad = [None] * 12
     for member in members:
         op = ctx.operator(member.operator_id)
@@ -48,15 +53,20 @@ def capture_squad(ctx, members):
         skills = [{"skillId": skill["skillId"],
                    "specializeLevel": progress[skill["skillId"]].mastery if skill["skillId"] in progress else 0}
                   for skill in ctx.data.character(op.char_id)["skills"]]
-        # saved_squad has rejected selected modules and assists before here.
+        chosen = module_equipment.resolve(ctx, op, member.module_id, level=member.module_level)
+        equipment = {key:{field:value[field] for field in ("locked", "level")}
+                     for key, value in owned.get(op.id, {}).items()} if has_equipment else {}
         squad[member.slot] = SharedChar(charId=op.char_id, potentialRank=op.potential,
-            skillIndex=member.skill_index, skinId=op.skin, skills=skills, currentEquip=None, equip={},
+            skillIndex=member.skill_index, skinId=op.skin, skills=skills, currentEquip=chosen.id, equip=equipment,
             mainSkillLvl=op.skill_level, evolvePhase=op.evolve_phase, level=op.level, favorPoint=op.trust,
             currentTmpl=None, tmpl=None)
-    return SharedSquadCapture(version=CAPTURE_VERSION, squad=squad).model_dump()
+    return SharedSquadCapture(version=EQUIPMENT_CAPTURE_VERSION if has_equipment else CAPTURE_VERSION,
+                              squad=squad).model_dump()
 
 
 def validate_capture(data, parent):
+    from terralocal.server.domain import module_equipment, module_missions
+
     raw = parent["native_context"]
     if "snapshot_squad" not in raw:
         return None
@@ -75,6 +85,16 @@ def validate_capture(data, parent):
                   "level": "level", "favorPoint": "trust"}
         if any(getattr(char, field) != member[source] for field, source in fields.items()):
             raise ValueError("危机合约历史队伍与开战快照不一致")
+        equipment = module_equipment.from_snapshot(data, member)
+        if (char.currentEquip or None) != equipment.id:
+            raise ValueError("危机合约历史模组与开战选择不一致")
+        if equipment.id and char.equip[equipment.id].level != equipment.level:
+            raise ValueError("危机合约历史模组等级与开战选择不一致")
+        for key, value in char.equip.items():
+            definition = data.modules.modules.get(key) if module_missions.available(data) else None
+            if (definition is None or definition.char_id != char.charId or definition.template_id is not None
+                    or value.locked != (value.level == 0)):
+                raise ValueError("危机合约历史模组字典的身份或等级无效")
         if [skill.skillId for skill in char.skills] != [row["skillId"] for row in data.character(char.charId)["skills"]]:
             raise ValueError("危机合约历史技能不属于已绑定干员")
     return captured
@@ -110,7 +130,7 @@ def project(data, parent, saved, evaluation, left_hp):
     simple = SimpleSnapshot(**common, squad=simple_squad, assistSkinId=None)
     captured = validate_capture(data, parent)
     detail = (DetailSnapshot(**common, leftHp=left_hp, scoreRecord=result.axisRecordsBefore,
-                            squad=[SharedCharWire(**(char.model_dump() | {"currentEquip": None})) if char else None
+                            squad=[SharedCharWire(**(char.model_dump() | {"currentEquip": char.currentEquip or None})) if char else None
                                    for char in captured.squad], assistFriend=None)
               if captured is not None and left_hp is not None else None)
     return simple, detail

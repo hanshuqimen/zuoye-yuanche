@@ -94,17 +94,16 @@ def start(ctx, stage_id, squad_id, slots, *, drop_rules):
     if sanity.current >= sanity.maximum:
         sanity.last_recovery_at = ctx.now
     sanity.current -= cost
-    snapshot = []
-    for slot in formation:
-        operator = ctx.operator(slot.operator_id)
-        snapshot.append({"charInstId": operator.id, "skillIndex": slot.skill_index,
-                         "charId": operator.char_id, "level": operator.level, "evolvePhase": operator.evolve_phase})
+    snapshot = [battle.member_snapshot(ctx, member) for member in formation]
     row = m.BattleSession(id=str(uuid.uuid4()), account_id=ctx.account_id, stage_id=stage_id,
         state="STARTED", sanity_cost=cost, practice=False, started_at=ctx.now,
         seed=secrets.randbelow(2**31), squad_snapshot=snapshot, native_context={
             "codec_version": CODEC_VERSION, "gamedata_hash": ctx.data.manifest["hash"],
             "login_time": login_time, "session_binding": battle_binding(ctx.local_session),
             "mode": mode, "rule_hash": rule_hash, "zero_kill_return": returned})
+    from terralocal.server.domain.module_equipment import bind_battle
+
+    bind_battle(row)
     ctx.session.add(row)
     ctx.session.flush()
     return {"battleId": row.id}
@@ -124,6 +123,9 @@ def context(ctx, battle_id):
             or any(not isinstance(saved.get(key), str) or not re.fullmatch(r"[0-9a-f]{64}", saved[key])
                    for key in ("gamedata_hash", "rule_hash", "session_binding"))):
         raise DomainError("CAMPAIGN_CONTEXT_UNAVAILABLE", "剿灭战斗缺少有效的版本或规则记录", 503)
+    from terralocal.server.domain.module_equipment import require_battle
+
+    require_battle(ctx.data, row)
     return saved
 
 

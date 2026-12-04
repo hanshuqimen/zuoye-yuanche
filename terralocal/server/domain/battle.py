@@ -28,6 +28,19 @@ RECOVERY_POLICY = "native-battle-session-recovery-v1"
 class BattleMember:
     operator_id: int
     skill_index: int
+    module_id: str | None = None
+    module_level: int | None = None
+    slot: int | None = None
+
+
+def member_snapshot(ctx, member):
+    from terralocal.server.domain.module_equipment import resolve
+
+    op = ctx.operator(member.operator_id)
+    equipment = resolve(ctx, op, member.module_id, level=getattr(member, "module_level", None))
+    return {"charInstId": op.id, "skillIndex": member.skill_index,
+            "charId": op.char_id, "level": op.level, "evolvePhase": op.evolve_phase,
+            **equipment.snapshot()}
 
 
 def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None) -> bool:
@@ -61,7 +74,8 @@ def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None) -> bo
 
 
 def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = False,
-          *, predefined: bool = False, replay_members: tuple[BattleMember, ...] | None = None) -> dict:
+          *, predefined: bool = False, replay_members: tuple[BattleMember, ...] | None = None,
+          saved_members: tuple[BattleMember, ...] | None = None) -> dict:
     from terralocal.server.domain.rogue_battle import ensure_no_active
 
     ensure_no_active(ctx)
@@ -79,13 +93,17 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
         raise DomainError("PRACTICE_UNAVAILABLE", "此关卡不允许演习")
     if predefined:
         training_rule(ctx.data, stage_id)
-        if squad_id is not None or replay_members is not None:
+        if squad_id is not None or replay_members is not None or saved_members is not None:
             raise DomainError("PREDEFINED_SQUAD_CONFLICT", "固定阵容关卡不能使用玩家编队", 409)
         slots = []
     else:
         if definition.get("isPredefined") or definition.get("isHardPredefined"):
             raise DomainError("PREDEFINED_FORMATION_REQUIRED", "固定阵容关卡不能使用普通战斗流程", 501)
-        if replay_members is not None:
+        if saved_members is not None:
+            if replay_members is not None or squad_id is None:
+                raise DomainError("SQUAD_CONFLICT", "保存编队不能混用代理阵容", 409)
+            slots = saved_members
+        elif replay_members is not None:
             if practice or squad_id is not None:
                 raise DomainError("REPLAY_SQUAD_CONFLICT", "代理阵容不能混用演习或保存编队", 409)
             slots = replay_members
@@ -102,6 +120,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
         if any(not any(op.char_id == cid and op.evolve_phase >= phase for op in operators)
                for cid, phase in required["operators"].items()):
             raise DomainError("STAGE_REQUIRED_OPERATOR", "编队未满足关卡要求的干员及精英阶段")
+    snapshot = [member_snapshot(ctx, slot) for slot in slots]
     sanity = ctx.sanity()
     cost = 0 if practice else definition["apCost"]
     if cost < 0:
@@ -111,13 +130,12 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     if sanity.current >= sanity.maximum:
         sanity.last_recovery_at = ctx.now
     sanity.current -= cost
-    snapshot = [{"charInstId": s.operator_id, "skillIndex": s.skill_index,
-                 "charId": ctx.operator(s.operator_id).char_id,
-                 "level": ctx.operator(s.operator_id).level,
-                 "evolvePhase": ctx.operator(s.operator_id).evolve_phase} for s in slots]
     battle = m.BattleSession(id=str(uuid.uuid4()), account_id=ctx.account_id, stage_id=stage_id,
                              state="STARTED", sanity_cost=cost, practice=practice, started_at=ctx.now,
                              seed=secrets.randbelow(2**31), squad_snapshot=snapshot)
+    from terralocal.server.domain.module_equipment import bind_battle
+
+    bind_battle(battle)
     ctx.session.add(battle)
     progress = ctx.session.get(m.StageProgress, (ctx.account_id, stage_id))
     if progress is None:
@@ -175,7 +193,9 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         get_session(ctx, result["battleId"]).native_context = {
             **get_session(ctx, result["battleId"]).native_context,
             "replay_source_sha256": proxy.sha256, "replay_source_battle_id": proxy.battle_id}
-    from terralocal.server.domain import module_cumulative, module_missions
+    from terralocal.server.domain import module_cumulative, module_equipment, module_missions
+
+    module_equipment.bind_battle(get_session(ctx, result["battleId"]))
 
     if module_missions.available(ctx.data):
         source = get_session(ctx, result["battleId"])
@@ -251,30 +271,38 @@ def _recover_previous_session(ctx: Context, drop_rules: dict) -> None:
 
 
 def _start_saved_squad(ctx, stage_id, squad_id, slots):
-    saved_squad(ctx, squad_id, slots)
-    return start(ctx, stage_id, squad_id)
+    members = saved_squad(ctx, squad_id, slots)
+    return start(ctx, stage_id, squad_id, saved_members=members)
 
 
 def saved_squad(ctx, squad_id, slots):
     """Validate a native formation without starting a particular battle mode."""
+    from terralocal.server.domain.module_equipment import client_default_id, resolve
+
     if ctx.session.get(m.Squad, (ctx.account_id, squad_id)) is None:
         raise DomainError("UNKNOWN_SQUAD", "编队不存在", 404)
     expected = [None] * 12
     for row in ctx.rows(m.SquadSlot):
         if row.squad_id == squad_id:
-            if row.module_id:
-                raise DomainError("MODULE_UNSUPPORTED", "模组战斗适配尚未实现", 501)
-            expected[row.slot] = {"charInstId": row.operator_id, "skillIndex": row.skill_index}
-    actual = []
-    for slot in slots:
-        if slot is not None and slot.get("currentEquip"):
-            raise DomainError("MODULE_UNSUPPORTED", "模组战斗适配尚未实现", 501)
-        actual.append(None if slot is None else {
-            "charInstId": slot["charInstId"], "skillIndex": slot["skillIndex"]})
-    actual += [None] * (12 - len(actual))
-    if actual != expected:
-        raise DomainError("SQUAD_CONFLICT", "战斗编队与已保存编队不一致，请重新保存", 409)
-    return sorted((row for row in ctx.rows(m.SquadSlot) if row.squad_id == squad_id), key=lambda row: row.slot)
+            expected[row.slot] = row
+    actual = slots + [None] * (12 - len(slots))
+    members = []
+    for index, (saved, requested) in enumerate(zip(expected, actual, strict=True)):
+        if saved is None and requested is None:
+            continue
+        if (saved is None or requested is None or requested["charInstId"] != saved.operator_id
+                or requested["skillIndex"] != saved.skill_index):
+            raise DomainError("SQUAD_CONFLICT", "战斗编队与已保存编队不一致，请重新保存", 409)
+        op = ctx.operator(saved.operator_id)
+        module_id = requested.get("currentEquip") or None
+        # The native edit model fills a missing selection from the player's
+        # default. Preserve the saved row instead of bulk rewriting squads.
+        if module_id != (saved.module_id or None) and not (
+                not saved.module_id and module_id and module_id == client_default_id(ctx, op)):
+            raise DomainError("SQUAD_CONFLICT", "战斗模组与编队或当前默认选择不一致，请重新保存", 409)
+        chosen = resolve(ctx, op, module_id)
+        members.append(BattleMember(op.id, saved.skill_index, chosen.id, chosen.level, index))
+    return tuple(members)
 
 
 def get_session(ctx, battle_id):
@@ -304,6 +332,9 @@ def native_context(ctx: Context, battle_id: str) -> dict:
             or not isinstance(context.get("drop_rule_hash"), str)
             or not re.fullmatch(r"[0-9a-f]{64}", context["drop_rule_hash"])):
         raise DomainError("NATIVE_CONTEXT_UNAVAILABLE", "此战斗没有经过验证的游戏端版本记录", 503)
+    from terralocal.server.domain.module_equipment import require_battle
+
+    require_battle(ctx.data, battle)
     return context
 
 
@@ -398,6 +429,9 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
         raise DomainError("INVALID_BATTLE_RESULT", "战斗结算数据非法")
     battle = get_session(ctx, battle_id)
     require_non_crisis(ctx, battle)
+    from terralocal.server.domain.module_equipment import require_battle
+
+    require_battle(ctx.data, battle)
     duration = float(duration) if duration else 0.0
     request_hash = fingerprint({"stars": stars, "kills": kills, "duration": duration})
     if battle.state in {"FINISHED", "ABORTED"}:

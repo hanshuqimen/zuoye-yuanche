@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `4f594f4`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `8b2f8f7`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -412,3 +412,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-cumulative-progress-2026-12-04.md) · [验证摘要](validation/module-cumulative-progress-20261204.json)。
 
 [本次完整历史增量](history/source-updates-4f594f4.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 模组选择、战斗与不可变回放
+
+新增原版setEquipment、已拥有普通ADVANCED模组的默认/编队独立选择、普通/剿灭开战装备指纹、固定原记录等级的代理与空日志请求回退、Crisis模组字典历史及在线恢复来源保护。588不同当前例有通过证据（42新/546关联，八阶段677执行）；585批583过2败后定向8和40过，非588一次全跑，失败副本保持。20新REA方法/12404字节/3静态会话已真实终态0；两实导版本各486普通定义三级形状绑定、7原SHA/6语义指纹保持，只证明源码/自有交互与结构。UI仍按用户停止保持，原生装备效果/账号资格和当前开放未证明，无新EXE。升级/初始/模板/特殊/助战、其余任务及完整模式、成熟Windows、离线Golden/两小时/性能/HarmonyOS仍未完成。仅发布自有MIT源码/工具/检查/文档，官方资源/代码页/派生元数据/GameData/凭据/保存/日志和第三方工具保留本地。
+
+[静态依据、工具和失败](docs/module-equipment-battles-2026-12-04.md) · [验证摘要](validation/module-equipment-battles-20261204.json)。
+
+[本次完整历史增量](history/source-updates-8b2f8f7.bundle)仅需原始d40完整包；所有旧检查点保持。

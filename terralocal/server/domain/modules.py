@@ -29,7 +29,7 @@ def owned_view(ctx, operators):
     """Only persisted gear is projected; no automatic initial/unlocked grants."""
     owned = {op.id:op for op in operators}
     rows = ctx.session.scalars(select(m.OperatorModule).join(m.Operator).where(
-        m.Operator.account_id == ctx.account_id)).all()
+        m.Operator.account_id == ctx.account_id).order_by(m.OperatorModule.id)).all()
     result = {}
     if rows and not module_missions.available(ctx.data):
         raise DomainError("MODULE_DATA_UNAVAILABLE", "存档中已有模组，但当前数据未包含模组规则", 503)
@@ -40,6 +40,13 @@ def owned_view(ctx, operators):
         _validate(ctx.data, row, op)
         result.setdefault(op.id, {})[row.module_id] = {
             "hide":False, "locked":not row.unlocked, "level":row.level}
+    from terralocal.server.domain.module_equipment import validate_reference
+
+    for op in operators:
+        try:
+            validate_reference(ctx.data, op.char_id, op.current_module, result.get(op.id, {}))
+        except (ValueError, TypeError) as exc:
+            raise DomainError("INVALID_MODULE_STATE", "干员当前模组缺少有效所有权，请保留存档", 503) from exc
     return result
 
 
@@ -104,9 +111,7 @@ def preflight(data, path):
             if set(m.OperatorModule.__table__.columns.keys()) - columns:
                 raise ValueError("模组存档字段不完整")
             rows = list(db.execute("SELECT * FROM operator_modules"))
-            if not rows:
-                return
-            if not module_missions.available(data):
+            if rows and not module_missions.available(data):
                 raise ValueError("已有模组保存缺少匹配数据")
             seen = set()
             for row in rows:
@@ -121,5 +126,8 @@ def preflight(data, path):
                     raise ValueError("模组所有权记录重复")
                 seen.add(key)
                 _validate(data, SimpleNamespace(**dict(row)), SimpleNamespace(**dict(op)))
+            from terralocal.server.domain.module_equipment import preflight as equipment_preflight
+
+            equipment_preflight(db, data)
     except (DomainError, sqlite3.DatabaseError, KeyError, TypeError, ValueError) as error:
         raise ValueError("模组保存无法验证；已保留原保存") from error

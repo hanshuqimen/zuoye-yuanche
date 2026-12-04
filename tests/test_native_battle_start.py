@@ -144,7 +144,7 @@ def test_stale_squad_foreign_operator_locked_stage_and_modules(battle_runtime):
     before = runtime.sync(token)
     with TestClient(create_game_app(runtime)) as client:
         for change, status in [({"charInstId": 2}, 409), ({"skillIndex": 1}, 409),
-                               ({"currentEquip": "unverified"}, 501)]:
+                               ({"currentEquip": "unverified"}, 409)]:
             payload = body()
             payload["squad"]["slots"][0].update(change)
             assert begin(client, token, payload).status_code == status

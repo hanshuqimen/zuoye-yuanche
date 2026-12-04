@@ -1,18 +1,19 @@
 """CN 2.7.71 snapshot and SharedCharData wire declarations.
 
 Aliases come from frozen JsonProperty attributes, not CLR member names.
-Shared characters describe the accepted default-template, no-module formation;
-assists and template/module battle admission remain separate capabilities.
+Shared characters describe owned default-template formations. Assists and
+template/special-mode equipment admission remain separate capabilities.
 """
 
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from terralocal.server.api.schemas import Command
 from terralocal.server.protocol.crisis_v2_state import Count, Key, Scores, Timestamp
 
 CAPTURE_VERSION = "cn-2.7.71-crisis-v2-shared-squad-v1"
+EQUIPMENT_CAPTURE_VERSION = "cn-2.7.71-crisis-v2-shared-squad-equipment-v2"
 
 
 class GetSnapshot(Command):
@@ -24,6 +25,11 @@ class SharedSkill(Command):
     specializeLevel: int = Field(ge=0, le=3)
 
 
+class SharedEquipment(Command):
+    locked: bool
+    level: int = Field(ge=0, le=3)
+
+
 class SharedChar(Command):
     charId: Key
     potentialRank: Count
@@ -31,8 +37,8 @@ class SharedChar(Command):
     skinId: Key
     skills: list[SharedSkill] = Field(max_length=3)
     # Accept the earlier stored capture without rewriting its start hash.
-    currentEquip: Literal[""] | None
-    equip: dict[Key, dict] = Field(max_length=0)
+    currentEquip: Key | Literal[""] | None
+    equip: dict[Key, SharedEquipment] = Field(max_length=32)
     mainSkillLvl: int = Field(ge=1, le=7)
     evolvePhase: int = Field(ge=0, le=2)
     level: int = Field(ge=1, le=100)
@@ -40,17 +46,34 @@ class SharedChar(Command):
     currentTmpl: None
     tmpl: None
 
+    @model_validator(mode="after")
+    def selected_equipment(self):
+        if self.currentEquip:
+            selected = self.equip.get(self.currentEquip)
+            if selected is None or selected.locked or selected.level == 0:
+                raise ValueError("已选模组必须有已解锁的等级记录")
+        return self
+
 
 class SharedSquadCapture(Command):
-    version: Literal[CAPTURE_VERSION]
+    version: Literal[CAPTURE_VERSION, EQUIPMENT_CAPTURE_VERSION]
     squad: list[SharedChar | None] = Field(min_length=12, max_length=12)
+
+    @model_validator(mode="after")
+    def equipment_version(self):
+        if self.version == CAPTURE_VERSION:
+            if any(char and (char.currentEquip or char.equip) for char in self.squad):
+                raise ValueError("旧快照版本不能混入模组")
+        elif not any(char and char.currentEquip for char in self.squad):
+            raise ValueError("模组快照版本必须包含已选模组")
+        return self
 
 
 class SharedCharWire(SharedChar):
     # BasicDataBuilder checks for null before requesting selected equip info.
     # An empty string is non-null there, but GetSelectEquipInfo returns null
     # for that string, causing a native NullReferenceException.
-    currentEquip: None
+    currentEquip: Key | None
 
 
 class SnapshotBase(Command):

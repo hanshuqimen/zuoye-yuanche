@@ -421,6 +421,11 @@ class BackupService:
                     require_existing_binding=self.runtime.settings.client_profile in CRISIS_NATIVE_PROFILES)
                 preflight_crisis_shop(self.runtime.crisis_v2_local_shop, candidate.path)
                 preflight_native_crisis_shop(self.runtime.crisis_v2_native_shop, candidate.path)
+                from terralocal.server.domain.module_missions import preflight as preflight_module_missions
+                from terralocal.server.domain.modules import preflight as preflight_modules
+
+                preflight_module_missions(self.runtime.data, candidate.path)
+                preflight_modules(self.runtime.data, candidate.path)
                 candidate.initialize()
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog
 

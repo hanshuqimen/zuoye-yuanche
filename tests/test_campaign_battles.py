@@ -383,7 +383,7 @@ def test_aborted_campaign_journal_is_saved_once_restarted_and_never_advertised_a
 @pytest.mark.parametrize("change,status", [
     ({"stage": "camp_rotate"}, 409), ({"member": {"charInstId": 2}}, 409),
     ({"member": {"skillIndex": 2}}, 409), ({"member": {"isAssistChar": True}}, 409),
-    ({"member": {"uniequipId": "unverified-module"}}, 501), ({"bad_wire": True}, 400),
+    ({"member": {"uniequipId": "unverified-module"}}, 409), ({"bad_wire": True}, 400),
 ])
 def test_campaign_journal_conflicts_do_not_create_a_record(campaign_runtime, change, status):
     runtime = campaign_runtime

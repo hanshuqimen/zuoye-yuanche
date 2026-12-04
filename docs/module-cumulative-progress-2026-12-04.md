@@ -36,3 +36,10 @@ f44199/18表初步组合调查显示21个普通明确一级规则模组同时需
 两实际版本（f44199/18表、614abf4e/20表）各207新policy键，205普通实际技能绑定、2模板资格明确排除；749其他旧键（含79Stage）与已完整恢复527源码逐条一致，956键跨两配置一致。每版7原文件SHA与6语义表指纹保持，不重跑全verify；旧源码参考文件Blob已核。三种已实现模板覆盖27个普通模组的前置结构：21累计技能+Stage、6累计场次+Stage。配对Stage有15 MAIN/NORMAL/NONE、9 ACTIVITY/NORMAL/NONE、2 MAIN/NORMAL/NORMAL、1 SUB/NORMAL/NONE；当前账号/开放状态和自然原版未验证。main_00-01只是自有上下文绑定场景。
 
 证据.cache/crisis-20261204/module-cumulative-check-summary-v1.json及module-cumulative-real-v1/verification.json；before-v1/after-v1/after-v2/context-before-v1/integrity-v1/final-v1/clock-v1均保存。统计日志沿用原已核REA M66416及字段记录，不重开会话；本批无游戏/Android/管理输入、现场保存或新发行。完整目标继续ACTIVE。下一公开本次实质点并做新恢复，再推进其余任务及选择/升级/战斗，不能由27结构绑定推导可玩。
+
+
+## 2026-12-04 累计技能任务公开与新恢复
+
+source4f594f4afd260e7976ab9bdb35237af6f63f3b67已完整公开至MIT main d1e1ff6f5541f1839b5206efa94d85321e06dce9/tree621b0cc6b1b30d175351cd6f7dc4068e30bd71de（parente0878f1e）。25对象/23新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；1000公开/881源码/436历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，51965实际0。1553251字节增量SHA 2c5f0dc4818949233dacc208a3d4f50f89daba0b6d1904e94722c6767c3a8ffe，Git Blob5d6ce54000f5a2e7d3ba002370897995e6bff94b，仅需原d40完整包。两latest在实际恢复后轮换、旧指针原bytes/包/存档/发行保持。正常分支推送本次未尝试，使用授权GitHub连接器。首Node空闲重置明确未执行，一次纯文件重读后才上传，无重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+源码350不同相关例通过（348批次+2时钟补验、42新/308关联），552阶段执行及全部失败保持。两实际版本205普通绑定/2模板排除、749旧键含79Stage保持，27个前置结构不是当前账号/开放或原生可玩证明。无新游戏路由/DDL/REA会话/原生输入/EXE，完整目标保持ACTIVE；下一选择与编队/战斗字段，再推进其余完整功能。完整证据.cache/crisis-20261204/public-checkpoint-4f594f4-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification。

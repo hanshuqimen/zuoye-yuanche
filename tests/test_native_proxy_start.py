@@ -214,7 +214,7 @@ def test_observed_no_skill_journal_minus_one_and_omitted_request_default(proxy_r
     ({"charInstId": 9999}, "REPLAY_SQUAD_CONFLICT"),
     ({"skillId": "second", "skillIndex": 1}, "REPLAY_SKILL_CONFLICT"),
     ({"isAssistChar": True}, "REPLAY_SQUAD_CONFLICT"),
-    ({"uniequipId": "unverified-module", "uniequipLevel": 1}, "REPLAY_MODULE_UNSUPPORTED"),
+    ({"uniequipId": "unverified-module", "uniequipLevel": 1}, "REPLAY_MODULE_CONFLICT"),
     ({"tmplId": "unsupported-template"}, "REPLAY_TEMPLATE_UNSUPPORTED"),
 ])
 def test_save_cannot_advertise_a_foreign_or_incompatible_proxy(proxy_runtime, change, code):

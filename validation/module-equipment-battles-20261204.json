@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-04",
+  "distinct_current_checks_passed": 588,
+  "new_checks": 42,
+  "affected_existing_checks": 546,
+  "total_case_executions": 677,
+  "full_related_batch": {
+    "executions": 585,
+    "passed": 583,
+    "failed": 2,
+    "actual_session": 20428,
+    "actual_exit": 1
+  },
+  "scoped_followups": [
+    {
+      "passed": 8,
+      "exit": 0
+    },
+    {
+      "passed": 40,
+      "actual_session": 15788,
+      "actual_exit": 0
+    }
+  ],
+  "not_a_single_588_case_final_run": true,
+  "phases": [
+    {
+      "phase": "equipment-selection-before-v1",
+      "executions": 1,
+      "exit": 1,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-selection-after-v1",
+      "executions": 5,
+      "exit": 0,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-integration-after-v1",
+      "executions": 24,
+      "exit": 0,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-modes-after-v1",
+      "executions": 11,
+      "exit": 0,
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-online-restore-before-v1",
+      "executions": 3,
+      "exit": 1,
+      "passed": 0,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-related-after-v1",
+      "executions": 585,
+      "exit": 1,
+      "passed": 583,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-legacy-fallback-after-v1",
+      "executions": 8,
+      "exit": 0,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "phase": "equipment-final-focused-v1",
+      "executions": 40,
+      "exit": 0,
+      "passed": 40,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "all_current_ids_have_pass_evidence": true,
+  "schema": "0040_module_mission_progress",
+  "database_schema_changed": false,
+  "new_game_routes": [
+    "/charBuild/setEquipment"
+  ],
+  "ordinary_owned_advanced_selection_source_implemented": true,
+  "default_and_saved_squad_independent": true,
+  "first_dictionary_fallback_does_not_skip_locked_entry": true,
+  "immutable_battle_equipment_levels": true,
+  "ordinary_campaign_crisis_authored_gear_flows_checked": true,
+  "replay_nonempty_log_keeps_recorded_level": true,
+  "empty_log_replay_uses_validated_input_and_current_owned_level": true,
+  "no_automatic_initial_module_grant": true,
+  "late_failure_rolls_back_all_rows": true,
+  "account_isolation_checked": true,
+  "cold_and_standalone_recovery_checked": true,
+  "online_restore_checks_module_tasks_ownership_and_sources_before_candidate_initialize": true,
+  "valid_online_restore_preserves_rollback_backup": true,
+  "pre_0007_migration_preserves_absent_context": true,
+  "current_missing_context_column_rejected": true,
+  "old_no_module_fields_and_hashes_preserved": true,
+  "old_shared_empty_capture_kept_and_wire_null_preserved": true,
+  "shared_equipment_capture_version": "cn-2.7.71-crisis-v2-shared-squad-equipment-v2",
+  "equipment_snapshot_policy": "owned-advanced-equipment-snapshot-v1",
+  "ruff": "passed",
+  "staged_whitespace": "passed",
+  "new_rea_sessions": 3,
+  "new_rea_methods": 20,
+  "new_rea_linear_body_bytes": 12404,
+  "rea_actual_exec_handles": [
+    96467,
+    66636,
+    50473
+  ],
+  "rea_public_close_and_actual_exit_zero": true,
+  "rea_is_partial_static_not_entire_original_client": true,
+  "new_android_or_native_inputs": 0,
+  "new_windows_exe": false,
+  "real_profiles": 2,
+  "ordinary_advanced_shapes_per_profile": 486,
+  "tested_shape_levels": [
+    1,
+    2,
+    3
+  ],
+  "excluded_by_priority": {
+    "INITIAL": 396,
+    "non_INITIAL_template": 2,
+    "special": 21
+  },
+  "max_modules_per_character": 4,
+  "source_files_held_per_profile": 7,
+  "semantic_fingerprints_held_per_profile": 6,
+  "concrete_stage": {
+    "id": "main_00-01",
+    "stageType": "MAIN",
+    "difficulty": "NORMAL",
+    "diffGroup": "NONE",
+    "zoneId": "main_0"
+  },
+  "source_shape_does_not_prove_current_open_state_or_account_eligibility": true,
+  "native_module_selection_or_effects_verified": false,
+  "upgrade_initial_template_special_assist_complete": false,
+  "all_module_tasks_and_modes_complete": false,
+  "full_goal_complete": false,
+  "retained_failures": [
+    "Original selection returned 501",
+    "Three bad online restore candidates were activated before added preflight",
+    "Actual pre-0007 missing-context regression from the new preflight, fixed",
+    "Old unsupported-module error expectation updated to exact conflict"
+  ],
+  "previous_windows_source_commit": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "previous_windows_exe_sha256": "485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784",
+  "source_commit": "8b2f8f7f57135bc54a58915e0f437a922b85abdf"
+}

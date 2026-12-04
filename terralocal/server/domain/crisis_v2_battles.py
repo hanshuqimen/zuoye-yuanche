@@ -11,6 +11,7 @@ import json
 import secrets
 import uuid
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Annotated, Literal
 
 from pydantic import Field, ValidationError
@@ -64,6 +65,8 @@ class _Member(Command):
     potentialRank: Count
     trust: Count
     skinId: Key
+    uniequipId: Key | None = None
+    uniequipLevel: int = Field(default=0, ge=0, le=3)
 
 
 class _NativeContext(Command):
@@ -119,8 +122,9 @@ def validate_record(data, parent, saved):
     if (not 1 <= len(members) <= 12 or len({row.charInstId for row in members}) != len(members)
             or [row.slot for row in members] != sorted({row.slot for row in members})):
         raise ValueError("危机合约战斗编队快照非法")
-    from terralocal.server.domain import crisis_v2_snapshots
+    from terralocal.server.domain import crisis_v2_snapshots, module_equipment
 
+    module_equipment.validate_battle(data, SimpleNamespace(**parent))
     crisis_v2_snapshots.validate_capture(data, parent)
     selection = _Selection.model_validate(saved["selection"])
     if any(not rule.nodes[key].lockable for key in selection.map_inputs.exRunes if key in rule.nodes):
@@ -247,6 +251,8 @@ def prepare_finish(ctx, request):
     if submission.facts.stageId != pending.battle.stage_id:
         raise DomainError("BATTLE_STAGE_CONFLICT", "危机合约结算关卡与保存会话不一致", 409)
     if submission.battle_log is not None:
+        from terralocal.server.domain.module_equipment import from_snapshot
+
         members = submission.battle_log.squad
         expected = pending.battle.squad_snapshot
         if len(members) != len(expected):
@@ -254,9 +260,11 @@ def prepare_finish(ctx, request):
         for member, row in zip(members, expected, strict=True):
             skills = ctx.data.character(row["charId"])["skills"]
             skill_id = skills[row["skillIndex"]]["skillId"] if skills else None
+            equipment = from_snapshot(ctx.data, row)
             if (member.operator_id != row["charInstId"] or member.skill_index != row["skillIndex"]
                     or member.template_id not in {None, row["charId"]} or member.skill_id != skill_id
-                    or member.is_assist or member.module_id or member.module_level):
+                    or member.is_assist or (member.module_id or None, member.module_level)
+                    != (equipment.id, equipment.level)):
                 raise DomainError("CRISIS_V2_LOG_SQUAD_CONFLICT", "危机合约日志编队与开战快照不一致", 409)
     return pending, submission
 
@@ -321,8 +329,7 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
                         or not check_condition(op, skills[member.skill_index]["unlockCond"]))
                 or not skills and member.skill_index not in {-1, 0}):
             raise DomainError("SKILL_LOCKED", "所选技能尚未解锁")
-        formation.append({"slot": member.slot, "charInstId": op.id, "charId": op.char_id,
-            "skillIndex": member.skill_index, "level": op.level, "evolvePhase": op.evolve_phase,
+        formation.append({"slot": member.slot, **battle.member_snapshot(ctx, member),
             "skillLevel": op.skill_level, "potentialRank": op.potential, "trust": op.trust, "skinId": op.skin})
     from terralocal.server.domain import crisis_v2_snapshots
 

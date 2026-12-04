@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request
 from pydantic import Field
 
 from terralocal.server.api.schemas import Command, ItemAmount
-from terralocal.server.domain import modules, operators
+from terralocal.server.domain import module_equipment, modules, operators
 from terralocal.server.domain.errors import DomainError
 
 
@@ -57,6 +57,11 @@ def router(runtime):
     @api.post("/charBuild/unlockEquipment")
     def unlock_equipment(payload: UnlockEquipment, request: Request):
         return mutate(request, payload, "native-module-unlock", lambda ctx:modules.unlock(
+            ctx, payload.charInstId, payload.equipId, payload.templateId))
+
+    @api.post("/charBuild/setEquipment")
+    def set_equipment(payload: UnlockEquipment, request: Request):
+        return mutate(request, payload, "native-module-selection", lambda ctx:module_equipment.set_default(
             ctx, payload.charInstId, payload.equipId, payload.templateId))
 
     return api

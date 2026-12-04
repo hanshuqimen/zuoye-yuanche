@@ -3,6 +3,7 @@
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from copy import deepcopy
 
 import pytest
 from fastapi.testclient import TestClient
@@ -46,6 +47,13 @@ def unlock_runtime(tmp_path, request):
         value["uniequip_table"]["charEquip"] = {
             "char_synthetic":["module_initial"], "template_synthetic":["module_owned"]}
         value["uniequip_table"]["missionList"]["module_mission"]["paramList"][-1] = "template_synthetic"
+    elif variant == "equipment":
+        second = deepcopy(advanced)
+        second.update(uniEquipId="module_second", hasUnlockMission=False, missionList=[])
+        value["uniequip_table"]["equipDict"]["module_second"] = second
+        value["uniequip_table"]["charEquip"]["char_synthetic"].append("module_second")
+        value["stage_table"]["stages"]["tr_06"] = {
+            **value["stage_table"]["stages"]["test_1"], "stageId":"tr_06", "canBattleReplay":False}
     elif variant in {"second-task", "battle-count-task"}:
         value["uniequip_table"]["missionList"]["second_task"] = {
             "uniEquipMissionId":"second_task", "uniEquipId":"module_owned",

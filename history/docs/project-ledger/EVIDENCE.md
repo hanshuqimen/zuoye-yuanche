@@ -1788,3 +1788,23 @@ EquipmentSkillCast/SkillCastBattle两类独立准入、累计/来源/冷启/材�
 两实际版本（f44199/18表、614abf4e/20表）各207新policy键，205普通实际技能绑定、2模板资格明确排除；749其他旧键（含79Stage）与已完整恢复527源码逐条一致，956键跨两配置一致。每版7原文件SHA与6语义表指纹保持，不重跑全verify；旧源码参考文件Blob已核。三种已实现模板覆盖27个普通模组的前置结构：21累计技能+Stage、6累计场次+Stage。配对Stage有15 MAIN/NORMAL/NONE、9 ACTIVITY/NORMAL/NONE、2 MAIN/NORMAL/NORMAL、1 SUB/NORMAL/NONE；当前账号/开放状态和自然原版未验证。main_00-01只是自有上下文绑定场景。
 
 证据.cache/crisis-20261204/module-cumulative-check-summary-v1.json及module-cumulative-real-v1/verification.json；before-v1/after-v1/after-v2/context-before-v1/integrity-v1/final-v1/clock-v1均保存。统计日志沿用原已核REA M66416及字段记录，不重开会话；本批无游戏/Android/管理输入、现场保存或新发行。完整目标继续ACTIVE。下一公开本次实质点并做新恢复，再推进其余任务及选择/升级/战斗，不能由27结构绑定推导可玩。
+
+
+## 2026-12-04 累计技能任务公开与新恢复
+
+source4f594f4afd260e7976ab9bdb35237af6f63f3b67已完整公开至MIT main d1e1ff6f5541f1839b5206efa94d85321e06dce9/tree621b0cc6b1b30d175351cd6f7dc4068e30bd71de（parente0878f1e）。25对象/23新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；1000公开/881源码/436历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，51965实际0。1553251字节增量SHA 2c5f0dc4818949233dacc208a3d4f50f89daba0b6d1904e94722c6767c3a8ffe，Git Blob5d6ce54000f5a2e7d3ba002370897995e6bff94b，仅需原d40完整包。两latest在实际恢复后轮换、旧指针原bytes/包/存档/发行保持。正常分支推送本次未尝试，使用授权GitHub连接器。首Node空闲重置明确未执行，一次纯文件重读后才上传，无重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+源码350不同相关例通过（348批次+2时钟补验、42新/308关联），552阶段执行及全部失败保持。两实际版本205普通绑定/2模板排除、749旧键含79Stage保持，27个前置结构不是当前账号/开放或原生可玩证明。无新游戏路由/DDL/REA会话/原生输入/EXE，完整目标保持ACTIVE；下一选择与编队/战斗字段，再推进其余完整功能。完整证据.cache/crisis-20261204/public-checkpoint-4f594f4-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification。
+
+
+## 2026-12-04 模组选择/战斗静态合同
+
+20新REA方法/12404字节，96467/66636/50473真实0及public close/片段SHA保持；模板空值、等级回退1、默认/编队字段和回放记录等级分支已核。无新服务器功能或原生输入，完整目标保持。入口[装备战斗合同](../module-equipment-battles-2026-12-04.md)及.cache/crisis-20261204/rea/mcp-module-equipment-selection-20261204-v1..v3，旧STATE逐字节归档。
+
+## 2026-12-04 模组选择源码与恢复反例（全批进行中）
+
+setEquipment、编队/战斗/回放及Crisis/剿灭普通已拥有模组接线；原501前测1败、初5/扩展24/跨模式11通过。在线恢复3真实反例均曾被接受，补只读预检后全批正在运行，未称完成。真实双版本各486形状/3等级绑定，7原/6语义SHA保持，不证明账号资格/开放或原生。见[阶段报告](../module-equipment-battles-2026-12-04.md)，私有证据.cache/crisis-20261204/equipment-{selection-before-v1,selection-after-v1,integration-after-v1,modes-after-v1,online-restore-before-v1,related-after-v1}及module-equipment-real-v1。旧STATE bytes在state-archive/STATE-2026-12-04-before-equipment-validation.md。没有新EXE/UI/远程发布结论。
+
+## 2026-12-04 普通已拥有模组选择/编队/回放及恢复保护
+
+已接setEquipment与独立编队、普通/剿灭快照、回放固定旧等级/空日志请求回退、Crisis字典和版本化历史；旧无模组哈希及null兼容保持。588不同当前ID有通过证据（42新/546关联），八阶段677执行；585批583过2败，修后定向8/40过，非588整批。原501、在线恢复3真实漏验、0006回归及旧断言失败全部保留；坏档先于写初始化/激活拒绝，有效恢复留回滚。20新REA方法/12404字节三终态0；双版本486形状三级绑定/7原6语义SHA保持，不证明账号/开放/原生，旧EXE不含。本轮尚待公开回读/新恢复。见[报告](../module-equipment-battles-2026-12-04.md)，私有module-equipment-check-summary-v1.json/real-v1与equipment各phase；原STATE bytes见state-archive/STATE-2026-12-04-before-equipment-final.md。

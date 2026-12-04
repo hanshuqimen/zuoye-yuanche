@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import delete
 
 from terralocal.server.domain.context import Context
-from terralocal.server.domain.errors import DomainError, NotImplementedFeature
+from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operator_level_cost import cost as level_cost
 from terralocal.server.gamedata.repository import GameData
 from terralocal.server.persistence import models as m
@@ -87,9 +87,10 @@ def formation(ctx: Context, squad_id: str, slots: list[dict | None], name: str |
     for index, slot in enumerate(slots):
         if slot is None:
             continue
-        if slot.get("currentEquip"):
-            raise NotImplementedFeature("编队模组的所有权与开放条件")
         op = ctx.operator(slot["charInstId"])
+        from terralocal.server.domain.module_equipment import resolve
+
+        equipment = resolve(ctx, op, slot.get("currentEquip"))
         if op.id in seen:
             raise DomainError("DUPLICATE_OPERATOR", "同一干员不能重复编入队伍")
         seen.add(op.id)
@@ -103,7 +104,7 @@ def formation(ctx: Context, squad_id: str, slots: list[dict | None], name: str |
         if change_skill:
             selected_skills.append((op, skill_index))
         checked.append(m.SquadSlot(account_id=ctx.account_id, squad_id=squad_id, slot=index,
-                                    operator_id=op.id, skill_index=skill_index))
+                                    operator_id=op.id, skill_index=skill_index, module_id=equipment.id))
     ctx.session.execute(delete(m.SquadSlot).where(m.SquadSlot.account_id == ctx.account_id,
                                                  m.SquadSlot.squad_id == squad_id))
     ctx.session.add_all(checked)

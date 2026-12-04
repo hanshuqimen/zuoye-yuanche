@@ -472,3 +472,10 @@ First-theme initialization checkpoint evidence: `.cache/github-checkpoints/rogue
 source527cc44e40dca85e9afb8b97a25255a2ea5c91a6已完整公开至MIT main e0878f1ecee7ac5f82c497435f3331f5e99787f7/tree54071b5850d9e9dd206d0456f612346416c86329（parentc4d99bf1）。26对象/24新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；991公开/875源码/434历史在匿名新目录全SHA/Git/双strict fsck/干净恢复，14620实际0。1527987字节增量SHA ed84ef17d85391baaf967f5867d28955deafbc6eb8a363d6e08a9114664b946b，Git Blob598bc8487ce75d1ff1564d73e260cabcdb881d0d，只需原d40完整包。两latest恢复后轮换，旧指针原bytes/包/发行/保存均保留；正常分支推送本次未尝试，采用授权GitHub连接器。首Node对象显示误按JSON解析，纯文件读取已成功、改JSON.stringify后才上传，无提前或重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
 
 证据.cache/crisis-20261204/public-checkpoint-527cc44-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification；源码31新/277关联单批308过，真实476个普通一级规则仍需要其他任务，原生/选择升级/带模组战斗未完成，无新EXE/现场保存改动，完整目标保持ACTIVE。
+
+
+## 2026-12-04 累计技能任务公开与新恢复
+
+source4f594f4afd260e7976ab9bdb35237af6f63f3b67已完整公开至MIT main d1e1ff6f5541f1839b5206efa94d85321e06dce9/tree621b0cc6b1b30d175351cd6f7dc4068e30bd71de（parente0878f1e）。25对象/23新Blob扫描/独立Git tree/非强推CAS及Public-MIT-ref-commit实读通过；1000公开/881源码/436历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，51965实际0。1553251字节增量SHA 2c5f0dc4818949233dacc208a3d4f50f89daba0b6d1904e94722c6767c3a8ffe，Git Blob5d6ce54000f5a2e7d3ba002370897995e6bff94b，仅需原d40完整包。两latest在实际恢复后轮换、旧指针原bytes/包/存档/发行保持。正常分支推送本次未尝试，使用授权GitHub连接器。首Node空闲重置明确未执行，一次纯文件重读后才上传，无重复ref更新。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+源码350不同相关例通过（348批次+2时钟补验、42新/308关联），552阶段执行及全部失败保持。两实际版本205普通绑定/2模板排除、749旧键含79Stage保持，27个前置结构不是当前账号/开放或原生可玩证明。无新游戏路由/DDL/REA会话/原生输入/EXE，完整目标保持ACTIVE；下一选择与编队/战斗字段，再推进其余完整功能。完整证据.cache/crisis-20261204/public-checkpoint-4f594f4-20261204-v1/的remote-readback、readback-verification、verifier-exec-result及latest-rotation-verification。
