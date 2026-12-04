@@ -74,7 +74,7 @@ def test_unowned_locked_initial_template_and_foreign_selections_do_not_write(unl
         with runtime.database.transaction() as session:
             session.add(m.OperatorModule(operator_id=1, module_id="module_owned", level=0, unlocked=False))
         for changes, auth, status in [({},token,409), ({"equipId":"unknown"},token,404),
-                ({"equipId":"module_initial"},token,501), ({"templateId":"char_synthetic"},token,501),
+                ({"equipId":"module_initial"},token,409), ({"templateId":"char_synthetic"},token,501),
                 ({},other,404), ({"charInstId":2},token,404), ({"charInstId":2},other,409)]:
             before = database_rows(runtime)
             assert choose(client,auth,**changes).status_code == status

@@ -23,3 +23,7 @@
 证据仅本地.cache/crisis-20261204/{windows-module-candidate-v1,windows-module-service-v1,windows-module-service-v2}/、windows-module-build-v1.log及v1/v2私有验证脚本。build-result、prebuild、CLI/请求/child-completion、verification-with-preservation给出可重复依据；本地测试session/CA私钥/原表/保存不进Git。权威latest的Windows候选字段仅在上述实际验证完成后从旧bc2167f轮换，raw旧指针另存；这不改变已完成源码公开0151e6e的SHA，也不声称b836文档已进入该旧包。
 
 这是后台候选：未新验双击GUI、原版消费/初始/模板/特殊/助战、全部模式、物理断外网Golden、连续两小时、性能或HarmonyOS，不称成熟发行或完整目标完成。用户Esc停止Computer Use后仍未恢复。下一保存本阶段证据公开检查点，然后从冻结REA继续研究尚缺的初始/模板分支，不从缺失同步字段推断免费所有权。
+
+## 源码与实证已公开恢复
+
+sourcebb439f175cd68546b816aec9833a0fc5fc5b9e8e→MIT mainc6bdab619b422e75e1f13751d6032acaad5d58e1/treede450d1d6bd8ceee6c86b7f33a149e303b7eb1d8（parenta6086ba）。19对象/18新Blob/28新Git对象扫描、独立tree及非强推expected-SHA更新、Public/MIT/ref/commit实读通过；1026公开/898源码/442历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，56252实际0/终态5fc6d3。增量1796756字节/SHA199c81881f9be5976f3b16b8a1ac44528939de566ec9630c069f8dc074314cbc，blob54d333812dcba5217911a0dc081cde44e3c391f1，仅需原d40完整包。两latest在实际恢复后轮换并保留raw旧指针；旧包/保存/发行保持，Windows候选b836454和16HTTPS/2CLI证明保持。正常分支push本轮未尝试，授权连接器发布；Node首次空闲重置明确未执行，只一次纯文件重读，无Git变更重试。回执晚于源码包，下一实质检查点收录，不递归纯回执发布。

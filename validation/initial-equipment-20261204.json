@@ -1,0 +1,92 @@
+{
+  "distinct_current_checks_passed": 150,
+  "new_distinct_checks": 24,
+  "affected_existing_checks": 126,
+  "case_executions": 186,
+  "failures_retained": 4,
+  "phases": [
+    {
+      "phase": "initial-equipment-before-v1",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "failed_ids": [
+        "tests.test_initial_equipment::test_owned_initial_selection_full_delta_retry_and_cold[equipment]"
+      ]
+    },
+    {
+      "phase": "initial-equipment-after-v1",
+      "cases": 17,
+      "passed": 15,
+      "failed": 2,
+      "failed_ids": [
+        "tests.test_initial_equipment::test_initial_default_squad_battle_and_replay_keep_owned_level_one[equipment]",
+        "tests.test_initial_equipment::test_initial_save_round_trip_and_invalid_level_readonly_preflight[equipment]"
+      ]
+    },
+    {
+      "phase": "initial-equipment-after-v2",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0,
+      "failed_ids": []
+    },
+    {
+      "phase": "initial-equipment-related-v1",
+      "cases": 150,
+      "passed": 149,
+      "failed": 1,
+      "failed_ids": [
+        "tests.test_equipment_modes::test_explicit_owned_initial_crisis_capture_finish_and_cold"
+      ]
+    },
+    {
+      "phase": "initial-equipment-crisis-after-v1",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "failed_ids": []
+    }
+  ],
+  "single_related_batch_all_passed": false,
+  "targeted_correction_followed_149_passed_batch": true,
+  "actual_related_session": 94072,
+  "actual_related_exit": 1,
+  "actual_focused_exit": 0,
+  "actual_focused_chunk": "732829",
+  "real_api_session": 10636,
+  "real_api_actual_exit": 0,
+  "real_api_terminal_chunk": "bd6422",
+  "actual_real_http_requests": 8,
+  "rea_session": 66704,
+  "rea_actual_exit": 0,
+  "rea_methods": 8,
+  "rea_complete_body_bytes": 4852,
+  "new_android_ui_inputs": 0,
+  "new_exe": false,
+  "schema_revision": "0040",
+  "new_automatic_grant_or_template_or_special_support": false,
+  "first_summary_wrong_classname_separator": {
+    "chunk": "713088",
+    "assertion_failed": true,
+    "no_summary_file_written": true,
+    "shell_last_readonly_git_command_exit": 0,
+    "pytest_or_business_checks_not_rerun_for_summary": true,
+    "fixed_with_actual_junit_ids": true
+  },
+  "new_game_route": false,
+  "new_automatic_initial_entitlement": false,
+  "initial_level_one_explicit_ownership_only": true,
+  "new_battle_snapshot_policy": "owned-ordinary-equipment-snapshot-v2",
+  "previous_advanced_snapshot_policy_preserved": "owned-advanced-equipment-snapshot-v1",
+  "new_windows_release_built": false,
+  "windows_candidate_source_commit": "b8364545dae8f4b5b165e6bcd8bbe5ce3eb1e721",
+  "windows_candidate_build_id": "20261204T075920.787318Z-556fc1a0",
+  "windows_candidate_executable_sha256": "4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb",
+  "windows_candidate_contains_this_initial_gear_change": false,
+  "ruff_passed": true,
+  "full_goal_complete": false,
+  "native_gameplay_inputs": 0,
+  "official_or_current_save_opened": false,
+  "source_commit": "9dc0ff24660e3e9067b66fd15b831d27e7704078"
+}

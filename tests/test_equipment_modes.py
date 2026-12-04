@@ -210,3 +210,56 @@ def test_campaign_changed_equipment_binding_preserves_pending_result(campaign_re
     response = campaign_finish(client,token,ident)
     assert response.status_code == 503,response.text
     assert database_rows(runtime) == before
+
+
+def test_explicit_owned_initial_crisis_capture_finish_and_cold(crisis_ready):
+    runtime, client, token, payload = crisis_ready
+    with runtime.database.transaction() as session:
+        session.add(m.OperatorModule(operator_id=1,module_id="module_initial",level=1,unlocked=True))
+    assert choose(client,token,"initial-default",equipId="module_initial").status_code == 200
+    payload["slots"][0]["currentEquip"] = "module_initial"
+    response = client.post("/quest/squadFormation",headers={"secret":token,"seqnum":"initial-crisis-squad"},
+        json={"squadId":payload["squad_id"],"changeSkill":False,"slots":payload["slots"]})
+    assert response.status_code == 200,response.text
+    begun = start(client,token,payload)
+    assert begun.status_code == 200,begun.text
+    ident = begun.json()["battleId"]
+    frozen = source_row(runtime,ident)
+    captured = frozen["context"]["snapshot_squad"]["squad"][0]
+    assert captured["currentEquip"] == "module_initial"
+    assert captured["equip"]["module_initial"] == {"locked":False,"level":1}
+    assert captured["equip"]["module_owned"] == {"locked":False,"level":1}
+    assert choose(client,token,"back-to-advanced").status_code == 200
+    response = finish(client,token,crisis_request(ident,payload,module="module_initial"))
+    assert response.status_code == 200,response.text
+    detail = snapshot(get(client,token))["detail"]["season_a"]["squad"][0]
+    assert detail["currentEquip"] == "module_initial"
+    assert detail["equip"] == captured["equip"]
+    runtime.database.close()
+    cold = Runtime(runtime.settings)
+    try:
+        with TestClient(create_game_app(cold)) as current:
+            assert snapshot(get(current,token))["detail"]["season_a"]["squad"][0] == detail
+        assert source_row(cold,ident)["squad"] == frozen["squad"]
+    finally:
+        cold.database.close()
+
+
+def test_explicit_owned_initial_campaign_start_finish_and_journal(campaign_ready):
+    runtime, client, token = campaign_ready
+    with runtime.database.transaction() as session:
+        session.add(m.OperatorModule(operator_id=1,module_id="module_initial",level=1,unlocked=True))
+    assert formation(client,token,"module_initial",key="initial-campaign-squad").status_code == 200
+    payload = campaign_equipped_body()
+    payload["squad"]["slots"][0]["currentEquip"] = "module_initial"
+    begun = campaign_begin(client,token,payload)
+    assert begun.status_code == 200,begun.text
+    ident = begun.json()["battleId"]
+    frozen = source_row(runtime,ident)
+    assert frozen["squad"][0]["uniequipId"] == "module_initial"
+    assert frozen["squad"][0]["uniequipLevel"] == 1
+    assert campaign_finish(client,token,ident).status_code == 200
+    log = campaign_journal()
+    log["journal"]["squad"][0].update(uniequipId="module_initial",uniequipLevel=1)
+    assert save(client,token,ident,packed(log)).status_code == 200
+    assert source_row(runtime,ident)["squad"] == frozen["squad"]

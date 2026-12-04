@@ -2,6 +2,7 @@
 
 The default, each saved squad and a replay's recorded level are independent.
 No missing client dictionary entry or level fallback grants ownership here.
+Explicit ordinary INITIAL ownership is supported at level one only.
 """
 
 import json
@@ -14,7 +15,8 @@ from terralocal.server.domain.errors import DomainError, NotImplementedFeature
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 
-POLICY = "owned-advanced-equipment-snapshot-v1"
+LEGACY_POLICY = "owned-advanced-equipment-snapshot-v1"
+POLICY = "owned-ordinary-equipment-snapshot-v2"
 KEY = "equipment_snapshot"
 
 
@@ -38,8 +40,8 @@ def resolve(ctx, op, module_id, *, level=None):
     definition = ctx.data.modules.modules.get(module_id)
     if definition is None or definition.char_id != op.char_id:
         raise DomainError("UNKNOWN_MODULE", "所选模组不属于该干员", 404)
-    if definition.template_id is not None or definition.category != "ADVANCED" or definition.special:
-        raise NotImplementedFeature("初始、替换形态或特殊模式模组的装备条件")
+    if definition.template_id is not None or definition.category not in {"INITIAL", "ADVANCED"} or definition.special:
+        raise NotImplementedFeature("替换形态或特殊模式模组的装备条件")
     row = ctx.session.scalar(select(m.OperatorModule).where(
         m.OperatorModule.operator_id == op.id, m.OperatorModule.module_id == module_id))
     if row is None:
@@ -103,7 +105,8 @@ def from_snapshot(data, row):
         raise ValueError("模组战斗快照等级或数据无效")
     definition = data.modules.modules.get(module_id)
     if (definition is None or definition.char_id != row.get("charId") or definition.template_id is not None
-            or definition.category != "ADVANCED" or definition.special):
+            or definition.category not in {"INITIAL", "ADVANCED"} or definition.special
+            or (definition.category == "INITIAL" and level != 1)):
         raise ValueError("模组战斗快照的角色或普通装备范围不匹配")
     return Equipment(module_id, level)
 
@@ -126,9 +129,14 @@ def validate_battle(data, source):
     choices = [from_snapshot(data, row) for row in squad]
     # Crisis already binds this exact squad and capture in its full start hash.
     crisis = isinstance(context, dict) and context.get("formation_mode") == "CRISIS_V2"
-    if not crisis and (not any(choice.id for choice in choices) or type(marker) is not dict
-            or marker != {"policy": POLICY, "hash": fingerprint(squad)}):
-        raise ValueError("模组战斗快照与开战绑定不匹配")
+    if not crisis:
+        if (not any(choice.id for choice in choices) or type(marker) is not dict
+                or marker.get("policy") not in (LEGACY_POLICY, POLICY)
+                or marker != {"policy": marker["policy"], "hash": fingerprint(squad)}):
+            raise ValueError("模组战斗快照与开战绑定不匹配")
+        if marker["policy"] == LEGACY_POLICY and any(
+                choice.id and data.modules.modules[choice.id].category == "INITIAL" for choice in choices):
+            raise ValueError("旧高级模组快照版本不包含初始装备")
 
 
 def require_battle(data, source):

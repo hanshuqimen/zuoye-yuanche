@@ -1676,3 +1676,23 @@ source0151e6e已公开maina6086ba/tree45f008d，1020公开/895源码/440历史�
 ## 2026-12-04 Windows模组候选构建及真实HTTPS/cold
 
 干净b836454（业务等同0151e6e）构建20261204T075920.787318Z-556fc1a0，1083成员/SHA、EXE14262745字节/SHA4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb过，13620实际0。新人工已拥有一级QA、空Unicode cwd/无Python PATH、2CLI+11首/5cold真实loopback严格CA/SNI HTTPS过；精确二/三级费用和2事件、完整delta/同步、旧同seq回执/cold幂等、401/422/不降级。两自有EXE实际0、外层Ctrl+C为1，最终5b526c实际0，端口关闭/SQLite完整/源19SHA/发行成员/旧候选保持；0Android/UI/管理/新战斗。v1版本输出断言错误f75860实际1且未serve，旧脚本/保存留存，v2新目录修正断言完成，未重建或重跑旧122例。[报告](../windows-module-candidate-2026-12-04.md)，本地windows-module-service-v2/verification-with-preservation.json及前置build-result；raw STATE另存state-archive/STATE-2026-12-04-before-windows-module-validation.md。仅Windows候选索引在验证后轮换，当前源码公开仍0151→a608；本阶段文档待公开，完整目标/原版/其他分支仍未完成。
+
+## 2026-12-04 Windows模组候选实证公开与完整恢复
+
+sourcebb439f175cd68546b816aec9833a0fc5fc5b9e8e→MIT mainc6bdab619b422e75e1f13751d6032acaad5d58e1/treede450d1d6bd8ceee6c86b7f33a149e303b7eb1d8（parenta6086ba）。19对象/18新Blob/28新Git对象扫描、独立tree及非强推expected-SHA更新、Public/MIT/ref/commit实读通过；1026公开/898源码/442历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，56252实际0/终态5fc6d3。增量1796756字节/SHA199c81881f9be5976f3b16b8a1ac44528939de566ec9630c069f8dc074314cbc，blob54d333812dcba5217911a0dc081cde44e3c391f1，仅需原d40完整包。两latest在实际恢复后轮换并保留raw旧指针；旧包/保存/发行保持，Windows候选b836454和16HTTPS/2CLI证明保持。正常分支push本轮未尝试，授权连接器发布；Node首次空闲重置明确未执行，只一次纯文件重读，无Git变更重试。回执晚于源码包，下一实质检查点收录，不递归纯回执发布。
+
+完整证据.cache/crisis-20261204/public-checkpoint-bb439f1-20261204-v1/{prepared,expected-tree,upload-progress,created-commit-readback,published,remote-readback,readback-verification,verifier-exec-result,latest-rotation-verification,preparation-events}.json及anonymous-public-clone/、restored-development/。[Windows报告](../windows-module-candidate-2026-12-04.md)的有限后台范围已收录；完整目标/原版/初始/模板/特殊仍未完成，继续冻结REA，无新Android或重打旧关。raw STATE见state-archive/STATE-2026-12-04-before-windows-module-public-receipt.md。
+
+## 2026-12-04 初始模组依据研究开始
+
+当前已转初始/替换形态证据研究：只读索引定位950相关声明，新局部8方法4852字节完整线性解码，REA工具66704实际仍在运行，尚无语义/终态结论，不重启或把旧PID当当前。首内联查询bd38d0因缩进语法失败未执行，修正后新目录记录；无业务源码/DDL/新成功接口/Android。下一实际REA status/close/终态及条件/表交叉核对，再决定所有权实现。见[本阶段](../module-initial-ownership-2026-12-04.md)，原STATE bytes见state-archive/STATE-2026-12-04-before-module-initial-research.md。
+
+## 2026-12-04 显式已拥有一级初始装备
+
+当前新增显式已拥有一级INITIAL装备：普通非模板/非特殊的选择/默认/保存编队、普通战斗/回放、剿灭自有中途结算/日志与Crisis捕获/历史已接；没有自动发放或初始解锁/升级，未拥有409、模板/特殊和已拥有初始升级501，二级初始坏档只读拒绝。新普通快照policy v2，旧ADVANCED v1仍读且不重解释为初始；0040无DDL/依赖变化。本批150不同当前例具通过证据（24新/126关联），5阶段186执行/4失败均保留：原501、两项错误夹具断言/API调用、完整字典误作单件字典。150批次149过/1败后仅定向1过，不声称单批150全绿；首17定向已过，Ruff/空白过。具体见[初始装备报告](../module-initial-ownership-2026-12-04.md)，私有initial-equipment-check-summary-v1.json。
+
+REA 66704实际0，8方法4852完整字节、status/close/所持wrapper15004/child6684 wait0、artifact与冻结ELF/metadata/保护库SHA保持。117709从显式装备记录读取locked/level，117715缺字典/条目返回不可用；27568按匹配CharQuery/charEquip加载，117558是阶段/等级检查，不能推为发放所有权；模板自动获得仍无依据。真实两版各396 INITIAL（394非模板非特殊/2模板），普通同owner无重复只是目录形状，不是账号/当前开放资格；各新QA显式uniequip_001_plosis一级，8实际HTTP选择/编队/cold与完整delta/零扣费过，10636实际0，19/21原文件SHA保持。新metadata查询缩进失败bd38d0未执行及摘要Junit分类分隔符断言713088失败/修正均保留，没有为记录重跑通过项。
+
+本批0新原版/Android/管理/游戏输入/EXE，现用/官方保存不动；当前b836 Windows候选不含本轮初始装备源码，先前16HTTPS只覆盖其升级版本。新源码待提交/公开恢复；随后继续初始自动拥有的生成时机、模板独立保存和特殊分支的冻结消费者依据，完整模式/成熟交付/离线Golden两小时等仍未完成。当前无本阶段运行中REA/测试/服务进程，不按旧PID重启；原STATE bytes见state-archive/STATE-2026-12-04-before-initial-equipment-validation.md。
+
+记录脚本71f72e在git diff检查发现三份账本末尾多余空行后实际1；前置Ruff已0，原quality-v1输出保留。仅修文档行尾并在quality-v2复核空白，不重跑150业务用例，未把第一次记录脚本失败冒称成功。

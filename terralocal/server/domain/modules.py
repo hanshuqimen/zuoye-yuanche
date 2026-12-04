@@ -21,7 +21,8 @@ def _validate(data, row, op):
     definition = data.modules.modules.get(row.module_id)
     if (definition is None or definition.char_id != op.char_id
             or type(row.level) is not int or row.level not in range(4)
-            or row.unlocked != (row.level > 0)):
+            or row.unlocked != (row.level > 0)
+            or (definition.category == "INITIAL" and row.level not in (0, 1))):
         raise DomainError("INVALID_MODULE_STATE", "存档中的模组所有权或等级无效，请保留原存档", 503)
 
 
@@ -108,9 +109,11 @@ def upgrade(ctx, operator_id, module_id, target_level, template_id=None):
     current = resolve(ctx, op, module_id)
     if current.id is None:
         raise DomainError("UNKNOWN_MODULE", "请选择已解锁的模组", 404)
+    definition = ctx.data.modules.modules[module_id]
+    if definition.category != "ADVANCED":
+        raise NotImplementedFeature("初始模组的独立升级策略")
     if target_level <= current.level:
         return {}  # A delayed/new-session request cannot buy a tier twice.
-    definition = ctx.data.modules.modules[module_id]
     try:
         costs = [item for level in range(current.level + 1, target_level + 1)
                  for item in definition.cost_for(level)]

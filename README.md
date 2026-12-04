@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `bb439f1`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `9dc0ff2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -436,3 +436,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/windows-module-candidate-2026-12-04.md) · [验证摘要](validation/windows-module-candidate-20261204.json)。
 
 [本次完整历史增量](history/source-updates-bb439f1.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 显式已拥有一级初始装备
+
+2026-12-04 显式已拥有一级INITIAL已接选择/独立编队/普通战斗回放、Crisis完整拥有字典历史及剿灭自有中途日志；不自动发放，不支持初始解锁/升级、模板或特殊。150不同当前例具通过证据（24新/126关联，186执行/4失败保持，149批次+1定向补验，并非单批150全绿），两个真实版本8HTTP/零扣费/cold、8局部REA方法4852字节及输入保持已核。快照v2保留旧高级v1，0040无DDL；0原版/Android/管理/新EXE，现有b836候选不含本批。完整后台、自然所有权、全部模式和成熟发行仍未完成。
+
+[静态依据、工具和失败](docs/module-initial-ownership-2026-12-04.md) · [验证摘要](validation/initial-equipment-20261204.json)。
+
+[本次完整历史增量](history/source-updates-9dc0ff2.bundle)仅需原始d40完整包；所有旧检查点保持。
