@@ -39,3 +39,7 @@ M117558按明确show/unlock阶段及同阶段level比较，不证明后台发放
 本轮0Android/Computer Use/管理输入/新战斗游玩/新EXE；当前b836454候选只包含上一阶段升级，不含本批初始装备改动。下一先保存公开可恢复源码点，再继续研究自动发放的生成时机、替换形态独立存储和特殊分支，未确定合同继续明确不可用。完整后台/所有模式、成熟Windows、断网Golden、两小时、性能及HarmonyOS仍未完成。
 
 记录脚本71f72e在git diff检查发现三份账本末尾多余空行后实际1；前置Ruff已0，原quality-v1输出保留。仅修文档行尾并在quality-v2复核空白，不重跑150业务用例，未把第一次记录脚本失败冒称成功。
+
+## 本阶段源码已公开恢复
+
+source9dc0ff24660e3e9067b66fd15b831d27e7704078→MIT main44db1f09c255223dbbdc7b209cc68ae1a73c3fb8/tree0d4c955c6df805ced54c96ccf0f27bbe4b851b6c（parentc6bdab6）。27对象/25新Blob/39新Git对象扫描、独立tree和非强推expected-SHA更新、Public/MIT/ref/commit实读通过；1035公开/904源码/444历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，43906实际0/终态fd2aa0。增量2128377字节/SHA1a0f480d5d818d9eeb7d0eece2ba8a65b7ec65452fc39b46d7438b6167bc3364，blob59781034b45eb8ec3141c69ebbcbfb611eb4673f，仅需原d40完整包。两latest在真实恢复后轮换，raw旧指针/旧包/保存/发行保持；当前b836 Windows候选不含本批初始源码，其16HTTPS/2CLI的旧证明保持。正常分支push本轮未尝试，授权GitHub连接器发布；Node首次空闲重置明确未执行，一次纯文件重读，无Git变更重试。回执晚于源码包，下一实质点收录，不递归纯回执发布。

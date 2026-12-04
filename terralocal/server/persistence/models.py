@@ -183,6 +183,18 @@ class Operator(Base):
     current_module: Mapped[str | None] = mapped_column(String(96))
     voice_language: Mapped[str] = mapped_column(String(32), default="JP", server_default="JP")
     gained_at: Mapped[int] = mapped_column(Integer)
+    current_template: Mapped[str | None] = mapped_column(String(96))
+
+
+class OperatorTemplate(Base):
+    __tablename__ = "operator_templates"
+    operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id", ondelete="CASCADE"), primary_key=True)
+    template_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    skin_id: Mapped[str] = mapped_column(String(128))
+    default_skill: Mapped[int] = mapped_column(Integer, default=0)
+    current_module: Mapped[str | None] = mapped_column(String(96))
+    unlocked_at: Mapped[int] = mapped_column(Integer)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
 
 
 class OperatorSkill(Base):

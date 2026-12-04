@@ -30,7 +30,7 @@ class SyncDataAssembler:
         self.ctx = ctx
         self.period_at = ctx.now if period_at is None else period_at
 
-    def operator(self, op, skills: dict[int, list], equipment: dict | None = None) -> dict:
+    def operator(self, op, skills: dict[int, list], equipment: dict | None = None, *, player_templates: bool = True) -> dict:
         definition = self.ctx.data.character(op.char_id)
         progress = {s.skill_id: s for s in skills.get(op.id, [])}
         result = []
@@ -40,12 +40,15 @@ class SyncDataAssembler:
                            "state": 1 if row and row.training_complete_at else 0,
                            "specializeLevel": row.mastery if row else 0,
                            "completeUpgradeTime": row.training_complete_at if row and row.training_complete_at else -1})
-        return {"instId": op.id, "charId": op.char_id, "favorPoint": op.trust, "potentialRank": op.potential,
+        base = {"instId": op.id, "charId": op.char_id, "favorPoint": op.trust, "potentialRank": op.potential,
                 "mainSkillLvl": op.skill_level, "skin": op.skin, "level": op.level, "exp": op.exp,
                 "evolvePhase": op.evolve_phase, "defaultSkillIndex": op.default_skill, "gainTime": op.gained_at,
                            "skills": result, "voiceLan": op.voice_language,
                            "currentEquip": op.current_module, "equip": equipment or {},
                 "starMark": int(op.locked)}
+        from terralocal.server.domain.character_templates import project
+
+        return project(self.ctx, op, base, skills) if player_templates else base
 
     def assemble(self) -> dict:
         ctx, profile = self.ctx, self.ctx.profile

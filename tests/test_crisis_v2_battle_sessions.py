@@ -370,10 +370,15 @@ def test_0038_upgrade_adds_only_battle_table_and_preserves_every_existing_row(re
     restarted = Runtime(runtime.settings)
     try:
         after = rows(restarted.database.path)
-        assert set(after) - set(before) == {"crisis_v2_battles", "module_mission_progress", "module_mission_events"}
+        assert set(after) - set(before) == {"crisis_v2_battles", "module_mission_progress", "module_mission_events",
+                                          "operator_templates"}
         assert after["module_mission_progress"] == after["module_mission_events"] == []
+        assert after["operator_templates"] == []
         for table, values in before.items():
-            assert after[table] == ([(migrations.REVISION,)] if table == "alembic_version" else values)
+            if table == "operators":
+                assert after[table] == [(*row, None) for row in values]
+            else:
+                assert after[table] == ([(migrations.REVISION,)] if table == "alembic_version" else values)
         assert after["crisis_v2_battles"] == []
     finally:
         restarted.database.close()

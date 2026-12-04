@@ -1,0 +1,136 @@
+{
+  "distinct_passing_case_ids": 300,
+  "new_template_cases": 25,
+  "related_existing_cases": 275,
+  "single_batch_300_green": false,
+  "phases": [
+    {
+      "phase": "before-v1",
+      "cases": 1,
+      "counts": {
+        "passed": 0,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": null,
+      "terminal_chunk": "559699",
+      "junit_sha256": "19adda0aac56e823e1740e16603aba56201fc4c47b3deade3838a4d103ddd1df"
+    },
+    {
+      "phase": "after-v1",
+      "cases": 9,
+      "counts": {
+        "passed": 8,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": null,
+      "terminal_chunk": "42372d",
+      "junit_sha256": "b8ab24a60749bc876d582e1e4578bfa9d2ab46c93a805bb2ef6e985db08214ba"
+    },
+    {
+      "phase": "after-v2",
+      "cases": 10,
+      "counts": {
+        "passed": 10,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": null,
+      "terminal_chunk": "6e050d",
+      "junit_sha256": "4acba5a3b5c54d57667d1701836f91c95d383d6b1fc811c68a77dc75725a5f95"
+    },
+    {
+      "phase": "expanded-v1",
+      "cases": 22,
+      "counts": {
+        "passed": 22,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": null,
+      "terminal_chunk": "6dc267",
+      "junit_sha256": "46ffeb5c6b25c10a9863b1c5269cf2981ecc6f1ebc7d2c0ed5f19411eaff58b4"
+    },
+    {
+      "phase": "related-v1",
+      "cases": 265,
+      "counts": {
+        "passed": 221,
+        "failure": 0,
+        "error": 44,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": 11060,
+      "terminal_chunk": "283263",
+      "junit_sha256": "2f1e1a57bf9e8c1df6e6a43281fd34ed6bb15a339fc1c0a760313ed5130ac5b3"
+    },
+    {
+      "phase": "rogue-after-v1",
+      "cases": 45,
+      "counts": {
+        "passed": 37,
+        "failure": 8,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": 4798,
+      "terminal_chunk": "f0ccc6",
+      "junit_sha256": "46e2a2a6cfd582848ff78e22ac3b3d5309cc36ff46f3ee07623712f16d6543a0"
+    },
+    {
+      "phase": "rogue-after-v2",
+      "cases": 44,
+      "counts": {
+        "passed": 44,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": 30346,
+      "terminal_chunk": "7869ef",
+      "junit_sha256": "8f278761653e017abcd152df31d263f60dd89ec0eb67c712422321f39d860af8"
+    },
+    {
+      "phase": "legacy-after-v1",
+      "cases": 17,
+      "counts": {
+        "passed": 17,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": 13391,
+      "terminal_chunk": "80e683",
+      "junit_sha256": "56173ec92f3a8f126ba360ca6276fe298e75f836158c41ccbfa9ff1d95906a43"
+    }
+  ],
+  "case_executions": 413,
+  "retained_failures": 10,
+  "retained_setup_errors": 44,
+  "ruff_and_whitespace_exit": 0,
+  "quality_chunk": "ba216b",
+  "schema": "0041_character_templates",
+  "current_known_regressions_in_this_scope": 0,
+  "catalogue_checks_separate": 116,
+  "native_ui_android_inputs": 0,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "pinned_data_asgi_http_requests": 12,
+  "pinned_data_original_helper_exit_observed": false,
+  "independent_readonly_verification_exit": 0,
+  "independent_readonly_chunk": "d1ba9c",
+  "source_commit": "4729c7fd99991d970f7491bfeff7692d7484d098"
+}

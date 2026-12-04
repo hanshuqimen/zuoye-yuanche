@@ -247,7 +247,7 @@ def capped_character(ctx, source, ordinal, *, reserve=False, upgraded=False):
         progress[ordinal] = [SimpleNamespace(skill_id=row.skill_id,
             mastery=min(row.mastery, ceiling.specialize_level) if phase >= 2 else 0, training_complete_at=None)
             for row in rows]
-    value = SyncDataAssembler(ctx).operator(op, progress)
+    value = SyncDataAssembler(ctx).operator(op, progress, player_templates=False)
     for skill in value["skills"]:
         skill["unlock"] = bool(skill["unlock"])
     unlocked = [i for i, skill in enumerate(value["skills"]) if skill["unlock"]]

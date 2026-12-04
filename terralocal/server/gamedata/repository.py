@@ -19,7 +19,8 @@ REQUIRED = {"character_table", "item_table", "stage_table", "skill_table", "game
 ROOTS = {"item_table": "items", "stage_table": "stages", "zone_table": "zones",
          "mission_table": "missions", "skin_table": "charSkins", "uniequip_table": "equipDict",
          "campaign_table": "campaigns", "roguelike_topic_table": "topics",
-         "crisis_v2_table": "seasonInfoDataMap", "crisis_v2_server_table": "seasons"}
+         "crisis_v2_table": "seasonInfoDataMap", "crisis_v2_server_table": "seasons",
+         "char_patch_table": "infos"}
 TABLE_NAME = re.compile(r"[a-z][a-z0-9_]{0,95}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -81,11 +82,17 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         counts[name] = len(entries)
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
+    patches = None
+    if "char_patch_table" in tables:
+        from terralocal.server.gamedata.character_patches import CharacterPatchCatalog
+
+        patches = CharacterPatchCatalog(tables["char_patch_table"], chars, skills, items, stages)
     if "uniequip_table" in tables:
         from terralocal.server.gamedata.module_missions import ModuleMissionCatalog
         from terralocal.server.gamedata.modules import ModuleCatalog
 
-        modules = ModuleCatalog(tables["uniequip_table"], chars, items)
+        modules = ModuleCatalog(tables["uniequip_table"], chars, items,
+                                template_owners=patches.owners if patches else None)
         ModuleMissionCatalog(tables["uniequip_table"], modules, stages, skills)
     if "favor_table" in tables:
         from terralocal.server.gamedata.favor import FavorCurve
@@ -306,7 +313,15 @@ class GameData:
     def modules(self):
         from terralocal.server.gamedata.modules import ModuleCatalog
 
-        return ModuleCatalog(self.table("uniequip_table"), self.characters, self.items)
+        owners = self.character_patches.owners if "char_patch_table" in self.manifest["tables"] else None
+        return ModuleCatalog(self.table("uniequip_table"), self.characters, self.items, template_owners=owners)
+
+    @cached_property
+    def character_patches(self):
+        from terralocal.server.gamedata.character_patches import CharacterPatchCatalog
+
+        return CharacterPatchCatalog(self.table("char_patch_table"), self.characters,
+                                     self.table("skill_table"), self.items, self.stages)
 
     @cached_property
     def module_missions(self):
@@ -359,6 +374,14 @@ class GameData:
         if char_id not in self.characters or not char_id.startswith("char_"):
             raise DomainError("UNKNOWN_OPERATOR", "干员不存在")
         return self.characters[char_id]
+
+    def character_template(self, char_id: str, template_id: str | None) -> dict:
+        if template_id is None:
+            return self.character(char_id)
+        try:
+            return self.character_patches.character(char_id, template_id)
+        except ValueError as error:
+            raise DomainError("UNKNOWN_CHARACTER_TEMPLATE", "干员替换形态不存在") from error
 
     def stage(self, stage_id: str) -> dict:
         if stage_id not in self.stages:

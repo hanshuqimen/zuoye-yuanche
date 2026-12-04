@@ -28,8 +28,20 @@ class UpgradeEquipment(UnlockEquipment):
     targetLevel: int = Field(ge=1, le=3)
 
 
+class ChangeCharacterTemplate(Command):
+    charInstId: int = Field(ge=1, le=2**31 - 1)
+    templateId: str = Field(min_length=1, max_length=96)
+
+
 def router(runtime):
     api = APIRouter()
+
+    @api.post("/charBuild/changeCharTemplate")
+    def change_template(payload: ChangeCharacterTemplate, request: Request):
+        from terralocal.server.domain.character_templates import change
+
+        return mutate(request, payload, "native-character-template", lambda ctx: change(
+            ctx, payload.charInstId, payload.templateId))
 
     def mutate(request, payload, operation, action):
         from terralocal.server.main import credentials

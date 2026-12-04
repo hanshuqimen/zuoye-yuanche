@@ -109,7 +109,7 @@ class ModuleCatalog:
     modules: Mapping[str, ModuleDefinition]
     by_character: Mapping[str, tuple[str, ...]]
 
-    def __init__(self, table, characters, items):
+    def __init__(self, table, characters, items, *, template_owners=None):
         if not isinstance(table, dict) or any(
                 not isinstance(table.get(key), dict) for key in ("equipDict", "charEquip", "missionList")):
             raise ValueError("模组目录、干员索引或任务表缺失")
@@ -125,6 +125,8 @@ class ModuleCatalog:
             template = row.get("tmplId")
             if template is not None:
                 _key(template)
+                if template_owners is not None and template_owners.get(template) != char_id:
+                    raise ValueError("模组引用的角色形态不存在或不属于该干员")
             if not isinstance(row.get("type"), str) or row["type"] not in {"INITIAL", "ADVANCED"}:
                 raise ValueError("模组类型尚未适配")
             mission_ids = row.get("missionList")

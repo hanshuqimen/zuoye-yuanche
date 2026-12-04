@@ -67,15 +67,18 @@ def test_0029_free_history_and_all_rows_preserved_or_transaction_rolled_back(tra
     try:
         assert reopened.sync(token)["user"] == before_user
         after = rows(runtime.database.path)
-        assert len(before) == 74 and len(after) == 84
+        assert len(before) == 74 and len(after) == 85
+        assert "operator_templates" not in before and after["operator_templates"] == []
+        assert [row[:-1] for row in after["operators"]] == before["operators"]
+        assert all(row[-1] is None for row in after["operators"])
         assert after["module_mission_progress"] == after["module_mission_events"] == []
         assert after["crisis_v2_accounts"] == after["crisis_v2_seasons"] == after["crisis_v2_maps"] == []
         assert after["rlv2_bank_visits"] == after["rlv2_bank_wallets"] == []
         assert after["rlv2_battle_loot_plans"] == []
         assert after["rlv2_run_closures"] == []
         assert after["alembic_version"] == [(migrations.REVISION,)]
-        assert {name: after[name] for name in before if name != "alembic_version"} == {
-            name: values for name, values in before.items() if name != "alembic_version"}
+        assert {name: after[name] for name in before if name not in {"alembic_version", "operators"}} == {
+            name: values for name, values in before.items() if name not in {"alembic_version", "operators"}}
     finally:
         reopened.database.close()
 

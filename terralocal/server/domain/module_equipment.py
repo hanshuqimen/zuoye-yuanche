@@ -72,20 +72,21 @@ def client_default_id(ctx, op):
         return resolve(ctx, op, op.current_module).id
     # Frozen M107083 takes dictionary index zero, and only if that row is
     # unlocked. Its fallback does not search for another unlocked entry.
-    first = ctx.session.scalar(select(m.OperatorModule).where(m.OperatorModule.operator_id == op.id)
-        .order_by(m.OperatorModule.id).limit(1))
+    first = next((row for row in ctx.session.scalars(select(m.OperatorModule).where(
+        m.OperatorModule.operator_id == op.id).order_by(m.OperatorModule.id))
+        if ctx.data.modules.modules[row.module_id].template_id is None), None)
     if first is None or not first.unlocked:
         return None
     return resolve(ctx, op, first.module_id).id
 
 
-def validate_reference(data, char_id, module_id, equipment):
+def validate_reference(data, char_id, module_id, equipment, *, template_id=None):
     """A current/squad selection must name an owned unlocked dictionary row."""
     if module_id in (None, ""):
         return
     definition = data.modules.modules.get(module_id) if module_missions.available(data) else None
     row = equipment.get(module_id)
-    if (definition is None or definition.char_id != char_id or row is None
+    if (definition is None or definition.char_id != char_id or definition.template_id != template_id or row is None
             or row["locked"] is not False or type(row["level"]) is not int or row["level"] not in range(1, 4)):
         raise ValueError("选择的模组缺少匹配的已解锁所有权")
 

@@ -1,7 +1,17 @@
 """Remove only empty later entities when constructing historical test saves."""
 
 
+def remove_character_template_state(connection):
+    if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='operator_templates'").fetchone():
+        assert connection.execute("SELECT count(*) FROM operator_templates").fetchone()[0] == 0
+        connection.execute("DROP TABLE operator_templates")
+    if "current_template" in {row[1] for row in connection.execute("PRAGMA table_info(operators)")}:
+        assert not connection.execute("SELECT 1 FROM operators WHERE current_template IS NOT NULL").fetchall()
+        connection.execute("ALTER TABLE operators DROP COLUMN current_template")
+
+
 def remove_module_mission_tables(connection):
+    remove_character_template_state(connection)
     for name in ("module_mission_events", "module_mission_progress"):
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone():
             assert connection.execute('SELECT count(*) FROM "' + name + '"').fetchone()[0] == 0

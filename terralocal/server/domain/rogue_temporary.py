@@ -48,7 +48,7 @@ def character(ctx, char_id, ordinal, *, upgraded=False, original=None, gained_at
         voice_language=original["voiceLan"] if original else initial_language(ctx, char_id), current_module=None, locked=False)
     skills = {ordinal: [SimpleNamespace(skill_id=s["skillId"], mastery=cap.specialize_level, training_complete_at=None)
                         for s in definition["skills"]]} if upgraded else {}
-    value = SyncDataAssembler(ctx).operator(op, skills)
+    value = SyncDataAssembler(ctx).operator(op, skills, player_templates=False)
     for skill in value["skills"]:
         skill["unlock"] = bool(skill["unlock"])
         if not skill["unlock"]:

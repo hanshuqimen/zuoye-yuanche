@@ -1010,3 +1010,35 @@ REA 66704实际0，8方法4852完整字节、status/close/所持wrapper15004/chi
 本批0新原版/Android/管理/游戏输入/EXE，现用/官方保存不动；当前b836 Windows候选不含本轮初始装备源码，先前16HTTPS只覆盖其升级版本。新源码待提交/公开恢复；随后继续初始自动拥有的生成时机、模板独立保存和特殊分支的冻结消费者依据，完整模式/成熟交付/离线Golden两小时等仍未完成。当前无本阶段运行中REA/测试/服务进程，不按旧PID重启；原STATE bytes见state-archive/STATE-2026-12-04-before-initial-equipment-validation.md。
 
 记录脚本71f72e在git diff检查发现三份账本末尾多余空行后实际1；前置Ruff已0，原quality-v1输出保留。仅修文档行尾并在quality-v2复核空白，不重跑150业务用例，未把第一次记录脚本失败冒称成功。
+
+## 2026-12-04 显式初始装备公开与完整恢复
+
+source9dc0ff24660e3e9067b66fd15b831d27e7704078→MIT main44db1f09c255223dbbdc7b209cc68ae1a73c3fb8/tree0d4c955c6df805ced54c96ccf0f27bbe4b851b6c（parentc6bdab6）。27对象/25新Blob/39新Git对象扫描、独立tree和非强推expected-SHA更新、Public/MIT/ref/commit实读通过；1035公开/904源码/444历史匿名新目录全SHA/Git/双strict fsck/干净完整恢复，43906实际0/终态fd2aa0。增量2128377字节/SHA1a0f480d5d818d9eeb7d0eece2ba8a65b7ec65452fc39b46d7438b6167bc3364，blob59781034b45eb8ec3141c69ebbcbfb611eb4673f，仅需原d40完整包。两latest在真实恢复后轮换，raw旧指针/旧包/保存/发行保持；当前b836 Windows候选不含本批初始源码，其16HTTPS/2CLI的旧证明保持。正常分支push本轮未尝试，授权GitHub连接器发布；Node首次空闲重置明确未执行，一次纯文件重读，无Git变更重试。回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+150不同当前ID具通过证据（24新/126关联，186执行/4失败保持，149批次+1定向），双版本8HTTP/零扣费/cold、8REA/4852字节及全部边界已收录，0新原版/Android/EXE；自动拥有、初始解锁升级/模板/特殊及完整目标仍未完成。[阶段报告](../module-initial-ownership-2026-12-04.md)。证据.cache/crisis-20261204/public-checkpoint-9dc0ff2-20261204-v1/{prepared,expected-tree,upload-progress,created-commit-readback,published,remote-readback,readback-verification,verifier-exec-result,latest-rotation-verification,preparation-events}.json及anonymous-public-clone/、restored-development/。
+
+## 2026-12-04 替换形态数据和协议依赖
+
+本次继续替换形态：已核干净7022e02，上一目标回合为progress（新Windows后台验证及初始源码9dc0ff2真实公开恢复）。当前发现18/20表均缺char_patch_table且基础character_table不含两阿米娅形态；从原固定a550f5e镜像取得48761字节/SHA d1850d5aeec1a9246a0531e88c167e66745644957662c8272fc764f54904c57e，version与v077匹配，保留baseline不激活。新REA21859实际0，13方法3312字节、status/close/wrapper16576/child13116 wait0/输入保持；路由槽实解charBuild/changeCharTemplate，两字段声明已核。下一先补patch目录及模块父形态引用的导入/verify，再推进独立状态/切换/解锁和编队战斗，当前尚无新成功接口/DDL/EXE/UI。见[本轮](../character-templates-2026-12-04.md)，私有template-character-contract-v1及rea/mcp-character-template-20261204-v1；原STATE raw见state-archive/STATE-2026-12-04-before-character-template-contract.md。
+
+## 2026-12-04 补丁角色表导入和引用校验
+
+116不同当前例过（34新/82关联；113+新增3，175执行/2失败留存），两新19/21表独立import/verify和原18/20表语义/19/21文件SHA保持；13REA/3312字节实际21859终态0。修复未知关卡patch表被接受；模板定义单独解析、不加入基础可获得名册，含patch表时核模组父形态。main_14-20的ALL分组作为未完成差异保留，不推广准入。无形态持久化/切换成功接口/DDL/EXE/UI，下一完整形态状态接线。[报告](../character-templates-2026-12-04.md)，私有character-patches-check-summary-v1.json/real-import-v1，原STATE raw见state-archive/STATE-2026-12-04-before-character-patch-data-validation.md。
+
+## 2026-12-04 0041形态状态与原版切换定向
+
+数据目录阶段已保存本地16bf130（尚未公开），原116例与数据指纹证明保留。随后已实现0041角色形态状态：Operator.current_template及OperatorTemplate独立皮肤/默认技能/模组/解锁时刻/数据绑定；ChangeCharTemplate严格两字段、共享成长与原版tmpl/currentTmpl同步、明确阶段+时间的本地AND资格/单次发放事件、切换事件与收据同事务，保持base字段/编队不改。sync及普通mutation后协调资格，已拥有不因时间/星数回退重锁；主/模板装备字典分开，空current_template坏指针只读拒绝。22定向过（6dc267实际pytest0），0040增量及迁移中断回滚/八坏档preflight/晚期500事务回滚/备份通过；原501 559699和不一致QA快照42372d失败保留。6dc267同调用Ruff尚有sqlite3测试import位置E402，已移顶，fde792实际Ruff/空白0；不是技能字典错误，已在commentary更正。旧保存/其他玩法关联回归尚待，源码未提交/发布。当前替换形态编队/战斗仍501保护，未完成、未原版/Android/UI/EXE；下一关联回归、实际新数据API，再继续编队战斗。旧b836 Windows不含本批；完整目标ACTIVE未交付，raw STATE见state-archive/STATE-2026-12-04-before-template-state-validation.md。
+
+[本阶段](../character-templates-2026-12-04.md)，私有template-state-{before-v1,after-v1,after-v2,expanded-v1}.xml；preflight八坏档和迁移/交易回滚均为新隔离QA，原版/Android仍停。
+
+## 2026-12-04 形态回归与真实数据协议状态
+
+0041形态独立状态、严格changeCharTemplate与tmpl/currentTmpl同步已接；共享成长、独立技能/皮肤/模组字典、明确关卡+时间的本地AND资格、同事务delta/收据、单次解锁/选择、只读坏档拒绝和0040增量/异常回滚保持。修复两个肉鸽独立角色序列化调用：显式player_templates=False，不能按相同数字ID读取永久干员形态；永久记录仍严格校验，不以getattr默认掩盖坏档。旧夹具明确移除空operator_templates及全NULL current_template列，迁移后逐项核旧列/新增NULL和空表；不把未来表混留在旧版本来凑表数。0028的旧82表断言同时已过时，现核实际85及新增空表，原断言记录保留。
+
+300不同当前例具通过证据（25新/275关联），不是单批300全绿；8阶段413执行，10失败/44setup ERROR均保留。原265关联221过/44错误（11060实际1，283263）来自独立肉鸽对象；首修45中37过/8败（4798实际1，f0ccc6），包含4表数失败/4另一临时调用错误。完整修后44肉鸽迁移过，30346实际0/7869ef；共享夹具受影响的旧备份、SDK、抽卡、招募、0028/0037/0038/0006及新增隔离/并发共17过，13391实际0/80e683。原22定向及后增独立序号碰撞用例保持；新增并发核6请求/4收据、只解锁/选择一次、资源不变，隔离核跨账号404/本账号未达条件409/零写。Ruff及空白ba216b实际0。未为记录重跑未受影响检查。
+
+真实新19/21表a90541b4/acbfb7ad的两个全新QA执行12次TestClient/ASGI协议请求（无真实网络、原生或TLS），含两替换/主形态/再切、同seq与cold新seq；完整delta、3/2/2技能、共享成长、资源、两解锁/四选择事件和20/22源/副本SHA保持。前置关卡PASS及phase2为自有夹具，不是自然通关或当前开放证明。原helper26374句柄消失，原exit未知，不重跑请求补造终态；verification.json完整存在，另一个独立只读核对d1ba9c实际0确认两DB完整/FK/精确皮肤/形态/事件/主技能和源SHA，bee2b2已核无该helper当前进程。
+
+当前仍无新原版/Android/管理/EXE输入，Esc后的原版停止保持；旧Windows b836不含本批。替换形态的编队/战斗仍501保护、模板模组操作/外观/回放及完整模式待继续，不能把本阶段切换后台检查标成形态全部可玩。源码未提交/公开，最近完整远程仍source9dc0ff2→main44db1f0。下一先保存本批公开恢复点，再按冻结REA补形态编队/战斗。
+
+[阶段报告](../character-templates-2026-12-04.md)，本地character-template-state-check-summary-v1.json；原STATE归档完整保持。

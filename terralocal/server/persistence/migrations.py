@@ -31,6 +31,7 @@ from terralocal.server.persistence.models import (
     ModuleMissionEvent,
     ModuleMissionProgress,
     OperatorAcquisition,
+    OperatorTemplate,
     OwnedFurniture,
     RogueBankVisit,
     RogueBankWallet,
@@ -96,10 +97,11 @@ ROGUE_LOOT_REVISION = "0037_rogue_battle_loot_plans"
 CRISIS_V2_REVISION = "0038_crisis_v2_state"
 CRISIS_V2_BATTLE_REVISION = "0039_crisis_v2_battles"
 MODULE_MISSION_REVISION = "0040_module_mission_progress"
-REVISION = MODULE_MISSION_REVISION
+CHARACTER_TEMPLATE_REVISION = "0041_character_templates"
+REVISION = CHARACTER_TEMPLATE_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
-                     CRISIS_V2_BATTLE_REVISION, REVISION)
+                     CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -110,7 +112,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_SHOP_REVISION, ROGUE_FLOOR_REVISION, ROGUE_TRAINING_REVISION, ROGUE_PAID_REVISION,
                        ROGUE_FREE_REVISION, ROGUE_ELITE_REVISION, ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION,
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
-                       CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, REVISION}
+                       CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -123,6 +125,13 @@ def revision_at_least(value, minimum):
 def _module_mission_tables(connection):
     for entity in (ModuleMissionProgress, ModuleMissionEvent):
         entity.__table__.create(connection, checkfirst=True)
+
+
+def _character_template_schema(connection, operations):
+    columns = {row[1] for row in connection.exec_driver_sql("PRAGMA table_info(operators)")}
+    if "current_template" not in columns:
+        operations.add_column("operators", Column("current_template", String(96), nullable=True))
+    OperatorTemplate.__table__.create(connection, checkfirst=True)
 
 
 def _crisis_v2_tables(connection):
@@ -324,6 +333,10 @@ def upgrade(engine) -> None:
             with connection.begin():
                 context = MigrationContext.configure(connection)
                 operations = Operations(context)
+                def stamp_version():
+                    _character_template_schema(connection, operations)
+                    connection.execute(version.update().values(version_num=REVISION))
+
                 def stamp():
                     _floor_schema(connection, operations)
                     _training_schema(connection, operations)
@@ -337,7 +350,7 @@ def upgrade(engine) -> None:
                     RogueBattleLootPlan.__table__.create(connection, checkfirst=True)
                     _crisis_v2_tables(connection)
                     _module_mission_tables(connection)
-                    connection.execute(version.update().values(version_num=REVISION))
+                    stamp_version()
 
                 version = Table("alembic_version", MetaData(),
                                 Column("version_num", String(64), primary_key=True))
@@ -349,19 +362,20 @@ def upgrade(engine) -> None:
                 elif current in SUPPORTED_REVISIONS - {REVISION}:
                     _crisis_v2_tables(connection)
                     _module_mission_tables(connection)
-                    if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION):
-                        connection.execute(version.update().values(version_num=REVISION))
+                    if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION,
+                                   MODULE_MISSION_REVISION):
+                        stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:
                         RogueBattleLootPlan.__table__.create(connection, checkfirst=True)
-                        connection.execute(version.update().values(version_num=REVISION))
+                        stamp_version()
                         return
                     if current == ROGUE_BANK_REVISION:
                         columns = {row[1] for row in connection.exec_driver_sql('PRAGMA table_info(rlv2_bank_wallets)')}
                         if "awards" not in columns:
                             operations.add_column("rlv2_bank_wallets", Column("awards", JSON, nullable=False, server_default="[]"))
                         RogueBattleLootPlan.__table__.create(connection, checkfirst=True)
-                        connection.execute(version.update().values(version_num=REVISION))
+                        stamp_version()
                         return
                     if current in (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION):
                         # Additive intent ledger: no parent rebuild or changes
@@ -370,7 +384,7 @@ def upgrade(engine) -> None:
                         RogueBankWallet.__table__.create(connection, checkfirst=True)
                         RogueBankVisit.__table__.create(connection, checkfirst=True)
                         RogueBattleLootPlan.__table__.create(connection, checkfirst=True)
-                        connection.execute(version.update().values(version_num=REVISION))
+                        stamp_version()
                         return
                     if current in (ROGUE_PAID_REVISION, ROGUE_FREE_REVISION, ROGUE_ELITE_REVISION):
                         stamp()

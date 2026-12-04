@@ -39,6 +39,11 @@ def owned_view(ctx, operators):
         if op is None:
             raise DomainError("INVALID_MODULE_STATE", "模组记录缺少当前账号的干员", 503)
         _validate(ctx.data, row, op)
+        template = ctx.data.modules.modules[row.module_id].template_id
+        if template is not None:
+            if ctx.session.get(m.OperatorTemplate, (op.id, template)) is None:
+                raise DomainError("INVALID_MODULE_STATE", "形态模组缺少对应的已拥有形态，请保留存档", 503)
+            continue
         result.setdefault(op.id, {})[row.module_id] = {
             "hide":False, "locked":not row.unlocked, "level":row.level}
     from terralocal.server.domain.module_equipment import validate_reference

@@ -143,6 +143,9 @@ class StartupInputs:
         native_shop_preflight(self.crisis_v2_native_shop, database_path)
         if self.data:
             self.data.crisis_v2_native_shop = self.crisis_v2_native_shop
+        from terralocal.server.domain.character_templates import preflight as template_preflight
+
+        template_preflight(self.data, database_path)
         from terralocal.server.domain.module_missions import preflight as module_mission_preflight
 
         module_mission_preflight(self.data, database_path)
@@ -259,6 +262,9 @@ class Runtime(StartupInputs):
             initialize_campaign(ctx)
             advance(ctx)
             result = action(ctx)
+            from terralocal.server.domain.character_templates import reconcile as reconcile_templates
+
+            reconcile_templates(ctx)
             response_ts = ctx.now
             if preserve_result_ts:
                 response_ts = result.get("ts")
@@ -278,6 +284,7 @@ class Runtime(StartupInputs):
         from terralocal.server.domain.campaign import initialize as initialize_campaign
         from terralocal.server.domain.campaign_weeks import advance
         from terralocal.server.domain.cash_shop import reconcile_before_sync
+        from terralocal.server.domain.character_templates import reconcile as reconcile_templates
         from terralocal.server.domain.gift_packs import reconcile_before_sync as reconcile_packs
         from terralocal.server.domain.mission_stages import reconcile as reconcile_stage_missions
         from terralocal.server.domain.story import reconcile_stages
@@ -295,6 +302,8 @@ class Runtime(StartupInputs):
             if reconcile_stages(ctx):
                 ctx.profile.revision += 1
             if reconcile_stage_missions(ctx):
+                ctx.profile.revision += 1
+            if reconcile_templates(ctx):
                 ctx.profile.revision += 1
             if advance(ctx):
                 ctx.profile.revision += 1

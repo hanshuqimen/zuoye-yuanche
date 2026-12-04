@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from terralocal.server.domain.battle_usage import BattleUsage, restore_usage
 from terralocal.server.domain.context import Context
-from terralocal.server.domain.errors import DomainError
+from terralocal.server.domain.errors import DomainError, NotImplementedFeature
 from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
 from terralocal.server.gamedata.conditions import required_stars
@@ -37,6 +37,8 @@ def member_snapshot(ctx, member):
     from terralocal.server.domain.module_equipment import resolve
 
     op = ctx.operator(member.operator_id)
+    if op.current_template is not None:
+        raise NotImplementedFeature("替换形态的独立编队和战斗快照")
     equipment = resolve(ctx, op, member.module_id, level=getattr(member, "module_level", None))
     return {"charInstId": op.id, "skillIndex": member.skill_index,
             "charId": op.char_id, "level": op.level, "evolvePhase": op.evolve_phase,
