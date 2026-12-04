@@ -239,6 +239,7 @@ class SquadSlot(Base):
     operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id", ondelete="CASCADE"))
     skill_index: Mapped[int] = mapped_column(default=0)
     module_id: Mapped[str | None] = mapped_column(String(96))
+    template_state: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
 
 
 class StageProgress(Base):

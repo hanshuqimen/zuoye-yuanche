@@ -70,8 +70,9 @@ class SyncDataAssembler:
                 if slot.squad_id == squad.squad_id:
                     if type(slot.slot) is not int or not 0 <= slot.slot < 12:
                         raise DomainError("INVALID_SQUAD_STATE", "存档中的编队槽位超出范围，请保留原存档", 503)
-                    squad_slots[slot.slot] = {"charInstId": slot.operator_id, "skillIndex": slot.skill_index,
-                                             "currentEquip": slot.module_id}
+                    from terralocal.server.domain.squad_templates import view as slot_view
+
+                    squad_slots[slot.slot] = slot_view(ctx, slot)
             squads[squad.squad_id] = {"squadId": squad.squad_id, "name": squad.name, "slots": squad_slots}
         replays = {r.stage_id for r in ctx.read_rows(m.StageReplay) if replay_available(ctx, r)}
         progress = {r.stage_id: r for r in ctx.read_rows(m.StageProgress)}

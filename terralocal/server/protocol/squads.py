@@ -3,13 +3,14 @@
 from fastapi import APIRouter, Request
 from pydantic import Field, field_validator
 
-from terralocal.server.api.schemas import Command, SquadSlot
+from terralocal.server.api.schemas import Command
 from terralocal.server.domain import operators
+from terralocal.server.protocol.squad_slots import NativeSquadSlot
 
 
 class FormationRequest(Command):
     squadId: str = Field(min_length=1, max_length=16)
-    slots: list[SquadSlot | None] = Field(max_length=12)
+    slots: list[NativeSquadSlot | None] = Field(max_length=12)
     changeSkill: bool
 
     @field_validator("changeSkill", mode="before")
@@ -29,14 +30,18 @@ def router(runtime) -> APIRouter:
 
         token, uid = credentials(request)
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
+        slots = [slot.wire() if slot else None for slot in payload.slots]
+        # Ordinary slots retain their pre-template receipt fingerprint. New
+        # branches also hash only the fields the native serializer sends.
+        command = {**payload.model_dump(exclude={"slots"}), "slots": slots}
 
         def save(ctx):
             operators.formation(ctx, payload.squadId,
-                                [slot.model_dump() if slot else None for slot in payload.slots],
-                                change_skill=payload.changeSkill)
+                                slots,
+                                change_skill=payload.changeSkill, native_templates=True)
             # SquadFormationResponse declares no fields beyond its delta parent.
             return {}
 
-        return runtime.mutate(token, uid, key, "native-squad-formation", payload.model_dump(), save)
+        return runtime.mutate(token, uid, key, "native-squad-formation", command, save)
 
     return api

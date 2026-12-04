@@ -455,7 +455,7 @@ def test_0028_migration_adds_only_empty_history_and_null_target_and_is_atomic(tr
         for name, values in before.items():
             if name == "alembic_version":
                 assert after[name] == [(migrations.REVISION,)]
-            elif name == "operators":
+            elif name in {"operators", "squad_slots"}:
                 assert after[name] == [(*row, None) for row in values]
             elif name in ("rlv2_recruit_options", "rlv2_chars", "rlv2_battles"):
                 assert [r[:-1] for r in after[name]] == values

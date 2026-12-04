@@ -37,7 +37,7 @@ def member_snapshot(ctx, member):
     from terralocal.server.domain.module_equipment import resolve
 
     op = ctx.operator(member.operator_id)
-    if op.current_template is not None:
+    if op.current_template is not None or getattr(member, "template_state", None) is not None:
         raise NotImplementedFeature("替换形态的独立编队和战斗快照")
     equipment = resolve(ctx, op, member.module_id, level=getattr(member, "module_level", None))
     return {"charInstId": op.id, "skillIndex": member.skill_index,
@@ -292,6 +292,8 @@ def saved_squad(ctx, squad_id, slots):
     for index, (saved, requested) in enumerate(zip(expected, actual, strict=True)):
         if saved is None and requested is None:
             continue
+        if saved is not None and saved.template_state is not None:
+            raise NotImplementedFeature("替换形态编队的战斗与版本化快照")
         if (saved is None or requested is None or requested["charInstId"] != saved.operator_id
                 or requested["skillIndex"] != saved.skill_index):
             raise DomainError("SQUAD_CONFLICT", "战斗编队与已保存编队不一致，请重新保存", 409)

@@ -98,10 +98,11 @@ CRISIS_V2_REVISION = "0038_crisis_v2_state"
 CRISIS_V2_BATTLE_REVISION = "0039_crisis_v2_battles"
 MODULE_MISSION_REVISION = "0040_module_mission_progress"
 CHARACTER_TEMPLATE_REVISION = "0041_character_templates"
-REVISION = CHARACTER_TEMPLATE_REVISION
+SQUAD_TEMPLATE_REVISION = "0042_squad_templates"
+REVISION = SQUAD_TEMPLATE_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
-                     CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, REVISION)
+                     CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -112,7 +113,8 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_SHOP_REVISION, ROGUE_FLOOR_REVISION, ROGUE_TRAINING_REVISION, ROGUE_PAID_REVISION,
                        ROGUE_FREE_REVISION, ROGUE_ELITE_REVISION, ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION,
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
-                       CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, REVISION}
+                       CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION,
+                       CHARACTER_TEMPLATE_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -132,6 +134,12 @@ def _character_template_schema(connection, operations):
     if "current_template" not in columns:
         operations.add_column("operators", Column("current_template", String(96), nullable=True))
     OperatorTemplate.__table__.create(connection, checkfirst=True)
+
+
+def _squad_template_schema(connection, operations):
+    columns = {row[1] for row in connection.exec_driver_sql("PRAGMA table_info(squad_slots)")}
+    if "template_state" not in columns:
+        operations.add_column("squad_slots", Column("template_state", JSON(none_as_null=True), nullable=True))
 
 
 def _crisis_v2_tables(connection):
@@ -335,6 +343,7 @@ def upgrade(engine) -> None:
                 operations = Operations(context)
                 def stamp_version():
                     _character_template_schema(connection, operations)
+                    _squad_template_schema(connection, operations)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -363,7 +372,7 @@ def upgrade(engine) -> None:
                     _crisis_v2_tables(connection)
                     _module_mission_tables(connection)
                     if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION,
-                                   MODULE_MISSION_REVISION):
+                                   MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

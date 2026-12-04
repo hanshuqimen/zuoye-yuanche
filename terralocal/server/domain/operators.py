@@ -79,21 +79,38 @@ def skill_level(ctx: Context, operator_id: int) -> dict:
 
 
 def formation(ctx: Context, squad_id: str, slots: list[dict | None], name: str | None = None,
-              *, change_skill: bool = False) -> dict:
+              *, change_skill: bool = False, native_templates: bool = False) -> dict:
     squad = ctx.session.get(m.Squad, (ctx.account_id, squad_id))
     if squad is None or len(slots) > 12:
         raise DomainError("INVALID_SQUAD", "编队不存在或超过 12 个槽位")
-    checked, selected_skills, seen = [], [], set()
+    checked, selected_skills, selected_templates, seen = [], [], [], set()
+    previous = {row.slot: row for row in ctx.rows(m.SquadSlot) if row.squad_id == squad_id}
     for index, slot in enumerate(slots):
         if slot is None:
             continue
         op = ctx.operator(slot["charInstId"])
         from terralocal.server.domain.module_equipment import resolve
 
-        equipment = resolve(ctx, op, slot.get("currentEquip"))
         if op.id in seen:
             raise DomainError("DUPLICATE_OPERATOR", "同一干员不能重复编入队伍")
         seen.add(op.id)
+        if slot.get("currentTmpl") is not None:
+            from terralocal.server.domain import squad_templates
+
+            if not native_templates:
+                raise DomainError("TEMPLATE_FORMATION_REQUIRES_NATIVE_FLOW", "形态编队需要原版槽位协议", 501)
+            selection = squad_templates.prepare(ctx, op, slot)
+            base = selection.entries.get(op.char_id)
+            old = previous.get(index)
+            old = old if old is not None and old.operator_id == op.id else None
+            root_skill = base.skill_index if base else old.skill_index if old else op.default_skill
+            root_module = base.module_id if base else old.module_id if old else op.current_module
+            checked.append(m.SquadSlot(account_id=ctx.account_id, squad_id=squad_id, slot=index,
+                operator_id=op.id, skill_index=root_skill, module_id=root_module, template_state=selection.state(ctx.data)))
+            if change_skill:
+                selected_templates.append((op, selection))
+            continue
+        equipment = resolve(ctx, op, slot.get("currentEquip"))
         skill_index = slot.get("skillIndex", 0)
         skills = ctx.data.character(op.char_id)["skills"]
         if skills and (skill_index not in range(len(skills)) or
@@ -110,6 +127,20 @@ def formation(ctx: Context, squad_id: str, slots: list[dict | None], name: str |
     ctx.session.add_all(checked)
     for op, skill_index in selected_skills:
         op.default_skill = skill_index
+    for op, selection in selected_templates:
+        squad_templates.selected_default(ctx, op, selection)
+    if any(row.template_state is not None for row in [*previous.values(), *checked]):
+        from terralocal.server.domain import squad_templates
+        from terralocal.server.gamedata.repository import fingerprint
+
+        def state(row):
+            return [row.slot, row.operator_id, row.skill_index, row.module_id, row.template_state]
+
+        before = [state(row) for _, row in sorted(previous.items())]
+        after = [state(row) for row in checked]
+        if before != after:
+            ctx.emit("SquadTemplateFormationSaved", squad_id=squad_id, policy=squad_templates.POLICY,
+                     gamedata_hash=ctx.data.manifest["hash"], formation_hash=fingerprint(after))
     if name is not None:
         if not name.strip() or len(name) > 32:
             raise DomainError("INVALID_SQUAD_NAME", "编队名称长度必须为 1 至 32 字")

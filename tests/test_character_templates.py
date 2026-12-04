@@ -28,8 +28,7 @@ BASE_SKIN = BASE + "#1"
 PATCH_SKIN = PATCH + "#2"
 
 
-@pytest.fixture
-def template_runtime(tmp_path):
+def template_tables():
     value = patch_tables()
     character = value["char_patch_table"]["patchChars"][PATCH]
     character["skills"][0]["skillId"] = "patch_skill"
@@ -42,6 +41,12 @@ def template_runtime(tmp_path):
         "buildinEvolveMap": {BASE: {"0": BASE_SKIN}},
         "buildinPatchMap": {BASE: {PATCH: PATCH_SKIN}},
     }
+    return value
+
+
+@pytest.fixture
+def template_runtime(tmp_path):
+    value = template_tables()
     source = tmp_path / "source"
     write_tables(source, value)
     manifest = import_data(source, tmp_path / "data/cache")
@@ -228,8 +233,11 @@ def test_template_backup_and_restore_keep_source_and_shared_state(template_runti
 
 
 def legacy_save(runtime):
+    from schema_legacy import remove_squad_template_state
+
     runtime.database.close()
     with sqlite3.connect(runtime.settings.database_path) as db:
+        remove_squad_template_state(db)
         db.execute("DROP TABLE operator_templates")
         db.execute("ALTER TABLE operators DROP COLUMN current_template")
         db.execute("UPDATE alembic_version SET version_num=?", (MODULE_MISSION_REVISION,))

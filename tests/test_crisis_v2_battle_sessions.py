@@ -375,7 +375,7 @@ def test_0038_upgrade_adds_only_battle_table_and_preserves_every_existing_row(re
         assert after["module_mission_progress"] == after["module_mission_events"] == []
         assert after["operator_templates"] == []
         for table, values in before.items():
-            if table == "operators":
+            if table in {"operators", "squad_slots"}:
                 assert after[table] == [(*row, None) for row in values]
             else:
                 assert after[table] == ([(migrations.REVISION,)] if table == "alembic_version" else values)

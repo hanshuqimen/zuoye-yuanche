@@ -81,7 +81,7 @@ def test_schema32_elite_offer_scope_and_all_old_columns_survive_atomic_migration
         for name, values in before.items():
             if name == "alembic_version":
                 assert after[name] == [(migrations.REVISION,)]
-            elif name == "operators":
+            elif name in {"operators", "squad_slots"}:
                 assert [row[:-1] for row in after[name]] == values
                 assert all(row[-1] is None for row in after[name])
             elif name == "rlv2_tickets":

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `4729c7f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1af77d5`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -452,3 +452,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/character-templates-2026-12-04.md) · [验证摘要](validation/character-template-20261204.json)。
 
 [本次完整历史增量](history/source-updates-4729c7f.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 独立形态编队保存
+
+0042独立角色形态编队已接：版本化单槽位保存、严格原版请求、账号/形态/技能/装备所有权、sync、选中默认技能、原子事件/delta与收据、只读坏档及恢复验证。修复旧普通编队收据重试409。141不同用例分阶段具通过证据（39新/102关联），失败全部保留；双冻结版本14 ASGI请求/cold/源SHA验证实际0。字典合并及默认技能规则明确为本地政策；形态战斗/回放/Crisis共享捕获、原版验收和新EXE未完成，完整目标保持。
+
+[静态依据、工具和失败](docs/character-template-formations-2026-12-04.md) · [验证摘要](validation/template-formation-20261204.json)。
+
+[本次完整历史增量](history/source-updates-1af77d5.bundle)仅需原始d40完整包；所有旧检查点保持。

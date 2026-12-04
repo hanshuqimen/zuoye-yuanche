@@ -49,3 +49,7 @@ M171019 OnClickTmpl创建ChangeCharTemplateRequest并送两字段；路由slot0x
 当前仍无新原版/Android/管理/EXE输入，Esc后的原版停止保持；旧Windows b836不含本批。替换形态的编队/战斗仍501保护、模板模组操作/外观/回放及完整模式待继续，不能把本阶段切换后台检查标成形态全部可玩。源码未提交/公开，最近完整远程仍source9dc0ff2→main44db1f0。下一先保存本批公开恢复点，再按冻结REA补形态编队/战斗。
 
 恢复时一次rg把Windows glob当字面路径报错，以及误读不存在的test_module_cumulative_migration.py均未执行检查或更改数据；改用rg文件清单定位。原输出保留，未把工具读取失败算测试失败或通过。
+
+## 本阶段公开源码与恢复实证
+
+source4729c7fd99991d970f7491bfeff7692d7484d098→公开MIT main88a84ecaf665b9c5ffd2802f1b5c466280c07963/tree6a849f0c27092215c62acdc6d6a8701ddcf1f96e（parent44db1f0）。46对象/51新Blob/77新Git对象扫描、独立tree/全部Blob ID、公有MIT/ref/commit/父项实读和非强推expected-SHA更新均过；1048公开文件/914源码/447完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，99966实际0/终态d1e385。新增量1991418字节，SHA c4c6dc510ef27031e69ed3c85e3da15823b8f927f4460e5d55f9c7b74b6bb386，blob 7acc7c2eb5634d394c9b8afdabbb49da5e6d220c，仅需原d40完整包；全部旧包和回滚点保留，两latest在实际恢复后轮换，旧raw指针保存在pointers-before-rotation。正常源码分支push本轮未尝试，授权GitHub连接器发布，无Git变更重试。目录16bf130、状态4729c7f与上一9dc回执7022e02均在本次完整源码历史内；本回执晚于源码包，下次实质点收录，不递归发布纯回执。

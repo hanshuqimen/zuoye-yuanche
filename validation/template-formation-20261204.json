@@ -1,0 +1,156 @@
+{
+  "distinct_passing_case_ids": 141,
+  "new_formation_cases": 39,
+  "related_existing_cases": 102,
+  "phases": [
+    {
+      "phase": "before-v1",
+      "cases": 1,
+      "counts": {
+        "passed": 0,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": null,
+      "terminal_chunk": "2ec29c",
+      "junit_sha256": "8aa77e7bed7874f9603d46bc35b0285c0292ea2011c2edc7c956ebaa5f2a1bea"
+    },
+    {
+      "phase": "after-v1",
+      "cases": 1,
+      "counts": {
+        "passed": 1,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": null,
+      "terminal_chunk": "207039",
+      "junit_sha256": "41859fb39fe91fbef17f8864b3f2fe16cc124b1e695e90d4bf0cee7de4f9e222"
+    },
+    {
+      "phase": "expanded-v1",
+      "cases": 34,
+      "counts": {
+        "passed": 1,
+        "failure": 0,
+        "error": 33,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": null,
+      "terminal_chunk": "f6ceb2",
+      "junit_sha256": "505b1693669ba23323bed5b6a117970b5663f63d2305c09e5e92d43661392a3d"
+    },
+    {
+      "phase": "expanded-v2",
+      "cases": 33,
+      "counts": {
+        "passed": 33,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": 49644,
+      "terminal_chunk": "7bc605",
+      "junit_sha256": "34372ea16449fa6149946cc347d027c0302b684e3f1c1d2c275e3157ced2aa19"
+    },
+    {
+      "phase": "related-v1",
+      "cases": 104,
+      "counts": {
+        "passed": 103,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": 67913,
+      "terminal_chunk": "e67b15",
+      "junit_sha256": "20ca4782284a7841d6b3783d4a46ce3dc53539b6b731dc8cbdf5a1736b37aef9"
+    },
+    {
+      "phase": "auth-after-v1",
+      "cases": 1,
+      "counts": {
+        "passed": 1,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": null,
+      "terminal_chunk": "32ad69",
+      "junit_sha256": "707c2e29de9342a60b90f6a699eadc6c568b949ccd76c60673282f50340a4b2a"
+    },
+    {
+      "phase": "receipt-before-v1",
+      "cases": 1,
+      "counts": {
+        "passed": 0,
+        "failure": 1,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 1,
+      "exec_session": null,
+      "terminal_chunk": "956991",
+      "junit_sha256": "8f3a7cc68d1edeb1bd2e9053554730d6d0b2dd2dd3756263f935d4f483fda639"
+    },
+    {
+      "phase": "receipt-after-v1",
+      "cases": 2,
+      "counts": {
+        "passed": 2,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": 46422,
+      "terminal_chunk": "9ec44e",
+      "junit_sha256": "277c2fce0b1af346ca935c59530de4d16e9ddbc66a300e534c06211cd3fdf441"
+    },
+    {
+      "phase": "reference-after-v1",
+      "cases": 2,
+      "counts": {
+        "passed": 2,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "actual_pytest_exit": 0,
+      "exec_session": null,
+      "terminal_chunk": "84e83a",
+      "junit_sha256": "4d67799bc464e898341abdada9d8c0f292ca5204f5aa607a12d7ca540cd91d43"
+    }
+  ],
+  "case_executions": 179,
+  "retained_failures": 3,
+  "retained_setup_errors": 33,
+  "single_batch_141_green": false,
+  "ruff_and_whitespace_exit": 0,
+  "quality_chunk": "bd004d",
+  "schema": "0042_squad_templates",
+  "asgi_requests_on_pinned_versions": 14,
+  "real_data_exec_session": 46422,
+  "real_data_actual_exit": 0,
+  "real_data_terminal": "9ec44e",
+  "previous_real_data_v1_exec_session": 16916,
+  "previous_real_data_v1_exit": 0,
+  "previous_real_data_v1_terminal": "994385",
+  "previous_real_data_v1_retained": true,
+  "total_real_asgi_executions_across_versions": 28,
+  "new_rea_sessions": 0,
+  "reused_rea_session": 40436,
+  "new_native_or_android_inputs": 0,
+  "new_exe": false,
+  "battle_or_replay_complete": false,
+  "full_goal_complete": false,
+  "source_commit": "1af77d575c0d9f80bc201a2d210c60c14657866f"
+}

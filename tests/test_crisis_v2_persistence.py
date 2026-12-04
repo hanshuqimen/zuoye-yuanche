@@ -55,7 +55,7 @@ def test_0037_additive_upgrade_preserves_every_old_row(runtime, monkeypatch, rol
     assert after["module_mission_progress"] == after["module_mission_events"] == []
     assert after["operator_templates"] == []
     for name, values in before.items():
-        if name == "operators":
+        if name in {"operators", "squad_slots"}:
             assert after[name] == [(*row, None) for row in values]
         else:
             assert after[name] == ([(migrations.REVISION,)] if name == "alembic_version" else values)
