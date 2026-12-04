@@ -1,4 +1,4 @@
-"""Atomic ordinary-character material unlocks, separate from equip selection.
+"""Atomic ordinary-character material unlocks/upgrades, separate from selection.
 
 Release time is an explicit local admission policy. Initial, template and
 special-mode module ownership/selection are not inferred from this operation.
@@ -75,7 +75,7 @@ def unlock(ctx, operator_id, module_id, template_id=None):
         costs, favor = definition.cost_for(1), definition.favor_for(1)
     except ModuleRuleUnavailable:
         raise DomainError("MODULE_RULE_UNAVAILABLE", "当前数据未声明完整的解锁费用和信赖要求", 503) from None
-    if not ctx.data.favor_curve.meets_requirement(op.trust, favor):
+    if favor > 0 and not ctx.data.favor_curve.meets_requirement(op.trust, favor):
         raise DomainError("MODULE_FAVOR_REQUIRED", "干员信赖尚未达到模组要求", 409)
     if definition.has_unlock_missions and not definition.mission_ids:
         raise DomainError("MODULE_RULE_UNAVAILABLE", "模组声明需要任务，但未提供任务条件", 503)
@@ -89,6 +89,42 @@ def unlock(ctx, operator_id, module_id, template_id=None):
     row.level, row.unlocked = 1, True
     # Unlocking does not silently change any current selection or saved squad.
     ctx.emit("OperatorModuleUnlocked", operator_id=op.id, module_id=module_id)
+    return {}
+
+
+def upgrade(ctx, operator_id, module_id, target_level, template_id=None):
+    """Pay every crossed tier, while keeping the target favor requirement.
+
+    Frozen M117692 supplies needPlayerRequires=false to the upgrade view.
+    Already-achieved targets are local monotonic retries, never downgrades.
+    """
+    from terralocal.server.domain.module_equipment import resolve
+
+    if type(target_level) is not int or target_level not in (1, 2, 3):
+        raise DomainError("INVALID_MODULE_LEVEL", "目标模组等级无效")
+    op = ctx.operator(operator_id)
+    if template_id is not None:
+        raise NotImplementedFeature("替换形态模组的独立升级")
+    current = resolve(ctx, op, module_id)
+    if current.id is None:
+        raise DomainError("UNKNOWN_MODULE", "请选择已解锁的模组", 404)
+    if target_level <= current.level:
+        return {}  # A delayed/new-session request cannot buy a tier twice.
+    definition = ctx.data.modules.modules[module_id]
+    try:
+        costs = [item for level in range(current.level + 1, target_level + 1)
+                 for item in definition.cost_for(level)]
+        favor = definition.favor_for(target_level)
+    except ModuleRuleUnavailable:
+        raise DomainError("MODULE_RULE_UNAVAILABLE", "当前数据未声明完整的升级费用和信赖要求", 503) from None
+    if favor > 0 and not ctx.data.favor_curve.meets_requirement(op.trust, favor):
+        raise DomainError("MODULE_FAVOR_REQUIRED", "干员信赖尚未达到目标模组等级要求", 409)
+    ctx.consume([{"id":item.item_id, "count":item.count} for item in costs])
+    row = ctx.session.scalar(select(m.OperatorModule).where(
+        m.OperatorModule.operator_id == op.id, m.OperatorModule.module_id == module_id))
+    row.level = target_level
+    ctx.emit("OperatorModuleUpgraded", operator_id=op.id, module_id=module_id,
+             from_level=current.level, level=target_level, gamedata_hash=ctx.data.manifest["hash"])
     return {}
 
 

@@ -1808,3 +1808,17 @@ setEquipment、编队/战斗/回放及Crisis/剿灭普通已拥有模组接线�
 ## 2026-12-04 普通已拥有模组选择/编队/回放及恢复保护
 
 已接setEquipment与独立编队、普通/剿灭快照、回放固定旧等级/空日志请求回退、Crisis字典和版本化历史；旧无模组哈希及null兼容保持。588不同当前ID有通过证据（42新/546关联），八阶段677执行；585批583过2败，修后定向8/40过，非588整批。原501、在线恢复3真实漏验、0006回归及旧断言失败全部保留；坏档先于写初始化/激活拒绝，有效恢复留回滚。20新REA方法/12404字节三终态0；双版本486形状三级绑定/7原6语义SHA保持，不证明账号/开放/原生，旧EXE不含。本轮尚待公开回读/新恢复。见[报告](../module-equipment-battles-2026-12-04.md)，私有module-equipment-check-summary-v1.json/real-v1与equipment各phase；原STATE bytes见state-archive/STATE-2026-12-04-before-equipment-final.md。
+
+## 2026-12-04 模组选择/战斗公开与匿名恢复
+
+source8b2f8f7f57135bc54a58915e0f437a922b85abdf已完整公开至MIT main 1b114768b8b17684bfc3c3ea83d306b32e41685c/tree95950769d0c293c9ca58b63bb7d80b2806f4a729（parentd1e1ff6f）。41对象/39新Blob及55新Git对象扫描、独立tree/非强推CAS/Public-MIT-ref-commit真实回读通过；1012公开/890源码/438历史在项目内匿名新目录全SHA/Git/双strict fsck/干净完整恢复，59724实际0。1744461字节增量SHA05d53dbf0dedfb0d66545b4003af34c21e862881deec61c18defaec690760abd，Git Blob141c62ae0bae4495aab9c16366c1a5b14c2d9e4a，只需原d40完整包；两latest在真实恢复后轮换，旧原bytes/包/保存/失败/发行保持。正常分支推送本次未尝试，采用授权GitHub连接器。第一次Node空闲重置明确未执行，一次纯文件重读后才上传。第一次create_commit仅返回sha，包装器错误期待tree/parents，在更新分支前停止且未保留第一次未引用对象SHA；实际重读旧ref未变后再创建一次并读完整Git提交核对树/父提交，最终只进行一次非强推ref更新，没有重复分支提交或删除旧对象。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+588不同当前相关ID具通过证据（42新/546既有），8阶段677执行及原失败保持；源码功能/结构检查不等于原生装备效果或完整玩法。双版本486三级形状、20局部REA方法/12404字节，UI仍停/0新Android，无新EXE。升级/初始/模板/特殊/助战及完整目标保持ACTIVE、未完成。证据.cache/crisis-20261204/public-checkpoint-8b2f8f7-20261204-v1/{prepared,expected-tree,upload-progress,created-commit-readback,published,remote-readback,readback-verification,verifier-exec-result,latest-rotation-verification,preparation-events}.json及anonymous-public-clone/、restored-development/。
+
+## 2026-12-04 模组升级研究开始
+
+上轮source8b2f8f7真实公开恢复完成后继续，当前四字段/路由已有绑定；8新静态候选2808完整字节待REA工具5119语义和实际终态。早期117559候选不完整的失败不覆盖。见[报告](../module-upgrade-transactions-2026-12-04.md)；私有module-upgrade-contract-v1及rea/mcp-module-upgrade-20261204-v1，0UI/Android/认证输入，无新升级成功路由/EXE。
+
+## 2026-12-04 模组升级事务与逐级来源
+
+新增upgradeEquipment、明确逐级材料/目标信赖百分比、单调幂等及同事务事件/cold/恢复，原快照等级保持，0040无DDL。122单批通过（31新/91关联，153执行，20133实际0）；原501与无曲线夹具前置战斗503保留。两REA11方法3952字节/实际5119及90461终态0。双版本476规则，具体plosis两新QA副本4HTTP升级/2cold核费用delta、19/21原文件SHA保持，45346实际0，已有一级为自有前提。无新原生/EXE/本轮公开，完整目标ACTIVE。见[报告](../module-upgrade-transactions-2026-12-04.md)，私有module-upgrade-check-summary-v1.json、module-upgrade-real{-api}-v1和rea/mcp两组；旧STATE原bytes见state-archive/STATE-2026-12-04-before-module-upgrade-validation.md。

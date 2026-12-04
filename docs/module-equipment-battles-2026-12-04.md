@@ -53,3 +53,9 @@ M107083的已核字典首项回退也已接入：无持久化默认时只接受�
 已解锁普通模组可被原版三字段请求选为默认，响应只带增量；编队可独立保存另一已拥有模组。开战固定其ID/等级，改默认或后续升级不改旧来源；保存回放必须匹配，代理消费原记录等级。Crisis成绩在有正确加密HP和合格通关时能返回有对应字典条目的历史模组，并保留旧无模组null输出。以上是自有HTTP夹具体验，没有原版手动点击通过结论。下一先将源码检查点公开并匿名恢复，随后研究升级及初始拥有的真实构造器和系统剩余分支，不重新游玩已通过同类关卡。
 
 复核命令先加载tools/env.ps1，再对新变更选择相关tests，以新.cache/crisis-20261204/<phase>/pytest-temp显式basetemp运行。当前集合/每阶段JUnit、实际退出码与缺口列表见module-equipment-check-summary-v1.json；不为了记录重跑通过且未受影响的项目。
+
+## 公开源码与新恢复（实际完成）
+
+source8b2f8f7f57135bc54a58915e0f437a922b85abdf已完整公开至MIT main 1b114768b8b17684bfc3c3ea83d306b32e41685c/tree95950769d0c293c9ca58b63bb7d80b2806f4a729（parentd1e1ff6f）。41对象/39新Blob及55新Git对象扫描、独立tree/非强推CAS/Public-MIT-ref-commit真实回读通过；1012公开/890源码/438历史在项目内匿名新目录全SHA/Git/双strict fsck/干净完整恢复，59724实际0。1744461字节增量SHA05d53dbf0dedfb0d66545b4003af34c21e862881deec61c18defaec690760abd，Git Blob141c62ae0bae4495aab9c16366c1a5b14c2d9e4a，只需原d40完整包；两latest在真实恢复后轮换，旧原bytes/包/保存/失败/发行保持。正常分支推送本次未尝试，采用授权GitHub连接器。第一次Node空闲重置明确未执行，一次纯文件重读后才上传。第一次create_commit仅返回sha，包装器错误期待tree/parents，在更新分支前停止且未保留第一次未引用对象SHA；实际重读旧ref未变后再创建一次并读完整Git提交核对树/父提交，最终只进行一次非强推ref更新，没有重复分支提交或删除旧对象。本回执晚于源码包，下一实质点收录，不递归纯回执发布。
+
+[公开检查点](https://github.com/hanshuqimen/zuoye-yuanche/commit/1b114768b8b17684bfc3c3ea83d306b32e41685c)；完整源码分支在history/source-updates-8b2f8f7.bundle与原d40完整包中，GitHub main是已核公开映射树，不冒称正常codex/development推送成功。

@@ -54,6 +54,29 @@ def unlock_runtime(tmp_path, request):
         value["uniequip_table"]["charEquip"]["char_synthetic"].append("module_second")
         value["stage_table"]["stages"]["tr_06"] = {
             **value["stage_table"]["stages"]["test_1"], "stageId":"tr_06", "canBattleReplay":False}
+    elif isinstance(variant,str) and variant.startswith("upgrade"):
+        advanced["itemCost"].update({
+            "2":[{"id":"4001","count":2,"type":"GOLD"},
+                 {"id":"material","count":1,"type":"MATERIAL"},
+                 {"id":"4001","count":5,"type":"GOLD"},
+                 {"id":"material","count":2,"type":"MATERIAL"}],
+            "3":[{"id":"4001","count":11,"type":"GOLD"},
+                 {"id":"material","count":4,"type":"MATERIAL"}]})
+        advanced["unlockFavors"].update({"2":19,"3":20})
+        if variant.startswith("upgrade-cost-missing-"):
+            advanced["itemCost"].pop(variant[-1])
+        elif variant == "upgrade-favor-missing":
+            advanced["unlockFavors"].pop("3")
+        elif variant == "upgrade-target-favor-only":
+            advanced["unlockFavors"].update({"2":20,"3":19})
+        elif variant in {"upgrade-explicit-zero","upgrade-zero-no-curve"}:
+            advanced["itemCost"].update({"2":[],"3":[]})
+            advanced["unlockFavors"].update({"1":0,"2":0,"3":0})
+            if variant == "upgrade-zero-no-curve":
+                advanced.update(hasUnlockMission=False,missionList=[])
+                value["uniequip_table"]["missionList"].pop("module_mission")
+        value["stage_table"]["stages"]["tr_06"] = {
+            **value["stage_table"]["stages"]["test_1"], "stageId":"tr_06", "canBattleReplay":False}
     elif variant in {"second-task", "battle-count-task"}:
         value["uniequip_table"]["missionList"]["second_task"] = {
             "uniEquipMissionId":"second_task", "uniEquipId":"module_owned",
@@ -72,6 +95,8 @@ def unlock_runtime(tmp_path, request):
     value["favor_table"] = {"maxFavor":20, "favorFrames":[
         {"level":point, "data":{"favorPoint":point, "percent":percent, "battlePhase":phase}}
         for point, percent, phase in ((0, 0, 0), (10, 50, 25), (20, 100, 50))]}
+    if variant == "upgrade-zero-no-curve":
+        value.pop("favor_table")
     source = tmp_path / "source"
     write_tables(source, value)
     manifest = import_data(source, tmp_path / "data/cache")

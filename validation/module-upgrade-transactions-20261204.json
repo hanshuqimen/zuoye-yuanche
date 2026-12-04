@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-04",
+  "distinct_current_checks_passed": 122,
+  "new_checks": 31,
+  "affected_existing_checks": 91,
+  "total_case_executions": 153,
+  "single_final_related_batch_all_passed": true,
+  "final_actual_session": 20133,
+  "final_actual_exit": 0,
+  "phases": [
+    {
+      "phase": "module-upgrade-before-v1",
+      "executions": 1,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "phase": "module-upgrade-after-v1",
+      "executions": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "phase": "module-upgrade-expanded-v1",
+      "executions": 29,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "phase": "module-upgrade-related-v1",
+      "executions": 122,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "schema": "0040_module_mission_progress",
+  "database_schema_changed": false,
+  "new_game_routes": [
+    "/charBuild/upgradeEquipment"
+  ],
+  "ordinary_owned_advanced_upgrade_source_implemented": true,
+  "crossed_tier_materials_aggregated_before_deduction": true,
+  "target_favor_uses_both_percentage_frames": true,
+  "only_target_favor_required": true,
+  "positive_favor_only_reads_curve": true,
+  "explicit_zero_and_missing_rules_distinguished": true,
+  "monotonic_achieved_target_retry_is_local_policy": true,
+  "no_downgrade_or_repayment": true,
+  "no_repeated_initial_phase_task_or_release_admission_after_owned": true,
+  "different_concurrent_targets_pay_crossed_tiers_once": true,
+  "account_and_game_session_checked": true,
+  "default_and_squad_ids_unchanged": true,
+  "old_battle_and_replay_levels_preserved": true,
+  "late_failure_rolls_back_cost_level_event_receipt": true,
+  "cold_standalone_and_online_restore_checked": true,
+  "upgrade_audit_event_binds_data_hash_and_from_target_levels": true,
+  "new_rea_sessions": 2,
+  "new_rea_methods": 11,
+  "new_rea_body_bytes": 3952,
+  "rea_actual_exec_sessions": [
+    5119,
+    90461
+  ],
+  "rea_actual_exits": [
+    0,
+    0
+  ],
+  "rea_public_close_and_input_sha_held": true,
+  "static_partial_candidate_not_full_reverse_engineering": true,
+  "upgrade_board_need_player_requires": false,
+  "archive_requires_true_not_substituted_for_upgrade_board": true,
+  "real_profiles": 2,
+  "ordinary_candidates_per_profile": 486,
+  "declared_target_two_rules_per_profile": 476,
+  "declared_target_three_rules_per_profile": 476,
+  "target_two_favor_points": 2732,
+  "target_three_favor_points": 10070,
+  "real_source_sha_held_per_profile": 7,
+  "real_semantic_fingerprints_held_per_profile": 6,
+  "real_api_actual_session": 45346,
+  "real_api_actual_exit": 0,
+  "real_api_fresh_upgrades": 4,
+  "real_api_cold_achieved_retries": 2,
+  "concrete_real_operator": "char_128_plosis",
+  "concrete_real_module": "uniequip_002_plosis",
+  "real_api_owned_level_one_is_explicit_authored_precondition": true,
+  "real_api_source_files_held_per_profile": [
+    19,
+    21
+  ],
+  "directory_rules_do_not_prove_natural_unlock_account_or_open_state": true,
+  "native_upgrade_or_effects_verified": false,
+  "new_android_or_ui_inputs": 0,
+  "official_or_current_save_read": false,
+  "new_windows_exe": false,
+  "initial_template_special_assist_and_all_tasks_complete": false,
+  "full_goal_complete": false,
+  "ruff": "passed",
+  "staged_whitespace": "passed",
+  "retained_failures": [
+    "Original upgrade endpoint returned 501",
+    "No-curve authored setup tried a trust-awarding battle and correctly received missing-data 503; changed fixture to explicit no-task rule, not the battle guard",
+    "Early partial 4/208 decode of M117559 retained beside new full candidate"
+  ],
+  "previous_windows_source_commit": "bc2167fd915bd9994c3a3a74234d76db7cc3321d",
+  "previous_windows_exe_sha256": "485ba1792177afc892f3997a8203146a641754e5eb5156ee665e86bb3b741784",
+  "source_commit": "0151e6eb1927f2199418f213e9bb08bdc5d711a4"
+}

@@ -24,6 +24,10 @@ class UnlockEquipment(Command):
     equipId: str = Field(min_length=1, max_length=160)
 
 
+class UpgradeEquipment(UnlockEquipment):
+    targetLevel: int = Field(ge=1, le=3)
+
+
 def router(runtime):
     api = APIRouter()
 
@@ -63,5 +67,10 @@ def router(runtime):
     def set_equipment(payload: UnlockEquipment, request: Request):
         return mutate(request, payload, "native-module-selection", lambda ctx:module_equipment.set_default(
             ctx, payload.charInstId, payload.equipId, payload.templateId))
+
+    @api.post("/charBuild/upgradeEquipment")
+    def upgrade_equipment(payload: UpgradeEquipment, request: Request):
+        return mutate(request, payload, "native-module-upgrade", lambda ctx:modules.upgrade(
+            ctx, payload.charInstId, payload.equipId, payload.targetLevel, payload.templateId))
 
     return api

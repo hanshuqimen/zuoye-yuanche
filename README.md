@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `8b2f8f7`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `0151e6e`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -420,3 +420,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-equipment-battles-2026-12-04.md) · [验证摘要](validation/module-equipment-battles-20261204.json)。
 
 [本次完整历史增量](history/source-updates-8b2f8f7.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 模组逐级与跨级升级
+
+新增四字段upgradeEquipment事务：已拥有普通ADVANCED按跨越等级累计材料、目标信赖双边百分比、单调幂等/并发防重复收费、晚期回滚、cold/独立/在线恢复和旧战斗回放等级保持；复用0040无DDL。122相关单批通过（31新/91关联，四阶段153执行，实际20133退出0），原501与夹具前置战斗缺信赖表503保留。两新REA会话11方法3952字节实际终态0/public close；双导入版各476二/三级明确规则。具体plosis在两新QA副本各升二/三级、核原表实扣/完整delta/cold，全部19/21源文件SHA保持；已拥有一级是夹具前提。原生仍按停止状态保持，账号自然解锁/当前开放或装备效果未验证，无新EXE。初始/模板/特殊/助战、其余任务和完整模式、成熟Windows/离线Golden/两小时/性能/HarmonyOS仍未完成。只发布自有MIT源码/检查/文档，官方资源/代码/派生视图/GameData/保存/认证/日志和第三方工具仅本地，旧备份保持。
+
+[静态依据、工具和失败](docs/module-upgrade-transactions-2026-12-04.md) · [验证摘要](validation/module-upgrade-transactions-20261204.json)。
+
+[本次完整历史增量](history/source-updates-0151e6e.bundle)仅需原始d40完整包；所有旧检查点保持。
