@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `2ef580a`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `f2d39bf`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -484,3 +484,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/template-module-skill-tasks-2026-12-05.md) · [验证摘要](validation/template-skill-tasks-20261205.json)。
 
 [本次完整历史增量](history/source-updates-2ef580a.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 指定关卡编队职业排除
+
+已接指定关卡EquipmentSquadProEx职业排除：按保存编队的有效形态分类、本人免除、其他未部署同职业成员也排除，含多职业选择器、部署/星级/关卡/本地成长时间准入、原子结算与活跃准入只读恢复。226当前不同用例有分阶段通过证据（74新/152关联，242次执行，保留11失败）。双实际数据8个ASGI请求完成医师两任务后精确扣材料解锁，冷重启及两个85表全行恢复一致；87本模板哈希变更、其他869保持。所有成长/PASS/材料/统计为隔离QA，尚无原版/离线Golden/两小时/性能/HarmonyOS和新EXE验收，演习与助战仍明确拒绝。原始官方代码/资源/GameData、数据库、收据、凭据和缓存不发布。
+
+[静态依据、工具和失败](docs/module-profession-tasks-2026-12-05.md) · [验证摘要](validation/module-profession-20261205.json)。
+
+[本次完整历史增量](history/source-updates-f2d39bf.bundle)仅需原始d40完整包；所有旧检查点保持。

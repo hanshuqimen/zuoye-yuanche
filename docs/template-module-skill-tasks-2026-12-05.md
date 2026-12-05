@@ -52,3 +52,7 @@ E2/80/满信赖、PASS前置、理智/材料补足和显式空QA掉落是隔离�
 本地`.cache/crisis-20261205/`：template-mission-{before-v1,after-v1,boundaries-v1,fixture-fixes-v1,related-v1,persistence-v1,mixed-fix-v1,mixed-fix-v2}.xml、template-mission-check-summary-v1.json、template-mission-retained-evidence-audit-v1.json、template-mission-contract-v1/、mcp-template-mission-stats-20261205-v1/v2/v3及template-mission-real-api-v1/verification.json。原始官方代码/页/metadata/GameData、数据库、收据均仅本地，不收入Git。
 
 下一先保存自有源码/测试/报告的公开回滚点并匿名新目录恢复，再以具体数据/模式/开放状态和REA补EquipmentEventStageMore事件来源及EquipmentSquadProEx职业含义，不能按英文名猜条件。自然初始模组、其他任务/模式、ALL前置、原版/离线Golden/两小时/性能/HarmonyOS与新Windows发行仍有未完成项。当前旧EXE不含本批。本阶段实现及检查不等于完整复刻或零缺陷。
+
+## 源码公开与匿名完整恢复
+
+source2ef580aa9bde286aba9d96dc245b76d9d476a593→公开MIT maindd3f0e671fefefee09e63408289c00ceb064d858/tree9727bded9d04b8488509f86a5583b23cb63b19e2（parent5d4918a）。26上传对象/29新Blob/49新Git对象扫描、独立tree/全部Blob ID及Public-MIT-ref-commit-父实读、非强推expected-SHA更新通过；1086公开文件/940源码/457完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，69226实际0/终态2b14aa。增量2145493字节，SHA 76b7d93f4c0468bcb43fa51caa62d14756ba35bc87366dcedfbf7cac7cc4be51，blob cd613833fad5e24cb2a445153b9e057a343b4511，仅需原d40完整包。两latest实际恢复后轮换、旧raw指针及旧包/保存/发行/历史保持。正常源码分支push本轮未尝试，使用授权连接器；Node初次空闲重置明确未执行，仅重试一次纯文件读取，无Git变更重试。含1751f4f上轮回执及7ba5700目录记录；本回执晚于包，下个实质点收录，不递归发布纯回执。
