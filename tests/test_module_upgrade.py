@@ -201,7 +201,7 @@ def test_upgrade_requires_actual_ordinary_owned_row_and_account(unlock_runtime):
         other = accounts.login(session,runtime.settings,name="Other")["secret"]
     with TestClient(create_game_app(runtime)) as client:
         for changes,auth,status in [({},token,409),({"equipId":"unknown"},token,404),
-                ({"equipId":"module_initial"},token,409),({"templateId":"template_synthetic"},token,501),
+                ({"equipId":"module_initial"},token,409),({"templateId":"template_synthetic"},token,503),
                 ({},other,404),({"charInstId":2},token,404),({"charInstId":2},other,409)]:
             before = database_rows(runtime)
             assert upgrade(client,auth,**changes).status_code == status

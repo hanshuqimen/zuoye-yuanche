@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `661d119`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `a6477f6`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -468,3 +468,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/character-template-battles-2026-12-04.md) · [验证摘要](validation/template-battle-20261204.json)。
 
 [本次完整历史增量](history/source-updates-661d119.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 形态模组选择与材料事务
+
+已接显式已拥有形态的模组独立默认、ADVANCED材料解锁与跨级升级，保持角色页/其他形态/保存编队/旧快照。119当前不同例具分阶段通过证据（27新/92关联，8阶段127执行，8历史失败保留），两实际导入版本12 ASGI中8成功/4正确任务未达标拒绝，cold/精确材料/源SHA过。新静态REA9方法5156字节实际退出0；自然高级任务链、初始自动拥有及完整目标仍待。0新增原版/Android/管理/网络/TLS/EXE，QA已有装备不冒称自然解锁。
+
+[静态依据、工具和失败](docs/template-equipment-transactions-2026-12-05.md) · [验证摘要](validation/template-equipment-20261205.json)。
+
+[本次完整历史增量](history/source-updates-a6477f6.bundle)仅需原始d40完整包；所有旧检查点保持。

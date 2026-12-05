@@ -47,11 +47,9 @@ def resolve(ctx, op, module_id, *, level=None, template_id=None):
     if definition is None or definition.char_id != op.char_id:
         raise DomainError("UNKNOWN_MODULE", "所选模组不属于该干员", 404)
     if definition.template_id != scope:
-        if scope is None and definition.template_id is not None:
-            raise NotImplementedFeature("未指定替换形态的模组选择")
         raise DomainError("MODULE_TEMPLATE_MISMATCH", "所选模组不属于此形态", 409)
     if definition.category not in {"INITIAL", "ADVANCED"} or definition.special:
-        raise NotImplementedFeature("替换形态或特殊模式模组的装备条件")
+        raise NotImplementedFeature("特殊模式模组的装备条件")
     row = ctx.session.scalar(select(m.OperatorModule).where(
         m.OperatorModule.operator_id == op.id, m.OperatorModule.module_id == module_id))
     if row is None:
@@ -66,14 +64,23 @@ def resolve(ctx, op, module_id, *, level=None, template_id=None):
     return Equipment(module_id, row.level if level is None else level)
 
 
+def selection_owner(ctx, op, template_id=None):
+    """An explicit form selects its own persisted default, never the UI pointer."""
+    if template_id is not None:
+        from terralocal.server.domain.battle_templates import form
+
+        form(ctx, op, template_id)  # Membership, ownership and current-data binding.
+    return op if template_id in (None, op.char_id) else ctx.session.get(m.OperatorTemplate, (op.id, template_id))
+
+
 def set_default(ctx, operator_id, module_id, template_id=None):
     op = ctx.operator(operator_id)
-    if template_id is not None:
-        raise NotImplementedFeature("替换形态模组的独立选择")
-    chosen = resolve(ctx, op, module_id)
-    if op.current_module != chosen.id:
-        op.current_module = chosen.id
-        ctx.emit("OperatorModuleSelected", operator_id=op.id, module_id=chosen.id)
+    owner = selection_owner(ctx, op, template_id)
+    chosen = resolve(ctx, op, module_id, template_id=template_id)
+    if owner.current_module != chosen.id:
+        owner.current_module = chosen.id
+        ctx.emit("OperatorModuleSelected", operator_id=op.id, module_id=chosen.id,
+                 **({"template_id": template_id} if template_id is not None else {}))
     return {}
 
 

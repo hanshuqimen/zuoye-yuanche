@@ -1769,3 +1769,9 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-04 用户22目录请求当前实物回读：旧路径全无、项目内实际目录22、内部Junction6及原始对象、Git包引用/忽略规则均有效，0重复搬动/内容改写，未重跑旧逐文件哈希/程序/游戏验收。回执.cache/workspace-move-readback-20261204T1357590908266Z/verification.json；[迁移报告](../workspace-directory-move-2026-11-19.md)。已有未提交功能改动保留。
 
 2026-12-04 提交前检查另保留：新任务测试F401未用导入删除；Python默认换行令四份当前摘要/STATE改为CRLF，空白检查失败，已仅规范回LF，原STATE归档字节保持。未重复业务用例，不将排版修复计成功能。
+
+
+2026-12-04 有效形态战斗公开恢复：source661d1193f4a2c1f1464d140b5d69cf89d6a13f21→公开MIT main5f4ea7852fd672761b9f6a835df543e54bbd032c/treeef5ba7255922c6971380d532c8bac4a906c12eb6（parent037bbae）。39上传对象/37新Blob/53新Git对象扫描、独立tree与全部Blob ID、Public/MIT/ref/commit/父实读及非强推expected-SHA更新通过；1069公开文件/929源码/452完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，75080实际0/终态227f34。增量2249324字节，SHA 95bcd8945132b7cedee8a428367b25664e3888440476e964d3a08c4b0de2b94c，blob 944243eae62f8406118ff82f06c130d564583331，仅需原d40完整包。两latest在实际恢复后轮换，旧raw指针在pointers-before-rotation，旧包/保存/发行/历史保持。正常源码分支push本轮未尝试；授权连接器发布，Node首次空闲重置明确未执行，只重试一次纯文件读取，没有Git变更重试。上轮cae9814回执和本批战斗均已收录；本回执晚于包，下个实质点收录，不递归发布纯回执。 本地证据.cache/crisis-20261204/public-checkpoint-661d119-20261204-v1/的prepared/expected-tree/remote-readback/readback-verification/verifier-exec-result/latest-rotation-verification/preparation-events及anonymous-public-clone、restored-development。[阶段范围](../character-template-battles-2026-12-04.md)。
+
+
+2026-12-05 上一阶段判为实际进度：661d119已公开、匿名全恢复且6defadd保留回执。本轮按冻结新REA9方法5156字节（95259实际0）接形态模组默认选择/ADVANCED材料解锁/跨级升级，0042无DDL；119当前例（27新/92关联、127执行、8历史失败保留）及两实际版本12 ASGI/cold/精确材料/源SHA过。4个任务未达标409保持，QA拥有不冒称自然解锁。源码首次登记未提交/公开，0原版/Android/新EXE，完整目标ACTIVE。 [阶段报告](../template-equipment-transactions-2026-12-05.md)。

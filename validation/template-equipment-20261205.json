@@ -1,0 +1,30 @@
+{
+  "scope": "owned explicit character-form equipment defaults and advanced material transactions",
+  "current_test_cases_with_passing_evidence": 119,
+  "new_cases": 27,
+  "related_cases": 92,
+  "case_executions": 127,
+  "test_phases": 8,
+  "historical_failures_retained": 8,
+  "old_parameter_501_to_503_identity_mapping_explicit": true,
+  "single_all_green_suite": false,
+  "rea_sessions_actually_exited_zero": 1,
+  "rea_distinct_successful_methods": 9,
+  "static_successful_method_bytes": 5156,
+  "new_owned_asgi_requests": 12,
+  "successful_owned_requests": 8,
+  "expected_atomic_task_refusals": 4,
+  "copied_imported_data_hashes": [
+    "a90541b4310f3578e370526865ad2a56eef4a579c11fc42000f8233092249d2a",
+    "acbfb7ad1496613c75df7f89b0ba5cb3f526e8ca9ad49d7ef7ea4397661f2ed5"
+  ],
+  "qa_growth_progress_inventory_and_owned_level_one_explicit": true,
+  "natural_form_task_chain_complete": false,
+  "new_schema_ddl": false,
+  "source_inputs_unchanged": true,
+  "new_native_android_ui_network_tls": 0,
+  "new_windows_builds": 0,
+  "complete_goal_delivered": false,
+  "report": "docs/template-equipment-transactions-2026-12-05.md",
+  "source_commit": "a6477f61497be080c6b8bf680ba02e7e9e7b74a4"
+}

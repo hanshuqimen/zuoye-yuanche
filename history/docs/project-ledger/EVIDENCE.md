@@ -1925,3 +1925,9 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-04 22目录/六Junction/旧Git包引用/Git忽略的当前只读回执：.cache/workspace-move-readback-20261204T1357590908266Z/verification.json（5b8ac2实际0）。0新移动/内容修改；完整文件SHA沿用迁移时，不冒称本批重验。[迁移入口](../workspace-directory-move-2026-11-19.md)。
 
 2026-12-04 形态战斗最终受影响19份Python源码/测试Ruff和git diff --check，fe7ccf实际0；不把上一条最后执行git status导致总exit0误认前面F401/空白失败通过。F401与四文档CRLF修复已记录。
+
+
+2026-12-04 有效形态战斗公开恢复：source661d1193f4a2c1f1464d140b5d69cf89d6a13f21→公开MIT main5f4ea7852fd672761b9f6a835df543e54bbd032c/treeef5ba7255922c6971380d532c8bac4a906c12eb6（parent037bbae）。39上传对象/37新Blob/53新Git对象扫描、独立tree与全部Blob ID、Public/MIT/ref/commit/父实读及非强推expected-SHA更新通过；1069公开文件/929源码/452完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，75080实际0/终态227f34。增量2249324字节，SHA 95bcd8945132b7cedee8a428367b25664e3888440476e964d3a08c4b0de2b94c，blob 944243eae62f8406118ff82f06c130d564583331，仅需原d40完整包。两latest在实际恢复后轮换，旧raw指针在pointers-before-rotation，旧包/保存/发行/历史保持。正常源码分支push本轮未尝试；授权连接器发布，Node首次空闲重置明确未执行，只重试一次纯文件读取，没有Git变更重试。上轮cae9814回执和本批战斗均已收录；本回执晚于包，下个实质点收录，不递归发布纯回执。 本地证据.cache/crisis-20261204/public-checkpoint-661d119-20261204-v1/的prepared/expected-tree/remote-readback/readback-verification/verifier-exec-result/latest-rotation-verification/preparation-events及anonymous-public-clone、restored-development。[阶段范围](../character-template-battles-2026-12-04.md)。
+
+
+2026-12-05 .cache/crisis-20261205/template-equipment-check-summary-v1.json及8份阶段JUnit保存119当前例/127执行/8失败、旧501→503参数ID映射和-k仅选1的事实；819088受影响7Python Ruff/空白实际0。REA95259 exit0/1aa880，mcp-template-equipment-20261205-v1/analysis-summary与rea同名前缀原artifact保持，template-equipment-contract-v1/frozen-input-verification.json三SHA保持。真实helper51596 exit0/d6ed42，template-equipment-real-api-v1/verification.json的两新19/21表12 ASGI/cold/精确费用/20与22源SHA/FK；GameData错误位置参数/空offset查询留，不把缺任务默认成功。旧STATE raw归档见本日before-template-equipment。 [阶段报告](../template-equipment-transactions-2026-12-05.md)。

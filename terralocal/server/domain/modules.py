@@ -1,7 +1,8 @@
-"""Atomic ordinary-character material unlocks/upgrades, separate from selection.
+"""Atomic owned-character/form material unlocks/upgrades, separate from selection.
 
-Release time is an explicit local admission policy. Initial, template and
-special-mode module ownership/selection are not inferred from this operation.
+Release time is an explicit local admission policy. Initial and special-mode
+module ownership are not inferred from this operation. All declared missions
+must have credited progress; missing form task support never grants a pass.
 """
 
 import sqlite3
@@ -57,14 +58,18 @@ def owned_view(ctx, operators):
 
 
 def unlock(ctx, operator_id, module_id, template_id=None):
+    from terralocal.server.domain.module_equipment import selection_owner
+
     op = ctx.operator(operator_id)
     if not module_missions.available(ctx.data):
         raise DomainError("MODULE_DATA_UNAVAILABLE", "当前数据没有模组规则", 503)
     definition = ctx.data.modules.modules.get(module_id)
     if definition is None or definition.char_id != op.char_id:
         raise DomainError("UNKNOWN_MODULE", "所选模组不属于该干员", 404)
-    if template_id is not None or definition.template_id is not None:
-        raise NotImplementedFeature("替换形态模组的独立所有权和解锁条件")
+    selection_owner(ctx, op, template_id)
+    scope = None if template_id in (None, op.char_id) else template_id
+    if definition.template_id != scope:
+        raise DomainError("MODULE_TEMPLATE_MISMATCH", "所选模组不属于此形态", 409)
     if definition.category != "ADVANCED" or definition.special:
         raise NotImplementedFeature("初始或特殊模式模组的解锁策略")
     row = ctx.session.scalar(select(m.OperatorModule).where(
@@ -94,7 +99,8 @@ def unlock(ctx, operator_id, module_id, template_id=None):
         ctx.session.add(row)
     row.level, row.unlocked = 1, True
     # Unlocking does not silently change any current selection or saved squad.
-    ctx.emit("OperatorModuleUnlocked", operator_id=op.id, module_id=module_id)
+    ctx.emit("OperatorModuleUnlocked", operator_id=op.id, module_id=module_id,
+             **({"template_id": template_id} if template_id is not None else {}))
     return {}
 
 
@@ -104,14 +110,13 @@ def upgrade(ctx, operator_id, module_id, target_level, template_id=None):
     Frozen M117692 supplies needPlayerRequires=false to the upgrade view.
     Already-achieved targets are local monotonic retries, never downgrades.
     """
-    from terralocal.server.domain.module_equipment import resolve
+    from terralocal.server.domain.module_equipment import resolve, selection_owner
 
     if type(target_level) is not int or target_level not in (1, 2, 3):
         raise DomainError("INVALID_MODULE_LEVEL", "目标模组等级无效")
     op = ctx.operator(operator_id)
-    if template_id is not None:
-        raise NotImplementedFeature("替换形态模组的独立升级")
-    current = resolve(ctx, op, module_id)
+    selection_owner(ctx, op, template_id)
+    current = resolve(ctx, op, module_id, template_id=template_id)
     if current.id is None:
         raise DomainError("UNKNOWN_MODULE", "请选择已解锁的模组", 404)
     definition = ctx.data.modules.modules[module_id]
@@ -132,7 +137,8 @@ def upgrade(ctx, operator_id, module_id, target_level, template_id=None):
         m.OperatorModule.operator_id == op.id, m.OperatorModule.module_id == module_id))
     row.level = target_level
     ctx.emit("OperatorModuleUpgraded", operator_id=op.id, module_id=module_id,
-             from_level=current.level, level=target_level, gamedata_hash=ctx.data.manifest["hash"])
+             from_level=current.level, level=target_level, gamedata_hash=ctx.data.manifest["hash"],
+             **({"template_id": template_id} if template_id is not None else {}))
     return {}
 
 

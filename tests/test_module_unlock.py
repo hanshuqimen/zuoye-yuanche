@@ -213,7 +213,9 @@ def test_unsupported_or_unreleased_or_another_pending_task_never_unlocks(unlock_
             earn(client, runtime, token)
         before = database_rows(runtime)
         response = unlock(client, token)
-        assert response.status_code == (501 if variant in {"special", "template"} else 409), response.text
+        assert response.status_code == (501 if variant == "special" else 409), response.text
+        if variant == "template":
+            assert response.json()["error"]["code"] == "MODULE_TEMPLATE_MISMATCH"
         assert database_rows(runtime) == before
 
 
@@ -258,10 +260,10 @@ def test_account_isolation_unknown_ids_and_no_read_grants(unlock_runtime):
         accounts.create_account(session, runtime.data, "Other")
         other = accounts.login(session, runtime.settings, name="Other")["secret"]
     with TestClient(create_game_app(runtime)) as client:
-        for changes in ({"charInstId":2}, {"equipId":"unknown"}, {"equipId":"module_initial"},
-                        {"templateId":"unowned_template"}):
+        for changes, status in (({"charInstId":2}, 404), ({"equipId":"unknown"}, 404),
+                                ({"equipId":"module_initial"}, 501), ({"templateId":"unowned_template"}, 503)):
             before = database_rows(runtime)
-            assert unlock(client, token, **changes).status_code in {404, 501}
+            assert unlock(client, token, **changes).status_code == status
             assert database_rows(runtime) == before
         earn(client, runtime, token)
         assert unlock(client, token).status_code == 200

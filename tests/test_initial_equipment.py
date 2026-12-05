@@ -90,7 +90,7 @@ def test_owned_initial_concurrent_retry_emits_one_selection(unlock_runtime):
         assert len(events) == 1 and events[0].payload["module_id"] == "module_initial"
 
 
-@pytest.mark.parametrize("changes,status", [({"templateId": "template_synthetic"}, 501), ({"charInstId": 2}, 404)])
+@pytest.mark.parametrize("changes,status", [({"templateId": "template_synthetic"}, 503), ({"charInstId": 2}, 404)])
 def test_owned_initial_still_obeys_template_and_owner_boundaries(unlock_runtime, changes, status):
     runtime = unlock_runtime
     own_initial(runtime)

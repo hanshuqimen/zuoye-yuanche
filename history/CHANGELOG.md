@@ -1,5 +1,9 @@
 # Changelog
 
+2026-12-05 已接形态模组独立默认/ADVANCED材料解锁与跨级升级，0042无DDL；119当前例具分阶段通过证据（27新/92关联，127执行，8失败保留），两实际数据12 ASGI/cold/精确材料过，8成功/4任务未达标拒绝。新REA9方法5156字节实际0，无原版/Android/网络/TLS/EXE；自然形态任务/初始自动拥有及完整目标仍待。本批最初登记未提交/公开。[范围与失败](docs/template-equipment-transactions-2026-12-05.md)
+
+2026-12-04 有效形态战斗source661d119已公开MIT main5f4ea78；1069公开/929源码/452历史匿名新项目目录全SHA/Git/双fsck/干净恢复，75080实际0，两latest实证后轮换。442当前例分阶段及全部失败/本地政策已归档，无新EXE/原版；形态装备资格/ALL分组及完整目标仍待。[回滚点](docs/project-ledger/CHECKPOINTS.md)
+
 2026-12-04 已接有效形态战斗/独立代理/装备快照v3与Crisis共享形态/职业评语；442当前例具分阶段通过证据（36新/406关联，446执行，3历史失败保留），双真实数据18 ASGI/delta/cold实际0。双REA共13不同方法1900字节，首次provider_timeout仅补缺项；无新原版/Android/网络/TLS/EXE，子形态装备资格/ALL分组及完整模式仍待。本批最初登记未提交/公开，旧候选不含；22目录已迁入并补当前引用核对。[报告](docs/character-template-battles-2026-12-04.md)
 
 2026-12-04 0042独立形态编队source1af77d5已公开MIT main037bbae；1059公开/922源码/450历史匿名新目录全SHA/Git/双fsck/干净恢复，72161实际0，两latest实证后轮换。141分阶段检查与全部失败/本地政策边界已收录，无新EXE/原版；下一有效形态战斗/回放，完整目标未完成。[回滚点](docs/project-ledger/CHECKPOINTS.md)
