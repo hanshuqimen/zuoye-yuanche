@@ -206,6 +206,7 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
     from terralocal.server.domain import (
         module_cumulative,
         module_equipment,
+        module_event_missions,
         module_missions,
         module_squad_missions,
     )
@@ -217,7 +218,8 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         source.native_context = {**source.native_context,
                                  "module_mission_admission":module_missions.freeze(ctx, source),
                                  module_cumulative.KEY:module_cumulative.freeze(ctx, source),
-                                 module_squad_missions.KEY:module_squad_missions.freeze(ctx, source)}
+                                 module_squad_missions.KEY:module_squad_missions.freeze(ctx, source),
+                                 module_event_missions.KEY:module_event_missions.freeze(ctx, source)}
     # DefaultStartBattleResponse declares bool; AP protection above is excluded.
     return {**result, "isApProtect": False}
 
@@ -375,7 +377,7 @@ def native_context(ctx: Context, battle_id: str) -> dict:
 
 def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state: int,
                   interrupted: bool, give_up: bool, percent: float, kills: int, valid_kills: int,
-                  duration: int, drop_rules: dict, usage: BattleUsage | None = None) -> dict:
+                  duration: int, drop_rules: dict, usage: BattleUsage | None = None, event_counters=None) -> dict:
     if (type(complete_state) is not int or complete_state not in {1, 2, 3}
             or type(interrupted) is not bool or type(give_up) is not bool
             or type(percent) not in (int, float) or not 0 <= percent <= 100 or not math.isfinite(percent)
@@ -390,6 +392,9 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     require_non_crisis(ctx, battle)
     if stage_id != battle.stage_id:
         raise DomainError("BATTLE_STAGE_CONFLICT", "结算关卡与战斗记录不一致", 409)
+    from terralocal.server.domain import module_event_missions
+
+    event_counters = module_event_missions.prepare_counters(ctx, battle, event_counters)
     usage_value = None
     if usage is not None:
         try:
@@ -405,6 +410,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     if battle.state in {"FINISHED", "ABORTED"}:
         if context.get("settlement_hash") != outcome_hash:
             raise DomainError("SETTLEMENT_CONFLICT", "重复结算的战斗结果不一致", 409)
+        module_event_missions.check_retry(ctx, battle, event_counters)
         if "usage_stats" in context or "usage_hash" in context:
             try:
                 stored = restore_usage(context.get("usage_stats")).canonical()
@@ -432,6 +438,10 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         if usage_value is not None:
             battle.native_context = {**battle.native_context, "usage_stats": usage_value,
                                      "usage_hash": fingerprint(usage_value)}
+        if event_counters is not None:
+            facts = event_counters.canonical()
+            battle.native_context = {**battle.native_context, module_event_missions.FACTS: facts,
+                                     module_event_missions.FACTS_HASH: fingerprint(facts)}
         from terralocal.server.domain.module_missions import credit
 
         credit(ctx, battle, usage, stars)
@@ -441,6 +451,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         from terralocal.server.domain.module_squad_missions import credit as squad_credit
 
         squad_credit(ctx, battle, usage, stars)
+        module_event_missions.credit(ctx, battle, usage, event_counters, stars)
     # Expose the verified native response fields. Extra battle modes were
     # excluded at start, so their optional rewards/data are empty here.
     response = {key: value for key, value in result.items() if key != "stars"}

@@ -1949,3 +1949,12 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-05 上一goal轮有实际进度：2ef580a已公开完整恢复，a6439dd研究记录保持。本批实现87职业排除模板事务/整个有效形态编队绑定/部署/冷恢复/活跃空准入只读预检，0042无DDL；226当前例分阶段具通过证据（74新/152关联，242执行，11失败保留），不是单批全绿。两实际版本8 ASGI医师5/5+1/1后精确材料解锁、delta/cold/两个85表真恢复/输入SHA过，78066实际0/6581ff；前章QA缺口及原始STAGE_LOCKED保留，不放宽规则。旧REA PID514及匹配Java本次实际缺失，无进程停止/WSL重启，尚无新目标。源码待提交/公开，0原版/新EXE，演习501/助战、ALL及完整目标仍未完。[范围与失败](../module-profession-tasks-2026-12-05.md)。本地module-profession-check-summary-v1.json（758aca实际0）、module-profession-real-api-v2/verification.json及module-profession-v1/matched-catalog-audit.json。
+
+
+2026-12-05 职业排除任务公开恢复：sourcef2d39bf3690f7d2b4b8b55dc663ab85e3a1ee439→公开MIT main3032b79c9301a38019b30eaf493de806452a3a11/treeeb9007cb4d984f43459506212fb0022aa1b6f743（parentdd3f0e6）。26上传对象/30新Blob/49新Git对象扫描、独立tree/全部Blob ID及Public-MIT-ref-commit-父实读、单次非强推expected-SHA分支更新通过；1097公开文件/948源码/460完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，1811实际0/终态8131f0。增量2190737字节，SHA b70826a19a4b723a534edd291c0ade9d1c215e2403a117b186dfc0c4de56d8c9，blob 045074340e51a60bb82be8ec42e4e54e68668202，仅需原d40完整包。两latest实际恢复后轮换、旧raw指针及旧包/保存/发行/历史保持。正常源码分支push未尝试，使用授权连接器；Node无重置/读取重试。首次不可变提交创建结果检查未取得预期SHA，完整响应未保存、原结果未确认，未更新分支；回读main未变且tree一致后第二次创建成功。仅一个分支更新、无ref重试，旧不可达对象未删除。含a63be0a回执及a6439dd研究记录；本回执晚于包，下个实质点收录，不递归纯回执发布。 证据.cache/crisis-20261205/public-checkpoint-f2d39bf-20261205-v1/的prepared/expected-tree/remote-readback/readback-verification/verifier-exec-result/latest-rotation-verification/preparation-events及anonymous-public-clone、restored-development。[本批边界与失败](../module-profession-tasks-2026-12-05.md)。
+
+
+2026-12-05 职业排除f2d39bf公开恢复已完成并a627db4留回执，本轮后续REA取得新证据：旧资源实读缺失后v2-v6五会话均实际0，11不同成功方法6892字节/规范化结果/公开status-close/制品SHA过；KILL_COUNT与DEATHDETAIL分离、逗号字面量、完整变换Enum1、realId形态优先及缓存148/150真实尾跳/读取、索引过滤转字符串和类型1加法均已核。旧四失败/资源超时保持，受保护字段offset不猜，realId void伪原型未当契约；候选15分支仅用于选点。当前无Event任务新结算、原版/Android/EXE，下一事件字面键/持久来源与事务，完整目标ACTIVE。[研究与证据](../module-death-counter-research-2026-12-05.md)。本地module-death-research-v1/verified-counter-contract.json及mcp-template-stage-conditions-v2..v6/analysis-summary.json。
+
+
+2026-12-05 新接106指定击杀关卡任务（每匹配版本），8 SIMPLE保留未实现；选择性extraBattleInfo/冻结自有形态和条件/不可变事实/事务与只读恢复，无DDL。422当前不同例分阶段过（114新/308关联，596执行，3历史失败/2setup错误保持），空事件准入错误码顺序已修并补空准入HTTP回滚，最终170实际0/1ede48。双实际8 ASGI近卫事件1/1、累计1/5且解锁正确409、cold/两85表恢复/输入SHA过，88309实际0/22edfb；QA前置/无原版/无新EXE/全目标未完。22目录再实读全部已在项目、原路径缺失，无重复移动。当前待公开新检查点。[报告](../module-death-detail-tasks-2026-12-05.md)。

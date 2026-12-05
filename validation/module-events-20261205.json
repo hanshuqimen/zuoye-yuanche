@@ -1,0 +1,74 @@
+{
+  "phases": [
+    {
+      "phase": "before-v1",
+      "executed": 2,
+      "passed": 0,
+      "failures": 0,
+      "errors": 2
+    },
+    {
+      "phase": "before-v2",
+      "executed": 2,
+      "passed": 0,
+      "failures": 2,
+      "errors": 0
+    },
+    {
+      "phase": "after-v1",
+      "executed": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "boundaries-v1",
+      "executed": 102,
+      "passed": 102,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "extra-v1",
+      "executed": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "related-v1",
+      "executed": 308,
+      "passed": 307,
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "phase": "precedence-v1",
+      "executed": 170,
+      "passed": 170,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "executions": 596,
+  "historical_failures": 3,
+  "historical_errors": 2,
+  "current_distinct": 422,
+  "current_distinct_passing": 422,
+  "all_current_have_passing_evidence": true,
+  "new_current_tests": 114,
+  "related_current_tests": 308,
+  "matched_supported_rules_per_version": 106,
+  "simple_rules_unimplemented_per_version": 8,
+  "matched_data_versions": 2,
+  "asgi_requests": 8,
+  "successful_asgi_requests": 6,
+  "correct_pending_unlock_refusals": 2,
+  "two_independent_85_table_backup_restores": true,
+  "source_and_copied_inputs_sha256_unchanged": true,
+  "no_native_inputs": true,
+  "full_natural_chain_verified": false,
+  "new_exe": false,
+  "full_delivery_complete": false,
+  "source_commit": "262200fd478722b9132c6b13bb88e0d392ba02ee"
+}

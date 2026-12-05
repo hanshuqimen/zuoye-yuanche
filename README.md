@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `f2d39bf`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `262200f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -492,3 +492,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-profession-tasks-2026-12-05.md) · [验证摘要](validation/module-profession-20261205.json)。
 
 [本次完整历史增量](history/source-updates-f2d39bf.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 指定击杀关卡任务
+
+106项指定击杀关卡任务已接入冻结的自有编队/形态、extraBattleInfo字面键、原子结算、不可变事实及只读恢复；8项SIMPLE独立未实现。422个当前不同用例分阶段通过（114新/308关联，596执行，3历史失败/2setup错误保留）。双实际版本8 ASGI含6成功/2正确任务未达标拒绝、cold/两个85表真恢复/输入SHA通过。统计及成长/PASS/材料是QA，0原版输入、无新EXE，完整目标未交付。
+
+[静态依据、工具和失败](docs/module-death-detail-tasks-2026-12-05.md) · [验证摘要](validation/module-events-20261205.json)。
+
+[本次完整历史增量](history/source-updates-262200f.bundle)仅需原始d40完整包；所有旧检查点保持。

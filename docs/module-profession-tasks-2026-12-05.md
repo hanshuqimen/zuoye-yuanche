@@ -41,3 +41,7 @@ E2/80/满信赖、形态前置PASS及main_02-10/main_03-07、材料/理智补足
 下一保存本批公开回读与项目内新恢复点，再用较小REA请求继续击杀事件DEATHDETAIL身份/生产器及持久收据，继续剑/普通阿米娅指定关卡任务；不从SPAWN规则推断击杀归因。完整模式、活动自然开放、原版/断网Golden/两小时/性能/HarmonyOS及新Windows发行仍待，旧EXE不含本批。
 
 本地.cache/crisis-20261205/module-profession-*.xml、module-profession-check-summary-v1.json、module-profession-v1/{matched-catalog-audit,prior-rea-resource-query,prior-rea-runtime-process-query}.json、module-profession-real-api-v1失败现场及v2/verification.json。原始官方数据、保存、收据、日志、认证资料及全部缓存仅本地，不入Git。0原版/Android/管理/网络/TLS输入，完整目标保持ACTIVE。
+
+## 源码公开与匿名完整恢复
+
+sourcef2d39bf3690f7d2b4b8b55dc663ab85e3a1ee439→公开MIT main3032b79c9301a38019b30eaf493de806452a3a11/treeeb9007cb4d984f43459506212fb0022aa1b6f743（parentdd3f0e6）。26上传对象/30新Blob/49新Git对象扫描、独立tree/全部Blob ID及Public-MIT-ref-commit-父实读、单次非强推expected-SHA分支更新通过；1097公开文件/948源码/460完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，1811实际0/终态8131f0。增量2190737字节，SHA b70826a19a4b723a534edd291c0ade9d1c215e2403a117b186dfc0c4de56d8c9，blob 045074340e51a60bb82be8ec42e4e54e68668202，仅需原d40完整包。两latest实际恢复后轮换、旧raw指针及旧包/保存/发行/历史保持。正常源码分支push未尝试，使用授权连接器；Node无重置/读取重试。首次不可变提交创建结果检查未取得预期SHA，完整响应未保存、原结果未确认，未更新分支；回读main未变且tree一致后第二次创建成功。仅一个分支更新、无ref重试，旧不可达对象未删除。含a63be0a回执及a6439dd研究记录；本回执晚于包，下个实质点收录，不递归纯回执发布。

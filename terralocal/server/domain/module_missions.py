@@ -36,12 +36,14 @@ def _basis(data, mission):
 
 
 def rule_hash(data, mission):
-    from terralocal.server.domain import module_cumulative, module_squad_missions
+    from terralocal.server.domain import module_cumulative, module_event_missions, module_squad_missions
 
     if mission.template in module_cumulative.TEMPLATES:
         return module_cumulative.rule_hash(data, mission)
     if mission.template == module_squad_missions.TEMPLATE:
         return module_squad_missions.rule_hash(data, mission)
+    if module_event_missions.supported(mission):
+        return module_event_missions.rule_hash(data, mission)
     return fingerprint({"policy":POLICY, "id":mission.id, "module":mission.module_id,
                         "template":mission.template, "parameters":mission.parameters,
                         "owner":mission.owner_id, "target":mission.target, "basis":_basis(data, mission)})
@@ -200,9 +202,10 @@ def preflight(data, path):
                     raise ValueError("模组任务存档字段不完整；已保留原保存")
             rows = [dict(r) for r in db.execute("SELECT * FROM module_mission_progress")]
             events = [dict(r) for r in db.execute("SELECT * FROM module_mission_events")]
-            from terralocal.server.domain import module_squad_missions
+            from terralocal.server.domain import module_event_missions, module_squad_missions
 
             module_squad_missions.validate_admissions(data, db)
+            module_event_missions.validate_admissions(data, db)
             if not rows and not events:
                 return
             if not available(data) or len(revisions) != 1 or not revision_at_least(revisions[0], MODULE_MISSION_REVISION):
@@ -239,6 +242,9 @@ def preflight(data, path):
                     continue
                 from terralocal.server.domain import module_cumulative
 
+                if module_event_missions.has_entry(json.loads(source["native_context"]), row):
+                    module_event_missions.validate_saved_row(data, db, row, group, actor, mission if current else None)
+                    continue
                 if module_squad_missions.has_entry(json.loads(source["native_context"]), row):
                     module_squad_missions.validate_saved_row(data, db, row, group, actor, mission if current else None)
                     continue

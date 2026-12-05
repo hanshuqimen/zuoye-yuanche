@@ -4,11 +4,12 @@ from fastapi import APIRouter, Request
 from pydantic import Field, field_validator
 
 from terralocal.server.api.schemas import Command, Identifier
-from terralocal.server.domain import battle, replays
+from terralocal.server.domain import battle, module_event_missions, replays
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.sessions import authenticate_session
 from terralocal.server.protocol.battle_codec import FinishRequest, decode_finish, signature_battle_id
+from terralocal.server.protocol.battle_events import decode_events
 from terralocal.server.protocol.battle_usage import decode_usage
 from terralocal.server.protocol.replay_codec import MAX_WIRE, decode_replay
 from terralocal.server.protocol.squad_slots import NativeSquadSlot
@@ -101,12 +102,14 @@ def router(runtime) -> APIRouter:
             context = battle.native_context(ctx, battle_id)  # Includes ownership check.
             data = decode_finish(payload, [context["login_time"],
                                           ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)])
+            keys = module_event_missions.counter_keys(ctx, battle.get_session(ctx, battle_id))
             return battle.native_finish(
                 ctx, data.battleId, data.stageId, complete_state=data.completeState,
                 interrupted=data.interrupt, give_up=data.giveUp, percent=data.percent,
                 kills=data.killCnt, valid_kills=data.validKillCnt,
                 duration=data.battleData.completeTime, drop_rules=runtime.drop_rules,
-                usage=decode_usage(data.battleData.stats))
+                usage=decode_usage(data.battleData.stats),
+                event_counters=decode_events(data.battleData.stats, keys) if keys else None)
 
         return runtime.mutate(token, uid, key, "native-battle-finish", payload.model_dump(), settle)
 
