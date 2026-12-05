@@ -1800,3 +1800,12 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-05 新接106指定击杀关卡任务（每匹配版本），8 SIMPLE保留未实现；选择性extraBattleInfo/冻结自有形态和条件/不可变事实/事务与只读恢复，无DDL。422当前不同例分阶段过（114新/308关联，596执行，3历史失败/2setup错误保持），空事件准入错误码顺序已修并补空准入HTTP回滚，最终170实际0/1ede48。双实际8 ASGI近卫事件1/1、累计1/5且解锁正确409、cold/两85表恢复/输入SHA过，88309实际0/22edfb；QA前置/无原版/无新EXE/全目标未完。22目录再实读全部已在项目、原路径缺失，无重复移动。当前待公开新检查点。[报告](../module-death-detail-tasks-2026-12-05.md)。
+
+
+2026-12-05 指定击杀任务源码262200fd478722b9132c6b13bb88e0d392ba02ee已公开到MIT main7e61980a80edf7a664376a7ddea6a8470600c022/treea22b044c52d10771e288f9b552a27f1b4c5f25d1（父3032b79）。31上传对象/35新Blob/55新Git对象扫描；独立Git目录树、每Blob ID及Public-MIT-ref-父实读过，单次create-tree/create-commit/非强推expected-SHA更新，无GitHub变更重试。1112公开文件/960源码/463完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，81048实际0/efb46e；两个latest实际退出0后轮换，34da50实际0，原raw指针保留。source-updates-262200f.bundle 2246417字节，SHA f2addf30cb87372d9e69f95048bc42fe4ce634f8cc718dc6b6260a5e3fa94f80，Git blob e0f529d4347cf705870fa581937dff1c65a46df4，仅需原d40基包，旧包/失败/存档/发行/Git历史保持。Node因闲置重置明确说明首次FS读取未执行，记录完整返回后仅重试纯FS读取一次成功；未重试远程变更。正常源码分支push未尝试，用已授权连接器。包含a627db4回执及ede1c48研究记录；本次公开回执晚于包，下个实质点收录，不递归纯回执发布。 证据.cache/crisis-20261205/public-checkpoint-262200f-20261205-v1/。[实现及边界](../module-death-detail-tasks-2026-12-05.md)。
+
+
+2026-12-05 当前推进8 SIMPLE任务：新REA两会话6方法2980字节均实际0/public close/制品不变（60743/2e90f4、19219/239e5c）；坠落字面量、Entity.OnFinish reason3及普通Entity.id、日志累加已实核，OnEnemyFinish另有未解switch不作为完整依据。束缚配置talr_s_2[dmg]与旧完整REA动作case1显示分实体SIMPLE日志，表中*为选择器；目前实现v2准入/codec草案，7坠落只需编入，1束缚需部署并按选定事件聚合合法非空实体。旧v1解释保留、106旧规则hash设计保持。初始4例真缺功能失败，后2例因旧一键一行预算误拒多实体已修，随后4例过；仍待完整边界、旧回执、匹配双数据及公开检查点，尚未标完成。[本阶段](../module-simple-stage-tasks-2026-12-05.md)。
+
+
+2026-12-05 新接8 SIMPLE关卡任务，累计当前114指定关卡事件规则；v2选择性分实体事实/部署语义及旧v1解释保持，106旧hash不变，无DDL。524当前不同例分阶段过（102新/422原有，536执行，6历史失败保留），128边界/392关联实际0/2a8f81/4代理过。双实际4档12 ASGI、cold/四85表真恢复/源SHA过，45867实际0/21f3e9；成长/PASS/统计QA、0原版/新EXE/完整目标未交付。新REA6规范化方法2980字节两会话实际0，未解switch不当完整证明，通配选择器为明确后台解释。当前待源码公开恢复，下一累计EventTotal。[报告](../module-simple-stage-tasks-2026-12-05.md)。

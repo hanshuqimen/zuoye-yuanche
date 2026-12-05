@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `262200f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `0160265`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -500,3 +500,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-death-detail-tasks-2026-12-05.md) · [验证摘要](validation/module-events-20261205.json)。
 
 [本次完整历史增量](history/source-updates-262200f.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## SIMPLE指定关卡事件任务
+
+8项SIMPLE指定关卡事件任务已接入，7坠落只编入、1束缚部署并按选定事件聚合分实体事实；准入/codec v2保留v1旧解释，当前114事件规则。524当前不同例分阶段通过（102新/422原有，536执行、6历史失败保持）。双实际数据4新档12 ASGI、cold/四85表真恢复及输入SHA过。6方法新REA含1未解switch明确保留；统计及成长/PASS是QA，0原版/新EXE、完整目标未交付。
+
+[静态依据、工具和失败](docs/module-simple-stage-tasks-2026-12-05.md) · [验证摘要](validation/module-simple-20261205.json)。
+
+[本次完整历史增量](history/source-updates-0160265.bundle)仅需原始d40完整包；所有旧检查点保持。

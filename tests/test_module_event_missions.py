@@ -148,8 +148,8 @@ def test_override_suffix_is_matched_literally(event_task):
     test_exact_death_detail_and_selected_form_survive_cold(event_task)
 
 
-@pytest.mark.parametrize("event_task", [(BASE, "SIMPLE,enemy_synthetic,fall_down"),
-                                       (PATCH, "SIMPLE,*,output_unmovable")], indirect=True)
+@pytest.mark.parametrize("event_task", [(BASE, "SIMPLE,enemy_synthetic,unknown_event"),
+                                       (PATCH, "SIMPLE,*,unknown_event")], indirect=True)
 def test_simple_is_not_guessed_from_the_death_detail_rule(event_task):
     runtime, token, actor, key = event_task
     with TestClient(create_game_app(runtime)) as client:
@@ -427,3 +427,31 @@ def test_empty_admission_cannot_bypass_finish_validation(event_task):
         response = complete(client, token, encoded(ident, state=3, trace_changes={"stats": stats(key)}))
         assert response.status_code == 503 and response.json()["error"]["code"] == "INVALID_MODULE_EVENT_STATE"
         assert database_rows(runtime) == held
+
+
+def test_old_v1_death_detail_admission_and_receipt_keep_their_codec(event_task):
+    runtime, token, actor, key = event_task
+    with TestClient(create_game_app(runtime)) as client:
+        ident = begin(client, token, start_payload(template=actor)).json()["battleId"]
+        with runtime.database.transaction() as session:
+            source = session.get(m.BattleSession, ident)
+            context = deepcopy(source.native_context)
+            value = context[events.KEY]["value"]
+            value["policy"] = events.POLICY
+            context[events.KEY]["hash"] = fingerprint(value)
+            source.native_context = context
+        result = complete(client, token, encoded(ident, state=3, trace_changes={"stats": stats(key)}))
+        assert result.status_code == 200, result.text
+        assert progress(runtime, token, actor)["value"] == 1
+        with runtime.database.transaction(write=False) as session:
+            context = session.get(m.BattleSession, ident).native_context
+            assert context[events.FACTS]["codec"] == "cn-android-2.7.71-module-events-v1"
+        repeat = complete(client, token, encoded(ident, state=3, trace_changes={"stats": stats(key)}), key="v1-repeat")
+        assert repeat.status_code == 200, repeat.text
+    held = runtime.sync(token)["user"]
+    runtime.database.close()
+    cold = Runtime(runtime.settings)
+    try:
+        assert cold.sync(token)["user"] == held
+    finally:
+        cold.database.close()

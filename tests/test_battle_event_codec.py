@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from terralocal.server.domain.battle_events import BattleEvents, restore_events
+from terralocal.server.domain.battle_events import BIND_SELECTOR, CODEC_V2, BattleEvents, restore_events
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.protocol.battle_events import decode_events
 
@@ -71,3 +71,39 @@ def test_saved_receipt_is_not_silently_normalized(damage):
         value["keys"].reverse()
     with pytest.raises((ValueError, TypeError)):
         restore_events(value)
+
+
+def test_v2_wildcard_keeps_multiple_selected_entities_once():
+    first, second = "SIMPLE,enemy_a,output_unmovable", "SIMPLE,enemy_b,output_unmovable"
+    source = {first: 1, second: 2, "SIMPLE,,output_unmovable": 100,
+              BIND_SELECTOR: 100, "SIMPLE,enemy_c,wrong_event": 100}
+    result = decode_events({"extraBattleInfo": source}, (BIND_SELECTOR,), codec=CODEC_V2)
+    assert result.values == ((first, 1), (second, 2))
+    assert restore_events(result.canonical()) == result
+    equivalent = [{"Key": second, "Value": 2}, {"Key": first, "Value": 1}]
+    assert decode_events({"extraBattleInfo": equivalent}, (BIND_SELECTOR,), codec=CODEC_V2) == result
+
+
+@pytest.mark.parametrize("wire_key", ["SIMPLE,*,output_unmovable", "SIMPLE,,output_unmovable",
+    "SIMPLE,enemy_a,output_unmovable,extra", "DETAILED,enemy_a,output_unmovable", "SIMPLE,enemy_a,output_other"])
+def test_v2_selector_does_not_admit_other_shapes(wire_key):
+    result = decode_events({"extraBattleInfo": {wire_key: 10}}, (BIND_SELECTOR,), codec=CODEC_V2)
+    assert result.values == ()
+
+
+def test_wildcard_does_not_widen_v1_and_cannot_be_downgraded():
+    key = "SIMPLE,enemy_a,output_unmovable"
+    assert decode_events({"extraBattleInfo": {key: 10}}, (BIND_SELECTOR,)).values == ()
+    value = decode_events({"extraBattleInfo": {key: 10}}, (BIND_SELECTOR,), codec=CODEC_V2).canonical()
+    value["codec"] = "cn-android-2.7.71-module-events-v1"
+    with pytest.raises(ValueError):
+        restore_events(value)
+
+
+def test_v2_wildcard_total_and_duplicate_budgets_still_apply():
+    key = "SIMPLE,enemy_a,output_unmovable"
+    with pytest.raises(DomainError):
+        decode_events({"extraBattleInfo": {key: 60000, key + "x": 60000,
+            "SIMPLE,enemy_b,output_unmovable": 60000}}, (BIND_SELECTOR,), codec=CODEC_V2)
+    with pytest.raises(DomainError):
+        decode_events({"extraBattleInfo": [{"Key": key, "Value": 1}] * 2}, (BIND_SELECTOR,), codec=CODEC_V2)

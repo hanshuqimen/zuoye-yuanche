@@ -109,7 +109,8 @@ def router(runtime) -> APIRouter:
                 kills=data.killCnt, valid_kills=data.validKillCnt,
                 duration=data.battleData.completeTime, drop_rules=runtime.drop_rules,
                 usage=decode_usage(data.battleData.stats),
-                event_counters=decode_events(data.battleData.stats, keys) if keys else None)
+                event_counters=decode_events(data.battleData.stats, keys,
+                    codec=module_event_missions.counter_codec(battle.get_session(ctx, battle_id))) if keys else None)
 
         return runtime.mutate(token, uid, key, "native-battle-finish", payload.model_dump(), settle)
 

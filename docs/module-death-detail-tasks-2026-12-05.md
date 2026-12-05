@@ -37,3 +37,9 @@
 .cache/crisis-20261205/module-events-v1/{check-summary,matched-catalog-audit}.json、module-events-*.xml、module-events-real-api-v1/verification.json和verify_module_events_real_api_20261205_v1.py保存可重复步骤。源码尚待本次检查点公开及匿名新项目目录恢复核对，旧公开f2d39bf和发行物保持。
 
 下一研究SIMPLE的具体生产、坠落编入与束缚上场资格；EquipmentEventTotal等累计事件独立推进，不能套用关卡目标1。main_14-20 MAIN/NORMAL/ALL、初始模组自然拥有、完整自然解锁、原版画面与断网Golden/两小时/性能/HarmonyOS及新EXE仍未完成。
+
+## 公开检查点实际恢复
+
+2026-12-05 指定击杀任务源码262200fd478722b9132c6b13bb88e0d392ba02ee已公开到MIT main7e61980a80edf7a664376a7ddea6a8470600c022/treea22b044c52d10771e288f9b552a27f1b4c5f25d1（父3032b79）。31上传对象/35新Blob/55新Git对象扫描；独立Git目录树、每Blob ID及Public-MIT-ref-父实读过，单次create-tree/create-commit/非强推expected-SHA更新，无GitHub变更重试。1112公开文件/960源码/463完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，81048实际0/efb46e；两个latest实际退出0后轮换，34da50实际0，原raw指针保留。source-updates-262200f.bundle 2246417字节，SHA f2addf30cb87372d9e69f95048bc42fe4ce634f8cc718dc6b6260a5e3fa94f80，Git blob e0f529d4347cf705870fa581937dff1c65a46df4，仅需原d40基包，旧包/失败/存档/发行/Git历史保持。Node因闲置重置明确说明首次FS读取未执行，记录完整返回后仅重试纯FS读取一次成功；未重试远程变更。正常源码分支push未尝试，用已授权连接器。包含a627db4回执及ede1c48研究记录；本次公开回执晚于包，下个实质点收录，不递归纯回执发布。
+
+证据根.cache/crisis-20261205/public-checkpoint-262200f-20261205-v1/：prepared、expected-tree、uploaded-031、created-commit（完整响应）、remote-readback、readback-verification、verifier-exec-result、latest-rotation-verification、preparation-events/publication-events，及anonymous-public-clone和restored-development。所有路径仍在项目内；Windows候选字段保持旧版，不含当前源码。本次公开回执由4234cfb本地提交，晚于其源码包，后续实质检查点收录。

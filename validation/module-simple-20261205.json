@@ -1,0 +1,73 @@
+{
+  "phases": [
+    {
+      "phase": "before-v1",
+      "executed": 4,
+      "passed": 0,
+      "failures": 4,
+      "errors": 0
+    },
+    {
+      "phase": "after-v1",
+      "executed": 4,
+      "passed": 2,
+      "failures": 2,
+      "errors": 0
+    },
+    {
+      "phase": "multi-entity-fix-v1",
+      "executed": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "boundaries-v1",
+      "executed": 128,
+      "passed": 128,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "related-v1",
+      "executed": 392,
+      "passed": 392,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "proxy-v1",
+      "executed": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "executions": 536,
+  "historical_failures": 6,
+  "historical_errors": 0,
+  "current_distinct": 524,
+  "current_passing": 524,
+  "all_current_have_passing_evidence": true,
+  "new_current_checks": 102,
+  "previous_current_checks": 422,
+  "matched_simple_rules_per_version": 8,
+  "all_event_stage_rules_per_version": 114,
+  "old_death_rule_hashes_unchanged": 106,
+  "unchanged_rules_per_version": 948,
+  "matched_data_versions": 2,
+  "new_qa_profiles": 4,
+  "asgi_requests": 12,
+  "all_asgi_successful": true,
+  "four_85_table_true_backup_restores": true,
+  "new_rea_sessions": 2,
+  "new_rea_normalized_methods": 6,
+  "new_rea_method_bytes": 2980,
+  "new_rea_unresolved_switch_methods": 1,
+  "bind_selector_is_explicit_backend_policy": true,
+  "native_inputs": 0,
+  "full_natural_chain_verified": false,
+  "new_exe": false,
+  "full_delivery_complete": false,
+  "source_commit": "0160265d23aa2452e7435e26314c532edd22fd69"
+}
