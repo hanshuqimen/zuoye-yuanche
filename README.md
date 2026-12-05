@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `a6477f6`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `2ef580a`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -476,3 +476,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/template-equipment-transactions-2026-12-05.md) · [验证摘要](validation/template-equipment-20261205.json)。
 
 [本次完整历史增量](history/source-updates-a6477f6.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 形态模组技能累计任务
+
+已接已拥有形态的两类模组技能累计任务：主角色部署与形态技能分别计数，v2准入与旧v1共存、不追补旧开战。152当前不同用例有分阶段通过证据（52新/100关联，166次执行，保留8失败/4setup错误）。静态REA三会话实际结束，6不同成功方法7448字节；双实际数据16个ASGI请求（12成功、4正确任务未达标拒绝），956规则中954保持。当前仅QA，剑1/5、医师5/5，高级模组自然任务链与原版、离线Golden、两小时、性能、HarmonyOS和更新EXE仍未完成。原始官方代码/资源/GameData、数据库、收据、认证及缓存不发布。
+
+[静态依据、工具和失败](docs/template-module-skill-tasks-2026-12-05.md) · [验证摘要](validation/template-skill-tasks-20261205.json)。
+
+[本次完整历史增量](history/source-updates-2ef580a.bundle)仅需原始d40完整包；所有旧检查点保持。

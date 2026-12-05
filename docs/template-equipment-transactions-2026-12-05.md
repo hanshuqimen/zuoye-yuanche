@@ -60,3 +60,8 @@ helper51596实际0/终态d6ed42，`.cache/crisis-20261205/template-equipment-rea
 先保存本批公开回读及新项目目录完整恢复点，然后继续替换形态任务准入：技能次数/逐战次数需绑定有效形态和实际统计键；EquipmentEventStageMore与EquipmentSquadProEx还需核指定关卡/模式/当前数据/开放、击杀归因和编队职业条件，不能拿空计数、主形态或QA解锁代替。main_14-20的ALL准入仍独立未完。
 
 全主题集成战略、卫戍协议、完整剿灭/危机合约、生息/保全、成熟Windows、离线Golden、连续两小时、性能及HarmonyOS继续保留完整范围；本批不等于它们完成，不宣称零bug。旧发行目录、保存、失败副本、Git历史和旧公开检查点均保持。
+
+
+## 源码公开与匿名完整恢复
+
+sourcea6477f61497be080c6b8bf680ba02e7e9e7b74a4→公开MIT main5d4918abe0a280603b83677801ddd4c28f3494f8/tree492c1598332a7631ca9a3b100edbc76ebd4023e5（parent5f4ea78）。26上传对象/24新Blob/38新Git对象扫描、独立tree与全部Blob ID、Public/MIT/ref/commit/父实读及非强推expected-SHA更新通过；1076公开文件/933源码/454完整提交匿名新项目目录全SHA/Git/双strict fsck/干净恢复，14047实际0/终态305247。增量2247432字节，SHA 45d6dd3cd3954c7ffaa5216ae0475bd52119c3a11370afd3dabeea83522e0c19，blob 4705b97e2ca1069d167aad8c801409269e104ed7，仅需原d40完整包。两latest在实际恢复后轮换，旧raw指针在pointers-before-rotation，旧包/保存/发行/历史保持。正常源码分支push本轮未尝试，授权连接器发布；本轮Node无重置/重试，无Git变更重试。上轮6defadd回执和本批事务均已收录；本回执晚于包，下个实质点收录，不递归发布纯回执。

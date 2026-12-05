@@ -1,0 +1,21 @@
+# 当前状态与按需入口
+
+2026-12-05 完整原版客户端后台、抽卡/战斗/集成战略/卫戍协议/剿灭/危机合约目标ACTIVE，未交付。成熟Windows、离线Golden、连续两小时、性能与HarmonyOS仍缺。全部新增仅项目内，Python先tools/env.ps1，每pytest新basetemp，不reset/clean/强推/覆盖旧保存、失败或发行。22目录已迁.cache/moved，最新回读及完整原始SHA证明见[迁移记录](../workspace-directory-move-2026-11-19.md)，不重复搬动或复验未受影响档案。
+
+用户Esc停止Computer Use后未恢复；本批0原版/Android/管理输入，active不等于归还控制。仅准备index1/emulator-5556/0063090c，保留index0和APK/资源/数据/硬件/TLS/双栈离线/8秒守卫。不读官方认证/浏览器凭据，不绕管理阻止，不开现用/官方保存。
+
+当前接显式已拥有形态模组的默认选择、ADVANCED材料解锁与跨级升级，0042无DDL。selection_owner核形态归属/拥有/数据，根别名仍写Operator、子形态写独立current_module；错域409/缺形态数据503、所有权/材料/信赖/阶段/时间/每项任务严格检查；新scope事件与delta/收据同事务，不改角色页、其他形态、保存编队/旧战斗回放。缺任务不会默认达标；真实高级自然任务链仍不完整，初始自动拥有/初始解锁升级/特殊仍待。源码本次登记时未提交/公开，[完整实现、失败及边界](../template-equipment-transactions-2026-12-05.md)。
+
+119当前不同例具通过证据（27新/92关联，8阶段127执行，8历史失败保留，非单批全绿）。原501前测、wire指针断言、继承favor_table的错误夹具、旧501断言及-k误选均留；仅补失败/受影响分支，最终Ruff/空白819088实际0，坏默认只读拒绝/cold/并发一次费用/全表回滚/备份恢复均具定向证据。两套实际19/21表a90541b4/acbfb7ad新独立QA共12 ASGI（8成功/4正确任务未达标409），精确材料/delta/cold/源及副本20/22 SHA/FK过；helper51596实际0/d6ed42。E2/80级/满信赖/PASS/材料补足/INITIAL与ADVANCED已拥有一级均是QA前置，不声称自然解锁或当前账号开放。
+
+本轮新冻结REA9方法5156字节，95259实际0/1aa880，wrapper30172/child28476 wait0，公开status-close/每查询规范化伪代码/artifact47d4c91c及三冻结输入SHA保持。解锁指定query/任务表/要求、升级query和角色页本地重置/三字段发送已核；不是完整逆向/官方后端。Cultivate字段offset查询为空，不猜受保护字段名；一次GameData位置参数helper错误保留并纠正。原始代码/页/metadata/GameData/保存/收据仅本地，不进Git。
+
+实际版本的剑形态高级任务：EquipmentSkillCastBattle与main_02-10 EquipmentEventStageMore；医师：EquipmentSkillCast与main_03-08 EquipmentSquadProEx。下一先公开本批并完成新目录恢复，再接有效形态任务准入/统计键/指定关卡及编队职业依据；不能把主形态/空计数或QA拥有推广为它们完成。main_14-20=MAIN/NORMAL/ALL仍有普通准入缺口，不改表为NONE。
+
+已公开source661d119的形态战斗/独立代理/共享历史保持：v1形态快照/v3装备与Crisis共享，职业评语按有效形态，旧收据/原快照不重写，根任务不串记子形态。[上一阶段](../character-template-battles-2026-12-04.md)。历史442当前例及18 ASGI是该阶段范围，不与本批119直接相加推为新全系统覆盖。
+
+最近完整公开source661d1193f4a2c1f1464d140b5d69cf89d6a13f21→公开MIT main5f4ea7852fd672761b9f6a835df543e54bbd032c/treeef5ba7255922c6971380d532c8bac4a906c12eb6，1069公开/929源码/452完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，75080实际0/227f34。两latest实证后轮换且raw旧指针/旧包保留，增量2249324字节/SHA95bcd8945132b7cedee8a428367b25664e3888440476e964d3a08c4b0de2b94c。6defadd回执晚于旧包，本批实质点收录；不递归发布纯回执。权威.cache/github-checkpoints/heartbeat-latest.json及[CHECKPOINTS](CHECKPOINTS.md)。
+
+保留Windows候选dist/releases/20261204T075920.787318Z-556fc1a0/TerraLocal/TerraLocal.exe，sourceb8364545dae8f4b5b165e6bcd8bbe5ce3eb1e721、业务0151e6e，SHA4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb/14262745字节/1083成员；历史2CLI/16严格loopback HTTPS/cold与两个EXE实际0保持，不含随后初始/0041/0042/形态战斗/本批，未新构建。[发行物证据](../windows-module-candidate-2026-12-04.md)。
+
+旧STATE原bytes在state-archive/STATE-2026-12-05-before-template-equipment.md。当前REA/测试/真实helper均已实际终态，无本批新服务/Android在途句柄；完整各模式按INDEX继续，所有未完成与失败保持。

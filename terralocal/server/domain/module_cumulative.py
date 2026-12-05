@@ -1,4 +1,4 @@
-"""Pinned skill totals and qualifying-battle totals for ordinary owned squads.
+"""Pinned skill totals and qualifying-battle totals for owned squad members.
 
 The E2/display-time admission and successful-clear scope are explicit local
 policies. They do not claim official failure, practice or other-mode eligibility.
@@ -15,17 +15,37 @@ from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 
 POLICY = "module-skill-cumulative-initial-admission-v1"
+FORM_POLICY = "module-skill-cumulative-owned-form-admission-v2"
 KEY = "module_cumulative_admission"
 TEMPLATES = frozenset({"EquipmentSkillCast", "EquipmentSkillCastBattle"})
 SHA = re.compile(r"[0-9a-f]{64}")
 
 
-def _rule(data, mission):
-    from terralocal.server.domain.module_missions import _basis
+def _basis(data, mission):
+    from terralocal.server.domain import character_templates
+    from terralocal.server.domain.module_missions import _basis as ordinary_basis
 
-    return {"policy":POLICY, "id":mission.id, "module":mission.module_id, "template":mission.template,
+    module = data.modules.modules[mission.module_id]
+    if module.template_id is None:
+        return ordinary_basis(data, mission)
+    if (not character_templates.available(data) or module.special or module.category != "ADVANCED"
+            or data.character_patches.owners.get(module.template_id) != module.char_id):
+        return None
+    initial = [data.modules.modules[key] for key in data.modules.by_character.get(mission.owner_id, ())
+               if data.modules.modules[key].category == "INITIAL"]
+    if len(initial) != 1 or initial[0].special or initial[0].template_id != module.template_id:
+        return None
+    base = initial[0]
+    return {"id": base.id, "phase": base.show_phase, "level": base.show_level,
+            "initial_get_time": base.get_time, "module_get_time": module.get_time}
+
+
+def _rule(data, mission):
+    module = data.modules.modules[mission.module_id]
+    scoped = module.template_id is not None
+    return {"policy":FORM_POLICY if scoped else POLICY, "id":mission.id, "module":mission.module_id, "template":mission.template,
             "parameters":list(mission.parameters), "owner":mission.owner_id, "target":mission.target,
-            "basis":_basis(data, mission)}
+            "basis":_basis(data, mission), **({"character_id": module.char_id, "template_id": module.template_id} if scoped else {})}
 
 
 def rule_hash(data, mission):
@@ -33,11 +53,18 @@ def rule_hash(data, mission):
 
 
 def _values(rule):
-    if (type(rule) is not dict or set(rule) != {"policy","id","module","template","parameters","owner","target","basis"}
-            or rule["policy"] != POLICY or rule["template"] not in TEMPLATES):
+    scoped = type(rule) is dict and rule.get("policy") == FORM_POLICY
+    fields = {"policy","id","module","template","parameters","owner","target","basis"}
+    if (type(rule) is not dict or set(rule) != (fields | ({"character_id", "template_id"} if scoped else set()))
+            or rule["policy"] not in {POLICY, FORM_POLICY} or rule["template"] not in TEMPLATES):
         raise ValueError("Unknown cumulative rule")
     for key in ("id","module","owner"):
         _value("owner", rule[key])
+    if scoped:
+        for key in ("character_id", "template_id"):
+            _value("owner", rule[key])
+        if rule["template_id"] != rule["owner"] or rule["character_id"] == rule["template_id"]:
+            raise ValueError("Invalid cumulative form ownership")
     params, roles = rule["parameters"], _FIELDS[rule["template"]]
     if type(params) is not list or len(params) != len(roles):
         raise ValueError("Invalid cumulative parameters")
@@ -64,9 +91,7 @@ def _qualifies(member, basis, started_at):
             and type(started_at) is int and started_at >= max(0,basis["initial_get_time"],basis["module_get_time"]))
 
 
-def _entries(ctx, battle):
-    from terralocal.server.domain.module_missions import _basis
-
+def _entries(ctx, battle, *, policy=POLICY):
     if battle.practice or battle.native_context.get("formation_mode") not in {"PLAYER_SQUAD","AUTO_BATTLE"}:
         return []
     candidates = [r for r in ctx.data.module_missions.missions.values() if r.template in TEMPLATES]
@@ -75,19 +100,30 @@ def _entries(ctx, battle):
     for member in battle.squad_snapshot:
         if type(member) is not dict:
             raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "战斗阵容记录无效", 503)
-        if member.get("tmplId") not in (None, member.get("charId")):
-            continue
-        if member.get("charId") not in owners:
+        template = member.get("tmplId")
+        actor = member.get("charId") if template is None else template
+        scoped = template not in (None, member.get("charId"))
+        if actor not in owners or scoped and policy != FORM_POLICY:
             continue
         ident, index = member["charInstId"], member["skillIndex"]
         if type(ident) is not int or ident < 1 or ctx.operator(ident).char_id != member["charId"]:
             raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "累计任务干员身份无效", 503)
-        skills = ctx.data.character(member["charId"])["skills"]
+        if scoped:
+            from terralocal.server.domain import battle_templates
+
+            try:
+                battle_templates.validate(ctx.data, battle)
+                owned = ctx.session.get(m.OperatorTemplate, (ident, template))
+                if owned is None or owned.gamedata_hash != ctx.data.manifest["hash"]:
+                    raise ValueError("Selected form is not owned")
+            except (ValueError, KeyError, TypeError):
+                raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "累计任务所需形态或开战绑定无效", 503) from None
+        skills = ctx.data.character_template(member["charId"], template)["skills"] if scoped else ctx.data.character(member["charId"])["skills"]
         if not skills:
             continue
         if type(index) is not int or index not in range(len(skills)):
             raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "累计任务技能选择无效", 503)
-        selected[member["charId"]] = (member, skills[index]["skillId"])
+        selected[actor] = (member, skills[index]["skillId"])
     result = []
     for mission in candidates:
         basis, pair = _basis(ctx.data,mission), selected.get(mission.owner_id)
@@ -106,8 +142,9 @@ def _entries(ctx, battle):
 
 
 def freeze(ctx, battle):
-    value = {"policy":POLICY, "data_hash":ctx.data.manifest["hash"],
-             "formation_hash":fingerprint(battle.squad_snapshot), "entries":_entries(ctx,battle)}
+    entries = _entries(ctx, battle, policy=FORM_POLICY)
+    value = {"policy":FORM_POLICY if any(row["rule"]["policy"] == FORM_POLICY for row in entries) else POLICY,
+             "data_hash":ctx.data.manifest["hash"], "formation_hash":fingerprint(battle.squad_snapshot), "entries":entries}
     return {"value":value, "hash":fingerprint(value)}
 
 
@@ -116,10 +153,12 @@ def _envelope(saved, formation, data_hash):
         raise ValueError("Invalid cumulative envelope")
     value = saved["value"]
     if (set(value) != {"policy","data_hash","formation_hash","entries"} or saved["hash"] != fingerprint(value)
-            or value["policy"] != POLICY or type(data_hash) is not str or SHA.fullmatch(data_hash) is None
+            or value["policy"] not in {POLICY, FORM_POLICY} or type(data_hash) is not str or SHA.fullmatch(data_hash) is None
             or value["data_hash"] != data_hash or value["formation_hash"] != fingerprint(formation)
             or type(value["entries"]) is not list):
         raise ValueError("Invalid cumulative envelope binding")
+    if value["policy"] == FORM_POLICY and (type(formation) is not list or any(type(row) is not dict for row in formation)):
+        raise ValueError("Invalid cumulative form formation")
     seen = set()
     for entry in value["entries"]:
         if (type(entry) is not dict
@@ -133,14 +172,30 @@ def _envelope(saved, formation, data_hash):
                 or entry["mission_id"] in seen):
             raise ValueError("Invalid or duplicate cumulative entry binding")
         seen.add(entry["mission_id"])
+        if entry["rule"]["policy"] == FORM_POLICY:
+            members = [row for row in formation if type(row.get("charInstId")) is int and row["charInstId"] == entry["operator_id"]]
+            if value["policy"] != FORM_POLICY or len(members) != 1:
+                raise ValueError("Cumulative form entry needs a unique versioned member")
+            member = members[0]
+            snapshot = member.get("templateSnapshot")
+            if (member.get("charId") != entry["rule"]["character_id"] or member.get("tmplId") != entry["rule"]["template_id"]
+                    or type(member.get("skillIndex")) is not int or member["skillIndex"] != entry["skill_index"] or type(snapshot) is not dict
+                    or snapshot.get("data_hash") != data_hash or type(snapshot.get("skills")) is not list
+                    or entry["skill_index"] >= len(snapshot["skills"])
+                    or type(snapshot["skills"][entry["skill_index"]]) is not dict
+                    or snapshot["skills"][entry["skill_index"]].get("skillId") != entry["skill_id"]):
+                raise ValueError("Cumulative form entry differs from the frozen selected form")
+    if value["policy"] == FORM_POLICY and not any(row["rule"]["policy"] == FORM_POLICY for row in value["entries"]):
+        raise ValueError("Cumulative form version must contain a form rule")
     return value
 
 
 def _observation(entry, usage):
     values = _values(entry["rule"])
+    deployed = entry["rule"]["character_id"] if entry["rule"]["policy"] == FORM_POLICY else entry["actor_id"]
     if (usage is None or usage.characters is None or usage.skills is None
             or entry["actor_id"] != values["owner"] or entry["skill_id"] not in values["skill"]
-            or not any(actor == entry["actor_id"] and kind == "SPAWN" and count > 0
+            or not any(actor == deployed and kind == "SPAWN" and count > 0
                        for actor,kind,count in usage.characters)):
         return 0, 0
     count = dict(((a,s),c) for a,s,c in usage.skills).get((entry["actor_id"],entry["skill_id"]),0)
@@ -154,7 +209,7 @@ def credit(ctx, battle, usage, stars):
         return  # Never add cumulative admission to starts made before this policy.
     try:
         value = _envelope(saved,battle.squad_snapshot,ctx.data.manifest["hash"])
-        if value["entries"] != _entries(ctx,battle):
+        if value["entries"] != _entries(ctx,battle,policy=value["policy"]):
             raise ValueError("Cumulative admission changed")
     except (KeyError,TypeError,ValueError):
         raise DomainError("INVALID_MODULE_CUMULATIVE_STATE", "存档中的累计任务准入记录无效", 503) from None
@@ -229,14 +284,15 @@ def validate_saved_row(data, db, row, events, actor, current_mission):
         if len(matches) != 1:
             raise ValueError("累计任务准入不唯一")
         entry = matches[0]
+        parent_id = entry["rule"].get("character_id", entry["actor_id"])
         if (set(entry) != {"mission_id","rule_hash","rule","operator_id","actor_id","skill_id","skill_index"}
-                or entry["operator_id"] != row["operator_id"] or entry["actor_id"] != actor["char_id"]
+                or entry["operator_id"] != row["operator_id"] or parent_id != actor["char_id"]
                 or entry["rule_hash"] != fingerprint(entry["rule"])):
             raise ValueError("累计任务准入身份或规则指纹无效")
         rule = entry["rule"]
         _values(rule)
         if (rule["id"] != row["mission_id"] or rule["module"] != row["module_id"]
-                or rule["owner"] != actor["char_id"] or rule["target"] != row["target"]
+                or rule["owner"] != entry["actor_id"] or rule["target"] != row["target"]
                 or current_mission is not None and rule != _rule(data,current_mission)):
             raise ValueError("累计任务保存规则不一致")
         members = [r for r in formation if r["charInstId"] == row["operator_id"]]
@@ -247,6 +303,10 @@ def validate_saved_row(data, db, row, events, actor, current_mission):
                 or not _qualifies(members[0],rule["basis"],source["started_at"])
                 or type(stars) is not int or stars not in {2,3}):
             raise ValueError("累计任务开始条件或结算身份不符")
+        if rule["policy"] == FORM_POLICY and db.execute(
+                "SELECT 1 FROM operator_templates WHERE operator_id=? AND template_id=? AND gamedata_hash=?",
+                (row["operator_id"], rule["template_id"], context["gamedata_hash"])).fetchone() is None:
+            raise ValueError("累计任务历史缺少对应的已拥有形态")
         usage = restore_usage(context["usage_stats"])
         count, gain = _observation(entry,usage)
         if context["usage_hash"] != fingerprint(usage.canonical()) or count != event["observed_count"] or gain <= 0:
