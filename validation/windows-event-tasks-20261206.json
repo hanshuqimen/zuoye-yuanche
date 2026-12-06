@@ -1,0 +1,135 @@
+{
+  "phases": [
+    {
+      "phase": "before-v1",
+      "executed": 5,
+      "passed": 0,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "phase": "before-v2",
+      "executed": 5,
+      "passed": 0,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "phase": "after-v1",
+      "executed": 25,
+      "passed": 0,
+      "failures": 25,
+      "errors": 0
+    },
+    {
+      "phase": "after-v2",
+      "executed": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "boundaries-v1",
+      "executed": 135,
+      "passed": 135,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "related-v1",
+      "executed": 664,
+      "passed": 664,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "executions": 859,
+  "historical_failures": 35,
+  "historical_errors": 0,
+  "current_distinct": 824,
+  "current_passing": 824,
+  "all_current_have_passing_evidence": true,
+  "new_current_checks": 160,
+  "previous_current_checks": 664,
+  "new_task_rules_per_version": 10,
+  "fall_rules_per_version": 8,
+  "death_rules_per_version": 1,
+  "retrigger_rules_per_version": 1,
+  "unchanged_rules_per_version": 946,
+  "old_event_totals_unchanged": 26,
+  "old_event_stage_rules_unchanged": 114,
+  "matched_data_versions": 2,
+  "new_qa_profiles": 8,
+  "asgi_requests": 24,
+  "all_asgi_successful": true,
+  "eight_85_table_true_backup_restores": true,
+  "new_rea_sessions": 1,
+  "new_rea_normalized_methods": 3,
+  "new_rea_method_bytes": 1504,
+  "ordinary_successful_clear_and_initial_gear_admission_are_local_policies": true,
+  "fall_qa_does_not_prove_physical_geometry": true,
+  "official_failure_practice_or_other_mode_qualification_proven": false,
+  "native_inputs": 0,
+  "full_natural_chain_verified": false,
+  "new_exe": true,
+  "full_delivery_complete": false,
+  "actual_terminals": {
+    "primary": {
+      "session": 40669,
+      "exit": 0,
+      "chunk": "5143ff"
+    },
+    "boundaries": {
+      "session": 72977,
+      "exit": 0,
+      "chunk": "4f301e"
+    },
+    "related": {
+      "session": 61829,
+      "exit": 0,
+      "chunk": "7f37be"
+    },
+    "matched_data": {
+      "session": 27893,
+      "exit": 0,
+      "chunk": "d5cc8e"
+    },
+    "rea": {
+      "session": 60331,
+      "exit": 0,
+      "chunk": "9cc0b8"
+    }
+  },
+  "windows_build_source_commit": "4a87ce6892fb2557ada1f81a81fe1151f21e53e2",
+  "windows_business_source_commit": "d87d71f6f54f7b090e6f97ca1db3ca7560785ac2",
+  "windows_executable_sha256": "4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9",
+  "windows_build_id": "20261206T031727.640807Z-dc66e06c",
+  "windows_manifest_members": 1083,
+  "windows_executable_bytes": 14372205,
+  "windows_cli_probes": 2,
+  "windows_https_requests": 18,
+  "windows_actual_exe_exits": [
+    0,
+    0
+  ],
+  "windows_console_wrapper_exits": [
+    1,
+    1
+  ],
+  "windows_wrapper_one_due_to_intentional_ctrl_c": true,
+  "windows_final_verifier_exit": 0,
+  "windows_six_representative_missions": true,
+  "windows_cold_and_same_seq_receipt_verified": true,
+  "windows_ca_hostname_sni_verified": true,
+  "windows_old_releases_and_source_inputs_preserved": true,
+  "windows_source_and_copied_inputs_sha256_held": true,
+  "windows_no_python_in_path_empty_unicode_cwd": true,
+  "windows_no_native_android_admin_inputs": true,
+  "sample_https_latency_ms": {
+    "median": 18.83,
+    "max": 100.77,
+    "sample_count": 18,
+    "not_a_full_performance_benchmark": true
+  },
+  "source_commit": "06b0d5f99328a7d46a87eca474b03b77804afd16"
+}

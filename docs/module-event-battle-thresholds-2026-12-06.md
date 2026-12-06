@@ -29,3 +29,10 @@ before-v1五失败（288526实际1）是测试错用开战前快照与仅结算d
 实际终态：72977边界135过/0/4f301e、61829关联664过/0/7f37be、27893数据复验0/d5cc8e。两版本各4新档：薄绿阈值2、可颂阈值3、刻刀无人机阈值3、空爆应变阈值3；单次各记1，保留真实目标5/2，不反复造通关强行完成真实表。main_03-08 MAIN/NORMAL/NONE、前关/前章/开放时间及无预置/补丁/AP保护逐档核对，但坠落事件是QA，不证明该关地形或自然原版消费。24请求均delta/full sync/cold一致，八85表备份恢复/integrity-FK、源/副本20/22输入SHA均通过；956规则仅本批10变、其余946不变。
 
 本地证据module-event-battles-final-summary-20261206.json、module-event-battles-*.xml、module-event-battles-real-api-v1/verification.json；公开摘要不带原始表/代码/存档。常规源码/文档空白已核，历史STATE原字节有Windows CRLF，检查仅对CR-at-EOL做明确允许，不删改历史字节。本批尚未公开及构建新EXE，完整目标仍ACTIVE。
+
+
+## 公开与匿名完整恢复完成
+
+2026-12-06 单场事件阈值source d87d71f6f54f7b090e6f97ca1db3ca7560785ac2→公开MIT main f905ee3980d03d2101648fa0c7c0f9a0dfeb08e5/tree b63dfd6102779e4de56a93149ce3795f1f24b80d（父0c77fb0）。30上传对象/29新Blob/46新Git对象扫描、独立tree/逐Blob/Public-MIT-ref-父实读及单次非强推expected-SHA更新过。1148公开文件/987源码/469完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，64207实际0/178852。增量2361347字节，SHA 5e9f7c18240eb2d6fee3664c62ce01c873826dac68010dbeddb6a1f4f74c5e18，Git blob 7ea00ed55facad432e0027b5af559a380e77206e，仅需原d40基包。两latest实际恢复后保留旧raw并轮换；旧包/失败/保存/发行/Git历史保持。Node纯FS读、无重置重试，GitHub tree/commit/CAS-ref各一次、无变更重试，正常源码push未尝试，使用授权连接器。ea3bdc2旧回执与本批源码均已收录；本回执晚于包，下个实质点收录，不递归纯回执。
+
+824当前检查和24数据接口保持，不为记录重跑。尚未新构建Windows候选，完整原版/自然前置/离线Golden等仍未交付。

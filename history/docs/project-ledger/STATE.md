@@ -12,8 +12,11 @@
 
 用户Esc停止Computer Use后未明确归还，当前0客户端/Android/管理输入；不读官方认证/浏览器凭据/现用或官方保存，不绕管理阻止。允许控制时也仅index1/emulator-5556/0063090c，保留index0和APK/资源/数据/硬件/TLS/双栈离线/8秒守卫。初始模组自然拥有、main_14-20 MAIN/NORMAL/ALL、完整其他模式和新EXE仍缺。
 
-最近完整公开sourcec74f0306f2e13442a10171f988f4533adc076410→公开MIT main0c77fb073be887b467823bc883d0489f8887cccc/treec5124df51dc59f8d2352cb53a555796c2ce6e120，1135公开/977源码/467历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，45375实际0/195523；两latest保留旧raw后轮换。完整证据见CHECKPOINTS及.cache/crisis-20261206/public-checkpoint-c74f030-20261206-v1/。ea3bdc2回执和本批新源码尚待下个实质公开点收录，不能冒称已在旧包。
+2026-12-06 单场事件阈值source d87d71f6f54f7b090e6f97ca1db3ca7560785ac2→公开MIT main f905ee3980d03d2101648fa0c7c0f9a0dfeb08e5/tree b63dfd6102779e4de56a93149ce3795f1f24b80d（父0c77fb0）。30上传对象/29新Blob/46新Git对象扫描、独立tree/逐Blob/Public-MIT-ref-父实读及单次非强推expected-SHA更新过。1148公开文件/987源码/469完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，64207实际0/178852。增量2361347字节，SHA 5e9f7c18240eb2d6fee3664c62ce01c873826dac68010dbeddb6a1f4f74c5e18，Git blob 7ea00ed55facad432e0027b5af559a380e77206e，仅需原d40基包。两latest实际恢复后保留旧raw并轮换；旧包/失败/保存/发行/Git历史保持。Node纯FS读、无重置重试，GitHub tree/commit/CAS-ref各一次、无变更重试，正常源码push未尝试，使用授权连接器。ea3bdc2旧回执与本批源码均已收录；本回执晚于包，下个实质点收录，不递归纯回执。 权威heartbeat-latest及CHECKPOINTS；证据.cache/crisis-20261206/public-checkpoint-d87d71f-20261206-v1/。
 
-旧Windows候选dist/releases/20261204T075920.787318Z-556fc1a0/TerraLocal/TerraLocal.exe，sourceb8364545dae8f4b5b165e6bcd8bbe5ce3eb1e721，SHA4e6533943927217c8fd46132e24c398e040828ab60cd02d42741971548c65bfb/14262745字节/1083成员；旧CLI/HTTPS/cold证据保留，不含后续新任务，未新构建。[发行](../windows-module-candidate-2026-12-04.md)。22目录已迁.cache/moved且旧路径不存在，旧Junction/引用核对入口见../workspace-directory-move-2026-11-19.md，不重搬/重哈希。
+当前Windows候选dist/releases/20261206T031727.640807Z-dc66e06c/TerraLocal/TerraLocal.exe，source4a87ce6（业务与公开d87d71f一致），SHA4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9/14372205字节/1083成员。2 CLI/18真实HTTPS、六代表任务/delta/重复冲突/cold/旧收据保持，两EXE实际0、两wrapper预期CTRL-C终态1，最终核验ffb8e8实际0。源/副本SHA、integrity/FK、端口关闭、旧b836 EXE/manifest及所有旧发行保持。0原版/Android/管理；QA不证明自然前置或地形，完整交付未完成。[发行范围](../windows-event-tasks-candidate-2026-12-06.md)。22目录迁移保持，不重搬/重哈希。
 
-无本轮在途检查/REA或新服务。旧STATE原字节归档到state-archive的before-full-access-resume、before-event-battle-threshold-validation及before-event-battle-final-results。本次先提交并公开匿名恢复，再补尚缺战斗/伤害任务及发行；完整目标保持，不以824例或24 API代替全部完成。
+无本轮在途检查/REA或新服务。旧STATE原字节归档到state-archive的before-full-access-resume、before-event-battle-threshold-validation及before-event-battle-final-results。本批公开与匿名恢复已完成；Windows候选的本批CLI/HTTPS/cold验证已完成；下一补尚缺战斗/伤害任务；完整目标保持，不以824例或24 API代替全部完成。
+
+
+本批Windows字段已在实际最终核验后轮换，旧raw指针保留；本次发行报告晚于公开d87源码包，下个实质点收录。无本轮服务/REA/检查在途，下一继续尚缺战斗伤害/部署任务的冻结REA与独立QA；完整目标ACTIVE。

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `d87d71f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `06b0d5f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -524,3 +524,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-event-battle-thresholds-2026-12-06.md) · [验证摘要](validation/module-event-battles-20261206.json)。
 
 [本次完整历史增量](history/source-updates-d87d71f.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## Windows事件任务候选
+
+新Windows候选20261206T031727.640807Z-dc66e06c已构建并完成本批独立服务验收：源4a87ce6、全部业务与公开d87d71f一致，EXE 14372205字节/SHA4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9，schema2/1083成员。2 CLI从无Python PATH的空中文目录实际0；18真实HTTPS（16正常、1预期409、1预期401）验证CA/hostname/SNI、六代表任务/delta/语义重试/冲突/cold及旧seq收据。两个EXE实际0，两个控制台wrapper预期CTRL-C后为1，如实保留。旧发行/表/存档/历史保持；824源码检查和24 ASGI证据复用，不为文档重跑。成长/PASS/空掉落/计数为QA，0原版/Android/管理输入；EXE仅本地，原版自然前置/地形、离线Golden/两小时/性能全套及HarmonyOS均未完成，完整目标保持。
+
+[静态依据、工具和失败](docs/windows-event-tasks-candidate-2026-12-06.md) · [验证摘要](validation/windows-event-tasks-20261206.json)。
+
+[本次完整历史增量](history/source-updates-06b0d5f.bundle)仅需原始d40完整包；所有旧检查点保持。

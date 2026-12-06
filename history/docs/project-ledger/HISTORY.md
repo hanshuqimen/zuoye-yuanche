@@ -1838,3 +1838,15 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 事件单场阈值最终：824当前不同检查过（160新/664关联，859执行、35历史失败保留），8新匹配档/24 API/八85表真恢复，956仅10规则变946不变，REA3方法1504字节实际0。完整失败/本地政策/QA和原版及新EXE未验证边界见系统报告，准备保存公开源码。
+
+
+2026-12-06 单场事件阈值source d87d71f6f54f7b090e6f97ca1db3ca7560785ac2→公开MIT main f905ee3980d03d2101648fa0c7c0f9a0dfeb08e5/tree b63dfd6102779e4de56a93149ce3795f1f24b80d（父0c77fb0）。30上传对象/29新Blob/46新Git对象扫描、独立tree/逐Blob/Public-MIT-ref-父实读及单次非强推expected-SHA更新过。1148公开文件/987源码/469完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，64207实际0/178852。增量2361347字节，SHA 5e9f7c18240eb2d6fee3664c62ce01c873826dac68010dbeddb6a1f4f74c5e18，Git blob 7ea00ed55facad432e0027b5af559a380e77206e，仅需原d40基包。两latest实际恢复后保留旧raw并轮换；旧包/失败/保存/发行/Git历史保持。Node纯FS读、无重置重试，GitHub tree/commit/CAS-ref各一次、无变更重试，正常源码push未尝试，使用授权连接器。ea3bdc2旧回执与本批源码均已收录；本回执晚于包，下个实质点收录，不递归纯回执。
+
+
+2026-12-06 下一准备新Windows事件任务候选，业务源码固定已公开d87d71f，先保存回执和构建准备，核干净源码/唯一输出目录/旧发行SHA；未将构建或服务验收标完成。
+
+
+2026-12-06 新Windows候选实际构建成功：源码4a87ce6892fb2557ada1f81a81fe1151f21e53e2的业务/工具/测试/锁与公开d87d71f一致；74715实际0/a3a2bd，dist/releases/20261206T031727.640807Z-dc66e06c/TerraLocal/TerraLocal.exe，14372205字节，SHA4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9。schema2发行清单1083成员及旧b836 EXE/manifest前后SHA保持；无Clean或覆盖旧版本。独立空中文目录/去Python PATH的2 CLI实际0（bf30e3），仅新自有五干员/六任务QA及版本化空掉落/成长/PASS/计数前置，不手写任务进度或高级模组拥有。独立HTTPS/冷恢复还未完成，不轮换已验收候选指针，不称成熟交付。
+
+
+2026-12-06 Windows事件任务候选完成本批独立服务验证：dist/releases/20261206T031727.640807Z-dc66e06c/TerraLocal/TerraLocal.exe，14372205字节，SHA 4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9，源码4a87ce6892fb2557ada1f81a81fe1151f21e53e2，全部业务/工具/测试/锁与已公开d87d71f一致。74715构建实际0/a3a2bd、schema2/1083成员验证过，旧b836 EXE和manifest在构建后及服务后SHA保持、全部旧发行目录保留。空中文CWD/去Python PATH的2 CLI各0，首次14与cold4共18真实冻结EXE HTTPS（16个200，1个预期409、1个预期401）均CA/hostname/SNI核验；六代表任务同场累计、delta/full sync、语义重试不重记、冲突不改和旧seq收据跨冷重启保持。数据库integrity/FK、源及副本22输入SHA保持，两测试端口已关闭。first check ceeb12实际0、cold check277eef实际0、最终ffb8e8实际0；测试wrapper30697/41532因预期CTRL-C同时到PowerShell各实际1，持有子句柄及完成回执确认两EXE各实际退出0，不把wrapper终态冒称0。仅自有五干员、成长/PASS/空掉落/计数为QA，不手写任务进度或高级模组拥有，0原版/Android/管理输入。两latest保留旧raw后只更新Windows字段，源码公开指纹d87d71f→f905ee3保持；contains_current_source仅指业务代码，不称原版/自然地形或完整成熟交付。

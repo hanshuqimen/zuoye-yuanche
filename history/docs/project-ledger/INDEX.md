@@ -1148,3 +1148,12 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 单场事件阈值最终824检查及24实际数据接口，入口../module-event-battle-thresholds-2026-12-06.md；缓存module-event-battles-final-summary-20261206.json、module-event-battles-*.xml与module-event-battles-real-api-v1/verification.json。
+
+
+2026-12-06 d87d71f公开MIT f905ee3，1148/987/469匿名真恢复，64207实际0/178852；CHECKPOINTS和单场阈值报告/本地public-checkpoint-d87d71f-20261206-v1。下一新Windows候选只取已公开业务源码，不覆盖旧发行。
+
+
+2026-12-06 新Windows候选准备入口../windows-event-tasks-candidate-2026-12-06.md，当前无新发行物或服务通过。
+
+
+2026-12-06 新Windows候选14.37MB/SHA4c3228，2 CLI/18 HTTPS/两EXE实际0、双端口关闭/旧发行保全；入口../windows-event-tasks-candidate-2026-12-06.md和.cache/crisis-20261206/windows-event-tasks-service-v1/verification-with-preservation.json。本次发行报告晚于公开d87包，下个实质源码点收录，不冒称已在旧包。
