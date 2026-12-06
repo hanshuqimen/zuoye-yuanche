@@ -40,3 +40,7 @@ v1函数过滤最初误把Root内stdlib算作项目函数，已从相同pstats�
 同两实际导入版本分别258条受影响族规则：damage108、event totals26、stage events114、threshold battles10，合计516次新旧hash比较。两档各461次基础/显式形态职业投影，合计922。使用Git dfe7e5d逐字节核原自有模块副本后分别执行旧/新实现；旧模块显式绑定旧squad投影，没有把新标量函数当成旧实现。对26个已存战斗逐项比较四族及旧event policy共130次，兼核所有已存envelope/hash，全部相等；SQLite仅mode=ro，不启动Runtime或改写原档。原始表文件与三原QA恢复数据库SHA保持。
 
 本地证据：`.cache/crisis-20261206/damage-admission-equivalence-v1/verification.json`、`damage-admission-performance-fixture-fixed-v1.xml`。当前无检查/服务/REA在途，待公开扫描、匿名新Root完整恢复；新EXE与完整性能仍待验。
+
+## 公开回滚点
+
+2026-12-06 结算准入优化source5e1a05b63b28e0d1d077463b31526e837567b195已公开MIT main695945bcab13141867b07d68f21970578edb2ca5/tree748060e2e0bcb8394b2eae848c7213e537acf5c1（父27b6463）。30上传对象/28新Blob/44新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS通过；1197公开/1021源码/479完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，52976实际0/7adc85。增量2505219字节/SHA46453d8bad8cbfc9daba0a4b4045d3f16cff26d2f5ad93e92eeb11e0695406dd，仅需原d40基包，全部旧文件/包保留。Node纯FS闲置重置明确未执行，保存完整返回后仅纯FS重读一次；GitHub mutations无重试。两latest原raw保存后同一时间戳轮换，已验Windows旧字段保持且contains_current_source=false。751检查/130准入/516规则hash/922职业投影及失败记录已公开；本回执晚于包，后续实质点自然收录。

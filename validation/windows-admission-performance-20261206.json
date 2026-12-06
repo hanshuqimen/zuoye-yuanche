@@ -1,0 +1,139 @@
+{
+  "source_commit": "9ba2daabb9259cc6f48d1df915affae4de731504",
+  "executable": {
+    "path": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\dist\\releases\\20261206T100445.800684Z-cacf8679\\TerraLocal\\TerraLocal.exe",
+    "bytes": 14407533,
+    "sha256": "913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a"
+  },
+  "release": {
+    "verified": true,
+    "build_id": "20261206T100445.800684Z-cacf8679",
+    "version": "0.1.0",
+    "schema_version": 2,
+    "files": 1083
+  },
+  "cli": [
+    {
+      "option": "--version",
+      "actual_exit": 0,
+      "empty_unicode_cwd": true,
+      "python_removed_from_path": true,
+      "reused_success_before_v1_harness_error": true,
+      "output_sha256": "3d097c315a1c543040f548da4c7051265e94c77211a2411ced1d4621344270de"
+    },
+    {
+      "option": "--help",
+      "actual_exit": 0,
+      "empty_unicode_cwd": true,
+      "python_removed_from_path": true,
+      "reused_success_before_v1_harness_error": true,
+      "output_sha256": "bb68878c1bc6b0c0fd5c581eb9f943b5eecc504fb3dd1dc38040d5567fcd4bbc"
+    }
+  ],
+  "https_requests": 418,
+  "measured_requests": 400,
+  "metrics": {
+    "health": {
+      "count": 100,
+      "min_ms": 2.7132999966852367,
+      "median_ms": 3.143500001897337,
+      "p95_ms_nearest_rank": 4.035700003441889,
+      "max_ms": 8.94999999582069,
+      "measurement": "sequential warm HTTPS keepalive; no parallel clients; completed 11-member QA battle"
+    },
+    "syncData": {
+      "count": 100,
+      "min_ms": 17.02349999686703,
+      "median_ms": 18.107350002537714,
+      "p95_ms_nearest_rank": 19.378000004508067,
+      "max_ms": 20.326600002590567,
+      "measurement": "sequential warm HTTPS keepalive; no parallel clients; completed 11-member QA battle"
+    },
+    "finished-battle-new-seq-retry": {
+      "count": 200,
+      "min_ms": 35.942599999543745,
+      "median_ms": 37.86190000028,
+      "p95_ms_nearest_rank": 39.87839999899734,
+      "max_ms": 223.70400000363588,
+      "measurement": "sequential warm HTTPS keepalive; no parallel clients; completed 11-member QA battle"
+    }
+  },
+  "memory_samples": [
+    {
+      "phase": "after-warmup",
+      "retained_popen_handle": true,
+      "working_set_bytes": 324804608,
+      "private_bytes": 301318144,
+      "peak_working_set_bytes": 333877248,
+      "gamedata_already_loaded": true,
+      "not_unloaded_idle_measurement": true
+    },
+    {
+      "phase": "after-samples",
+      "retained_popen_handle": true,
+      "working_set_bytes": 326094848,
+      "private_bytes": 302641152,
+      "peak_working_set_bytes": 333877248,
+      "gamedata_already_loaded": true,
+      "not_unloaded_idle_measurement": true
+    },
+    {
+      "phase": "cold-loaded",
+      "retained_popen_handle": true,
+      "working_set_bytes": 323846144,
+      "private_bytes": 300879872,
+      "peak_working_set_bytes": 333398016,
+      "gamedata_already_loaded": true,
+      "not_unloaded_idle_measurement": true
+    }
+  ],
+  "data_hash": "fe97d07bcf6122828617628380748bd5e632f72d59d0700cf8ecafdce26a73a0",
+  "gamedata_tables": 22,
+  "owned_formation_members": 11,
+  "owned_exe_actual_exit_codes": [
+    0,
+    0
+  ],
+  "ports_closed": true,
+  "copied_business_rows_unchanged": true,
+  "original_save_and_source_and_copied_tables_sha256_held": true,
+  "same_seq_receipt_survived_cold_restart": true,
+  "new_seq_semantic_retry_did_not_duplicate_progress_or_awards": true,
+  "native_android_admin_inputs": 0,
+  "new_or_replayed_battles": 0,
+  "current_or_official_saves_accessed": false,
+  "limits": {
+    "health_p95_below_50ms": true,
+    "syncData_p95_below_300ms": true,
+    "finished_retry_p95_below_50ms": true,
+    "loaded_private_memory_below_1GiB": true
+  },
+  "only_these_sequential_loaded_scenarios_measured": true,
+  "fresh_first_settlement_latency_not_measured": true,
+  "unloaded_idle_150mb_not_verified": true,
+  "full_performance_or_game_delivery_verified": false,
+  "verifier_actual_session": 1285,
+  "verifier_actual_exit": 0,
+  "verifier_actual_terminal_chunk": "f5f1c2",
+  "build_actual_session": 7666,
+  "build_actual_exit": 0,
+  "build_actual_terminal_chunk": "dcdc9d",
+  "v1_harness_actual_session": 60078,
+  "v1_harness_actual_exit": 1,
+  "v1_terminal_chunk": "8445be",
+  "v1_harness_error": "httpx client already opened by readiness; repeated __enter__; no performance samples",
+  "v1_owned_exe_actual_exit": 0,
+  "v1_health_requests": 1,
+  "total_new_exe_https_requests_including_v1": 419,
+  "two_cli_reused_from_same_exe_before_v1_harness_error": true,
+  "all_old_releases_and_previous_exe_manifest_held": true,
+  "business_tools_tests_locks_match_public_source": true,
+  "build_source_commit": "5e1a05b63b28e0d1d077463b31526e837567b195",
+  "business_source_commit": "5e1a05b63b28e0d1d077463b31526e837567b195",
+  "new_windows_release_built": true,
+  "source_checks_reused_not_rerun": true,
+  "source_distinct_checks_reused": 751,
+  "database_schema_changed": false,
+  "full_goal_complete": false,
+  "full_performance_or_memory_benchmark": false
+}

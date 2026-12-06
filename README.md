@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `5e1a05b`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `9ba2daa`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -564,3 +564,11 @@ Windows伤害新候选20261206T091343.570736Z-a5817c2a已构建并完成本批�
 [静态依据、工具和失败](docs/battle-settlement-admission-performance-2026-12-06.md) · [验证摘要](validation/damage-admission-performance-20261206.json)。
 
 [本次完整历史增量](history/source-updates-5e1a05b.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## Windows结算优化候选验收
+
+Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5e1a05b，EXE14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a，schema2/1083成员，构建7666实际0。两CLI已0后v1重复进入httpx错误60078实际1，仅首health200；EXE正常0/端口关闭/源SHA保持，原失败保留。v2仅用contextlib.closing，复用CLI，1285实际0/f5f1c2，418真实可信CA/hostname/SNI HTTPS，两个EXE正常0/cold精确收据与业务行/源和复制表SHA保持；含v1共419HTTPS。400顺序warm样本中100health/syncData/200已结束战斗新seq重复结算P95为4.04/19.38/39.88ms，retry最大223.70ms未裁剪；加载private301–303MB低于1GiB，不是卸载idle150MB或首次结算/并发/完整性能证明。751源码/130准入/516规则hash/922职业投影证据复用，0新开战/重玩/原版/Android/管理，旧a581 EXE/manifest和全部发行保持。四实际指定关模式/原版消费/完整模式/Golden/两小时/HarmonyOS与最终交付仍未完成。EXE仅本地。
+
+[静态依据、工具和失败](docs/windows-admission-performance-candidate-2026-12-06.md) · [验证摘要](validation/windows-admission-performance-20261206.json)。
+
+[本次完整历史增量](history/source-updates-9ba2daa.bundle)仅需原始d40完整包；所有旧检查点保持。

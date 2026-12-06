@@ -268,3 +268,7 @@ history/source-updates-b638093.bundle为731710字节，SHA-256 7b80880be1f447836
 ## 2026-12-03 信赖曲线与模组资格公开回滚点
 
 2026-12-03 source9778234fd00f9525a1a04be6ba79bf66c008b35a已完整公开main27f99203c45130fa8e116291175149461c0aac82/tree4fdddf9bbed1f77ec5ffaaece938cefe2acfda05（parent8757d88）。23对象/独立Git tree/21新Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过；940公开/839源码422历史实际匿名全SHA/Git/双fsck/干净新恢复，44404实际0。1359721字节增量SHA d8ed509b645b368ac2a698978eb440c6eba069b04111cc2fc175eca0792ad1f7，仅需原d40完整包；两latest恢复后轮换、旧索引原bytes/包保持。包含FavorCurve导入修复、91相关检查/两实际数据/13REA及单位推断纠正、旧失败/限制；不含官方表/代码页/派生视图/工具或二进制。未新增游戏成功接口、原版验收或新EXE。正常分支推送本次未尝试，使用已授权连接器；本轮无重复发布/准备失败。本回执晚于源码包，下一实质检查点收录，不造纯回执递归发布。
+
+## 2026-12-06 战斗结算准入优化检查点
+
+2026-12-06 结算准入优化source5e1a05b63b28e0d1d077463b31526e837567b195已公开MIT main695945bcab13141867b07d68f21970578edb2ca5/tree748060e2e0bcb8394b2eae848c7213e537acf5c1（父27b6463）。30上传对象/28新Blob/44新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS通过；1197公开/1021源码/479完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，52976实际0/7adc85。增量2505219字节/SHA46453d8bad8cbfc9daba0a4b4045d3f16cff26d2f5ad93e92eeb11e0695406dd，仅需原d40基包，全部旧文件/包保留。Node纯FS闲置重置明确未执行，保存完整返回后仅纯FS重读一次；GitHub mutations无重试。两latest原raw保存后同一时间戳轮换，已验Windows旧字段保持且contains_current_source=false。751检查/130准入/516规则hash/922职业投影及失败记录已公开；本回执晚于包，后续实质点自然收录。

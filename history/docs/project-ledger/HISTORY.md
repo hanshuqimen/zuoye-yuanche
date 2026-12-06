@@ -1902,3 +1902,14 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-06 [结算准入性能](../battle-settlement-admission-performance-2026-12-06.md)：11人已结束QA复制档5样本中位数212.79→81.01→49.34ms，局部共享双池准入/异角色预筛/同校验职业标量，无跨请求缓存；业务行与原源SHA保持。569关联过，182组181过/1新增夹具缺职业，已明确补QA数据待代表复验；Ruff0。未提交/新EXE/公开/完整P95-RAM均未完，旧Windows指针原raw保留后纠正contains_current_source=false。当前四指定关模式及完整目标保持。
 
 2026-12-06 结算优化验证完成本阶段范围：751不同检查已有最终通过证据（原750过/1夹具失败保留，修正单例18d110实际0；未重跑750）。同两实际20/22表只读26已结束QA战斗，130新旧准入比较/516规则hash比较/922职业标量投影全部精确一致，含两event policy、已存envelope及编队；7f25f6实际0，所有输入SHA保持。10文件Ruff0，最终测试变动另Ruff b8469b/0。没有新增或重放战斗/原版输入。5样本中位数约213→49ms仍非完整P95/RAM/冻结EXE证明，准备自有源码公开回滚点，旧发行不含本优化且保留。
+
+2026-12-06 结算准入优化source5e1a05b63b28e0d1d077463b31526e837567b195已公开MIT main695945bcab13141867b07d68f21970578edb2ca5/tree748060e2e0bcb8394b2eae848c7213e537acf5c1（父27b6463）。30上传对象/28新Blob/44新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS通过；1197公开/1021源码/479完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，52976实际0/7adc85。增量2505219字节/SHA46453d8bad8cbfc9daba0a4b4045d3f16cff26d2f5ad93e92eeb11e0695406dd，仅需原d40基包，全部旧文件/包保留。Node纯FS闲置重置明确未执行，保存完整返回后仅纯FS重读一次；GitHub mutations无重试。两latest原raw保存后同一时间戳轮换，已验Windows旧字段保持且contains_current_source=false。751检查/130准入/516规则hash/922职业投影及失败记录已公开；本回执晚于包，后续实质点自然收录。
+证据.cache/crisis-20261206/public-checkpoint-5e1a05b-20261206-v1/readback-verification.json、pointer-rotation-complete.json和pointers-before-public-optimization。
+
+2026-12-06 Windows优化新候选已构建7666实际0/dcdc9d：source5e1a05b、build20261206T100445.800684Z-cacf8679，14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a，schema2/1083成员。旧a5817c2a EXE/manifest与所有旧发行保持；60078冻结服务/有限性能验证在途，不轮换已验指针，完整性能/交付仍未完成。
+[冻结候选](../windows-admission-performance-candidate-2026-12-06.md)。
+
+2026-12-06 Windows性能harness v1 60078实际1/8445be：2CLI0/首health200后重复进入已打开httpx客户端，RuntimeError，尚无400样本；原EXE以本console helper正常退出0/端口关闭/源SHA保持。保留v1，v2用contextlib.closing，复用2CLI证据，非产品故障结论。证据.cache/crisis-20261206/windows-admission-performance-service-v1/failure-reviewed.json。
+
+2026-12-06 Windows优化候选cacf8679已完成本批限定服务/性能验证：source/业务5e1a05b、EXE14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a、schema2/1083成员。2CLI复用同EXE v1已过结果；v1首health1请求后harness双进入httpx错误60078实际1，EXE正常0/端口关闭/源SHA保持。v2仅contextlib.closing，1285实际0/f5f1c2，418真实可信CA/hostname/SNI HTTPS（含400顺序warm采样），两个EXE实际0/cold收据/全部进度业务行与源/复制表SHA保持，0新开战/重玩/原版/Android/管理。含v1合计419HTTPS。100health P95 4.04ms、100syncData19.38ms、200已结束战斗新seq重复结算39.88ms；该retry最大223.70ms保留，未裁剪异常值。加载private约301–303MB/working约324–326MB（十进制），低于1GiB但不是卸载GameData的150MB idle测量；不是首次结算/并发/完整性能达标。全部旧发行及a581 EXE/manifest保持，latest先存raw再推广本候选、source公开5e1/695回读事实保持；本批验证文档尚未公开。完整模式/四实际关/原版/Golden/两小时/HarmonyOS仍未完成。
+[冻结范围](../windows-admission-performance-candidate-2026-12-06.md)。
