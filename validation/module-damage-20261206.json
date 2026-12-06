@@ -1,0 +1,84 @@
+{
+  "current_codec": 74,
+  "current_damage_api_and_persistence": 119,
+  "related_current": 569,
+  "current_distinct_total": 762,
+  "damage_reports": [
+    {
+      "report": "module-damage-before-v1.xml",
+      "passed": 0,
+      "failed": 7
+    },
+    {
+      "report": "module-damage-after-v1.xml",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "report": "module-damage-after-v2.xml",
+      "passed": 95,
+      "failed": 4
+    },
+    {
+      "report": "module-damage-backup-fixed-v1.xml",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "report": "module-damage-boundaries-v1.xml",
+      "passed": 16,
+      "failed": 2
+    },
+    {
+      "report": "module-damage-stage-fixed-v1.xml",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "report": "module-damage-proxy-v1.xml",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "historical_damage_failures": 13,
+  "failure_categories": {
+    "missing_feature_baseline": 7,
+    "qa_backup_wrong_signature": 4,
+    "qa_wrong_stage_in_encoded_finish": 2
+  },
+  "actual_api_requests": {
+    "200": 52,
+    "501": 8
+  },
+  "actual_versions": [
+    {
+      "hash": "a90541b4310f3578e370526865ad2a56eef4a579c11fc42000f8233092249d2a",
+      "rules_changed": 102,
+      "rules_unchanged": 854,
+      "restored_tables": 85
+    },
+    {
+      "hash": "acbfb7ad1496613c75df7f89b0ba5cb3f526e8ca9ad49d7ef7ea4397661f2ed5",
+      "rules_changed": 102,
+      "rules_unchanged": 854,
+      "restored_tables": 85
+    }
+  ],
+  "native_or_android_inputs": 0,
+  "new_windows_build": false,
+  "official_backend_rounding_verified": false,
+  "local_display_policy": "floor exact sum, fractional residuals preserved",
+  "stage_modes_unfinished": [
+    "ACTIVITY with AP protection",
+    "SUB",
+    "MAIN NORMAL NORMAL"
+  ],
+  "token_attribution_unfinished": true,
+  "all_102_rules_playable": false,
+  "windows_candidate_contains_damage_changes": false,
+  "all_game_complete": false,
+  "rea_identity_retry_actual_exit": 0,
+  "rea_identity_retry_public_close": true,
+  "github_mutation_retries": 0,
+  "source_commit": "46c12e0b0658e267dfc3552d7a0570d82c70a774"
+}

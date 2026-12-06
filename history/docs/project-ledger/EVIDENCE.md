@@ -2008,3 +2008,21 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 发行回执记录后的8d1bbd实际2仅因报告末尾多余空行，提交尚未执行；已只修末尾格式，保留已验证EXE/服务/指针实物，不重复构建或功能检查。
+
+
+2026-12-06 Windows公开：2e2cb0准备实际0，20Blob逐SHA/tree097ae63a、main5010e55父f905ee3实读；81358匿名实际0/336691，1155公开/991源码/471历史全SHA/Git/双strict fsck/干净，两latest旧raw和Windows字段保持。Node首次纯FS因闲置重置未执行，仅纯FS重读1次，远程变更不重试。回执functions首发在JS解析阶段失败、工具未执行，改用项目内脚本，未重试GitHub变更。950a62核3构建警告；2a95bd核自有时钟显式UTC+8，不为记录重复构建或功能检查。
+
+
+2026-12-06 回执索引恢复：c0b314实际1为两次时间戳误差，81358匿名恢复实际0仍成立。df53b7确认首份06b、次份d87及两份旧raw相同；仅补第二索引并逐字节核相等，旧raw保持。第一次JS解析失败无工具执行，第二次回执脚本部分写入均如实保存；GitHub变更无重试，不触游戏存档或EXE。
+
+
+2026-12-06 3594d5/f41200实际0：双匹配版本19/21表各108伤害任务，6模板84/4/10/6/3/1；CharAdvancedStats字段含float总量、元素列表和按类型列表，TakeSnapShot和GenerateCharList待REA。元数据索引offset仍编码，不据字段名和受保护值猜实际传输结构。
+
+
+2026-12-06 40611实际0/ac5a06，artifact a99b479c、5体5668字节/public close/保持；serialization-repeat-and-reuse-proof核与29978的体SHA相等，不算新增唯一方法。02a1af复用TakeSnapshot等6体、34bf86确认Int32.ToString与已有CharInfo布局、fa24a6确认0x6235c2c为EnumInt32ToInt.Convert。数值取整/Token来源仍待写入侧，不按名称猜。
+
+
+2026-12-06 写入18550实际0/bf53f8（3体3688字节），getter78076实际0/621984（3体856字节），identity52056外层0/03020b但29531 provider_timeout，66393邻体尾不可信；均status-close/输入保持。72基础7e9976过后按ABS证据纠正，74当前4190b4实际0，旧源码/测试保留。模型df495e核observed_count SQL0..100000整数，不能装任意浮点伤害；无新结算/API/DDL/原版。
+
+
+2026-12-06 伤害证据：.cache/crisis-20261206/module-damage-validation-summary-v1.json索引全部JUnit与13失败；module-damage-real-api-v1/verification.json双版本60API/两85表恢复；module-damage-research-v1/specified-stage-mode-audit-v1.json纠正main_14-06为NORMAL；REA暖机37517实际0/189ae9及mcp-module-damage-identity-20261206-v2/completion.json，原始制品仅本地。

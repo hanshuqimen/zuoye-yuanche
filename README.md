@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `06b0d5f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `46c12e0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -532,3 +532,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/windows-event-tasks-candidate-2026-12-06.md) · [验证摘要](validation/windows-event-tasks-20261206.json)。
 
 [本次完整历史增量](history/source-updates-06b0d5f.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 普通自有伤害任务
+
+五种普通自有伤害任务求值器已接，双实际冻结版本各映射102规则，其余854/956规则hash保持。精确十进制事实/分数累计/显示0来源、独立贡献父链、原子结算、冷恢复、重试冲突及自有形态/代理已有检查；无DDL，事件整数1仅贡献标记。74 codec+119新接口/存档+569关联共762个当前不同检查分阶段通过，13历史失败及修正保留。两新档双实际19/21表60 ASGI（52预期200/8预期501）、cold/两个85表真恢复与源/副本输入SHA过。成功普通通关、初始成长/时间准入与floor(sum)为明确本地政策；统计/成长/PASS/空掉落皆QA，0原版/Android/管理输入。6条Token归属与4个实际指定关模式仍未完成，main_14-06实际diffGroup=NORMAL，不能称102全可玩。旧Windows候选不含本批；完整后台、成熟发行、Golden/两小时/性能/HarmonyOS仍未交付。
+
+[静态依据、工具和失败](docs/module-damage-tasks-2026-12-06.md) · [验证摘要](validation/module-damage-20261206.json)。
+
+[本次完整历史增量](history/source-updates-46c12e0.bundle)仅需原始d40完整包；所有旧检查点保持。

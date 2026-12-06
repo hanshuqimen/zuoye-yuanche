@@ -1157,3 +1157,18 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 新Windows候选14.37MB/SHA4c3228，2 CLI/18 HTTPS/两EXE实际0、双端口关闭/旧发行保全；入口../windows-event-tasks-candidate-2026-12-06.md和.cache/crisis-20261206/windows-event-tasks-service-v1/verification-with-preservation.json。本次发行报告晚于公开d87包，下个实质源码点收录，不冒称已在旧包。
+
+
+2026-12-06 Windows事件候选source06b0d5f公开MIT main5010e55，1155/991/471匿名完整恢复81358实际0/336691；见CHECKPOINTS、../windows-event-tasks-candidate-2026-12-06.md与.cache/crisis-20261206/public-checkpoint-06b0d5f-20261206-v1/。
+
+
+2026-12-06 伤害任务研究本地.cache/crisis-20261206/module-damage-research-v1/{matched-damage-tasks,damage-metadata-declarations}.json；后续系统报告另登记。
+
+
+2026-12-06 伤害任务入口../module-damage-tasks-2026-12-06.md；本地module-damage-research-v1/及rea/mcp-module-damage-{serialization,writers}-20261206-v1。
+
+
+2026-12-06 伤害74codec与写入/符号、失败/待决设计见../module-damage-tasks-2026-12-06.md；本地module-damage-research-v1/{research-sessions-summary-v1,NEXT-IMPLEMENTATION.md}，当前无任务进度实现。
+
+
+2026-12-06 [普通自有伤害任务](../module-damage-tasks-2026-12-06.md)：5求值器/102映射、精确贡献父链、119新检查/569关联、双版本60API与4模式501，Token/原版/新EXE仍缺。

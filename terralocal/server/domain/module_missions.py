@@ -38,6 +38,7 @@ def _basis(data, mission):
 def rule_hash(data, mission):
     from terralocal.server.domain import (
         module_cumulative,
+        module_damage,
         module_event_battles,
         module_event_missions,
         module_event_totals,
@@ -50,6 +51,8 @@ def rule_hash(data, mission):
         return module_squad_missions.rule_hash(data, mission)
     if module_event_missions.supported(mission):
         return module_event_missions.rule_hash(data, mission)
+    if module_damage.supported(mission):
+        return module_damage.rule_hash(data, mission)
     if module_event_battles.supported(mission):
         return module_event_battles.rule_hash(data, mission)
     if module_event_totals.supported(mission):
@@ -213,6 +216,7 @@ def preflight(data, path):
             rows = [dict(r) for r in db.execute("SELECT * FROM module_mission_progress")]
             events = [dict(r) for r in db.execute("SELECT * FROM module_mission_events")]
             from terralocal.server.domain import (
+                module_damage,
                 module_event_battles,
                 module_event_missions,
                 module_event_totals,
@@ -223,6 +227,7 @@ def preflight(data, path):
             module_event_missions.validate_admissions(data, db)
             module_event_totals.validate_admissions(data, db)
             module_event_battles.validate_admissions(data, db)
+            module_damage.validate_admissions(data, db)
             if not rows and not events:
                 return
             if not available(data) or len(revisions) != 1 or not revision_at_least(revisions[0], MODULE_MISSION_REVISION):
@@ -253,6 +258,9 @@ def preflight(data, path):
                     if actor["char_id"] != data.modules.modules[mission.module_id].char_id:
                         raise ValueError("模组任务来源干员与定义不符")
                 group = groups.get(key, [])
+                if module_damage.has_entry(json.loads(source["native_context"]), row):
+                    module_damage.validate_saved_row(data, db, row, group, actor, mission if current else None)
+                    continue
                 if row["progress"] == 0:
                     if group:
                         raise ValueError("模组任务零进度存在完成来源")

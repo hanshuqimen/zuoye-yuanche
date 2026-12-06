@@ -15,3 +15,10 @@
 六项：应变/坠落/无人机单场阈值各1场、夕召唤10/20、阿米娅BOSS/ELITE1/10并指定关1/1。具体main_03-08 MAIN/NORMAL/NONE、前关/前章/开放及不使用预置/补丁/AP保护已核；坠落和击败内容是本地QA，不证明实际关卡地形/自然原版行为。全部记录在.cache/crisis-20261206/windows-event-tasks-{candidate,service}-v1/、windows-event-tasks-build-v1.log及私有服务脚本，原始保存/认证/CA私钥/表不提交。
 
 18请求仅样本延迟：{"median": 18.83, "max": 100.77, "sample_count": 18, "not_a_full_performance_benchmark": true}，不是完整API/syncData/RAM性能验收；无新版两小时、断网Golden或HarmonyOS结论。
+
+
+## 本批源码和发行验证记录公开恢复
+
+2026-12-06 Windows事件任务验证source06b0d5f99328a7d46a87eca474b03b77804afd16→公开MIT main5010e55baa404937a3b41f83eaa0f9e6c1b6c58d/tree097ae63a56c12ace69eee09001eaacb45ed986de（父f905ee3）。20上传对象/19新Blob/29新Git对象扫描、独立tree/每Blob/Public-MIT-ref-父实读及单次非强推expected-SHA更新过。1155公开文件/991源码/471完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，81358实际0/336691。增量2390698字节，SHA648a718058868128540de778bf7d61ffbe1c266d146ce34443f0bc73ed8cd8fd，Git blob4ff46a77517fb70d108fbbc844253f69b460e296，仅需原d40基包。两latest实际恢复后保留旧raw并轮换、已验证新Windows字段保持；旧包/保存/失败/发行/Git历史保留。Node闲置重置明确首次纯FS代码未执行，完整返回保存后仅纯FS重读一次；GitHub tree/commit/CAS-ref各一次、无变更重试，正常源码push未尝试，使用授权连接器。含4a87ce6公开回执/构建准备及06b0d5f的2 CLI/18 HTTPS/cold/旧发行保全记录；本回执晚于包，下个实质点收录，不递归发布纯回执。EXE仅本地，完整交付仍未完成。
+
+构建日志另核三项隐藏导入警告：tzdata、pysqlite2、MySQLdb。当前服务使用SQLite；自有ServerClock直接以datetime.timezone(timedelta(hours=8))计算每日/每周/月边界，不调用ZoneInfo或导入tzdata，未因该日志改动已通过业务。2 CLI/18 HTTPS仅证明已测范围，不据此宣布所有第三方可选分支已覆盖。日志及源码核对950a62/2a95bd保留，不为记录重跑检查。

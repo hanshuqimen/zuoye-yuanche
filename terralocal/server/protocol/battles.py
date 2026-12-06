@@ -6,6 +6,7 @@ from pydantic import Field, field_validator
 from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain import (
     battle,
+    module_damage,
     module_event_battles,
     module_event_missions,
     module_event_totals,
@@ -15,6 +16,7 @@ from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.sessions import authenticate_session
 from terralocal.server.protocol.battle_codec import FinishRequest, decode_finish, signature_battle_id
+from terralocal.server.protocol.battle_damage import decode_damage
 from terralocal.server.protocol.battle_events import decode_events
 from terralocal.server.protocol.battle_usage import decode_usage
 from terralocal.server.protocol.replay_codec import MAX_WIRE, decode_replay
@@ -112,6 +114,7 @@ def router(runtime) -> APIRouter:
             keys = module_event_missions.counter_keys(ctx, source)
             total_keys = module_event_totals.counter_keys(ctx, source)
             threshold_keys = module_event_battles.counter_keys(ctx, source)
+            damage_operators = module_damage.counter_operators(ctx, source)
             return battle.native_finish(
                 ctx, data.battleId, data.stageId, complete_state=data.completeState,
                 interrupted=data.interrupt, give_up=data.giveUp, percent=data.percent,
@@ -121,7 +124,8 @@ def router(runtime) -> APIRouter:
                 event_counters=decode_events(data.battleData.stats, keys,
                     codec=module_event_missions.counter_codec(source)) if keys else None,
                 total_events=decode_events(data.battleData.stats, total_keys) if total_keys else None,
-                threshold_events=decode_events(data.battleData.stats, threshold_keys) if threshold_keys else None)
+                threshold_events=decode_events(data.battleData.stats, threshold_keys) if threshold_keys else None,
+                damage=decode_damage(data.battleData.stats, damage_operators) if damage_operators else None)
 
         return runtime.mutate(token, uid, key, "native-battle-finish", payload.model_dump(), settle)
 

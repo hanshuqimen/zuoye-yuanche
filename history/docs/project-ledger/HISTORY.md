@@ -1850,3 +1850,21 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 Windows事件任务候选完成本批独立服务验证：dist/releases/20261206T031727.640807Z-dc66e06c/TerraLocal/TerraLocal.exe，14372205字节，SHA 4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9，源码4a87ce6892fb2557ada1f81a81fe1151f21e53e2，全部业务/工具/测试/锁与已公开d87d71f一致。74715构建实际0/a3a2bd、schema2/1083成员验证过，旧b836 EXE和manifest在构建后及服务后SHA保持、全部旧发行目录保留。空中文CWD/去Python PATH的2 CLI各0，首次14与cold4共18真实冻结EXE HTTPS（16个200，1个预期409、1个预期401）均CA/hostname/SNI核验；六代表任务同场累计、delta/full sync、语义重试不重记、冲突不改和旧seq收据跨冷重启保持。数据库integrity/FK、源及副本22输入SHA保持，两测试端口已关闭。first check ceeb12实际0、cold check277eef实际0、最终ffb8e8实际0；测试wrapper30697/41532因预期CTRL-C同时到PowerShell各实际1，持有子句柄及完成回执确认两EXE各实际退出0，不把wrapper终态冒称0。仅自有五干员、成长/PASS/空掉落/计数为QA，不手写任务进度或高级模组拥有，0原版/Android/管理输入。两latest保留旧raw后只更新Windows字段，源码公开指纹d87d71f→f905ee3保持；contains_current_source仅指业务代码，不称原版/自然地形或完整成熟交付。
+
+
+2026-12-06 Windows事件任务验证source06b0d5f99328a7d46a87eca474b03b77804afd16→公开MIT main5010e55baa404937a3b41f83eaa0f9e6c1b6c58d/tree097ae63a56c12ace69eee09001eaacb45ed986de（父f905ee3）。20上传对象/19新Blob/29新Git对象扫描、独立tree/每Blob/Public-MIT-ref-父实读及单次非强推expected-SHA更新过。1155公开文件/991源码/471完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，81358实际0/336691。增量2390698字节，SHA648a718058868128540de778bf7d61ffbe1c266d146ce34443f0bc73ed8cd8fd，Git blob4ff46a77517fb70d108fbbc844253f69b460e296，仅需原d40基包。两latest实际恢复后保留旧raw并轮换、已验证新Windows字段保持；旧包/保存/失败/发行/Git历史保留。Node闲置重置明确首次纯FS代码未执行，完整返回保存后仅纯FS重读一次；GitHub tree/commit/CAS-ref各一次、无变更重试，正常源码push未尝试，使用授权连接器。含4a87ce6公开回执/构建准备及06b0d5f的2 CLI/18 HTTPS/cold/旧发行保全记录；本回执晚于包，下个实质点收录，不递归发布纯回执。EXE仅本地，完整交付仍未完成。
+
+
+2026-12-06 最后回执首轮c0b314实际1：rotation_at_utc误在循环内取两次导致两索引相等断言失败，首份已轮换、第二份旧索引及两份旧raw均保留。df53b7实读确认后，只补第二索引为首份已验证值，不重跑恢复或GitHub写入；恢复前后证明在pointer-recovery-start/complete.json。
+
+
+2026-12-06 新伤害批次：两实际版本各108项/6模板目录已核，不能按模板名字把damage_kind4当治疗或同DamageType5混用。开始冻结REA核charList形状、字段顺序与数值处理；尚无新实现/原版输入。
+
+
+2026-12-06 伤害序列化40611实际0/ac5a06，5方法5668字节均与旧29978体SHA相同，明确是重复查询不算新5方法；已复用旧7规范体。发现普通charList键为实例Int32.ToString、7项和两个6项float子数组。开始此前未核写入66398/66399/66401，尚无伤害进度实现。
+
+
+2026-12-06 伤害基础codec74过/4190b4，按写入证据收紧DamageType负数；普通/EP signed与按类型ABS及getterFP符号已核。纯解析尚未路由/持久/发进度，108任务保持未完成。identity29531超时、66393邻体混入均不当已还原，37517暖机一次重试中。新代码不在旧EXE，raw pointers保留后只将contains_current_source=false。
+
+
+2026-12-06 2026-12-06 五伤害求值器映射双实际102规则，精确小数/来源父链/原子结算已接；74codec+119新接口/保存+569关联分阶段通过，13历史失败保留。两新档60ASGI（52预期200/8预期501）、cold/两85表真恢复与源SHA过。6Token归属、4实际指定关模式、原版/新EXE及完整交付未完成；当前准备公开新源码。[范围与失败](../module-damage-tasks-2026-12-06.md)。
