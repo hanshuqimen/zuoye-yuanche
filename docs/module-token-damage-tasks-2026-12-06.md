@@ -35,3 +35,8 @@
 36784实际0/ee0c98：20/22表两新隔离档各6实际任务、42请求、共84 ASGI200/delta-full sync。root目标四分之一后部分cold，再Token剩余量至目标、语义重试只保留2来源、最终cold及两85表真备份逐行/integrity-FK/源与副本SHA通过。956规则仅新6Token变，其余950不变，原102伤害规则保持。main_03-08 MAIN/NORMAL/NONE、具体前关/前章/开放时间核对；成长/信赖/PASS/空掉落/统计全QA，不手写任务进度或高级模组拥有，0原版/Android/管理/新EXE。先前82701是接线前导入记录，不延用其956不变结论。
 
 当前源码尚未提交或公开；旧source46c12e0/main7f2ddab不含本批。准备新实质源码检查点及匿名Root完整恢复。4实际指定关模式及完整交付继续未完，既有来源/失败/资源/保存/发行/Git历史完整保留。
+
+
+## 本批公开和完整恢复
+
+2026-12-06 Token源码57c6134已公开MIT maina0eebf1556b6d2cfd3897f5f48de2ebbd1e78216/treead4408a275ca6ecc40dd02374e9781a2b692965b（父7f2ddab）。33上传对象/31新Blob/47新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父回读及单次非强推CAS过。1183公开/1013源码/475完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，90558实际0/951b6e。增量2633699字节/SHAb40f5fd0f4e175a4a81c42989c6b48c4c65eabc143114710bb3c435ef4a385a6，仅需原d40基包。两latest先保存原raw后同一时间戳轮换，Windows原字段保持且不含本批；旧包/保存/失败/发行/Git历史保留。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，后续实质点自然收录，不递归发布纯回执。

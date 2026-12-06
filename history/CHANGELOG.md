@@ -1,5 +1,9 @@
 # Changelog
 
+2026-12-06 Windows伤害新候选a5817c2a（source41d1fba/业务57c6134、SHAdefd1044/14406765字节）已过2CLI/27真实HTTPS、十二任务/部分cold/冲突/旧收据/85表恢复；两EXE0、最终wrapper0，旧失败及发行保持。0原版/管理/Android，全目标及4指定关模式未完，准备公开验证记录。[报告](docs/windows-damage-tasks-candidate-2026-12-06.md)。
+
+2026-12-06 Token源码57c6134已公开MIT maina0eebf1，1183公开/1013源码/475历史匿名新Root完整恢复（90558实际0/951b6e）。两latest旧raw及Windows字段保持；877当前检查/84 API证据保持，4模式/原版/新EXE/完整交付仍未完，下一构建含伤害新候选。
+
 2026-12-06 含Token6任务已接，固定表12来源/独立signed日志与原float双池；877当前不同检查分阶段有过，双实际新20/22表84 API/部分与最终cold/两85表真恢复过。其余950规则（含原102伤害）hash保持，新pytest0失败、旧13失败和研究错误保持；四指定关模式/原版/新EXE/完整交付仍缺，准备新公开检查点。[报告](docs/module-token-damage-tasks-2026-12-06.md)。
 
 2026-12-06 伤害源码46c12e0已公开MIT main7f2ddab，1169公开/1002源码/473历史匿名新Root目录完整恢复（85650实际0/ca819e）。两latest旧raw及Windows旧字段保持；762当前分阶段检查、60 API及6 Token/4模式/原版/新EXE未完成范围不变，完整目标继续ACTIVE。

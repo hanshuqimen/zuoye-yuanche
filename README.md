@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `57c6134`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `272336b`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -548,3 +548,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-token-damage-tasks-2026-12-06.md) · [验证摘要](validation/module-token-damage-20261206.json)。
 
 [本次完整历史增量](history/source-updates-57c6134.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## Windows伤害任务候选
+
+Windows伤害新候选20261206T091343.570736Z-a5817c2a已构建并完成本批冻结服务验证：源41d1fba、业务/工具/测试/锁与已公开57c6134一致，EXE14406765字节/SHAdefd1044df1025751538432acf338e3abb428140fd432b7436192c9bb116a6dc，schema2/1083成员。空中文CWD/无Python PATH的2CLI实际0；27真实EXE HTTPS（23正常、2预期409、2预期401）核CA/hostname/SNI、11自有干员12代表任务、普通float小数显示0与signed Token部分进度后cold、目标/重试/冲突/旧seq收据及85表真备份恢复。两EXE实际0、最终恢复wrapper0，最初停止helper WinError5导致harness1、第二恢复误用Settings.load导致1完整保留；修正helper仅分离自身并核目标隐藏console全部成员，再局部CtrlC，按映像/创建时间回收原首进程而不重跑首轮。旧EXE/manifest/全部发行与源及副本表SHA保持。877源码检查、84 Token/60普通ASGI证据复用，不为文档重跑。统计/成长/PASS/空掉落为QA，0原版/Android/管理；EXE仅本地。cold首次health1036.88ms、部分finish198-398ms是已观察样本缺口，完整P95/RAM、4指定关模式、断网Golden/两小时/HarmonyOS和完整交付均未完成。
+
+[静态依据、工具和失败](docs/windows-damage-tasks-candidate-2026-12-06.md) · [验证摘要](validation/windows-damage-tasks-20261206.json)。
+
+[本次完整历史增量](history/source-updates-272336b.bundle)仅需原始d40完整包；所有旧检查点保持。

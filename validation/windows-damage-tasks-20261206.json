@@ -1,0 +1,78 @@
+{
+  "source_commit": "272336b7eba5e2e235bf54440d623f37c085922c",
+  "business_source": "57c61343d75cfe0cf168a45edcb5375718e2eed5",
+  "executable": {
+    "path": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\dist\\releases\\20261206T091343.570736Z-a5817c2a\\TerraLocal\\TerraLocal.exe",
+    "bytes": 14406765,
+    "sha256": "defd1044df1025751538432acf338e3abb428140fd432b7436192c9bb116a6dc"
+  },
+  "release": {
+    "verified": true,
+    "build_id": "20261206T091343.570736Z-a5817c2a",
+    "version": "0.1.0",
+    "schema_version": 2,
+    "files": 1083
+  },
+  "cli": [
+    {
+      "option": "--version",
+      "actual_exit": 0,
+      "empty_unicode_cwd": true,
+      "python_removed_from_path": true
+    },
+    {
+      "option": "--help",
+      "actual_exit": 0,
+      "empty_unicode_cwd": true,
+      "python_removed_from_path": true
+    }
+  ],
+  "https_requests": 27,
+  "statuses": {
+    "200": 23,
+    "401": 2,
+    "409": 2
+  },
+  "owned_exe_actual_exit_codes": [
+    0,
+    0
+  ],
+  "wrapper_not_signalled": true,
+  "first_wrapper_v1_exit": 1,
+  "first_stop_helper_v1_error": "AttachConsole WinError5; no signal sent",
+  "first_phase_not_replayed": true,
+  "stop_helper_v2_detaches_only_itself_then_checks_all_fresh_console_members": true,
+  "cold_partial_fraction_and_token_progress": true,
+  "twelve_representative_tasks": true,
+  "same_seq_receipt_survived_restart": true,
+  "semantic_retry_and_conflict": true,
+  "restored_tables": 85,
+  "input_sha256_previous_exe_and_manifest_held": true,
+  "all_old_release_directories_retained": true,
+  "ports_closed": true,
+  "native_or_admin_or_android_inputs": 0,
+  "growth_trust_pass_empty_drops_statistics_are_QA": true,
+  "mission_progress_and_advanced_module_ownership_not_authored": true,
+  "full_goal_complete": false,
+  "latency_sample": {
+    "median_ms": 36.96,
+    "max_ms": 1036.88,
+    "sample_count": 27,
+    "not_full_p95_or_memory_benchmark": true
+  },
+  "harness_v1_actual_exit": 1,
+  "resume_v2_actual_exit": 1,
+  "resume_v2_error": "Settings.load does not exist; no process signal attempted",
+  "resume_v3_actual_exit": 0,
+  "resume_v3_terminal_chunk": "2a6aaf",
+  "build_actual_exit": 0,
+  "build_terminal_chunk": "f18fc5",
+  "all_old_releases_retained": true,
+  "current_distinct_source_checks_reused": 877,
+  "source_checks_rerun_for_documents": false,
+  "actual_token_api_requests_reused": 84,
+  "actual_ordinary_damage_api_requests_reused": 60,
+  "four_actual_stage_modes_unfinished": true,
+  "full_performance_or_memory_benchmark": false,
+  "github_mutation_retries": 0
+}

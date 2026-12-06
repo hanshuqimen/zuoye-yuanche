@@ -2037,3 +2037,21 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 2026-12-06 含Token6任务已接，固定表12来源/独立signed日志与原float双池；877当前不同检查分阶段有过，双实际新20/22表84 API/部分与最终cold/两85表真恢复过。原102伤害及950其他hash保持，新pytest0失败、旧13失败和研究错误保持；四指定关模式/原版/新EXE/完整交付仍缺，准备新公开检查点。[报告](../module-token-damage-tasks-2026-12-06.md)。
 证据.cache/crisis-20261206/module-token-damage-validation-summary-v1.json、module-token-damage-real-api-v1/verification.json；所有会话实际终态，未做原版消费声明。
+
+
+2026-12-06 Token源码57c6134已公开MIT maina0eebf1556b6d2cfd3897f5f48de2ebbd1e78216/treead4408a275ca6ecc40dd02374e9781a2b692965b（父7f2ddab）。33上传对象/31新Blob/47新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父回读及单次非强推CAS过。1183公开/1013源码/475完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，90558实际0/951b6e。增量2633699字节/SHAb40f5fd0f4e175a4a81c42989c6b48c4c65eabc143114710bb3c435ef4a385a6，仅需原d40基包。两latest先保存原raw后同一时间戳轮换，Windows原字段保持且不含本批；旧包/保存/失败/发行/Git历史保留。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，后续实质点自然收录，不递归发布纯回执。
+证据.cache/crisis-20261206/public-checkpoint-57c6134-20261206-v1/readback-verification.json、pointer-rotation-complete.json；旧raw在pointers-before-public-token-damage。
+
+
+2026-12-06 新Windows伤害候选已构建，38116实际0/f18fc5：源码41d1fba、业务/工具/测试/锁与已公开57c6134一致，14406765字节/SHAdefd1044df1025751538432acf338e3abb428140fd432b7436192c9bb116a6dc，build_id20261206T091343.570736Z-a5817c2a，schema2/1083成员清单验证过；旧dc66e06c EXE/manifest前后SHA及所有旧发行目录保持，无Clean或覆盖。仅构建成功，尚未做本批冻结CLI/HTTPS/cold，不轮换已验候选指针。0原版/Android/管理。
+证据.cache/crisis-20261206/windows-damage-tasks-candidate-v1/build-result.json、prebuild.json及windows-damage-tasks-build-v1.log。
+
+
+2026-12-06 Windows伤害候选已完成本批验证：build20261206T091343.570736Z-a5817c2a、source41d1fba/业务57c6134、EXE14406765字节/SHAdefd1044df1025751538432acf338e3abb428140fd432b7436192c9bb116a6dc、schema2/1083成员。构建38116实际0/f18fc5；2CLI空中文CWD/无Python PATH实际0；27真实EXE HTTPS（23正常/2预期409/2预期401）CA/hostname/SNI核验，11自有干员同场12代表任务/float小数显示0与signed Token部分后cold/目标钳位/语义重试/冲突/旧seq收据/两次EXE实际0，85表真备份恢复及源/复制SHA与旧dc66e06c EXE-manifest/全部旧发行保持，端口关闭。最终81464实际0/2a6aaf。
+
+停止辅助v1因已附控制台AttachConsole WinError5失败且未发信号，原harness99538实际1/f790f5但首13HTTPS和12任务已通过。恢复v2误用不存在Settings.load于发信号前失败（f1b2ee实际1），所有现场保留。v3改用已核load_settings，并仅让短生命周期helper先FreeConsole、自身忽略CtrlC后Attach到目标新隐藏console；逐项核所有成员只为helper与该EXE，再发送该console的CtrlC，父工具console未附/未信号。先以映像+创建时间界限核回原11496并保留limited-query/synchronize句柄实际退出0，不重跑first；cold32644留Popen实际0，最终wrapper0。没有扩大权限、杀其他服务或碰Android/管理页面。
+
+27请求仅样本延迟{"median_ms": 36.96, "max_ms": 1036.88, "sample_count": 27, "not_full_p95_or_memory_benchmark": true}，未做完整P95/RAM基准。全部成长/PASS/空掉落/统计为QA，不手写任务进度/高级模组拥有；main_03-08具体模式/前关/前章/开放核对，不证明原版消费或自然地形。0原版/Android/管理；四模式、断网Golden/两小时/性能/HarmonyOS和完整交付仍缺。EXE仅本地。证据.cache/crisis-20261206/windows-damage-tasks-service-v1/verification-with-preservation-v3.json、windows-pointer-promotion.json及所有v1/v2失败/信号/保留句柄记录。
+
+
+Windows请求样本进一步实读0b6618：cold首次health1036.88ms；battleFinish样本398.06/259.10/214.54ms、start114.29/78.86ms。不是完整P95/RAM基准，仍有性能缺口；下一需在隔离复制存档中profile结算热路径（重复准入构造/同步等仅候选原因，未经profile不作已定位结论），不为此重玩关卡。

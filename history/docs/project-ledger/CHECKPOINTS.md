@@ -546,3 +546,7 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 2026-12-06 伤害源码46c12e0已公开MIT main7f2ddab93f27254b8b3aed219e33373cc6271135/tree41e3db22ede72829203afb0449b3cbde869b378c（父5010e55）。30上传对象/28新Blob/43新Git对象扫描、独立tree/每Blob/仓库MIT-ref-父回读及单次非强推CAS过。1169公开文件/1002源码/473完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，85650实际0/ca819e。增量2594981字节/SHA1c50955be04426fe3691c161572c781dc2f3e4c5a5993810295bdcc3d27ab0e4，仅需旧d40基包。两latest原raw保存后同一时间戳轮换，Windows原字段保持且不含本批；全部旧包/保存/发行/失败/Git历史保留。Node首次纯FS因闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，下个实质点收录，不递归发布纯回执。权威heartbeat-latest与CHECKPOINTS。
 本地证据：.cache/crisis-20261206/public-checkpoint-46c12e0-20261206-v1/readback-verification.json、pointer-rotation-complete.json；旧raw在pointers-before-public-damage。
+
+
+2026-12-06 Token源码57c6134已公开MIT maina0eebf1556b6d2cfd3897f5f48de2ebbd1e78216/treead4408a275ca6ecc40dd02374e9781a2b692965b（父7f2ddab）。33上传对象/31新Blob/47新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父回读及单次非强推CAS过。1183公开/1013源码/475完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，90558实际0/951b6e。增量2633699字节/SHAb40f5fd0f4e175a4a81c42989c6b48c4c65eabc143114710bb3c435ef4a385a6，仅需原d40基包。两latest先保存原raw后同一时间戳轮换，Windows原字段保持且不含本批；旧包/保存/失败/发行/Git历史保留。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，后续实质点自然收录，不递归发布纯回执。
+证据.cache/crisis-20261206/public-checkpoint-57c6134-20261206-v1/readback-verification.json、pointer-rotation-complete.json；旧raw在pointers-before-public-token-damage。

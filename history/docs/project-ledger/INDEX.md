@@ -1182,3 +1182,12 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 2026-12-06 含Token6任务已接，固定表12来源/独立signed日志与原float双池；877当前不同检查分阶段有过，双实际新20/22表84 API/部分与最终cold/两85表真恢复过。原102伤害及950其他hash保持，新pytest0失败、旧13失败和研究错误保持；四指定关模式/原版/新EXE/完整交付仍缺，准备新公开检查点。[报告](../module-token-damage-tasks-2026-12-06.md)。
 证据.cache/crisis-20261206/module-token-damage-validation-summary-v1.json、module-token-damage-real-api-v1/verification.json；所有会话实际终态，未做原版消费声明。
+
+
+2026-12-06 token source57c6134 -> public a0eebf1; anonymous full restore90558/0/951b6e, see CHECKPOINTS and module-token-damage report.
+
+
+2026-12-06 [Windows伤害任务候选](../windows-damage-tasks-candidate-2026-12-06.md)：当前构建准备，尚无新包或独立服务证明，不覆盖旧发行。
+
+
+2026-12-06 Windows伤害新候选a5817c2a（source41d1fba/业务57c6134、SHAdefd1044/14406765字节）已过2CLI/27真实HTTPS、十二任务/部分cold/冲突/旧收据/85表恢复；两EXE0、最终wrapper0，旧失败及发行保持。0原版/管理/Android，全目标及4指定关模式未完，准备公开验证记录。[报告](../windows-damage-tasks-candidate-2026-12-06.md)。
