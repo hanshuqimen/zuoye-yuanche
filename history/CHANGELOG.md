@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-06 Windows伤害验证source272336b已公开MIT main27b6463，1190公开/1017源码/477历史匿名新Root完整恢复（95051实际0/7c444d），已验a5817c2a字段/旧raw/全部发行保持。2CLI/27HTTPS及失败/恢复/延迟缺口已公开；4模式/全性能/原版/完整交付未完，下一profile结算热路径。
+
 2026-12-06 Windows伤害新候选a5817c2a（source41d1fba/业务57c6134、SHAdefd1044/14406765字节）已过2CLI/27真实HTTPS、十二任务/部分cold/冲突/旧收据/85表恢复；两EXE0、最终wrapper0，旧失败及发行保持。0原版/管理/Android，全目标及4指定关模式未完，准备公开验证记录。[报告](docs/windows-damage-tasks-candidate-2026-12-06.md)。
 
 2026-12-06 Token源码57c6134已公开MIT maina0eebf1，1183公开/1013源码/475历史匿名新Root完整恢复（90558实际0/951b6e）。两latest旧raw及Windows字段保持；877当前检查/84 API证据保持，4模式/原版/新EXE/完整交付仍未完，下一构建含伤害新候选。
@@ -1244,3 +1246,8 @@ source8b2f8f7f57135bc54a58915e0f437a922b85abdf已完整公开至MIT main 1b11476
 ## 2026-12-04 升级源码公开恢复及Windows准备
 
 source0151e6e已公开maina6086ba/tree45f008d，1020公开/895源码/440历史匿名新目录完整核过，87514实际0；两latest实证后轮换，详project-ledger/CHECKPOINTS。下一构建含当前模块的新隔离Windows候选，尚无新EXE/原生通过，不缩减完整交付。
+
+2026-12-06 战斗结算准入优化在途，569关联过/另181过与1夹具失败已定位修正待复验；复制档5样本中位数213→49ms，非P95或新EXE达标。未提交/未公开，现有已验包保留，完整交付与四实际关模式未完成。[本阶段](docs/battle-settlement-admission-performance-2026-12-06.md)。
+
+2026-12-06 结算优化验证完成本阶段范围：751不同检查已有最终通过证据（原750过/1夹具失败保留，修正单例18d110实际0；未重跑750）。同两实际20/22表只读26已结束QA战斗，130新旧准入比较/516规则hash比较/922职业标量投影全部精确一致，含两event policy、已存envelope及编队；7f25f6实际0，所有输入SHA保持。10文件Ruff0，最终测试变动另Ruff b8469b/0。没有新增或重放战斗/原版输入。5样本中位数约213→49ms仍非完整P95/RAM/冻结EXE证明，准备自有源码公开回滚点，旧发行不含本优化且保留。
+[详细范围](docs/battle-settlement-admission-performance-2026-12-06.md)。

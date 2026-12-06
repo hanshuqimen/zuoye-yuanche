@@ -64,7 +64,7 @@ def _values(rule):
 
 def _profiles(data, formation):
     return [{"operator_id": row["charInstId"], "character_id": row["charId"], "template_id": row.get("tmplId"),
-             "profession": data.character_template(row["charId"], row.get("tmplId"))["profession"]}
+             "profession": data.character_profession(row["charId"], row.get("tmplId"))}
             for row in formation]
 
 

@@ -550,3 +550,7 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 2026-12-06 Token源码57c6134已公开MIT maina0eebf1556b6d2cfd3897f5f48de2ebbd1e78216/treead4408a275ca6ecc40dd02374e9781a2b692965b（父7f2ddab）。33上传对象/31新Blob/47新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父回读及单次非强推CAS过。1183公开/1013源码/475完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，90558实际0/951b6e。增量2633699字节/SHAb40f5fd0f4e175a4a81c42989c6b48c4c65eabc143114710bb3c435ef4a385a6，仅需原d40基包。两latest先保存原raw后同一时间戳轮换，Windows原字段保持且不含本批；旧包/保存/失败/发行/Git历史保留。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，后续实质点自然收录，不递归发布纯回执。
 证据.cache/crisis-20261206/public-checkpoint-57c6134-20261206-v1/readback-verification.json、pointer-rotation-complete.json；旧raw在pointers-before-public-token-damage。
+
+
+2026-12-06 Windows伤害验证source272336b已公开MIT main27b6463c85b4b4933576abb88473ed7f2627cfa9/tree03e01ccb74288c6a6b65c1598f9e58203b270f8d（父a0eebf1）。20上传对象/19新Blob/29新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父实读及单次非强推CAS过。1190公开/1017源码/477完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，95051实际0/7c444d。增量2492793字节/SHA85dce87db251e496096f21f049bcc196f65e0b0ac88c2607a2ed79a2bb9fb195，仅需原d40基包。两latest先存旧raw后同一时间戳轮换，新Windows已验字段保持且本批验证记录已公开；旧包/保存/发行/失败/Git历史保持。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。含41d1fba纯回执及本批2CLI/27HTTPS/恢复错误/性能缺口；本回执晚于包，后续实质点自然收录，不递归公开纯回执。EXE仅本地。
+证据.cache/crisis-20261206/public-checkpoint-272336b-20261206-v1/readback-verification.json、pointer-rotation-complete.json及pointers-before-public-windows-damage。

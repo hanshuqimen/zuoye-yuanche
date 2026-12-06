@@ -1,0 +1,15 @@
+# 当前状态与按需入口
+
+完整原版客户端本地后台目标ACTIVE，尚未交付。宿主full access/network/never实际有效，已授权常规工作无需逐次确认；所有新文件限Root、Python先env、每pytest独立basetemp，不reset/clean/强推或覆盖旧保存/发行/失败/Git。Computer Use曾Esc停止仍未归还，当前0原版/Android/管理输入，不读官方认证/浏览器凭据/现用官方保存。
+
+当前优化战斗结算的重复准入构造，未提交、未打包、未公开。11人自有已结束战斗的独立复制档，5次未插桩新seq语义重试中位数212.79→81.01→49.34ms；damage envelope6→3、资格函数6834→36。合并同一步双事实池准入、提前排除异角色候选、用同所有权校验的不可变职业标量替代整份形态深复制；仍完整验证编队/规则，不设跨请求缓存、不改任务规则或协议。业务行与原始复制来源SHA保持。仅source ASGI样本，非冻结EXE/P95/RAM达标证明。[本阶段范围、失败和下一步](../battle-settlement-admission-performance-2026-12-06.md)。
+
+初验750过/1夹具失败：569关联29437实际0/38b5ad；182组80702实际1/b767a3（181过，新增合成基础角色缺profession）。已显式补QA职业，仅复验失败代表，不给产品缺失字段加默认值。10文件Ruff实际0/06dec4。下一核同实际版本的优化前后准入/规则hash/职业投影一致性与修正测试，再保存公开回滚点。原始JUnit/所有失败现场保持。
+
+最新完整公开验证：source272336b7eba5e2e235bf54440d623f37c085922c，MIT main27b6463c85b4b4933576abb88473ed7f2627cfa9/tree03e01ccb74288c6a6b65c1598f9e58203b270f8d，父a0eebf1。1190公开/1017源码/477完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，95051实际0/7c444d；增量2492793字节/SHA85dce87db251e496096f21f049bcc196f65e0b0ac88c2607a2ed79a2bb9fb195，仅需原d40基包。两latest source公开事实保持；本次先存raw只纠正Windows contains_current_source=false。本地dfe7e5d纯回执晚于已公开包，下个实质点自然收录。[检查点索引](CHECKPOINTS.md)。
+
+已验Windows仍build20261206T091343.570736Z-a5817c2a、source41d1fba/业务57c6134，14406765字节/SHAdefd1044df1025751538432acf338e3abb428140fd432b7436192c9bb116a6dc、schema2/1083成员。构建38116实际0；2 CLI、27真实HTTPS（23正常/2预期409/2预期401）、12代表任务/partial/cold/双事实池/冲突/旧seq/85表真恢复、源及复制SHA/全部旧发行保持，最终81464实际0/2a6aaf。helper v1 AttachConsole失败、v2不存在Settings.load错误和安全v3控制台退出0的证据均保留，不重跑已过首战。EXE不含当前优化；0原版验证。[候选报告](../windows-damage-tasks-candidate-2026-12-06.md)。
+
+伤害实现：原五普通族102规则与六Token任务已有独立signed事实/匹配extra_battlelog_table、贡献父链/原子结算/重试/cold；877不同检查分阶段过、两新实际20/22表各6任务共84ASGI与旧60ASGI、两85表真恢复均有证据。新日志表只加在独立d2eb4be8.../fe97d07b...数据，保留旧19/21表与现用配置/保存；旧数据缺表时不猜来源。原102/950其他hash保持，Token6变，官方后台合并/舍入与其他模式资格仍未知。本次优化不追加游戏统计解释。[Token报告](../module-token-damage-tasks-2026-12-06.md) · [普通伤害](../module-damage-tasks-2026-12-06.md)。
+
+4个实际指定关仍缺模式接线：act19side_03/act16side_07 ACTIVITY且AP保护1，sub_05-4-3 SUB，main_14-06 MAIN/NORMAL/NORMAL（不是ALL）。普通main_07-02不推广四关；已有8个501原子拒绝不重跑。完整模式/原版消费、成熟Windows、断网Golden、两小时、完整P95/RAM及HarmonyOS均未完成。优化验证/公开后按证据推进模式，不重玩已过关或恢复取消剿灭。

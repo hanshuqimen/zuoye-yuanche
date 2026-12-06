@@ -1894,3 +1894,11 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 停止辅助v1因已附控制台AttachConsole WinError5失败且未发信号，原harness99538实际1/f790f5但首13HTTPS和12任务已通过。恢复v2误用不存在Settings.load于发信号前失败（f1b2ee实际1），所有现场保留。v3改用已核load_settings，并仅让短生命周期helper先FreeConsole、自身忽略CtrlC后Attach到目标新隐藏console；逐项核所有成员只为helper与该EXE，再发送该console的CtrlC，父工具console未附/未信号。先以映像+创建时间界限核回原11496并保留limited-query/synchronize句柄实际退出0，不重跑first；cold32644留Popen实际0，最终wrapper0。没有扩大权限、杀其他服务或碰Android/管理页面。
 
 27请求仅样本延迟{"median_ms": 36.96, "max_ms": 1036.88, "sample_count": 27, "not_full_p95_or_memory_benchmark": true}，未做完整P95/RAM基准。全部成长/PASS/空掉落/统计为QA，不手写任务进度/高级模组拥有；main_03-08具体模式/前关/前章/开放核对，不证明原版消费或自然地形。0原版/Android/管理；四模式、断网Golden/两小时/性能/HarmonyOS和完整交付仍缺。EXE仅本地。证据.cache/crisis-20261206/windows-damage-tasks-service-v1/verification-with-preservation-v3.json、windows-pointer-promotion.json及所有v1/v2失败/信号/保留句柄记录。
+
+
+2026-12-06 Windows伤害验证source272336b已公开MIT main27b6463c85b4b4933576abb88473ed7f2627cfa9/tree03e01ccb74288c6a6b65c1598f9e58203b270f8d（父a0eebf1）。20上传对象/19新Blob/29新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父实读及单次非强推CAS过。1190公开/1017源码/477完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，95051实际0/7c444d。增量2492793字节/SHA85dce87db251e496096f21f049bcc196f65e0b0ac88c2607a2ed79a2bb9fb195，仅需原d40基包。两latest先存旧raw后同一时间戳轮换，新Windows已验字段保持且本批验证记录已公开；旧包/保存/发行/失败/Git历史保持。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。含41d1fba纯回执及本批2CLI/27HTTPS/恢复错误/性能缺口；本回执晚于包，后续实质点自然收录，不递归公开纯回执。EXE仅本地。
+证据.cache/crisis-20261206/public-checkpoint-272336b-20261206-v1/readback-verification.json、pointer-rotation-complete.json及pointers-before-public-windows-damage。
+
+2026-12-06 [结算准入性能](../battle-settlement-admission-performance-2026-12-06.md)：11人已结束QA复制档5样本中位数212.79→81.01→49.34ms，局部共享双池准入/异角色预筛/同校验职业标量，无跨请求缓存；业务行与原源SHA保持。569关联过，182组181过/1新增夹具缺职业，已明确补QA数据待代表复验；Ruff0。未提交/新EXE/公开/完整P95-RAM均未完，旧Windows指针原raw保留后纠正contains_current_source=false。当前四指定关模式及完整目标保持。
+
+2026-12-06 结算优化验证完成本阶段范围：751不同检查已有最终通过证据（原750过/1夹具失败保留，修正单例18d110实际0；未重跑750）。同两实际20/22表只读26已结束QA战斗，130新旧准入比较/516规则hash比较/922职业标量投影全部精确一致，含两event policy、已存envelope及编队；7f25f6实际0，所有输入SHA保持。10文件Ruff0，最终测试变动另Ruff b8469b/0。没有新增或重放战斗/原版输入。5样本中位数约213→49ms仍非完整P95/RAM/冻结EXE证明，准备自有源码公开回滚点，旧发行不含本优化且保留。

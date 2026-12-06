@@ -122,6 +122,8 @@ def _build(data, source):
                 continue
             _values(rule)
             for profile in profiles:
+                if profile["character_id"] != rule["character_id"]:
+                    continue
                 entry = {"mission_id": mission.id, "rule_hash": fingerprint(rule), "rule": rule,
                          "operator_id": profile["operator_id"]}
                 if _eligible(entry, profiles, source.squad_snapshot, source.started_at):

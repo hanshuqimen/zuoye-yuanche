@@ -154,3 +154,11 @@ class CharacterPatchCatalog:
         if self.owners.get(template) != owner:
             raise ValueError("角色形态不属于该干员")
         return deepcopy(self._definitions[template])
+
+    def profession(self, owner, template):
+        """Read an immutable scalar with the same ownership checks as character."""
+        _key(owner)
+        _key(template)
+        if self.owners.get(template) != owner:
+            raise ValueError("角色形态不属于该干员")
+        return self._definitions[template]["profession"]

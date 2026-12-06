@@ -129,6 +129,10 @@ def _build(data, source):
                 continue
             _values(rule)
             for profile in profiles:
+                # _eligible always rejects a different owner. The formation
+                # and every rule were still fully validated above.
+                if profile["character_id"] != rule["character_id"]:
+                    continue
                 entry = {"mission_id": mission.id, "rule_hash": fingerprint(rule), "rule": rule,
                          "operator_id": profile["operator_id"]}
                 if _eligible(entry, profiles, source.squad_snapshot, source.started_at):
@@ -198,6 +202,17 @@ def _output_keys(value):
                          for key in entry["rule"]["log_keys"]}))
 
 
+def counter_selections(ctx, source):
+    """Validate once for the two independent pools; keep no cross-call cache."""
+    if KEY not in source.native_context:
+        return (), ()
+    try:
+        value = _envelope(ctx.data, source)
+        return _operators(value), _output_keys(value)
+    except (ValueError, TypeError, KeyError):
+        raise DomainError("INVALID_MODULE_DAMAGE_STATE", "伤害任务准入无效，未提交结算", 503) from None
+
+
 def counter_output_keys(ctx, source):
     if KEY not in source.native_context:
         return ()
@@ -216,8 +231,7 @@ def _saved_output(context, keys):
     return result
 
 
-def prepare_output(ctx, source, output):
-    keys = counter_output_keys(ctx, source)
+def _prepare_output(output, keys):
     try:
         if output is None:
             return BattleOutputDamage(keys, None) if keys else None
@@ -226,6 +240,10 @@ def prepare_output(ctx, source, output):
         return restore_output_damage(output.canonical())
     except (ValueError, TypeError, KeyError):
         raise DomainError("INVALID_OUTPUT_DAMAGE_STATS", "伤害日志与准入不符，未提交结算") from None
+
+
+def prepare_output(ctx, source, output):
+    return _prepare_output(output, counter_output_keys(ctx, source))
 
 
 def counter_operators(ctx, source):
@@ -246,8 +264,7 @@ def _saved_damage(context, operators):
     return result
 
 
-def prepare_damage(ctx, source, damage):
-    operators = counter_operators(ctx, source)
+def _prepare_damage(damage, operators):
     try:
         if damage is None:
             return BattleDamage(operators, None) if operators else None
@@ -258,11 +275,21 @@ def prepare_damage(ctx, source, damage):
         raise DomainError("INVALID_BATTLE_DAMAGE_STATS", "伤害事实与准入不符，未提交结算") from None
 
 
+def prepare_damage(ctx, source, damage):
+    return _prepare_damage(damage, counter_operators(ctx, source))
+
+
+def prepare_facts(ctx, source, damage, output):
+    operators, keys = counter_selections(ctx, source)
+    return _prepare_damage(damage, operators), _prepare_output(output, keys)
+
+
 def check_retry(ctx, source, damage, output=None):
     try:
-        operators = _operators(_envelope(ctx.data, source)) if KEY in source.native_context else ()
+        value = _envelope(ctx.data, source) if KEY in source.native_context else None
+        operators = _operators(value) if value is not None else ()
         saved = _saved_damage(source.native_context, operators)
-        output_keys = _output_keys(_envelope(ctx.data, source)) if KEY in source.native_context else ()
+        output_keys = _output_keys(value) if value is not None else ()
         saved_output = _saved_output(source.native_context, output_keys)
     except (ValueError, TypeError, KeyError):
         raise DomainError("INVALID_BATTLE_SETTLEMENT", "存档中的伤害事实无效", 503) from None

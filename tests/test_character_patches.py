@@ -43,6 +43,8 @@ def test_patch_prerequisite_import_rejects_unknown_stage(tmp_path):
 
 def test_patch_catalog_keeps_ownership_prerequisites_and_base_roster(tmp_path):
     value = patch_tables()
+    value["character_table"][BASE]["profession"] = "CASTER"
+    value["char_patch_table"]["patchChars"][PATCH]["profession"] = "MEDIC"
     source = tmp_path / "source"
     write_tables(source, value)
     manifest = import_data(source, tmp_path / "cache")
@@ -50,6 +52,15 @@ def test_patch_catalog_keeps_ownership_prerequisites_and_base_roster(tmp_path):
     data.verify()
     catalog = data.character_patches
     group = catalog.groups[BASE]
+    assert data.character_profession(BASE, None) == "CASTER"
+    assert data.character_profession(BASE, BASE) == "CASTER"
+    assert data.character_profession(BASE, PATCH) == "MEDIC"
+    with pytest.raises(DomainError) as foreign:
+        data.character_profession("char_other_owner", PATCH)
+    assert foreign.value.code == "UNKNOWN_CHARACTER_TEMPLATE"
+    mutable_copy = data.character_template(BASE, PATCH)
+    mutable_copy["profession"] = "SNIPER"
+    assert data.character_profession(BASE, PATCH) == "MEDIC"
     assert group.templates == (BASE, PATCH) and group.default == BASE
     assert catalog.owners[PATCH] == BASE
     assert [(r.stage_id, r.required_stars, r.unlock_at) for r in catalog.conditions[PATCH]] == [

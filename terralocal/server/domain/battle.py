@@ -409,8 +409,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     event_counters = module_event_missions.prepare_counters(ctx, battle, event_counters)
     total_events = module_event_totals.prepare_counters(ctx, battle, total_events)
     threshold_events = module_event_battles.prepare_counters(ctx, battle, threshold_events)
-    damage = module_damage.prepare_damage(ctx, battle, damage)
-    output_damage = module_damage.prepare_output(ctx, battle, output_damage)
+    damage, output_damage = module_damage.prepare_facts(ctx, battle, damage, output_damage)
     usage_value = None
     if usage is not None:
         try:

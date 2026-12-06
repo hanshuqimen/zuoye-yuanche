@@ -2055,3 +2055,11 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 Windows请求样本进一步实读0b6618：cold首次health1036.88ms；battleFinish样本398.06/259.10/214.54ms、start114.29/78.86ms。不是完整P95/RAM基准，仍有性能缺口；下一需在隔离复制存档中profile结算热路径（重复准入构造/同步等仅候选原因，未经profile不作已定位结论），不为此重玩关卡。
+
+
+2026-12-06 Windows伤害验证source272336b已公开MIT main27b6463c85b4b4933576abb88473ed7f2627cfa9/tree03e01ccb74288c6a6b65c1598f9e58203b270f8d（父a0eebf1）。20上传对象/19新Blob/29新Git对象扫描、独立tree/每Blob/仓库Public-MIT-ref-父实读及单次非强推CAS过。1190公开/1017源码/477完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，95051实际0/7c444d。增量2492793字节/SHA85dce87db251e496096f21f049bcc196f65e0b0ac88c2607a2ed79a2bb9fb195，仅需原d40基包。两latest先存旧raw后同一时间戳轮换，新Windows已验字段保持且本批验证记录已公开；旧包/保存/发行/失败/Git历史保持。Node首次纯FS闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。含41d1fba纯回执及本批2CLI/27HTTPS/恢复错误/性能缺口；本回执晚于包，后续实质点自然收录，不递归公开纯回执。EXE仅本地。
+证据.cache/crisis-20261206/public-checkpoint-272336b-20261206-v1/readback-verification.json、pointer-rotation-complete.json及pointers-before-public-windows-damage。
+
+2026-12-06 [结算准入性能](../battle-settlement-admission-performance-2026-12-06.md)：11人已结束QA复制档5样本中位数212.79→81.01→49.34ms，局部共享双池准入/异角色预筛/同校验职业标量，无跨请求缓存；业务行与原源SHA保持。569关联过，182组181过/1新增夹具缺职业，已明确补QA数据待代表复验；Ruff0。未提交/新EXE/公开/完整P95-RAM均未完，旧Windows指针原raw保留后纠正contains_current_source=false。当前四指定关模式及完整目标保持。
+
+2026-12-06 结算优化验证完成本阶段范围：751不同检查已有最终通过证据（原750过/1夹具失败保留，修正单例18d110实际0；未重跑750）。同两实际20/22表只读26已结束QA战斗，130新旧准入比较/516规则hash比较/922职业标量投影全部精确一致，含两event policy、已存envelope及编队；7f25f6实际0，所有输入SHA保持。10文件Ruff0，最终测试变动另Ruff b8469b/0。没有新增或重放战斗/原版输入。5样本中位数约213→49ms仍非完整P95/RAM/冻结EXE证明，准备自有源码公开回滚点，旧发行不含本优化且保留。

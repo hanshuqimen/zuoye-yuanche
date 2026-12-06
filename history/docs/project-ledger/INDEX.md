@@ -1191,3 +1191,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 Windows伤害新候选a5817c2a（source41d1fba/业务57c6134、SHAdefd1044/14406765字节）已过2CLI/27真实HTTPS、十二任务/部分cold/冲突/旧收据/85表恢复；两EXE0、最终wrapper0，旧失败及发行保持。0原版/管理/Android，全目标及4指定关模式未完，准备公开验证记录。[报告](../windows-damage-tasks-candidate-2026-12-06.md)。
+
+
+2026-12-06 Windows damage validation source272336b -> public27b6463, full anonymous restore95051/0/7c444d; see CHECKPOINTS and Windows damage report.
+
+2026-12-06 [结算准入性能](../battle-settlement-admission-performance-2026-12-06.md)：11人已结束QA复制档5样本中位数212.79→81.01→49.34ms，局部共享双池准入/异角色预筛/同校验职业标量，无跨请求缓存；业务行与原源SHA保持。569关联过，182组181过/1新增夹具缺职业，已明确补QA数据待代表复验；Ruff0。未提交/新EXE/公开/完整P95-RAM均未完，旧Windows指针原raw保留后纠正contains_current_source=false。当前四指定关模式及完整目标保持。
+
+2026-12-06 结算优化验证完成本阶段范围：751不同检查已有最终通过证据（原750过/1夹具失败保留，修正单例18d110实际0；未重跑750）。同两实际20/22表只读26已结束QA战斗，130新旧准入比较/516规则hash比较/922职业标量投影全部精确一致，含两event policy、已存envelope及编队；7f25f6实际0，所有输入SHA保持。10文件Ruff0，最终测试变动另Ruff b8469b/0。没有新增或重放战斗/原版输入。5样本中位数约213→49ms仍非完整P95/RAM/冻结EXE证明，准备自有源码公开回滚点，旧发行不含本优化且保留。

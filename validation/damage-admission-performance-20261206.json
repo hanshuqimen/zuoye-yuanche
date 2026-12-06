@@ -1,0 +1,83 @@
+{
+  "source_validation_scope": "battle settlement admission optimization, not full game",
+  "distinct_tests_with_final_passing_evidence": 751,
+  "historical_fixture_failures_retained": 1,
+  "fixed_single_case_actual_exit": 0,
+  "fixed_single_case_terminal_chunk": "18d110",
+  "related_regression_actual_session": 29437,
+  "related_regression_actual_exit": 0,
+  "related_regression_terminal_chunk": "38b5ad",
+  "equivalence_actual_exit": 0,
+  "equivalence_terminal_chunk": "7f25f6",
+  "saved_battles_readonly": 26,
+  "admission_comparisons": 130,
+  "rule_hash_comparisons": 516,
+  "profession_projections": 922,
+  "new_or_replayed_battles": 0,
+  "native_inputs": 0,
+  "new_exe": false,
+  "p95_and_memory_verified": false,
+  "full_delivery_verified": false,
+  "business_source_commit": "5e1a05b63b28e0d1d077463b31526e837567b195",
+  "validation_ran_on_worktree_later_committed_as": "5e1a05b63b28e0d1d077463b31526e837567b195",
+  "baseline_business_source": "57c61343d75cfe0cf168a45edcb5375718e2eed5",
+  "matched_data_hashes": [
+    "d2eb4be8e5482e865ce1660553600a06cd296a3d5cdd4d7100e5037d365961c8",
+    "fe97d07bcf6122828617628380748bd5e632f72d59d0700cf8ecafdce26a73a0"
+  ],
+  "affected_family_hashes_compared_per_version": {
+    "damage": 108,
+    "event_totals": 26,
+    "stage_events": 114,
+    "threshold_battles": 10
+  },
+  "no_cross_request_cache": true,
+  "current_or_official_saves_accessed": false,
+  "new_windows_release_built": false,
+  "source_checks_reused_not_rerun": false,
+  "already_passing_checks_not_rerun_for_docs": true,
+  "windows_candidate_contains_current_source": false,
+  "performance_samples_are_source_asgi_semantic_retries_not_full_p95": true,
+  "performance_samples": [
+    {
+      "candidate": 1,
+      "unprofiled_ms": [
+        221.88240000104997,
+        224.5143000036478,
+        206.6592999981367,
+        208.04810000117868,
+        212.7879000036046
+      ],
+      "unprofiled_median_ms": 212.7879000036046,
+      "business_rows_held": true,
+      "source_sha_held": true
+    },
+    {
+      "candidate": 2,
+      "unprofiled_ms": [
+        82.98649999778718,
+        81.00810000178171,
+        84.49719999771332,
+        79.3236000026809,
+        79.48179999948479
+      ],
+      "unprofiled_median_ms": 81.00810000178171,
+      "business_rows_held": true,
+      "source_sha_held": true
+    },
+    {
+      "candidate": 3,
+      "unprofiled_ms": [
+        51.31770000298275,
+        45.22549999819603,
+        49.33610000443878,
+        51.46519999834709,
+        45.23069999413565
+      ],
+      "unprofiled_median_ms": 49.33610000443878,
+      "business_rows_held": true,
+      "source_sha_held": true
+    }
+  ],
+  "source_commit": "5e1a05b63b28e0d1d077463b31526e837567b195"
+}

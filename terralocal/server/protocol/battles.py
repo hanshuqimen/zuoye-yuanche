@@ -115,8 +115,7 @@ def router(runtime) -> APIRouter:
             keys = module_event_missions.counter_keys(ctx, source)
             total_keys = module_event_totals.counter_keys(ctx, source)
             threshold_keys = module_event_battles.counter_keys(ctx, source)
-            damage_operators = module_damage.counter_operators(ctx, source)
-            output_keys = module_damage.counter_output_keys(ctx, source)
+            damage_operators, output_keys = module_damage.counter_selections(ctx, source)
             return battle.native_finish(
                 ctx, data.battleId, data.stageId, complete_state=data.completeState,
                 interrupted=data.interrupt, give_up=data.giveUp, percent=data.percent,

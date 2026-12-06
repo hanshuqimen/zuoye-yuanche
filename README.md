@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `272336b`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `5e1a05b`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -556,3 +556,11 @@ Windows伤害新候选20261206T091343.570736Z-a5817c2a已构建并完成本批�
 [静态依据、工具和失败](docs/windows-damage-tasks-candidate-2026-12-06.md) · [验证摘要](validation/windows-damage-tasks-20261206.json)。
 
 [本次完整历史增量](history/source-updates-272336b.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 战斗结算准入优化
+
+战斗结算准入优化已完成源码验证：两事实池同一步共享准入、异角色候选预筛及相同归属校验的职业标量读取，无跨请求缓存。11人已结束自有QA复制档5次未插桩中位数212.79→81.01→49.34ms，非完整P95/RAM或冻结EXE达标。751不同检查已有最终通过证据，原夹具缺职业失败保留，仅补该QA数据复验单例。两实际20/22表的26已结束战斗只读比较130个旧新准入、516规则hash和922职业投影全部一致，含两event policy及已存envelope，原表/三个QA来源数据库SHA保持；没有新开战、重玩或原版/Android/管理输入。现有已验Windows业务57c6134不含本批优化并保留。四实际指定关模式、原版消费、完整模式/Golden/两小时/性能/HarmonyOS及最终交付仍未完成。
+
+[静态依据、工具和失败](docs/battle-settlement-admission-performance-2026-12-06.md) · [验证摘要](validation/damage-admission-performance-20261206.json)。
+
+[本次完整历史增量](history/source-updates-5e1a05b.bundle)仅需原始d40完整包；所有旧检查点保持。

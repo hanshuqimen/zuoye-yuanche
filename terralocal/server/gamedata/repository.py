@@ -394,6 +394,14 @@ class GameData:
         except ValueError as error:
             raise DomainError("UNKNOWN_CHARACTER_TEMPLATE", "干员替换形态不存在") from error
 
+    def character_profession(self, char_id: str, template_id: str | None) -> str:
+        if template_id is None:
+            return self.character(char_id)["profession"]
+        try:
+            return self.character_patches.profession(char_id, template_id)
+        except ValueError as error:
+            raise DomainError("UNKNOWN_CHARACTER_TEMPLATE", "干员替换形态不存在") from error
+
     def stage(self, stage_id: str) -> dict:
         if stage_id not in self.stages:
             raise DomainError("UNKNOWN_STAGE", "关卡不存在")
