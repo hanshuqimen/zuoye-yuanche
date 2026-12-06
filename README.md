@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `0160265`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `c74f030`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -508,3 +508,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-simple-stage-tasks-2026-12-05.md) · [验证摘要](validation/module-simple-20261205.json)。
 
 [本次完整历史增量](history/source-updates-0160265.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 累计事件模组任务
+
+26项EquipmentEventTotal累计任务已接入：24击败明细、1医疗弹、1召唤；冻结所属干员/形态准入、按实际数量累加并钳目标、冲突/冷恢复/只读预检。664当前不同例有分阶段通过证据（140新/524关联，676执行、8历史失败保持；旧92例只从完整JUnit恢复，原工具终态缺失不补造实际0）。双匹配版本6隔离档18 ASGI、cold/六85表真恢复及输入SHA通过；956规则仅26变、930不变。三会话8方法REA保留1坏指令伪代码限制。成功普通通关与初始模组成长准入为本地政策，统计/成长/PASS为QA；0原版输入/新EXE，完整目标未交付。
+
+[静态依据、工具和失败](docs/module-event-total-tasks-2026-12-05.md) · [验证摘要](validation/module-event-total-20261206.json)。
+
+[本次完整历史增量](history/source-updates-c74f030.bundle)仅需原始d40完整包；所有旧检查点保持。

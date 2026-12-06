@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request
 from pydantic import Field, field_validator
 
 from terralocal.server.api.schemas import Command, Identifier
-from terralocal.server.domain import battle, module_event_missions, replays
+from terralocal.server.domain import battle, module_event_missions, module_event_totals, replays
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.sessions import authenticate_session
@@ -102,7 +102,9 @@ def router(runtime) -> APIRouter:
             context = battle.native_context(ctx, battle_id)  # Includes ownership check.
             data = decode_finish(payload, [context["login_time"],
                                           ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)])
-            keys = module_event_missions.counter_keys(ctx, battle.get_session(ctx, battle_id))
+            source = battle.get_session(ctx, battle_id)
+            keys = module_event_missions.counter_keys(ctx, source)
+            total_keys = module_event_totals.counter_keys(ctx, source)
             return battle.native_finish(
                 ctx, data.battleId, data.stageId, complete_state=data.completeState,
                 interrupted=data.interrupt, give_up=data.giveUp, percent=data.percent,
@@ -110,7 +112,8 @@ def router(runtime) -> APIRouter:
                 duration=data.battleData.completeTime, drop_rules=runtime.drop_rules,
                 usage=decode_usage(data.battleData.stats),
                 event_counters=decode_events(data.battleData.stats, keys,
-                    codec=module_event_missions.counter_codec(battle.get_session(ctx, battle_id))) if keys else None)
+                    codec=module_event_missions.counter_codec(source)) if keys else None,
+                total_events=decode_events(data.battleData.stats, total_keys) if total_keys else None)
 
         return runtime.mutate(token, uid, key, "native-battle-finish", payload.model_dump(), settle)
 

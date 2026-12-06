@@ -51,3 +51,9 @@ Ruff首次10问题为1个导入排序和9个导入fixture遮蔽（F811），通�
 新REA只用于上述生产合同；冻结表/动作、有限自动接口、统计夹具与原版消费分开。无新原版/Android/管理/TLS/EXE验收，成熟Windows、Golden、两小时、性能/HarmonyOS、其他完整模式、MAIN/NORMAL/ALL及初始模组自然拥有仍未完成。下一核累计EquipmentEventTotal及其选择器/资格，不能把指定关卡目标1套入累计任务。
 
 证据：module-simple-v1/check-summary.json（60f404实际0）、module-simple-real-api-v1/verification.json、verify_module_simple_real_api_20261205_v1.py及各阶段JUnit；先保存本批源码检查点，再作公开匿名新项目目录恢复。此前262200f公开7e61980和所有旧包、存档、失败、发行及Git历史保持。
+
+## 公开检查点实际完成
+
+2026-12-05 SIMPLE关卡任务source0160265d23aa2452e7435e26314c532edd22fd69已公开MIT mainb2a2731d7b317df73656952529a4fc4ab08deb22/tree2c26e91648b6d8f6ea5ba5dc78b93fa080451fef（父7e61980）。28上传对象/27新Blob/42新Git对象扫描，独立Git tree/逐Blob SHA/Public-MIT-ref-父实读及单次非强推expected-SHA更新过；1121公开文件/966源码/465完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，97897实际0/03c841。两latest实际0后轮换，e26fff实际0，旧raw指针与旧所有包/存档/失败/发行/Git历史保持。source-updates-0160265.bundle为2276174字节，SHA 39e69edba3aac245ed32f7007507f144513e59771353ea900210eb29ce409dfe，Git blob 1afa188d16df156b166907e2adbf6fb3a4dbc8ac，仅需原d40基包。Node闲置重置明确首次纯FS代码未执行，完整返回保存后仅纯FS重读一次；本批create-tree/create-commit/CAS-ref各一次，无GitHub变更重试，正常源码分支push未尝试，使用授权连接器。包含此前4234cfb回执；本次回执晚于包，下个实质点收录，不递归纯回执发布。
+
+证据根.cache/crisis-20261205/public-checkpoint-0160265-20261205-v1/：prepared、expected-tree、uploaded-028、created-commit完整响应、remote-readback、readback-verification、verifier-exec-result、latest-rotation-verification、preparation-events/publication-events，以及anonymous-public-clone、restored-development。此回执作为后续本地独立提交保存；旧Windows字段全部保持，不含当前源码，未冒称新发行。
