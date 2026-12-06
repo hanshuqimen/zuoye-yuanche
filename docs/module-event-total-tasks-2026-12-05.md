@@ -67,3 +67,10 @@ Card.OnSpawned在非手动分支取Character.characterId写SPAWN，手动分支�
 工具v1在准备第一档后、任何HTTP前被误写死的阿米娅一技能ID断言阻止，37382最终1/bf6703；实际两表均是共享skcom_magic_rage[3]，不是猜测的skchr_amiya_1。v2读取实际skill ID并核技能表引用，保留旧失败档和脚本。一次普通沙箱读取角色表被拒、Test-Path非终止错误后shell0不当成功；经已授权沙箱外读取核实后继续。664检查与18接口均不代替原版消费、新EXE或全目标。
 
 本地证据：.cache/crisis-20261206/module-event-total-final-v1/check-summary.json、module-event-total-*.xml、module-event-total-real-api-v2/verification.json和verify_module_event_totals_real_api_20261206_v2.py；原始制品/源码页/表/存档/收据/输出仅本地。当前仍待本批源码公开与匿名新目录恢复；用户非破坏性沙箱外授权已进入REQUIREMENTS。完整自然前置、原版、成熟Windows、离线Golden、两小时、性能/HarmonyOS及其他玩法继续未完成。
+
+
+## 2026-12-06 公开与匿名恢复完成
+
+2026-12-06 累计事件任务sourcec74f0306f2e13442a10171f988f4533adc076410→公开MIT main0c77fb073be887b467823bc883d0489f8887cccc/treec5124df51dc59f8d2352cb53a555796c2ce6e120（父b2a2731）。31上传对象/29新Blob/45新Git对象扫描，独立Git tree及逐Blob SHA、Public/MIT/ref/父实读，create-tree/commit/非强推expected-SHA-ref各一次。1135公开文件/977源码/467完整历史匿名新项目目录全SHA/Git/双strict fsck/干净恢复，45375实际0/195523。2484099字节增量SHA ddaafe142170cfaca0a7188bc2764ead9ebadc5324e1fa094cbbe58a90c6d054，Git blob c84cefffc1786ca7fa5ab69216b78f2f0f52d06d，仅需原d40基包。两latest实际恢复0后轮换，旧raw指针、所有旧包/失败/保存/发行/Git历史保持。Node仅FS读取、无重置/重试；GitHub变更无重试，正常源码分支push未尝试，使用已授权连接器。包含aef4b64回执及本批源码；本次回执晚于包，下个实质点收录，不递归发布纯回执。
+
+累计664不同当前检查、双版本6档18接口、六85表恢复与REA范围保持，不为账本重跑已过检查。此前公开待完成段为当时状态。旧Windows候选仍不含本批；0新增原版输入/新EXE，完整目标未交付。用户随后要求自动授权，单独记录宿主仍read-only的实际限制，未自行改写宿主权限或恢复Computer Use。

@@ -1136,3 +1136,15 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 累计事件26规则已接、旧114单关/技能hash保持，无DDL；664当前不同例分阶段有通过证据（140新/524关联，676执行，8历史失败保留），旧92例只恢复JUnit不补造3943终态，4主键测试修正过。6隔离档双实际18 ASGI、部分1/10/25/50/10/20及并行单关1/1、cold/六85表真恢复/输入SHA过，75003实际0/b062e8；v1共享技能名猜错/沙箱读取/CIM/导入格式失败全保留。三REA8方法6984字节相关路径/原型缺陷明确，清关/E2资格仍本地政策，0原版/新EXE，全目标未完。当前待公开新检查点。[报告](../module-event-total-tasks-2026-12-05.md)。
+
+
+2026-12-06 累计事件任务公开恢复：sourcec74f030→public0c77fb0，1135/977/467实证，45375实际0/195523；入口CHECKPOINTS、../module-event-total-tasks-2026-12-05.md及.cache/crisis-20261206/public-checkpoint-c74f030-20261206-v1/。最新权限偏好sources/authorization-2026-12-06-automatic-approval.md；当前宿主只读，未冒称自动切换。
+
+
+2026-12-06 权限实际生效见sources/authorization-2026-12-06-full-access-effective.md；本批事件战斗阈值研究本地.cache/crisis-20261206/module-event-battle-more-research-v1/。
+
+
+2026-12-06 事件战斗阈值实现、局部REA和所有失败见../module-event-battle-thresholds-2026-12-06.md；本地研究module-event-battle-more-research-v1及rea/mcp-module-event-battle-more-producers-20261206-v1。
+
+
+2026-12-06 单场事件阈值最终824检查及24实际数据接口，入口../module-event-battle-thresholds-2026-12-06.md；缓存module-event-battles-final-summary-20261206.json、module-event-battles-*.xml与module-event-battles-real-api-v1/verification.json。

@@ -1,5 +1,9 @@
 # 完整需求与来源
 
+2026-12-06 用户暂停后恢复ACTIVE；宿主已实际下发完全访问、网络可用和never审批，常规操作无需逐次授权，不再提交sandbox_permissions。项目内目录、旧保存/失败/发行/Git历史及全部功能目标保持；Computer Use先前停止仍未明确归还。[本次实况](sources/authorization-2026-12-06-full-access-effective.md)。
+
+2026-12-06 用户再次要求脱离沙箱或全部自动授权，避免逐次手动批准。按既有非破坏性授权合并执行，不重复请求业务确认；当前宿主仍read-only且无聊天权限切换工具，已说明输入框下方Full access/Approve for me设置，不能冒称已自动切换或绕过强制门控。项目内目录、保留历史和完整目标保持。[原话与边界](sources/authorization-2026-12-06-automatic-approval.md)。
+
 2026-12-06 用户明确授权任何非破坏性操作并可脱离沙箱工作。后续项目内修复、验证、构建和备份按此授权继续，不为同类已授权操作重复请求业务确认；工具自身的强制权限门控仍据实处理。新增文件仅在项目目录、旧保存/失败/发行/Git历史保留及完整后台目标均保持。[原话](sources/authorization-2026-12-06-nondestructive-unsandboxed.md)。
 
 

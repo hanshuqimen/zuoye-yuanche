@@ -1,0 +1,104 @@
+{
+  "phases": [
+    {
+      "phase": "before-v1",
+      "executed": 5,
+      "passed": 0,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "phase": "before-v2",
+      "executed": 5,
+      "passed": 0,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "phase": "after-v1",
+      "executed": 25,
+      "passed": 0,
+      "failures": 25,
+      "errors": 0
+    },
+    {
+      "phase": "after-v2",
+      "executed": 25,
+      "passed": 25,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "boundaries-v1",
+      "executed": 135,
+      "passed": 135,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "phase": "related-v1",
+      "executed": 664,
+      "passed": 664,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "executions": 859,
+  "historical_failures": 35,
+  "historical_errors": 0,
+  "current_distinct": 824,
+  "current_passing": 824,
+  "all_current_have_passing_evidence": true,
+  "new_current_checks": 160,
+  "previous_current_checks": 664,
+  "new_task_rules_per_version": 10,
+  "fall_rules_per_version": 8,
+  "death_rules_per_version": 1,
+  "retrigger_rules_per_version": 1,
+  "unchanged_rules_per_version": 946,
+  "old_event_totals_unchanged": 26,
+  "old_event_stage_rules_unchanged": 114,
+  "matched_data_versions": 2,
+  "new_qa_profiles": 8,
+  "asgi_requests": 24,
+  "all_asgi_successful": true,
+  "eight_85_table_true_backup_restores": true,
+  "new_rea_sessions": 1,
+  "new_rea_normalized_methods": 3,
+  "new_rea_method_bytes": 1504,
+  "ordinary_successful_clear_and_initial_gear_admission_are_local_policies": true,
+  "fall_qa_does_not_prove_physical_geometry": true,
+  "official_failure_practice_or_other_mode_qualification_proven": false,
+  "native_inputs": 0,
+  "full_natural_chain_verified": false,
+  "new_exe": false,
+  "full_delivery_complete": false,
+  "actual_terminals": {
+    "primary": {
+      "session": 40669,
+      "exit": 0,
+      "chunk": "5143ff"
+    },
+    "boundaries": {
+      "session": 72977,
+      "exit": 0,
+      "chunk": "4f301e"
+    },
+    "related": {
+      "session": 61829,
+      "exit": 0,
+      "chunk": "7f37be"
+    },
+    "matched_data": {
+      "session": 27893,
+      "exit": 0,
+      "chunk": "d5cc8e"
+    },
+    "rea": {
+      "session": 60331,
+      "exit": 0,
+      "chunk": "9cc0b8"
+    }
+  },
+  "source_commit": "d87d71f6f54f7b090e6f97ca1db3ca7560785ac2"
+}

@@ -1984,3 +1984,15 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 累计事件26规则已接、旧114单关/技能hash保持，无DDL；664当前不同例分阶段有通过证据（140新/524关联，676执行，8历史失败保留），旧92例只恢复JUnit不补造3943终态，4主键测试修正过。6隔离档双实际18 ASGI、部分1/10/25/50/10/20及并行单关1/1、cold/六85表真恢复/输入SHA过，75003实际0/b062e8；v1共享技能名猜错/沙箱读取/CIM/导入格式失败全保留。三REA8方法6984字节相关路径/原型缺陷明确，清关/E2资格仍本地政策，0原版/新EXE，全目标未完。当前待公开新检查点。[报告](../module-event-total-tasks-2026-12-05.md)。
+
+
+2026-12-06 c74f030公开：准备97726实际0/9e66f6，独立tree c5124df；31Blob逐SHA，公开main0c77fb0实读。匿名验证45375实际0/195523，1135公开/977源码/467历史全SHA/Git/双strict fsck/干净；verifier-exec-result与readback-verification.json为实物，两latest旧raw保留并轮换。676执行/8历史失败/旧92只有JUnit及664当前通过证据边界不变；本轮不重跑功能检查、无原版/新EXE。Node无重置重试，GitHub变更各一次。一次范围过宽rg进旧pytest目录被拒（dbb954实际1）已收preparation-events，改用不递归枚举；不把搜索失败当验证通过。
+
+
+2026-12-06 本轮实际环境danger-full-access/network enabled/approval never；未启动新服务/Android或恢复Computer Use。Git ea3bdc2起点干净，前轮45375实际0/195523完整恢复证据保持，不重跑已过功能。
+
+
+2026-12-06 EventBattleMore：1e2f56实际0取得双19/21表各10目录；60331实际0/9cc0b8，3方法1504字节/公开status-close/制品不变；字面实际89b044确认格式/事件。before-v1/v2各5失败、after-v1共25失败保留；after-v2共25过，40669实际0/5143ff。没有新原版/Android/发行；所有文件在项目内。
+
+
+2026-12-06 事件阈值完整实际终态：基础40669/0/5143ff、边界72977/0/4f301e、关联61829/0/7f37be、数据27893/0/d5cc8e；824不同当前、859执行/35失败/0错误，未将历史失败与原版混淆。8档24 ASGI/cold/85表逐行真恢复及源/副本SHA核对过，956规则仅10变。一次Windows默认CRLF使101611中git diff --check失败而后Ruff0，常规文件LF恢复、原STATE字节保留，1b232f带CR-at-EOL明确允许的检查实际0；不把前命令最终0冒充前序空白过。

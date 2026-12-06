@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `c74f030`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `d87d71f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -516,3 +516,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-event-total-tasks-2026-12-05.md) · [验证摘要](validation/module-event-total-20261206.json)。
 
 [本次完整历史增量](history/source-updates-c74f030.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 单场事件阈值模组任务
+
+10项EquipmentEventBattleMore任务已接入（8坠落/1无人机击败/1技能应变），单场独立达阈值只加1场，低于阈值不跨战累加；独立自有准入/事实、冷恢复/只读预检，无DDL。824当前不同检查有通过证据（160新/664关联、859执行、35历史失败保留）。双匹配数据8隔离档24 ASGI、cold/八85表真恢复及输入SHA通过，956规则仅10变、946不变，含旧26累计总量及114单关事件。REA3方法1504字节核指定应变日志分支和Entity.get_id字面拼接，不代替所有Hotfix/虚调用路径。普通成功通关与初始成长准入为本地政策，统计/成长/PASS/空掉落为QA，坠落地形/自然全链/原版消费和新版EXE未验证，完整交付未完成。
+
+[静态依据、工具和失败](docs/module-event-battle-thresholds-2026-12-06.md) · [验证摘要](validation/module-event-battles-20261206.json)。
+
+[本次完整历史增量](history/source-updates-d87d71f.bundle)仅需原始d40完整包；所有旧检查点保持。
