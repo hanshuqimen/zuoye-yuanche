@@ -82,7 +82,7 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         counts[name] = len(entries)
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
-    patches = None
+    patches = missions = None
     if "char_patch_table" in tables:
         from terralocal.server.gamedata.character_patches import CharacterPatchCatalog
 
@@ -93,7 +93,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
 
         modules = ModuleCatalog(tables["uniequip_table"], chars, items,
                                 template_owners=patches.owners if patches else None)
-        ModuleMissionCatalog(tables["uniequip_table"], modules, stages, skills)
+        missions = ModuleMissionCatalog(tables["uniequip_table"], modules, stages, skills)
+    if "extra_battlelog_table" in tables:
+        from terralocal.server.gamedata.output_damage_logs import OutputDamageLogs
+
+        OutputDamageLogs(tables["extra_battlelog_table"], chars, missions)
     if "favor_table" in tables:
         from terralocal.server.gamedata.favor import FavorCurve
 
@@ -329,6 +333,13 @@ class GameData:
 
         return ModuleMissionCatalog(self.table("uniequip_table"), self.modules, self.stages,
                                     self.table("skill_table"))
+
+    @cached_property
+    def output_damage_logs(self):
+        from terralocal.server.gamedata.output_damage_logs import OutputDamageLogs
+
+        missions = self.module_missions if "uniequip_table" in self.manifest["tables"] else None
+        return OutputDamageLogs(self.table("extra_battlelog_table"), self.characters, missions)
 
     @cached_property
     def favor_curve(self):

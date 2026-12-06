@@ -51,7 +51,7 @@ def rule_hash(data, mission):
         return module_squad_missions.rule_hash(data, mission)
     if module_event_missions.supported(mission):
         return module_event_missions.rule_hash(data, mission)
-    if module_damage.supported(mission):
+    if module_damage.supported(mission) or module_damage.token_supported(data, mission):
         return module_damage.rule_hash(data, mission)
     if module_event_battles.supported(mission):
         return module_event_battles.rule_hash(data, mission)

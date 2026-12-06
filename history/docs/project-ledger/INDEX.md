@@ -1172,3 +1172,13 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 [普通自有伤害任务](../module-damage-tasks-2026-12-06.md)：5求值器/102映射、精确贡献父链、119新检查/569关联、双版本60API与4模式501，Token/原版/新EXE仍缺。
+
+
+2026-12-06 damage source46c12e0 -> public7f2ddab; full anonymous restore 85650/0/ca819e, see CHECKPOINTS and module-damage report.
+
+
+2026-12-06 [含Token伤害](../module-token-damage-tasks-2026-12-06.md)：固定表12来源匹配6任务、独立signed Int32 codec与可选目录、双池接线26例过；86 codec/目录过，两实际新数据20/22表准备过。77546为新500字节，77543重复1168保留不算2新；actual swire2 displayTokenDict=None否定展示字段硬准入。82679/66192回归在途，原版/新EXE/实际6任务HTTP/本批公开未完成。
+
+
+2026-12-06 含Token6任务已接，固定表12来源/独立signed日志与原float双池；877当前不同检查分阶段有过，双实际新20/22表84 API/部分与最终cold/两85表真恢复过。原102伤害及950其他hash保持，新pytest0失败、旧13失败和研究错误保持；四指定关模式/原版/新EXE/完整交付仍缺，准备新公开检查点。[报告](../module-token-damage-tasks-2026-12-06.md)。
+证据.cache/crisis-20261206/module-token-damage-validation-summary-v1.json、module-token-damage-real-api-v1/verification.json；所有会话实际终态，未做原版消费声明。

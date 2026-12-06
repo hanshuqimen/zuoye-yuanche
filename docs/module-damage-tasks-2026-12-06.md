@@ -56,3 +56,8 @@ native_start冻结版本/自有编队/形态/初始成长及时间；finish只�
 37517实际0/189ae9，wrapper16860/child29608，artifact9351b7...保持，公开status/close，暖机后29531成功查询。方法返回静态字典查找或Hotfix分支，尚不足以证明召唤物映射；不会把6项Token补成根干员统计。旧timeout和66393错误尾段不抹去。第一次组合apply_patch因为向前锚点顺序而验证拒绝，核实无文件变动后分别按当前锚点成功应用；不是部分实施通过。
 
 当前伤害源码尚未在旧Windows候选；当前公开基线source06b0d5f→main5010e55，准备新实质源码检查点，待实读和匿名新目录恢复后才登记完成。0新原版/Android/管理输入，全部新制品Root内；完整后台、6项Token、4指定关模式、Windows及最终验收继续未完成。
+
+
+## 公开与完整恢复
+
+2026-12-06 伤害源码46c12e0已公开MIT main7f2ddab93f27254b8b3aed219e33373cc6271135/tree41e3db22ede72829203afb0449b3cbde869b378c（父5010e55）。30上传对象/28新Blob/43新Git对象扫描、独立tree/每Blob/仓库MIT-ref-父回读及单次非强推CAS过。1169公开文件/1002源码/473完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，85650实际0/ca819e。增量2594981字节/SHA1c50955be04426fe3691c161572c781dc2f3e4c5a5993810295bdcc3d27ab0e4，仅需旧d40基包。两latest原raw保存后同一时间戳轮换，Windows原字段保持且不含本批；全部旧包/保存/发行/失败/Git历史保留。Node首次纯FS因闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，下个实质点收录，不递归发布纯回执。权威heartbeat-latest与CHECKPOINTS。

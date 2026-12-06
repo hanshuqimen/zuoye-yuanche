@@ -3,7 +3,8 @@
 Clear/E2/time admission and floor(sum) display are explicit local policies.
 Existing integer event rows mark contributions with 1. Exact quantities and
 parent links live in independently hashed receipts, never in that count.
-Token, assist, predefined and other-mode attribution remain separate work.
+Declared owner/token logs use their own signed fact codec and rule policy.
+Assist, predefined and other-mode attribution remain separate work.
 """
 
 import json
@@ -14,6 +15,7 @@ from fractions import Fraction
 from terralocal.server.domain import battle_templates, module_cumulative
 from terralocal.server.domain import module_squad_missions as squad
 from terralocal.server.domain.battle_damage import BattleDamage, restore_damage
+from terralocal.server.domain.battle_output_damage import BattleOutputDamage, restore_output_damage
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.module_missions import _FIELDS, _value
 from terralocal.server.gamedata.repository import fingerprint
@@ -25,6 +27,9 @@ FACTS, FACTS_HASH = "module_damage_stats", "module_damage_hash"
 LEDGER, LEDGER_HASH = "module_damage_ledger", "module_damage_ledger_hash"
 TEMPLATES = frozenset({"EquipmentDamageTotal", "EquipmentDamageStage", "EquipmentBattleCharDamage",
                        "EquipmentDamageTypeTotal", "EquipmentDamageTypeStage"})
+TOKEN_TEMPLATE = "EquipmentDamageTotalWithToken"
+TOKEN_POLICY = "module-damage-declared-output-log-sources-v1"
+OUTPUT_FACTS, OUTPUT_HASH = "module_output_damage_stats", "module_output_damage_hash"
 _DECIMAL = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]*[1-9])?")
 _UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
@@ -33,12 +38,20 @@ def supported(mission):
     return mission.template in TEMPLATES
 
 
+def token_supported(data, mission):
+    return (mission.template == TOKEN_TEMPLATE and "extra_battlelog_table" in data.manifest["tables"]
+            and data.modules.modules[mission.module_id].template_id is None)
+
+
 def _rule(data, mission):
     module = data.modules.modules[mission.module_id]
-    return {"policy": POLICY, "id": mission.id, "module": mission.module_id, "template": mission.template,
+    token = mission.template == TOKEN_TEMPLATE
+    extra = ({"log_table_hash": data.manifest["tables"]["extra_battlelog_table"],
+              "log_keys": list(data.output_damage_logs.keys_for(mission.values["actors"]))} if token else {})
+    return {"policy": TOKEN_POLICY if token else POLICY, "id": mission.id, "module": mission.module_id, "template": mission.template,
             "parameters": list(mission.parameters), "owner": mission.owner_id, "target": mission.target,
             "character_id": module.char_id, "template_id": module.template_id,
-            "basis": module_cumulative._basis(data, mission)}
+            "basis": module_cumulative._basis(data, mission), **extra}
 
 
 def rule_hash(data, mission):
@@ -46,9 +59,10 @@ def rule_hash(data, mission):
 
 
 def _values(rule):
-    if (type(rule) is not dict or set(rule) != {"policy", "id", "module", "template", "parameters",
-            "owner", "target", "character_id", "template_id", "basis"}
-            or rule["policy"] != POLICY or rule["template"] not in TEMPLATES
+    token = type(rule) is dict and rule.get("template") == TOKEN_TEMPLATE
+    fields = {"policy", "id", "module", "template", "parameters", "owner", "target", "character_id", "template_id", "basis"}
+    if (type(rule) is not dict or set(rule) != fields | ({"log_table_hash", "log_keys"} if token else set())
+            or rule["policy"] != (TOKEN_POLICY if token else POLICY) or rule["template"] not in TEMPLATES | {TOKEN_TEMPLATE}
             or type(rule["target"]) is not int or not 1 <= rule["target"] <= 2**31 - 1
             or type(rule["parameters"]) is not list or len(rule["parameters"]) != len(_FIELDS[rule["template"]])):
         raise ValueError("Invalid damage rule")
@@ -63,6 +77,13 @@ def _values(rule):
             or rule["owner"] != (rule["template_id"] or rule["character_id"])
             or values.get("damage_kind", 0) not in range(6)):
         raise ValueError("Damage rule owner, target or kind differs")
+    if token:
+        actors = values["actors"]
+        if (rule["template_id"] is not None or len(actors) != 2 or actors[0] != rule["owner"]
+                or not actors[1].startswith("token_") or type(rule["log_table_hash"]) is not str
+                or squad.SHA.fullmatch(rule["log_table_hash"]) is None
+                or rule["log_keys"] != ["OUTPUT_DAMAGE_TOTAL," + actor for actor in actors]):
+            raise ValueError("Unbound token damage sources")
     basis = rule["basis"]
     if (type(basis) is not dict or set(basis) != {"id", "phase", "level", "initial_get_time", "module_get_time"}
             or type(basis["id"]) is not str or not 1 <= len(basis["id"]) <= 160 or basis["id"].strip() != basis["id"]
@@ -92,7 +113,7 @@ def _eligible(entry, profiles, formation, started_at):
 def _build(data, source):
     value = {"policy": POLICY, "data_hash": data.manifest["hash"],
              "formation_hash": fingerprint(source.squad_snapshot), "members": [], "entries": []}
-    candidates = [r for r in data.module_missions.missions.values() if supported(r)
+    candidates = [r for r in data.module_missions.missions.values() if (supported(r) or token_supported(data, r))
                   and r.values.get("stage", source.stage_id) == source.stage_id]
     if candidates and not source.practice and source.native_context.get("formation_mode") in {"PLAYER_SQUAD", "AUTO_BATTLE"}:
         battle_templates.validate(data, source)
@@ -160,7 +181,8 @@ def _envelope(data, source):
         seen.add(entry["mission_id"])
         if data_hash == data.manifest["hash"]:
             mission = data.module_missions.missions.get(entry["mission_id"])
-            if mission is None or not supported(mission) or entry["rule"] != _rule(data, mission):
+            if (mission is None or not (supported(mission) or token_supported(data, mission))
+                    or entry["rule"] != _rule(data, mission)):
                 raise ValueError("Damage rule differs from data")
     if data_hash == data.manifest["hash"] and value != _build(data, source):
         raise ValueError("Incomplete damage admission")
@@ -168,7 +190,42 @@ def _envelope(data, source):
 
 
 def _operators(value):
-    return tuple(sorted({entry["operator_id"] for entry in value["entries"]}))
+    return tuple(sorted({entry["operator_id"] for entry in value["entries"] if entry["rule"]["template"] != TOKEN_TEMPLATE}))
+
+
+def _output_keys(value):
+    return tuple(sorted({key for entry in value["entries"] if entry["rule"]["template"] == TOKEN_TEMPLATE
+                         for key in entry["rule"]["log_keys"]}))
+
+
+def counter_output_keys(ctx, source):
+    if KEY not in source.native_context:
+        return ()
+    try:
+        return _output_keys(_envelope(ctx.data, source))
+    except (ValueError, TypeError, KeyError):
+        raise DomainError("INVALID_MODULE_DAMAGE_STATE", "召唤物伤害日志准入无效，未提交结算", 503) from None
+
+
+def _saved_output(context, keys):
+    if OUTPUT_FACTS not in context and OUTPUT_HASH not in context:
+        return None
+    result = restore_output_damage(context.get(OUTPUT_FACTS))
+    if result.keys != keys or context.get(OUTPUT_HASH) != fingerprint(result.canonical()):
+        raise ValueError("Output damage receipt differs from admission")
+    return result
+
+
+def prepare_output(ctx, source, output):
+    keys = counter_output_keys(ctx, source)
+    try:
+        if output is None:
+            return BattleOutputDamage(keys, None) if keys else None
+        if type(output) is not BattleOutputDamage or output.keys != keys:
+            raise ValueError("Unbound output damage logs")
+        return restore_output_damage(output.canonical())
+    except (ValueError, TypeError, KeyError):
+        raise DomainError("INVALID_OUTPUT_DAMAGE_STATS", "伤害日志与准入不符，未提交结算") from None
 
 
 def counter_operators(ctx, source):
@@ -201,20 +258,31 @@ def prepare_damage(ctx, source, damage):
         raise DomainError("INVALID_BATTLE_DAMAGE_STATS", "伤害事实与准入不符，未提交结算") from None
 
 
-def check_retry(ctx, source, damage):
+def check_retry(ctx, source, damage, output=None):
     try:
         operators = _operators(_envelope(ctx.data, source)) if KEY in source.native_context else ()
         saved = _saved_damage(source.native_context, operators)
+        output_keys = _output_keys(_envelope(ctx.data, source)) if KEY in source.native_context else ()
+        saved_output = _saved_output(source.native_context, output_keys)
     except (ValueError, TypeError, KeyError):
         raise DomainError("INVALID_BATTLE_SETTLEMENT", "存档中的伤害事实无效", 503) from None
     if saved is not None and (damage is None or saved.canonical() != damage.canonical()):
         raise DomainError("SETTLEMENT_CONFLICT", "重复结算的伤害事实不一致", 409)
+    if saved_output is not None and (output is None or saved_output.canonical() != output.canonical()):
+        raise DomainError("SETTLEMENT_CONFLICT", "重复结算的额外伤害日志不一致", 409)
 
 
-def _observation(entry, damage, stars):
-    if type(stars) is not int or stars not in {2, 3} or damage is None or damage.values is None:
+def _observation(entry, damage, stars, output=None):
+    if type(stars) is not int or stars not in {2, 3}:
         return Fraction(0)
     values = _values(entry["rule"])
+    if entry["rule"]["template"] == TOKEN_TEMPLATE:
+        if output is None or output.values is None:
+            return Fraction(0)
+        quantities = dict(output.values)
+        return Fraction(max(0, -sum(quantities.get(key, 0) for key in entry["rule"]["log_keys"])))
+    if damage is None or damage.values is None:
+        return Fraction(0)
     if stars < values.get("stars", 2):
         return Fraction(0)
     rows = [row for row in damage.values if row.operator_id == entry["operator_id"]]
@@ -282,8 +350,8 @@ def _ledger(context):
     return value["entries"]
 
 
-def _check_item(entry, damage, stars, item):
-    quantity = _observation(entry, damage, stars)
+def _check_item(entry, damage, stars, item, output=None):
+    quantity = _observation(entry, damage, stars, output)
     if (item["mission_id"] != entry["mission_id"] or item["rule_hash"] != entry["rule_hash"]
             or item["operator_id"] != entry["operator_id"] or _quantity(item["quantity"]) != quantity
             or not quantity or _quantity(item["before_total"]) >= entry["rule"]["target"]):
@@ -301,7 +369,8 @@ def _previous(ctx, row, entry):
     if len(entries) != 1 or len(items) != 1 or entries[0] != entry or row.data_hash != value["data_hash"]:
         raise ValueError("Previous damage contribution missing")
     item = items[0]
-    _check_item(entry, _saved_damage(source.native_context, _operators(value)), source.settlement["stars"], item)
+    _check_item(entry, _saved_damage(source.native_context, _operators(value)), source.settlement["stars"], item,
+                _saved_output(source.native_context, _output_keys(value)))
     event = ctx.session.get(m.ModuleMissionEvent, (source.id, row.mission_id, row.rule_hash))
     if (event is None or event.observed_count != 1 or event.account_id != row.account_id
             or event.operator_id != row.operator_id or event.credited_at != row.updated_at
@@ -310,7 +379,7 @@ def _previous(ctx, row, entry):
     return _quantity(item["after_total"])
 
 
-def credit(ctx, source, damage, stars):
+def credit(ctx, source, damage, stars, output=None):
     if KEY not in source.native_context:
         return
     try:
@@ -319,7 +388,7 @@ def credit(ctx, source, damage, stars):
             raise ValueError("Damage admission changed or already credited")
         records = []
         for entry in value["entries"]:
-            quantity = _observation(entry, damage, stars)
+            quantity = _observation(entry, damage, stars, output)
             if not quantity:
                 continue
             mission = ctx.data.module_missions.missions[entry["mission_id"]]
@@ -368,7 +437,7 @@ def has_entry(context, row):
 
 
 def validate_admissions(data, db):
-    names = (KEY, FACTS, FACTS_HASH, LEDGER, LEDGER_HASH)
+    names = (KEY, FACTS, FACTS_HASH, OUTPUT_FACTS, OUTPUT_HASH, LEDGER, LEDGER_HASH)
     for raw in db.execute("SELECT * FROM battle_sessions WHERE " + " OR ".join("instr(native_context,?)>0" for _ in names), names):
         source = squad._source(raw)
         if KEY not in source.native_context:
@@ -376,15 +445,16 @@ def validate_admissions(data, db):
         value = _envelope(data, source)
         squad._owned(db, value, raw["account_id"])
         damage = _saved_damage(source.native_context, _operators(value))
+        output = _saved_output(source.native_context, _output_keys(value))
         ledger = _ledger(source.native_context)
-        if (damage is not None and ledger is None
-                or (damage is not None or ledger is not None) and raw["state"] not in {"FINISHED", "ABORTED"}):
+        if ((damage is not None or output is not None) and ledger is None
+                or (damage is not None or output is not None or ledger is not None) and raw["state"] not in {"FINISHED", "ABORTED"}):
             raise ValueError("Unsettled damage receipt")
         for item in ledger or []:
             entries = [e for e in value["entries"] if e["mission_id"] == item["mission_id"] and e["rule_hash"] == item["rule_hash"]]
             if len(entries) != 1 or raw["state"] != "FINISHED":
                 raise ValueError("Unadmitted damage contribution")
-            _check_item(entries[0], damage, json.loads(raw["settlement"])["stars"], item)
+            _check_item(entries[0], damage, json.loads(raw["settlement"])["stars"], item, output)
             event = db.execute("SELECT * FROM module_mission_events WHERE battle_id=? AND mission_id=? AND rule_hash=?",
                                (raw["id"], item["mission_id"], item["rule_hash"])).fetchone()
             if event is None or event["observed_count"] != 1:
@@ -414,7 +484,8 @@ def validate_saved_row(data, db, row, events, actor, current_mission):
                 or entry["rule"]["character_id"] != actor["char_id"] or entry["rule"]["target"] != row["target"]
                 or current_mission is not None and entry["rule"] != _rule(data, current_mission)):
             raise ValueError("Damage source identity differs")
-        _check_item(entry, _saved_damage(source.native_context, _operators(value)), json.loads(raw["settlement"])["stars"], item)
+        _check_item(entry, _saved_damage(source.native_context, _operators(value)), json.loads(raw["settlement"])["stars"], item,
+                    _saved_output(source.native_context, _output_keys(value)))
         remaining[raw["id"]] = item
         if raw["id"] == row["battle_id"] and (row["updated_at"] != event["credited_at"] or row["data_hash"] != value["data_hash"]):
             raise ValueError("Damage latest source differs")

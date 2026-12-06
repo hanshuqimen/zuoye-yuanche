@@ -384,7 +384,7 @@ def native_context(ctx: Context, battle_id: str) -> dict:
 def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state: int,
                   interrupted: bool, give_up: bool, percent: float, kills: int, valid_kills: int,
                   duration: int, drop_rules: dict, usage: BattleUsage | None = None,
-                  event_counters=None, total_events=None, threshold_events=None, damage=None) -> dict:
+                  event_counters=None, total_events=None, threshold_events=None, damage=None, output_damage=None) -> dict:
     if (type(complete_state) is not int or complete_state not in {1, 2, 3}
             or type(interrupted) is not bool or type(give_up) is not bool
             or type(percent) not in (int, float) or not 0 <= percent <= 100 or not math.isfinite(percent)
@@ -410,6 +410,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     total_events = module_event_totals.prepare_counters(ctx, battle, total_events)
     threshold_events = module_event_battles.prepare_counters(ctx, battle, threshold_events)
     damage = module_damage.prepare_damage(ctx, battle, damage)
+    output_damage = module_damage.prepare_output(ctx, battle, output_damage)
     usage_value = None
     if usage is not None:
         try:
@@ -428,7 +429,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         module_event_missions.check_retry(ctx, battle, event_counters)
         module_event_totals.check_retry(ctx, battle, total_events)
         module_event_battles.check_retry(ctx, battle, threshold_events)
-        module_damage.check_retry(ctx, battle, damage)
+        module_damage.check_retry(ctx, battle, damage, output_damage)
         if "usage_stats" in context or "usage_hash" in context:
             try:
                 stored = restore_usage(context.get("usage_stats")).canonical()
@@ -472,6 +473,10 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
             facts = damage.canonical()
             battle.native_context = {**battle.native_context, module_damage.FACTS: facts,
                                      module_damage.FACTS_HASH: fingerprint(facts)}
+        if output_damage is not None:
+            facts = output_damage.canonical()
+            battle.native_context = {**battle.native_context, module_damage.OUTPUT_FACTS: facts,
+                                     module_damage.OUTPUT_HASH: fingerprint(facts)}
         from terralocal.server.domain.module_missions import credit
 
         credit(ctx, battle, usage, stars)
@@ -484,7 +489,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         module_event_missions.credit(ctx, battle, usage, event_counters, stars)
         module_event_totals.credit(ctx, battle, total_events, stars)
         module_event_battles.credit(ctx, battle, usage, threshold_events, stars)
-        module_damage.credit(ctx, battle, damage, stars)
+        module_damage.credit(ctx, battle, damage, stars, output_damage)
     # Expose the verified native response fields. Extra battle modes were
     # excluded at start, so their optional rewards/data are empty here.
     response = {key: value for key, value in result.items() if key != "stars"}

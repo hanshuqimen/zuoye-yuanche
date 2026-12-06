@@ -19,6 +19,7 @@ from test_module_unlock import unlock
 from test_native_battle_finish import complete, encoded
 from test_native_battle_start import begin, login
 from test_native_battle_usage import database_rows
+from test_output_damage_log_catalog import log_row
 from test_template_formations import body as formation_body
 from test_template_formations import save as save_formation
 from test_template_module_cumulative import start_payload
@@ -50,14 +51,26 @@ KEY, FACTS, LEDGER = "module_damage_admission", "module_damage_stats", "module_d
 @pytest.fixture(params=CASES)
 def damage_task(tmp_path, request):
     actor, kind, index = request.param[:3]
-    proxy = len(request.param) == 4 and request.param[3]
+    proxy = len(request.param) >= 4 and request.param[3]
     value = profession_tables(actor, proxy=proxy)
     specified = kind in {"EquipmentDamageStage", "EquipmentDamageTypeStage"}
     params = (["3", "test_1", actor, "3", str(index)] if specified else
               ["2", actor, "3"] if kind == "EquipmentBattleCharDamage" else [actor, "5", str(index)])
+    if kind == "EquipmentDamageTotalWithToken":
+        value["character_table"]["token_synthetic"] = {"name": "Authored token"}
+        value["extra_battlelog_table"] = {"OUTPUT_DAMAGE_TOTAL": {"data": [log_row(actor), log_row("token_synthetic")]}}
+        params = [actor + ";token_synthetic", "5", actor]
     value["uniequip_table"]["missionList"][mission_id(actor)].update(
         template=kind, paramList=params, jumpStageId="test_1" if specified else None,
         desc="Authored owned-instance damage task")
+    if len(request.param) >= 5 and request.param[4]:
+        original = value["uniequip_table"]["missionList"][mission_id(actor)]
+        value["uniequip_table"]["missionList"]["root_damage_task"] = {
+            **original, "uniEquipMissionId": "root_damage_task", "template": "EquipmentDamageTotal",
+            "paramList": [actor, "5", "0"], "desc": "Authored independent root-only task"}
+        value["uniequip_table"]["equipDict"][original["uniEquipId"]]["missionList"].append("root_damage_task")
+    if len(request.param) >= 6 and not request.param[5]:
+        value.pop("extra_battlelog_table", None)
     write_tables(tmp_path / "source", value)
     manifest = import_data(tmp_path / "source", tmp_path / "data/cache")
     settings = Settings(data_dir=tmp_path / "data", gamedata_hash=manifest["hash"], tls=False)

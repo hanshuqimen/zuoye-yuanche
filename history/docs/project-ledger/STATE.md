@@ -1,23 +1,21 @@
 # 当前状态与按需入口
 
-完整原版客户端后台目标ACTIVE，尚未交付。当前已接五种普通自有干员伤害任务求值器，双实际版本映射102条规则；108条伤害任务中6条含召唤物仍缺归属证据，另4条指定关受现有活动/支线/标准环境路由阻塞，不能称102条全可玩。[本批报告](../module-damage-tasks-2026-12-06.md)。
+完整原版客户端后台目标ACTIVE，尚未交付。当前含Token伤害已接入：匹配extra_battlelog_table、独立signed Int32事实/原有float事实双池、独立TOKEN_POLICY及日志表hash/两来源键、自有根准入、贡献父链/原子结算/重试/冷恢复。两实际新增日志数据版本各6任务/84请求已测；不是原版已消费或全部模式可用。[当前Token报告](../module-token-damage-tasks-2026-12-06.md) · [原五伤害族](../module-damage-tasks-2026-12-06.md)。
 
-事实来自冻结REA charList七项中4（总输出+五EP，有符号）/6（六DamageType，ABS非负）及自有实例；仅选定普通自有根/形态，不读快照、认证或foreign实例内容。完整十进制转精确分数跨战累计，界面floor(sum)与成功普通2/3星、初始成长/时间准入均明确为本地政策，官方后台舍入/失败/其他模式资格未知。指定关和按场任务只在单场达阈值增1，不跨战拼阈值。
+原五求值器102规则hash与协议不变；含Token6规则只在匹配日志表存在时准入，旧19/21表数据继续无此来源且不猜默认。新独立20/22表d2eb4be8.../fe97d07b...保存所有旧表hash与版本，只加固定提交a550f5e...的battle/extra_battlelog_table。69020字节/Git blob7ed94d0c.../SHAa11d0846...实读匹配12来源及六任务；现用配置/原数据/保存未改。
 
-无DDL；事件表observed_count=1仅贡献标记，数量与前后精确总数/父战斗ID另存独立hash收据。只读预检重建唯一完整父链，包括显示0的小数来源；旧无准入不追补、重试冲突、晚期500全库回滚、账号/形态/代理绑定已有独立检查。普通伤害取输出/EP减少方向，DamageType用非负ABS，不能混合两个索引空间。
+877当前不同检查分阶段有通过证据：93本批新（45codec/19目录/27TokenHTTP/1混合/1旧缺表）、119原伤害、569关联、22旧目录、74未改float codec证据复用。新pytest0失败；上一伤害13历史失败保留，I001/unused已修当前Ruff范围待提交前最终核。26初验65780实际0/bb9a26，120混合及旧伤害82679实际0/75fc9c，569关联66192实际0/8934a4，2材料/旧数据dfce6f实际0；86目录/codec实际2a0325/0。
 
-当前762个不同检查分阶段有通过证据：74 codec（4190b4实际0）、119新HTTP/持久化/边界/代理、569关联（67647实际0/250965）。新检查历史13失败保留：7真实缺口、4夹具错误使用备份API、2夹具未同步结算关卡。修正只补受影响4/2，不重跑已过未变范围；Ruff当前9文件过（be4d08）。所有pytest使用本阶段独立basetemp。数目不证明全游戏无bug或原版消费。
+36784实际0/ee0c98：两新独立实际数据档各六任务42 ASGI、共84预期200/delta-full-sync；root四分之一贡献、部分cold、Token余量、满额/新seq语义重试、最终cold及两85表真备份逐行恢复/integrity-FK/源与复制SHA过。956规则仅6新增Token变、950不变（含原102伤害），每任务2唯一贡献标记1，无手写任务进度/高级模组拥有。main_03-08 MAIN/NORMAL/NONE及具体前关/前章/开放时间核对；成长/信赖/PASS/空掉落/统计全是QA，0原版/新Windows。
 
-双实际a90541b...19表/20文件、acbfb7ad...21表/22文件，两新独立档60 ASGI（52预期200/8预期501），均delta/full sync或全库原子拒绝、cold、两个85表真备份恢复/integrity-FK及源/副本SHA保持；87007实际0/f3ac43。956规则仅102变，854不变，旧技能/事件规则保持。实际main_03-08与main_07-02 MAIN/NORMAL/NONE具体前关/前章/时间已核，成长/信赖/PASS/统计/空掉落全是QA，不编造任务进度或高级模组拥有。
+普通charList保留有符号float和小数；配置Token走客户端逐source取整后的Int32 extraBattleInfo，各自保存/比较事实，不能混合伪造charList合计。普通floor(sum)、Token日志有符号和取减少方向最小0、成功普通2/3星及初始成长/时间准入均为明确本地政策；官方后台舍入/合并/失败/其他模式资格未知。共享ledger仍精确重建包括显示0的小数来源，旧outcome/usage/事件hash不改，无DDL。
 
-纠正草案中main_14-06的未证ALL假设：两个实际导入版本都是MAIN/NORMAL/NORMAL；act19side_03、act16side_07为ACTIVITY并AP保护1，sub_05-4-3为SUB。四者原生起始当前明确501且全库未变，开放与完整资格未验证。一个合成指定关通过不推广为这些实际模式可用。
+召唤物配置已查明；实际琳琅诗怀雅displayTokenDict=None，依据任务actors+字符记录+匹配日志配置，不按展示字段否定归属。29142实际0/ed9909，77546新500字节；77543重复此前65582的1168字节已比同SHA，不称2新方法。77545/66438/39复用，sourceId精确相等及逗号/enum前缀已核。404路径、连接器解码blob包装误判、审计None错误和所有原REA限制保留。
 
-REA暖机重试37517实际0/189ae9，public status/close/输入保持，29531查询成功：静态字典查找/可选Hotfix路径，并未证明Token归属。52056首查询timeout、66393异常边界反编译越界、40611重复5体与旧29978相同的失败/限制全部保留，不把外层0当全部方法成功。冻结指纹与原始制品仅本地。
+4个实际指定关仍缺模式接线：act19side_03/act16side_07 ACTIVITY且AP保护1，sub_05-4-3 SUB，main_14-06 MAIN/NORMAL/NORMAL（不是ALL）。普通main_07-02此前通过不推广四关；之前8个501原子拒绝证据不重跑。全功能、成熟Windows/断网Golden/两小时/性能/HarmonyOS继续未完。
 
-当前无REA/检查/服务在途。Computer Use曾由Esc停止且未明确归还，本批0原版/Android/管理输入，不访问官方认证、浏览器凭据、现用/官方保存或被阻管理页；后续获控制时仅index1/emulator-5556/0063090c。宿主full access/never已实际生效，常规操作不逐次授权；所有新增仅项目内，Python先tools/env.ps1，不reset/clean/强推或覆盖旧保存、失败、发行、Git历史。
+当前无REA/检查/服务在途。Computer Use曾由Esc停止未归还，本批0原版/Android/管理输入，不读官方认证/浏览器凭据/现用官方保存或被阻页面；以后仅index1/emulator-5556/0063090c。宿主full access/never实际有效，常规操作不逐次授权；所有新文件仅Root，Python先env，每pytest新basetemp，不reset/clean/强推或覆盖旧保存/失败/发行/Git历史。
 
-当前源码从本地2e1b550继续，准备保存实质伤害检查点。已核公开MIT main5010e55/source06b0d5f仍是最近完成匿名恢复的基线；新伤害源码尚未发布，不把旧包当包含本批。权威回执heartbeat-latest与CHECKPOINTS，完整历史保持。
+最近完成的公开MIT基线仍source46c12e0→main7f2ddab/tree41e3db2，1169公开/1002源码/473历史匿名完整恢复（85650实际0/ca819e）。当前Token源码未提交/发布，准备新实质源码检查点，不能称旧包包含本批。权威heartbeat-latest与CHECKPOINTS，纯回执9b80346随本批自然收录。
 
-Windows候选仍dist/releases/20261206T031727.640807Z-dc66e06c/TerraLocal/TerraLocal.exe，source4a87ce6/业务d87d71f、SHA4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9、14372205字节。旧2CLI/18HTTPS/cold证据保持，不含新伤害代码；两个latest的contains_current_source已false，旧raw保持。成熟Windows/断网Golden/两小时/性能/HarmonyOS及全模式仍未完成。
-
-下一：保存并公开本批自有源码/检查/文档，实际远程回读和项目内新目录恢复后登记；继续6项Token归属REA及4种指定关模式接线，不能因部分已通缩减完整目标。旧STATE逐字节归档保留。
+Windows候选仍source4a87ce6/业务d87d71f、build20261206T031727.640807Z-dc66e06c，SHA4c32283193f11d2158708ecc7734146bb5bd1569ceb1889fcc3a7c71281158b9/14372205字节。旧2CLI/18HTTPS/cold证据保持，不含新伤害代码；latest contains_current_source=false。下一公开并实际匿名新Root完整恢复本批，再接四种模式或构建含伤害的新候选；完整目标不缩减。

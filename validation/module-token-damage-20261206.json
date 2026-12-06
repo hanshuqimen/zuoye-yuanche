@@ -1,0 +1,82 @@
+{
+  "current_distinct_checks": 877,
+  "new_token_feature_checks": 93,
+  "old_ordinary_damage_checks": 119,
+  "related_checks": 569,
+  "old_module_catalog_checks": 22,
+  "prior_unchanged_damage_codec_checks": 74,
+  "phases": [
+    {
+      "report": "output-damage-codec-v1.xml",
+      "executed": 45,
+      "passed": 45,
+      "failures": 0
+    },
+    {
+      "report": "output-damage-catalog-v1.xml",
+      "executed": 86,
+      "passed": 86,
+      "failures": 0
+    },
+    {
+      "report": "module-token-damage-v1.xml",
+      "executed": 26,
+      "passed": 26,
+      "failures": 0
+    },
+    {
+      "report": "token-damage-shared-regression-v1.xml",
+      "executed": 120,
+      "passed": 120,
+      "failures": 0
+    },
+    {
+      "report": "token-damage-related-v1.xml",
+      "executed": 569,
+      "passed": 569,
+      "failures": 0
+    },
+    {
+      "report": "token-damage-material-legacy-v1.xml",
+      "executed": 2,
+      "passed": 2,
+      "failures": 0
+    },
+    {
+      "report": "battle-damage-codec-v2.xml",
+      "executed": 74,
+      "passed": 74,
+      "failures": 0
+    }
+  ],
+  "current_all_have_passing_evidence": true,
+  "new_pytest_failures": 0,
+  "prior_ordinary_damage_pytest_failures_retained": 13,
+  "actual_gamedata_versions": 2,
+  "new_data_table_counts": [
+    20,
+    22
+  ],
+  "real_api_requests": 84,
+  "real_api_successes": 84,
+  "actual_token_tasks_per_version": 6,
+  "new_current_token_rule_hashes_per_version": 6,
+  "other_rule_hashes_unchanged": 950,
+  "native_inputs": 0,
+  "official_or_current_saves_opened": false,
+  "new_windows_build": false,
+  "full_goal_complete": false,
+  "official_backend_merge_verified": false,
+  "local_token_merge_policy": "max(0,-sum selected signed Int32 source logs)",
+  "token_data_requires_matching_optional_log_table": true,
+  "legacy_data_without_log_table_no_credit": true,
+  "old_102_damage_rule_hashes_unchanged": true,
+  "database_schema_changed": false,
+  "unfinished_actual_specified_stage_modes": 4,
+  "windows_candidate_contains_token_changes": false,
+  "new_rea_unique_methods": 1,
+  "new_rea_unique_body_bytes": 500,
+  "repeated_oninit_body_bytes": 1168,
+  "github_mutation_retries": 0,
+  "source_commit": "57c61343d75cfe0cf168a45edcb5375718e2eed5"
+}

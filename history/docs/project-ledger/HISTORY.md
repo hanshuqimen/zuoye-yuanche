@@ -1868,3 +1868,14 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-06 2026-12-06 五伤害求值器映射双实际102规则，精确小数/来源父链/原子结算已接；74codec+119新接口/保存+569关联分阶段通过，13历史失败保留。两新档60ASGI（52预期200/8预期501）、cold/两85表真恢复与源SHA过。6Token归属、4实际指定关模式、原版/新EXE及完整交付未完成；当前准备公开新源码。[范围与失败](../module-damage-tasks-2026-12-06.md)。
+
+
+2026-12-06 伤害源码46c12e0已公开MIT main7f2ddab93f27254b8b3aed219e33373cc6271135/tree41e3db22ede72829203afb0449b3cbde869b378c（父5010e55）。30上传对象/28新Blob/43新Git对象扫描、独立tree/每Blob/仓库MIT-ref-父回读及单次非强推CAS过。1169公开文件/1002源码/473完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，85650实际0/ca819e。增量2594981字节/SHA1c50955be04426fe3691c161572c781dc2f3e4c5a5993810295bdcc3d27ab0e4，仅需旧d40基包。两latest原raw保存后同一时间戳轮换，Windows原字段保持且不含本批；全部旧包/保存/发行/失败/Git历史保留。Node首次纯FS因闲置重置明确未执行，完整返回保存后仅纯FS重读一次；GitHub mutations无重试。本回执晚于包，下个实质点收录，不递归发布纯回执。权威heartbeat-latest与CHECKPOINTS。
+本地证据：.cache/crisis-20261206/public-checkpoint-46c12e0-20261206-v1/readback-verification.json、pointer-rotation-complete.json；旧raw在pointers-before-public-damage。
+
+
+2026-12-06 [含Token伤害](../module-token-damage-tasks-2026-12-06.md)：固定表12来源匹配6任务、独立signed Int32 codec与可选目录、双池接线26例过；86 codec/目录过，两实际新数据20/22表准备过。77546为新500字节，77543重复1168保留不算2新；actual swire2 displayTokenDict=None否定展示字段硬准入。82679/66192回归在途，原版/新EXE/实际6任务HTTP/本批公开未完成。
+
+
+2026-12-06 含Token6任务已接，固定表12来源/独立signed日志与原float双池；877当前不同检查分阶段有过，双实际新20/22表84 API/部分与最终cold/两85表真恢复过。原102伤害及950其他hash保持，新pytest0失败、旧13失败和研究错误保持；四指定关模式/原版/新EXE/完整交付仍缺，准备新公开检查点。[报告](../module-token-damage-tasks-2026-12-06.md)。
+证据.cache/crisis-20261206/module-token-damage-validation-summary-v1.json、module-token-damage-real-api-v1/verification.json；所有会话实际终态，未做原版消费声明。

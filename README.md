@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `46c12e0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `57c6134`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -540,3 +540,11 @@ git -C restored-history merge --ff-only FETCH_HEAD
 [静态依据、工具和失败](docs/module-damage-tasks-2026-12-06.md) · [验证摘要](validation/module-damage-20261206.json)。
 
 [本次完整历史增量](history/source-updates-46c12e0.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 含召唤物伤害任务
+
+六项自有干员与召唤物合计伤害任务已接：固定提交a550f5e的日志表12来源逐一匹配，新增可选严格目录、独立signed Int32 extraBattleInfo事实、TOKEN_POLICY/表hash/两来源键，与原charList float池分别保存/比较，复用原子贡献父链，无DDL。只有匹配日志表存在时准入，旧缺表不编造默认。877当前不同检查分阶段有通过证据（93新、119原伤害、569关联、22旧目录、74未改codec证据复用），新pytest0失败，上一伤害13失败及研究/夹具错误完整保留。双实际新20/22表两新档逐项六任务84 ASGI200/delta-full sync、root部分贡献冷恢复/Token余量/满额/语义重试、最终cold及两85表真备份与源/复制SHA过。956规则仅新6Token变，其余950（含原102伤害）不变。所有成长/PASS/空掉落/统计是QA，0原版/Android/管理输入；Token有符号合计减少方向、普通floor(sum)、成功普通清关与初始成长/时间为明确本地策略，官方后台合并/资格未知。四个实际指定关模式、含本批的新EXE与全游戏/Golden/两小时/性能/HarmonyOS仍未完成，完整目标继续。官方表/原始REA/保存/发行二进制仅本地，开源仅自有代码与文档。
+
+[静态依据、工具和失败](docs/module-token-damage-tasks-2026-12-06.md) · [验证摘要](validation/module-token-damage-20261206.json)。
+
+[本次完整历史增量](history/source-updates-57c6134.bundle)仅需原始d40完整包；所有旧检查点保持。
