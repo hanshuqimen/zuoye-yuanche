@@ -83,13 +83,13 @@ class SyncDataAssembler:
                                "startTimes": r.start_count, "practiceTimes": 0,
                                "hasBattleReplay": r.stage_id in replays, "noCostCnt": 0}
                   for r in progress.values()}
-        # An unlocked, unplayed mainline stage also has a PlayerStage entry.
+        # Unlocked, unplayed mainline and SUB stages have a PlayerStage entry.
         # Missing entries make the frozen client treat the first chapter as
         # locked. Derive these views from the same rules used for battle start;
         # reading the save must not invent a start, clear or persisted progress.
         for stage_id, definition in ctx.data.table("stage_table")["stages"].items():
             known_campaign = campaign is not None and stage_id in campaign["instances"]
-            if ((definition.get("stageType") == "MAIN" or known_campaign) and stage_id not in stages
+            if ((definition.get("stageType") in ("MAIN", "SUB") or known_campaign) and stage_id not in stages
                     and unlocked(ctx, stage_id, progress=progress)):
                 stages[stage_id] = {"stageId": stage_id, "state": 0, "completeTimes": 0,
                                     "startTimes": 0, "practiceTimes": 0, "hasBattleReplay": False, "noCostCnt": 0}

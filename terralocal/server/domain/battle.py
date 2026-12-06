@@ -15,6 +15,7 @@ from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
 from terralocal.server.gamedata.conditions import required_stars
 from terralocal.server.gamedata.drops import select_rewards
+from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_active, protection_ranges
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.gamedata.stage_start import requirements
 from terralocal.server.gamedata.training import training_rule
@@ -160,14 +161,14 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
                  *, drop_rules: dict, replay: bool = False) -> dict:
     definition = ctx.data.stage(stage_id)
     predefined = bool(definition.get("isPredefined"))
-    if (definition.get("stageType") != "MAIN"
-            or definition.get("difficulty") != "NORMAL"
-            or definition.get("diffGroup") != "NONE"
+    table = ctx.data.table("stage_table")
+    if (not ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages)
             or definition.get("isHardPredefined")
             or definition.get("isStagePatch")):
         raise DomainError("NATIVE_STAGE_UNSUPPORTED", "此关卡类型尚未完成游戏端适配", 501)
-    protection = ctx.data.table("stage_table").get("apProtectZoneInfo", {})
-    if definition.get("apProtectTimes", 0) != 0 or definition.get("zoneId") in protection:
+    ranges = protection_ranges(definition, table.get("apProtectZoneInfo", {}))
+    if (definition.get("apProtectTimes", 0) != 0 or ranges is None
+            or protection_active(ranges, ctx.now)):
         raise DomainError("AP_PROTECTION_UNSUPPORTED", "此关卡的理智保护规则尚未实现", 501)
     rule = training_rule(ctx.data, stage_id) if predefined else drop_rules.get(stage_id)
     if rule is None:

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.drops import DropCatalog, read_json
+from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_ranges
 from terralocal.server.gamedata.repository import fingerprint
 
 PATTERN_URL = "https://penguin-stats.io/PenguinStats/api/v2/result/pattern?server=CN&show_all_patterns=true"
@@ -22,12 +23,12 @@ LOCAL_FIRST_PASS = "GameData ONCE display entries; local quantity=1 where the ta
 FURNITURE_POLICY = "Local uniform choice from GameData furniture labelled lucky stage drops; official pool weights unknown"
 
 
-def ordinary_stage(stage, protection) -> bool:
-    return (stage.get("stageType") == "MAIN" and stage.get("difficulty") == "NORMAL"
-            and stage.get("diffGroup") == "NONE" and not stage.get("isStoryOnly")
+def ordinary_stage(stage, protection, diff_groups=None, stages=None) -> bool:
+    return (ordinary_mode(stage, diff_groups, stages) and not stage.get("isStoryOnly")
             and not stage.get("isPredefined") and not stage.get("isHardPredefined")
             and not stage.get("isStagePatch") and stage.get("apCost", -1) >= 0
-            and stage.get("apProtectTimes", 0) == 0 and stage.get("zoneId") not in protection)
+            and stage.get("apProtectTimes", 0) == 0
+            and protection_ranges(stage, protection) is not None)
 
 
 def reward(data, item_id, count):
@@ -75,7 +76,8 @@ def stage_patterns(data, definition, public, records):
     # Penguin labels mainline side stages SUB; the frozen client keeps their
     # stageType MAIN and distinguishes them with appearanceStyle SUB. Require
     # that explicit pair, rather than admitting every SUB/public type mismatch.
-    source_types = {"MAIN", "SUB"} if definition.get("appearanceStyle") == "SUB" else {"MAIN"}
+    source_types = ({"SUB"} if definition.get("stageType") == "SUB" else
+                    {"MAIN", "SUB"} if definition.get("appearanceStyle") == "SUB" else {"MAIN"})
     if public.get("apCost") != definition["apCost"] or public.get("stageType") not in source_types:
         raise ValueError("来源关卡类型或理智费用与 GameData 不匹配")
     if public.get("existence", {}).get("CN", {}).get("exist") is not True:
@@ -160,10 +162,11 @@ def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="offic
             raise ValueError("来源关卡标识缺失或重复")
         by_stage[row["stageId"]] = row
     source_hashes = [hashlib.sha256(path.read_bytes()).hexdigest() for path in (patterns_path, stages_path)]
-    protection = data.table("stage_table").get("apProtectZoneInfo", {})
+    table = data.table("stage_table")
+    protection, diff_groups = table.get("apProtectZoneInfo", {}), table.get("diffGroupTable")
     imported, excluded = {}, {}
     for stage_id, definition in data.stages.items():
-        if not ordinary_stage(definition, protection):
+        if not ordinary_stage(definition, protection, diff_groups, data.stages):
             continue
         try:
             if stage_id not in by_stage:

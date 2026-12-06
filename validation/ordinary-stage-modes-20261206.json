@@ -1,0 +1,74 @@
+{
+  "distinct_checks_with_passing_evidence": 195,
+  "new_cases": 28,
+  "related_cases": 167,
+  "intermediate_22_not_counted_again": true,
+  "pytest_failures_this_phase": 0,
+  "junit": [
+    {
+      "path": ".cache\\crisis-20261206\\ordinary-stage-modes-v2.xml",
+      "cases": 27,
+      "sha256": "a489fc342d33552538444506f4f3fcea3c26cbefd97071ee9b3cfeec39026e2f"
+    },
+    {
+      "path": ".cache\\crisis-20261206\\ordinary-stage-modes-stage-type-v1.xml",
+      "cases": 1,
+      "sha256": "68ab68fb9fe8cf7226d194e913d4c694489616d94f1271139d3003bb9153631f"
+    },
+    {
+      "path": ".cache\\crisis-20261206\\ordinary-stage-modes-related-v1.xml",
+      "cases": 167,
+      "sha256": "8e280844ff1c2620eb89f40e1c818becfdc9ddcc8d4a5fd44a2f85ec3298528f"
+    }
+  ],
+  "api_actual_session": 64043,
+  "api_actual_exit": 0,
+  "api_terminal_chunk": "4f425d",
+  "actual_protocol_requests": 28,
+  "statuses": {
+    "200": 24,
+    "409": 4
+  },
+  "real_data_profiles": 2,
+  "real_stages_per_profile": 2,
+  "backup_tables_per_profile": [
+    85,
+    85
+  ],
+  "old_rules_per_version": 150,
+  "new_rules_per_version": 289,
+  "all_old_rules_exactly_held": true,
+  "standard_bindings_per_version": 102,
+  "verified_distinct_rea_methods": 7,
+  "verified_distinct_static_bytes": 1640,
+  "rea_first_time_helper_timeout_retained": true,
+  "native_inputs": 0,
+  "new_owned_qa_battle_sessions": 4,
+  "new_exe": false,
+  "source_changes_uncommitted": false,
+  "full_delivery_verified": false,
+  "business_source_commit": "2ff0b3772b4543190a75ac90dd6a7129475f941f",
+  "validation_ran_on_worktree_later_committed_as": "2ff0b3772b4543190a75ac90dd6a7129475f941f",
+  "source_checks_reused_not_rerun": false,
+  "new_windows_release_built": false,
+  "database_schema_changed": false,
+  "windows_candidate_contains_current_source": false,
+  "actual_stage_ids": [
+    "main_14-06",
+    "sub_05-4-3"
+  ],
+  "actual_data_hashes": [
+    "d2eb4be8e5482e865ce1660553600a06cd296a3d5cdd4d7100e5037d365961c8",
+    "fe97d07bcf6122828617628380748bd5e632f72d59d0700cf8ecafdce26a73a0"
+  ],
+  "both_actual_chapter_opening_and_qa_prerequisites_checked": true,
+  "target_stages_not_forced_unlocked": true,
+  "matching_empirical_rewards_verified": true,
+  "module_progress_not_authored": true,
+  "first_unverified_calendar_timeout_retained": true,
+  "all_frozen_inputs_held": true,
+  "activities_and_active_protection_still_unimplemented": true,
+  "original_client_and_new_exe_unverified": true,
+  "full_goal_complete": false,
+  "source_commit": "2ff0b3772b4543190a75ac90dd6a7129475f941f"
+}

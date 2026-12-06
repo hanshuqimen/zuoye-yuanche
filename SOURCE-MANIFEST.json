@@ -1,5 +1,5 @@
 {
-  "source_commit": "9ba2daabb9259cc6f48d1df915affae4de731504",
+  "source_commit": "2ff0b3772b4543190a75ac90dd6a7129475f941f",
   "baseline_source_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
   "license": "MIT",
   "files": [
@@ -33,9 +33,9 @@
     },
     {
       "source_path": "CHANGELOG.md",
-      "original_git_blob": "8b6b1d881478fe114eb349650face948f4b839fa",
+      "original_git_blob": "f99cbc20086451b0c7e6aeb4d880745b2fa777e9",
       "published_path": "history/CHANGELOG.md",
-      "public_sha256": "aeeae61e68801ddb0f2ea54194b1e59adfb9b85111b4484c2651b634cd8584f9",
+      "public_sha256": "dbf53702938e63a25f40927b0d46497f0396daadb0710df8bf3943b604093b49",
       "modified_for_publication": false
     },
     {
@@ -56,21 +56,21 @@
       "source_path": "README.md",
       "original_git_blob": "4343a5d0a802c2a18880871de6dadde248f85630",
       "published_path": "README.md",
-      "public_sha256": "57019140516cc22dc1e5609e058945ce14b04eba7367c125b43b2475c91d64e9",
+      "public_sha256": "62146f54c235320781cee0409ece480c30e2859c88db3c07c450118a7b12cd76",
       "modified_for_publication": true
     },
     {
       "source_path": "ROADMAP.md",
-      "original_git_blob": "f2f78dd69fbf12bd32afeaf65aca92fa2328e983",
+      "original_git_blob": "1ddae1d857fe429a1ae13d7da9f1f9cb9d8a8b74",
       "published_path": "history/ROADMAP.md",
-      "public_sha256": "2f796c5536c6d29d5b281a139b94186382424ed0c6215867b4177133b829b5df",
+      "public_sha256": "ff31bd17cb4803f0ac3a4fa4d373f0d6bd2c19458dcf73bcc607b03c15007057",
       "modified_for_publication": false
     },
     {
       "source_path": "STATUS.md",
-      "original_git_blob": "903a9c79bc8e20a684c085c5126aa62aeff6b63c",
+      "original_git_blob": "3906ff2e40a1e48246685aa202e6784ca2f99ced",
       "published_path": "history/STATUS.md",
-      "public_sha256": "6287c3cdc98061b704923b94dcaa8b722caf1031e1a8e4839be97164824a763b",
+      "public_sha256": "e01c1ab9bbfb32110e3df9df993b2af7c5ff8b948413aacd06ba11de5a969b8b",
       "modified_for_publication": false
     },
     {
@@ -600,9 +600,9 @@
     },
     {
       "source_path": "docs/github-checkpoints.md",
-      "original_git_blob": "b8a02a638e758f8e7fd18a7d5e8b4bd2f4246a4b",
+      "original_git_blob": "1c9ef2e905918e8aadb594720ceb95997c8ab93c",
       "published_path": "history/docs/github-checkpoints.md",
-      "public_sha256": "68450a8a4defa2c68831d5e35fe66decc8c095c28c3e51bde5d201e0a3d63f7c",
+      "public_sha256": "14479e76f0267e02fa8fdf0ec63ad8e3d18504a71d1e0fb04facc243c5dbbbd7",
       "modified_for_publication": false
     },
     {
@@ -908,30 +908,30 @@
     },
     {
       "source_path": "docs/project-ledger/CHECKPOINTS.md",
-      "original_git_blob": "c0ebcd1c9c394dd040cb893c4de82de20c7e440a",
+      "original_git_blob": "42938393def1fb291540f30bb4babd8b663c395b",
       "published_path": "history/docs/project-ledger/CHECKPOINTS.md",
-      "public_sha256": "55fd753c0dea288345ed61f298bad9673180b010d80e942b9a8ef63528dfaa6b",
+      "public_sha256": "5c8da27a8ec7961d7009a7be945a5c42753fde3b53d9b02a844299c9ad9abf5f",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/EVIDENCE.md",
-      "original_git_blob": "90cdabbe120475d342363070541b1abf99c58607",
+      "original_git_blob": "6bc782d0f06b7db4cfa75446f1de636311afaa3d",
       "published_path": "history/docs/project-ledger/EVIDENCE.md",
-      "public_sha256": "974fc94abad835a138cd8b07d51cef5f7149620e0aa2f38d1357faea6b2b3aad",
+      "public_sha256": "a3ec86ccbd65673a774fc25027fac259d84709defe9886b17b8f409397b45372",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/HISTORY.md",
-      "original_git_blob": "4d49970cefc915e06086d69577ac3e34dee5807f",
+      "original_git_blob": "29975f398fd5489426933be4e811b9e9a4ee0ef4",
       "published_path": "history/docs/project-ledger/HISTORY.md",
-      "public_sha256": "a9d4b081764bb7d97e86c6d6cb0d504ec5057001e2de60e3572110ed5773de9e",
+      "public_sha256": "dc56edeba739f851e63504120afb2a91eccccca6a360875890fc6107156c56de",
       "modified_for_publication": false
     },
     {
       "source_path": "docs/project-ledger/INDEX.md",
-      "original_git_blob": "e4049e68695ad1157e69a06924013c75ac0c2355",
+      "original_git_blob": "2db996fd880320f809944e910ddcdde3087da678",
       "published_path": "history/docs/project-ledger/INDEX.md",
-      "public_sha256": "674c338d5310b59c9d21f1726973b02f2e78980097704fe73c50d3f9a96940d1",
+      "public_sha256": "4a3ddd007331377eefaf12c4c32c088da4474400919fdf749c5e347f99f5ba5e",
       "modified_for_publication": false
     },
     {
@@ -964,9 +964,9 @@
     },
     {
       "source_path": "docs/project-ledger/STATE.md",
-      "original_git_blob": "32c84f8a8d1513ff1d4b1ff177e475a9d8456462",
+      "original_git_blob": "3d9afe33d1692fb25aa31418436153cb1dd3c853",
       "published_path": "history/docs/project-ledger/STATE.md",
-      "public_sha256": "96dcc2ba78e31538685e71aa909fd4063696e79899c070f3d48d03c229798bfa",
+      "public_sha256": "72015347e63c4e4aae1f7710d5fdbdf5ff507e52050ad9643ebe83a9cabdf4de",
       "modified_for_publication": false
     },
     {
@@ -2083,10 +2083,38 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-20261206-before-mode-rea-phase1-f783445a8844.md",
+      "original_git_blob": "6e8ef40cd81c47098dbedba7c13397bd9ddd90c2",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-20261206-before-mode-rea-phase1-f783445a8844.md",
+      "public_sha256": "f783445a88444a041640008a5b0bf0cc6a07591c36da1fec5b81614006557545",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-20261206-before-mode-rea-time-retry-02b3f889704d.md",
+      "original_git_blob": "f2b5c336f93294020c9e9e8fb0bb779ac089ef04",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-20261206-before-mode-rea-time-retry-02b3f889704d.md",
+      "public_sha256": "02b3f889704d68ef467fd59737aa5c668f7720abc9171a5ae27b9b6e2b055b02",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-20261206-before-ordinary-mode-validation-042e0488ff7a.md",
+      "original_git_blob": "6ee2ef20265833fb6ab149b3ef1f17a98744a630",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-20261206-before-ordinary-mode-validation-042e0488ff7a.md",
+      "public_sha256": "042e0488ff7a4f90ab6acbdb5e2ca09495c520933d6758f4ee0467e5569c20d2",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-20261206-before-public-admission-bdb7d8976c4a.md",
       "original_git_blob": "e9796dde86363757949a9b3085ee1661fd8b6ebc",
       "published_path": "history/docs/project-ledger/state-archive/STATE-20261206-before-public-admission-bdb7d8976c4a.md",
       "public_sha256": "bdb7d8976c4a8b1553dd58008be074815fb7d365f988f932356200db802c72f7",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-20261206-before-public-windows-admission-96dcc2ba78e3.md",
+      "original_git_blob": "32c84f8a8d1513ff1d4b1ff177e475a9d8456462",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-20261206-before-public-windows-admission-96dcc2ba78e3.md",
+      "public_sha256": "96dcc2ba78e31538685e71aa909fd4063696e79899c070f3d48d03c229798bfa",
       "modified_for_publication": false
     },
     {
@@ -3070,6 +3098,13 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "docs/stage-mode-contract-research-2026-12-06.md",
+      "original_git_blob": "6734c9a3b8c9a9fb84fca0bb95b6863eb122f1c5",
+      "published_path": "docs/stage-mode-contract-research-2026-12-06.md",
+      "public_sha256": "b25b2dd5d52e620a493c425445267b52a3abaa716081db0a88f853048e26e84e",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "docs/storage-audit.json",
       "original_git_blob": "07d64c71e4482970041661591f92f614f4a2aa44",
       "published_path": "history/source-reference/docs/storage-audit.json",
@@ -3141,9 +3176,9 @@
     },
     {
       "source_path": "docs/windows-admission-performance-candidate-2026-12-06.md",
-      "original_git_blob": "56b16ffc5ba5d8bd9144eb2504d25844825cc031",
+      "original_git_blob": "95951561d2050c9cd2589f287c02273b6001a99d",
       "published_path": "docs/windows-admission-performance-candidate-2026-12-06.md",
-      "public_sha256": "a1f8fea22cb95573598306bd9620900d806e1a8004d2bce58f31e30430ad7d2c",
+      "public_sha256": "f2594fc9405fbd9b4181a74b3a8682db1eefd8ba11db3446ea7baaaea4fbf5ef",
       "modified_for_publication": false
     },
     {
@@ -3393,9 +3428,9 @@
     },
     {
       "source_path": "terralocal/server/domain/battle.py",
-      "original_git_blob": "f017442a0fe481ee3837656bb292d8ef95a942a3",
+      "original_git_blob": "1c01e3965ecd6d6e7f673fc58ec2a5e4ed884fa4",
       "published_path": "terralocal/server/domain/battle.py",
-      "public_sha256": "046b88482811c7b08677843d53720c7cac4fc3ff33933a1e1ab60545e7d565d3",
+      "public_sha256": "30bc68d04da173deace8b5ee3fac7265a77742723011cfff06f7a85364caf0bc",
       "modified_for_publication": false
     },
     {
@@ -4260,6 +4295,13 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "terralocal/server/gamedata/ordinary_stages.py",
+      "original_git_blob": "29a28987e4f6cf7508a04c4c7666097a05b46ccd",
+      "published_path": "terralocal/server/gamedata/ordinary_stages.py",
+      "public_sha256": "1b0e61147feb30bf6769bdae4fa574b6c1702234c91bbb98667ecda8b771983a",
+      "modified_for_publication": false
+    },
+    {
       "source_path": "terralocal/server/gamedata/output_damage_logs.py",
       "original_git_blob": "751c103bb8140f6a153e80d88b4725a8a0fe1094",
       "published_path": "terralocal/server/gamedata/output_damage_logs.py",
@@ -4268,9 +4310,9 @@
     },
     {
       "source_path": "terralocal/server/gamedata/penguin.py",
-      "original_git_blob": "043828273ecfe0ad43ed8cad780282c2831e9523",
+      "original_git_blob": "8534302a36ab59260fa51382e1d1cbeb8c360689",
       "published_path": "terralocal/server/gamedata/penguin.py",
-      "public_sha256": "e94e625b250bf486c06cf2ef89891c93e3777ecfd9f027e49f83151001e44b8b",
+      "public_sha256": "0e31e9f4d1fa5c1919fdd64bbc839ee1f0566a72f40fc290d98625b380157c27",
       "modified_for_publication": false
     },
     {
@@ -5003,9 +5045,9 @@
     },
     {
       "source_path": "terralocal/server/protocol/sync.py",
-      "original_git_blob": "d1c36b51245948a6923af36240f0757a111f756e",
+      "original_git_blob": "b63080ab3309c60a2360911603f6bd3d42786a4a",
       "published_path": "terralocal/server/protocol/sync.py",
-      "public_sha256": "5c46930013d9421d36a0bc4423c1409b67620a0a2427b71f21b0a45f2b597091",
+      "public_sha256": "c6b326b525fb0f5e3df2d94ba3313a75274b4263c53629c2302339a08b675495",
       "modified_for_publication": false
     },
     {
@@ -5934,9 +5976,9 @@
     },
     {
       "source_path": "tests/test_native_battle_start.py",
-      "original_git_blob": "3464497dd0f9a923de13d679dae67a7fb462158b",
+      "original_git_blob": "02a5ee283ec6501c56bff95197128720f4ce9dcd",
       "published_path": "tests/test_native_battle_start.py",
-      "public_sha256": "8947a1f77b1d4f6c79b8a0c7aa3b0ed057e9a75094711e6dd4e2b246db2c42aa",
+      "public_sha256": "42a49a185dcd8d961ff1a9cd573b0cc5221e7025cb2173fd3daf19f6075198e6",
       "modified_for_publication": false
     },
     {
@@ -5993,6 +6035,13 @@
       "original_git_blob": "3b1ad968799dad779b9745b067efcea0d07543a9",
       "published_path": "tests/test_operator_missions.py",
       "public_sha256": "d2e2105fa91b5332d5761d3b8c149f767c0c54d37c8247a095f5bb53558c63d6",
+      "modified_for_publication": false
+    },
+    {
+      "source_path": "tests/test_ordinary_stage_modes.py",
+      "original_git_blob": "415ef39a7f2880b768adc2a4f0d4be6935f8cdeb",
+      "published_path": "tests/test_ordinary_stage_modes.py",
+      "public_sha256": "bfb9fef279dcee336c7a66c2cbee9fc3879efa15c1e574e9ce6c4ce69795d421",
       "modified_for_publication": false
     },
     {
@@ -7180,14 +7229,14 @@
     }
   ],
   "latest_history_bundle": {
-    "path": "history/source-updates-9ba2daa.bundle",
-    "bytes": 2523448,
-    "sha256": "5799f310ccdee15582f7a280f59ccb0d4b9c48faa64aec7a290ba873e9b15724",
-    "git_blob": "6c2d01239cb43ed0e404d518ca8e07a4ee75416a",
-    "source_commit": "9ba2daabb9259cc6f48d1df915affae4de731504",
+    "path": "history/source-updates-2ff0b37.bundle",
+    "bytes": 2741165,
+    "sha256": "72b8d7a70021492b42f0a02319da4eca0e3c4c30fb2f9920aa6bba1356d5c3a9",
+    "git_blob": "aa81e7bc8d00999694b6c14a166a67f78d457b2e",
+    "source_commit": "2ff0b3772b4543190a75ac90dd6a7129475f941f",
     "branch": "codex/development",
-    "source_files": 1025,
-    "source_history_commits": 480,
+    "source_files": 1032,
+    "source_history_commits": 481,
     "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
     "base_bundle": "history/source-history-d40aee9.bundle",
     "base_bundle_sha256": "b4888ed42cd987b5e7531c8d49a5123b1ecb835f04526bf1d483c35d34784f83"

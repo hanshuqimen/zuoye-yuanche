@@ -27,7 +27,7 @@ def battle_runtime(tmp_path):
     for stage_id, changes in [
         ("protected", {"apProtectTimes": 1}),
         ("protected_zone", {"zoneId": "unverified_protection"}),
-        ("special", {"stageType": "SUB"}),
+        ("special", {"stageType": "ACTIVITY"}),
         ("hard_predefined", {"isHardPredefined": True}),
     ]:
         tables["stage_table"]["stages"][stage_id] = {

@@ -1124,3 +1124,14 @@ source0151e6e已公开maina6086ba/tree45f008d，1020公开/895源码/440历史�
 
 2026-12-06 Windows优化候选cacf8679已完成本批限定服务/性能验证：source/业务5e1a05b、EXE14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a、schema2/1083成员。2CLI复用同EXE v1已过结果；v1首health1请求后harness双进入httpx错误60078实际1，EXE正常0/端口关闭/源SHA保持。v2仅contextlib.closing，1285实际0/f5f1c2，418真实可信CA/hostname/SNI HTTPS（含400顺序warm采样），两个EXE实际0/cold收据/全部进度业务行与源/复制表SHA保持，0新开战/重玩/原版/Android/管理。含v1合计419HTTPS。100health P95 4.04ms、100syncData19.38ms、200已结束战斗新seq重复结算39.88ms；该retry最大223.70ms保留，未裁剪异常值。加载private约301–303MB/working约324–326MB（十进制），低于1GiB但不是卸载GameData的150MB idle测量；不是首次结算/并发/完整性能达标。全部旧发行及a581 EXE/manifest保持，latest先存raw再推广本候选、source公开5e1/695回读事实保持；本批验证文档尚未公开。完整模式/四实际关/原版/Golden/两小时/HarmonyOS仍未完成。
 [详细依据](docs/windows-admission-performance-candidate-2026-12-06.md)。
+
+2026-12-06 Windows优化验证source9ba2daabb9259cc6f48d1df915affae4de731504已公开MIT main05cc6a24dff07fe9675b998c31b539a55d7cd482/treeb372cb827735742b3d4ca939641c362de236bf4f（父695945b）；21上传对象/13新Blob/18新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父回读及单次非强推CAS通过。1204公开/1025源码/480完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，38611实际0/9043e6；增量2523448字节/SHA5799f310ccdee15582f7a280f59ccb0d4b9c48faa64aec7a290ba873e9b15724，只需原d40基包。两latest先存raw后同一时间戳轮换，Windows cacf8679/业务5e1a05b已验字段保持且本批验证文档公开=true。全部旧包/发行/保存/失败/Git保持。Node纯FS闲置重置明确未执行，保存后仅纯FS重读一次；GitHub mutations无重试。本纯回执晚于包，下一实质点自然收录，不递归发布。
+
+2026-12-06 标准环境与SUB普通后台已接，尚未提交/新EXE/原版验证。4产品文件/2测试：共享类型/关联引用/日历分类、nativeStart按服务端时间拒绝活动保护、掉落只准备不授权入口、SUB未游玩同步无落盘；ACTIVE保护/活动/EASY-TOUGH-ALL/负数未知日历仍拒绝。28本批新+167关联=195不同检查过，27组64515实际0/aacbdd（输出c65c59）、新增坏stageType单例及6文件Ruff efe4e6实际0，167关联25718实际0/25dc10；原22中间通过不重复计数，本批pytest0失败。日期边界含start、排除end与非正时钟回退通过。
+
+REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共252字节过、30771明确provider_timeout（详情120000ms/观察13s保留），82036实际0/14a0ee仅证明会话和close/子退出；v3仅30771再请求448字节成功，17269实际0/a8988c，无内部额外暖机重试。接口slot顺序GetStartTs/GetEndTs另实查44f7cf，long字段/DateTimeUtil/CheckIfTimeValid调用已绑定。三个public status-close/子进程0/容器及ELF/metadata/保护库指纹保持，不是全映像/Hotfix运行证明。
+
+实际数据反例已纠正：easy/tough的mainStageId是各自ID，不是normal父ID；该额外假设未写入产品。第一草案要求三兄弟均非空，实际第九章18个toughId=null，已撤回该约束并补双环境代表；NORMAL仅需自身映射，所有非空关联必须实际存在且类型/难度/分组匹配，缺TOUGH不授予TOUGH。双实际102标准行全部引用校验过，不按名称推类型（sub_09-1-1实际MAIN/NORMAL/NORMAL）。保留探测JSON和旧22夹具范围，不用它推广全部真实环境。
+
+双20/22表各新目录150→289（139新增），原150规则逐字典一致；Source/Catalog仅Root新路径，当前配置/原数据未改，观察频次不是官方概率。64043实际0/4f425d：2档各2真实指定关28 ASGI（24正常/4预期409），实际main_14-06 MAIN/NORMAL/NORMAL及sub_05-4-3 SUB/NORMAL/NONE，按具体前关/前章/开放/过期保护核对，未强制解锁目标；匹配统计掉落实际入库、伤害任务0→1、delta/原seq/新seq/冲突原子、cold及两85表真恢复/integrity-FK/源-复制-目录SHA过。4个新自有QA战斗会话，0原版/重玩；成长/前置通关/统计为QA，目标通关/模组进度不手写，无高级模组拥有。活动两指定关、ALL共享模式、自然原版/新包/完整目标仍未完成。
+[当前模式](docs/stage-mode-contract-research-2026-12-06.md)。

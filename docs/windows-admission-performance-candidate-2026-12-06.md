@@ -26,3 +26,5 @@
 计时覆盖实际HTTPS响应读取，keepalive、单顺序客户端，无并发；cold首次health/warmup/401控制不混进P95。没有删除最大值，未测新战斗首次结算。服务使用两种独立事实池均已满额的11人旧QA结束场景，只比较优化后重复请求，不冒称所有战斗性能。加载内存按保留Popen句柄读取，未计Python验收控制器或测卸载数据后的idle。
 
 本阶段没有为文档重跑751检查，也未复做未受影响的85表备份恢复；其历史证据仍属旧已验包，当前新包验证只声明本批范围。所有CLI成功、harness v1错误、console停止、v2请求、源保存/表SHA及已验指针原raw只本地，证据`.cache/crisis-20261206/windows-admission-performance-service-v2/verification-with-preservation.json`、`requests.json`和`windows-pointer-promotion.json`；v1 `failure-reviewed.json`保持。下一回存此实质发行验收记录，再按REA和匹配表接四实际指定关模式。完整目标ACTIVE。
+
+2026-12-06 Windows优化验证source9ba2daabb9259cc6f48d1df915affae4de731504已公开MIT main05cc6a24dff07fe9675b998c31b539a55d7cd482/treeb372cb827735742b3d4ca939641c362de236bf4f（父695945b）；21上传对象/13新Blob/18新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父回读及单次非强推CAS通过。1204公开/1025源码/480完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，38611实际0/9043e6；增量2523448字节/SHA5799f310ccdee15582f7a280f59ccb0d4b9c48faa64aec7a290ba873e9b15724，只需原d40基包。两latest先存raw后同一时间戳轮换，Windows cacf8679/业务5e1a05b已验字段保持且本批验证文档公开=true。全部旧包/发行/保存/失败/Git保持。Node纯FS闲置重置明确未执行，保存后仅纯FS重读一次；GitHub mutations无重试。本纯回执晚于包，下一实质点自然收录，不递归发布。

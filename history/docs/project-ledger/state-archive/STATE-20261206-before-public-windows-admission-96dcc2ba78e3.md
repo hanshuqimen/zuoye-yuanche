@@ -1,0 +1,13 @@
+# 当前状态与按需入口
+
+完整原版客户端本地后台目标ACTIVE，尚未交付。宿主full access/network/never有效，常规已授权工作不逐次确认；新增文件仅Root、Python先env、每pytest新basetemp，保留旧保存/发行/失败/Git，不reset/clean/强推。Computer Use先前Esc停止未归还，本批0原版/Android/管理、新开战/重玩，不读官方认证/浏览器凭据/现用官方保存。
+
+当前战斗结算准入优化source5e1a05b已公开并完整匿名恢复；751不同检查有最终通过证据（750初过/1夹具缺profession失败保留、只补QA数据后单例0）；两实际20/22表只读26结束场景130准入/516规则hash/922职业投影完全一致。无跨请求缓存、不改规则/协议、数据/三个QA源档SHA保持。source ASGI5样本中位数213→81→49ms，非完整性能证明。[源码优化范围](../battle-settlement-admission-performance-2026-12-06.md)。
+
+已验候选更新为build20261206T100445.800684Z-cacf8679，source/业务5e1a05b，14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a，schema2/1083成员；构建7666实际0/dcdc9d。2CLI复用同EXE v1成功，v2 418真实HTTPS/400warm顺序样本、cold精确收据/进度业务行保持、两个EXE实际0、端口关闭，1285实际0/f5f1c2。100 health/syncData及200重复结算P95分别4.04/19.38/39.88ms，retry最大223.70保留；加载private约301–303MB，非卸载idle<150MB或首次结算/并发/完整性能达标。v1 60078脚本双重进入httpx实际1、首health1与两CLI已过、EXE正常0；原失败保留，总419HTTPS。所有旧发行/a581 EXE-manifest与源/复制表SHA保持。latest存旧raw后推广新候选，包含当前业务但新验证文档尚未公开。[本批冻结报告](../windows-admission-performance-candidate-2026-12-06.md)。
+
+最新完整公开：source5e1a05b63b28e0d1d077463b31526e837567b195，MIT main695945bcab13141867b07d68f21970578edb2ca5/tree748060e2e0bcb8394b2eae848c7213e537acf5c1（父27b6463）；30上传对象/28新Blob/44新Git对象扫描，独立tree/每Blob/仓库MIT-ref-父实读、单次非强推CAS通过。1197公开/1021源码/479完整历史匿名新Root目录全SHA/Git/双strict fsck/干净恢复，52976实际0/7adc85。增量2505219字节/SHA46453d8bad8cbfc9daba0a4b4045d3f16cff26d2f5ad93e92eeb11e0695406dd，只需原d40基包；旧包/历史保留。Node首次纯FS未执行，保存返回后仅重读一次；GitHub mutations无重试。本批Windows验证晚于包，下一检查点收录。[检查点](CHECKPOINTS.md)。
+
+原五普通伤害族102规则与六Token任务的双池/贡献父链/原子结算/cold已有源码和旧Windows12任务证据；877不同检查/双实际84Token与60普通API/两85表真恢复为既有范围，不为本批文档重跑。独立20/22表d2eb4be8.../fe97d07b...仅补固定日志表；旧19/21表及现用配置/保存保留。官方后台合并/舍入、失败/其他模式资格仍未知。[Token](../module-token-damage-tasks-2026-12-06.md) · [普通伤害](../module-damage-tasks-2026-12-06.md)。
+
+下一先保存本批实质发行验收记录，再核四实际指定关模式：act19side_03/act16side_07 ACTIVITY且AP保护1，sub_05-4-3 SUB，main_14-06 MAIN/NORMAL/NORMAL（不是ALL）。MAIN/NORMAL/NONE代表不能推广四关；既有8个501原子拒绝不重跑。按REA和具体导入版本/实际开放/资格接线，不简单移除保护；完整模式/原版消费/成熟Windows/断网Golden/两小时/完整P95-RAM/HarmonyOS未完成。当前无检查/服务/REA在途。

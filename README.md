@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `9ba2daa`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `2ff0b37`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -572,3 +572,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/windows-admission-performance-candidate-2026-12-06.md) · [验证摘要](validation/windows-admission-performance-20261206.json)。
 
 [本次完整历史增量](history/source-updates-9ba2daa.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 标准环境与SUB普通关卡
+
+标准环境与SUB普通关卡后台已接：共享类型/关联引用/服务端保护日历、原版开始结算/保存/同步及匹配掉落编译；有效保护期、ACTIVITY、EASY/TOUGH/ALL及未知负数日历仍拒绝。7不同REA方法1640静态字节与接口顺序核start包含/end排除，30771首次provider_timeout保留，v3单次再请求成功；三会话status-close/子退出0、容器及ELF/metadata/保护库保持，非完整映像或Hotfix运行证明。195不同检查（28新/167关联）过，旧22中间通过不重计；先前强制三个兄弟非空被真实第九章18条null toughId否定，已撤回并补双环境代表与非空引用校验，双实际102标准绑定均过。两20/22表各目录150→289，原150逐规则完全一致；两真实指定关main_14-06 MAIN/NORMAL/NORMAL、sub_05-4-3 SUB/NORMAL/NONE各2档28 ASGI（24正常/4预期409），按具体前关/前章/开放/过期保护核对，未强制解锁目标；经验统计掉落入库、伤害任务0→1、delta/原seq/语义重试/冲突原子/cold/两85表真恢复与SHA过。成长/前置通关/伤害为QA，不手写目标通关/任务进度或高级模组拥有；4自有QA会话、0原版/重玩，不是289关自然原版验收。当前配置/原资源/所有旧保存发行保持，旧cacf8679 EXE不含本批。两个ACTIVITY的开放/复刻归档/首次失败保护及完整模式/原版/Golden/两小时/性能/HarmonyOS与最终交付未完成。
+
+[静态依据、工具和失败](docs/stage-mode-contract-research-2026-12-06.md) · [验证摘要](validation/ordinary-stage-modes-20261206.json)。
+
+[本次完整历史增量](history/source-updates-2ff0b37.bundle)仅需原始d40完整包；所有旧检查点保持。
