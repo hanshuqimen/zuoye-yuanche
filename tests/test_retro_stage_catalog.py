@@ -135,6 +135,29 @@ def test_training_practice_cost_sentinel_is_preserved_without_changing_flags():
     assert selected.data["practiceTicketCost"] == -1 and selected.data["canPractice"] is False
 
 
+@pytest.mark.parametrize(("level", "expected"), [(0, 2), (59, 2), (60, 3), (99, 3), (100, 1), (2**31 - 1, 1)])
+def test_coin_cap_uses_highest_eligible_level_not_largest_cap(level, expected):
+    data = tables()
+    data["retro_table"]["retroCoinMaxOfLevels"] = {"100": 1, "60": 3, "0": 2}
+    retro, _ = catalogs(data)
+    assert retro.coin_rules.cap_for_level(level) == expected
+
+
+@pytest.mark.parametrize("level", [-1, True, 60.0, "60", 2**31])
+def test_coin_cap_rejects_invalid_player_level(level):
+    retro, _ = catalogs(tables())
+    with pytest.raises(ValueError):
+        retro.coin_rules.cap_for_level(level)
+
+
+@pytest.mark.parametrize(("at", "available"), [(-1, False), (0, False), (29, False), (30, True), (31, True)])
+def test_archive_opening_is_separate_from_preview_and_generic_time_fallback(at, available):
+    retro, _ = catalogs(tables())
+    assert retro.available_at(RETRO_ID, at) is available
+    assert retro.available_at("unknown_archive", at) is False
+    assert retro.activity(RETRO_ID)["haveTrail"] is False
+
+
 @pytest.mark.parametrize("fault", [
     "legacy_overrides", "partial_stage", "bad_cost", "excess_refund", "bad_flag", "wrong_stage_key",
     "bad_prerequisite", "bad_clear_state", "bad_main_reference", "missing_zone", "missing_retro",

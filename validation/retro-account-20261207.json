@@ -1,0 +1,109 @@
+{
+  "new_cases": 16,
+  "new_coin_cap_cases": 11,
+  "new_opening_cases": 5,
+  "earlier_checks_reused_not_rerun": 77,
+  "cumulative_distinct_checks_in_scoped_catalog_family": 93,
+  "pytest_failures_this_subphase": 0,
+  "rea_sessions": [
+    {
+      "version": 1,
+      "actual_exec_session": 37060,
+      "actual_exit": 0,
+      "terminal": "2c0b71",
+      "bytes": 1932,
+      "methods": [
+        120047,
+        189925,
+        192326,
+        192705,
+        196615
+      ],
+      "artifact_sha256": "be163094b5fefcc6fe9fdb37dcec8b66fbabf55b063104e91c871dfad46fa040"
+    },
+    {
+      "version": 2,
+      "actual_exec_session": 9262,
+      "actual_exit": 0,
+      "terminal": "cdcb71",
+      "bytes": 1468,
+      "methods": [
+        189924,
+        189926
+      ],
+      "artifact_sha256": "1b1c6c4cf264114bde57bc81c2f1cb28868c8518dab731b4b4a2871a0602ed15"
+    },
+    {
+      "version": 3,
+      "actual_exec_session": 45525,
+      "actual_exit": 0,
+      "terminal": "277bf4",
+      "bytes": 984,
+      "methods": [
+        190101,
+        190433
+      ],
+      "artifact_sha256": "e40a797d31d0652679f3b85283890c0bf163e126f7348e3ac545e3c24b3f6c46"
+    },
+    {
+      "version": 4,
+      "actual_exec_session": 43994,
+      "actual_exit": 0,
+      "terminal": "054ad5",
+      "bytes": 160,
+      "methods": [
+        190431
+      ],
+      "artifact_sha256": "8dea10e9b67b83aa404276edf0b43ca038b7a6c022c59fe5614ecdd0a15537e6"
+    },
+    {
+      "version": 5,
+      "actual_exec_session": 31787,
+      "actual_exit": 0,
+      "terminal": "415323",
+      "bytes": 472,
+      "methods": [
+        190430
+      ],
+      "artifact_sha256": "0b63d00e8fddcedd0ead7815b987e58f834cd1b7316cbc18656530d717de1653"
+    },
+    {
+      "version": 6,
+      "actual_exec_session": 62980,
+      "actual_exit": 0,
+      "terminal": "da24fc",
+      "bytes": 492,
+      "methods": [
+        190455
+      ],
+      "artifact_sha256": "82adfa49b5607a631be0946a5486fc7dab8e5312a583103a1d6675e71eac3718"
+    }
+  ],
+  "rea_distinct_methods": 12,
+  "rea_bounded_static_bytes": 5508,
+  "onenter_partial_due_exception_flow_into_next_method": true,
+  "caption_localized_values_unresolved": true,
+  "old_route_reader_incomplete_preserved": true,
+  "full_literal_decoder_and_exact_unlock_route_dto_bound": true,
+  "real_profiles_tables": [
+    21,
+    23
+  ],
+  "real_coin_cap_levels": [
+    1,
+    59,
+    60,
+    120
+  ],
+  "current_static_archive_times_reached": 44,
+  "opening_zero_clock_closed_and_all_44_start_edges_checked_each_profile": true,
+  "account_unlock_and_periodic_credit_implemented": false,
+  "battle_protection_or_native_gameplay_enabled": false,
+  "new_api_requests": 0,
+  "native_inputs": 0,
+  "new_exe": false,
+  "new_gamedata_imports_this_subphase": false,
+  "official_or_current_saves_modified": false,
+  "full_goal_complete": false,
+  "source_commit": "470fea85e632e3b6c669ea35880db167e4c5a112"
+}

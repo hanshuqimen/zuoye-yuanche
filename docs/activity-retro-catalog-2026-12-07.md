@@ -46,3 +46,5 @@
 本阶段 0 原版/Android/管理输入、0 新战斗、0 新 EXE；没有重复旧关，也没有恢复取消的剿灭验收。玩家的归档入口和账户资格仍未验收，ACTIVITY 原有明确拒绝保持。77 检查和实际表导入不等于归档模式已可玩。
 
 下一步用 REA 核玩家 block 的 locked/open、unlock 请求与路由、归档币周期及 noCostCnt / isApProtect，再以独立领域事务接入持久化与增量；冻结战斗所选定义和来源，避免跨时间结束时使用旧复刻退款。前置训练/剧情、自定义活动插件、掉落资格、记录修复各自保留未完成。已有 Windows 候选未含普通模式和本批目录，完整模式、原版消费、离线 Golden、两小时、完整性能与 HarmonyOS 继续未完成。
+
+2026-12-07 归档目录/选择器source1cc56f6ecb2a2fcc429645365fd96d23429a3b46已公开MIT main469fcdee8f049b7f921e03924a502d45596df6b1/tree db152edb0077fff7f135aa3af1051baa599d4f50（父ecfef6b）。30上传对象/21新Blob/30新Git对象已扫描，独立tree/每Blob/Public-MIT-ref-父实读和单次非强推CAS过；1229公开/1044源码/482完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，10080实际0/b69e01。增量2771728字节/SHA cb44d01d5747d57b5e03c197981d21c6840296989fab7e67bcb5e18072b2da06，只需原d40基包，旧包/发行/保存/失败/Git历史保持。两latest原raw保存后同一时间戳轮换，Windows已验旧字段保持且当前source不在旧EXE。首次本地verifier沿用旧指针在下载前245ae4实际1；v2仅改新指针后完整通过，失败保留，GitHub mutations没有重试。77检查、双21/23表导入、99个-1反例与先前REA失败已公开；本回执晚于包，下一实质点自然收录，不递归发布纯回执。归档账号/战斗/原版仍未完成。

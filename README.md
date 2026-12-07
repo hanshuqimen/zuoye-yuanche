@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `1cc56f6`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `470fea8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -588,3 +588,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/activity-retro-catalog-2026-12-07.md) · [验证摘要](validation/retro-catalog-20261207.json)。
 
 [本次完整历史增量](history/source-updates-1cc56f6.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 归档开放与等级币上限
+
+按REA接归档币等级上限与独立开放时间查询，16新增检查全过（11等级+5时间），旧77未受影响不重跑，累计93只指目录/选择器/规则家族。双21/23实际档等级1/59取2、60/120取3，两档44活动开点/前一秒/零时钟与源字节均核。6个REA会话12不同方法5508字节完成status-close/子退出0；真实解锁路由及DTO已绑定，OnEnter异常越界partial与本地化/计数未知保留。没有发币、解锁、活动开战、原版输入或新EXE，完整目标ACTIVE。
+
+[静态依据、工具和失败](docs/activity-retro-account-contract-2026-12-07.md) · [验证摘要](validation/retro-account-20261207.json)。
+
+[本次完整历史增量](history/source-updates-470fea8.bundle)仅需原始d40完整包；所有旧检查点保持。

@@ -65,6 +65,16 @@ class RetroCoinRules:
     unlock_cost: int
     caps: tuple[tuple[int, int], ...]
 
+    def cap_for_level(self, level: int) -> int:
+        # M192326 uses PlayerDataModel.status.level and selects the value at
+        # the largest eligible key, regardless of dictionary order or values.
+        _amount(level)
+        matched, result = -1, 0
+        for threshold, cap in self.caps:
+            if matched < threshold <= level:
+                matched, result = threshold, cap
+        return result
+
 
 @dataclass(frozen=True, init=False)
 class RetroCatalog:
@@ -177,3 +187,11 @@ class RetroCatalog:
 
     def activity(self, ident):
         return json.loads(self.activities[ident])
+
+    def available_at(self, ident, at: int) -> bool:
+        # M192705 compares startTime directly; unlike M30771 there is no
+        # nonpositive-clock fallback. Previewing an archive does not open it.
+        timestamp(at)
+        _ident(ident)
+        value = self.activities.get(ident)
+        return value is not None and json.loads(value)["startTime"] <= at
