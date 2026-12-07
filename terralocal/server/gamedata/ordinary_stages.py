@@ -1,10 +1,20 @@
-"""Ordinary base/standard stages and the frozen client's protection calendar.
+"""Ordinary stage classification and the frozen client's protection calendar.
 
-Active protection, activities, easy/tough/shared stages and negative calendar
-bounds remain unsupported. A prepared drop catalog does not authorize entry.
+Legacy base/standard admission and the pinned shared SUB subset are separate.
+Preparing a drop catalog does not authorize entry or implement other modes.
 """
 
+from terralocal.server.gamedata.battle_rules import available as modern_rules
+
 MAX_PROTECTION_RANGES = 64
+
+
+def shared_sub_mode(data, stage):
+    """The pinned shared SUB rows keep their own identities and paid costs."""
+    return (modern_rules(data) and stage.get("stageType") == "SUB"
+            and stage.get("difficulty") == "NORMAL" and stage.get("diffGroup") == "ALL"
+            and stage.get("appearanceStyle") == "SUB" and not stage.get("isStoryOnly")
+            and stage.get("isPredefined") is False)
 
 
 def ordinary_mode(stage, diff_groups=None, stages=None):

@@ -1,33 +1,26 @@
 # 当前状态与按需入口
 
-完整原版客户端本地后台目标 ACTIVE，尚未完整交付。宿主full access/network/never有效，常规操作无需逐次授权；新增文件只在项目内，Python先tools/env.ps1，每pytest新basetemp。旧保存/失败/发行/Git历史保留，不reset/clean/强推。Computer Use既有Esc停止未归还；本批0原版/Android/管理/现用保存，不读官方认证或浏览器凭据。
+完整原版客户端本地后台目标ACTIVE，尚未完整交付。宿主full access/network/never有效，常规操作不逐次授权；新增开发/缓存/临时/恢复只在本项目，Python先tools/env.ps1，每pytest新basetemp。旧保存/失败/发行/Git历史保留，不reset/clean/强推。Computer Use既有Esc停止未归还，本批0原版/Android/管理/现用保存；不读官方认证或浏览器凭据。
 
-2026-12-07 当前goal继续，前goal turn为progress：现代战斗80703c5已公开/全恢复，随后新增ALL固定阵容分支。main_14-20等4 MAIN_PREDEFINED及tr_19–25共11个，按冻结v077版本/两表/完整定义限定零费用、零常规收益、禁用演习代理和确定首次源石；其余MAIN玩家阵容1个与SUB玩家阵容3个保留未实现，不把ALL全当免费。9新增+关联共73检查过（35391完成/cf04bb、wrapper0），两档逐一11关共72组件ASGI过（87496完成/31ea50、wrapper0），各89表恢复、原/复制SHA及21条旧NONE训练规则原字典保持。前关/前章为审计QA，目标通关/OP走接口；0原版/Android/管理/现用保存/新EXE。新码尚未提交/公开，完整目标ACTIVE。 [ALL报告](../shared-predefined-stages-2026-12-07.md)。
+2026-12-07 ALL玩家分支已接：3个SUB/NORMAL/ALL各18AP，按独立ID/前置/玩家编队及匹配组合结算；main_12-14用严格版本/全部零资源旗标/完整首次OP奖励对象生成表定0费用规则，显式校验自定义策略优先。新增14检查、相关ID去重247通过，公共路径157项63094完成/66c1ef和8文件Ruff过。双档SUB链36组件请求（32正常/2缺目录503/2当时未接MAIN的501）、随后零费MAIN20（14正常/6预期400）及各89表恢复过，79706/0/dff793、79496/0/78bc6d和独立wrapper0。SUB目标后两关前置均由前次接口自然产生；外部前关/前章/代理门槛与SUB理智200为审计QA，目标通关/物品/OP不手写。0原版/Android/管理/现用保存/新EXE。新码未提交/新公开，完整目标ACTIVE。
 
-2026-12-07 现代战斗源码已接全额退款/无限演习、精确isRetro、冻结完整定义与费用、v2来源掉落及回放、启动和三条恢复准入。当前33新增检查/关联去重264通过，双实际21/23表40 ASGI（38正常/2预期锁定）与各89表逐行恢复、cold和源SHA过，93777/0/1b4ef7及独立wrapper0；每档5个自有会话。前置/理智500为审计QA，非自然客户端；0原版/Android/管理/新EXE。CLI真实正负0/2、343目录相等、数据库SHA保持。源码80703c5及验证已公开并全恢复，完整目标ACTIVE。
+本地HEADa73a92abd186eedeea9609593dcecff5b8035178，以上新增玩家分支未提交。权威latest仍sourcea73/main5ed7f866bd857e54dd829ec2a67951870a5f405f/treee8c15bae84332b9add8bf534d2625e79f2715259：23上传/16新Blob/26新对象扫描，单次非强推CAS后匿名HTTP1.1浅公开HEAD的1275文件全SHA，1075源码/488完整开发历史恢复及双strict fsck/干净，21420实际0/cb4a16、wrapper0。浅的是公开Git提交图，完整开发历史实际恢复；两次先前clone的curl56/earlyEOF日志保留。两latest旧raw及33个Windows已验字段保持且contains_current_source=false。增量2942434字节/SHAa5a8b32670de6c6303772132c9b6d676383bd1e292b6ae3c9d29e973f5f230a5，仅需原d40基包。[检查点](CHECKPOINTS.md)。
 
-2026-12-07 现代战斗source80703c5b6f36cb58e592f117b215950303ce0fcc已公开MIT maindce0cd3749534cca8c76503e88618730e16b803c/treee1778137022e3681af550d7dd57c017fecc08567（父e4d01a58）。35上传对象逐Blob/独立tree/Public-MIT-ref-父核对及单次非强推CAS过；28新Blob/40新Git对象扫描。1268公开/1071源码/487历史匿名全SHA/Git/双strict fsck/干净恢复，79045完成/280098，工具漏exit但独立shell捕获0；旧verifier49613/1因过期上一checkout路径保留，v2仅修工具并在新Root子目录恢复，无GitHub mutation重试。增量2917634字节/SHA73810324484b3a0c0c1c999a34bc1a7059d518348bfbc1051c30966e4f1c9b9b，仍仅需原d40基包；原保存/失败/发行/Git历史保持。两latest旧raw后同UTC轮换，Windows已验字段原样保持且contains_current_source=false。33新增/去重264检查、双档40 ASGI/89表恢复/343经验条目/CLI正负及QA、旧会话/原版/发行未完成边界均公开。本回执晚于包，下一实质点收录，不递归纯回执发布。完整目标ACTIVE。 [检查点](CHECKPOINTS.md)。
+[SUB规则/统计/QA/失败](../shared-sub-stages-2026-12-07.md) · [零费玩家关/明确默认值/自定义优先](../zero-cost-player-stage-2026-12-07.md)。本轮目录343→346，旧343运行规则及默认v1的289模型逐对象保持，20630完成/8d51bd；221 MAIN基表/27 SUB基表/98 ACTIVITY归档。3 SUB的mainStageId同为easy_sub_09-1-1，不据此合并次数/星数；完整样本80/2234/126，12/39/15组合。main_12-14精确合同扫描两档都仅匹配该关，不把缺统计或空对象当免费成功。新增4 SUB+10零费检查；最初2个夹具理智不足失败只修自有QA资金后过，39+修后2为41；关联52、共享/训练/零费42、自定义1、公共157分批去重247，旧失败/Ruff及一次文档patch拒绝无改动均保留，不为记录重跑未影响旧检查。
 
-[现代费用/归档掉落、失败和玩家审计](../modern-battle-fees-and-archive-drops-2026-12-07.md)：官方2025-08-02已取消战败/放弃AP惩罚及演习券/次数限制，规则绑定v077版本、2f1b469b关卡表、7a095a77常量表，不以可变时钟启用。1336非剧情归档apCost==apFailReturn，旧保护计数字段不能阻塞现代费用。新会话冻结身份/完整定义/费率与private codec v2；旧v1会话/历史收据保持兼容。演习无掉落依赖、无普通计数/收益/通关任务，practiceTimes暂为本地开战次数，官方时机未验。普通归档MAIN/SUB/ACTIVITY NORMAL/NONE非固定阵容复用同一管线，其他模式独立保留。
+已公开[固定ALL11关](../shared-predefined-stages-2026-12-07.md)有9新增/73关联及双档72组件/89表恢复；与本轮4玩家分支合看，当前15个非剧情ALL后台类型均有实现，不能冒称整章自然可玩或原版全通过。旧NONE训练两档各21条原字典保持。REA32字节getter成功、1748字节5方法部分入口含Hotfix/terminal限制及首次timeout/空未知调用准备失败保持；字段0x10是stageType、0xea是isPredefined、0xf0是appearanceStyle，受保护默认枚举不是数值证明。
 
-schema2掉落同时绑定所选源/完整定义/独立统计ID，旧schema1输出和规则hash保持。343匹配条目为221 MAIN基表/24 SUB基表/98 ACTIVITY归档，非全部归档可玩。DV-3 4927样本、GA-7 29934样本，精确区域/代号/开点匹配归档统计，拒绝原活动同名误用。统计频次、家具身份与缺首通数仍有公开报告中的本地策略边界。目录和所有QA仅新Root缓存，不切换现用配置。
+[现代费用/归档掉落](../modern-battle-fees-and-archive-drops-2026-12-07.md)：绑定v077版本/2f1b469b关卡表/7a095a77常量表的新会话全额战败/放弃退款、无限无奖励演习、完整冻结费用/定义、来源掉落与回放和恢复；旧v1会话/收据保持，practiceTimes是本地开战计数。官方2025-08-02规则已核，noCostCnt历史未知不再作现代AP门槛。旧264检查/40组件/343旧条目的当时证据保持；本轮新增的346目录不覆盖旧文件。21/23表全hash755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8、93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749原字节保持，schema0043/89表。
 
-检查：150旧关联96881/0，75现代/回放79133/0，29新来源b4f67e/0，63来源/旧掉落/模式52792/0，最终33现代+来源81420/0；按ID去重264，14修改Python Ruff4faa2d/0。真实组件前三版工具错误保留：新序号包络全等3dd3fe/1、漏前章末关66962/1、重登录包络全等97949/1；v4只修工具/新目录，分清同登录冷收据与新登录业务幂等后通过。未为工具改服务器。退款/演习/实际奖池/正常扣币解锁/回放/预扣跨重启退款/源及复制SHA/两89表恢复均已验，不能当原版消费或全玩法通过。
+已有[入口](../activity-retro-entry-2026-12-07.md)、[剧情](../activity-retro-story-stages-2026-12-07.md)、[钱包](../activity-retro-wallet-2026-12-07.md)、[普通模式](../stage-mode-contract-research-2026-12-06.md)分别有已公开证据，不与本批数量相加成全系统完成。奖励补领、其他活动/高级模式保持未完；旧ET零值守卫和appearance字段错误推断均已纠正，原失败保留。
 
-此前入口/剧情/钱包已公开，保留[入口](../activity-retro-entry-2026-12-07.md)、[剧情](../activity-retro-story-stages-2026-12-07.md)、[钱包](../activity-retro-wallet-2026-12-07.md)、[目录](../activity-retro-catalog-2026-12-07.md)、[普通模式](../stage-mode-contract-research-2026-12-06.md)。schema0043/89表；双档755d4366/93031bf3原字节保持。旧ET无条件零守卫的真实反例已撤回，旧源码/失败历史不覆盖当前状态。
+已验Windows仍dist/releases/20261206T100445.800684Z-cacf8679，业务source5e1a05b/旧schema0042、14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a，2CLI/419TLS和顺序性能仅旧候选，不含后来普通模式/归档/钱包/剧情/现代及ALL。旧发行保持。[范围](../windows-admission-performance-candidate-2026-12-06.md)。
 
-Windows已验仍dist/releases/20261206T100445.800684Z-cacf8679：旧source5e1a05b/schema0042，14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a；2CLI/419TLS及顺序性能仅旧候选，不含后来普通模式/归档/钱包/剧情/本次现代费用。旧发行保持。[范围](../windows-admission-performance-candidate-2026-12-06.md)。
+下一先提交/公开本轮玩家分支并匿名全部HEAD/完整源历史恢复；再核NORMAL/EASY/TOUGH自然进度联动（共享关的EASY前置不能从QA推成自然连通）和包含新源码Windows候选。旧会话费用升级、迟到旧收据对任意较新快照安全、精确practiceTimes/noCostCnt、完整列举玩法/原版消费/成熟Windows/离线Golden/两小时/完整性能/HarmonyOS仍未完成。不重打实际旧关，不恢复剿灭。当前无测试/REA/服务在途。
 
-下一先保存ALL固定阵容源码公开回滚点并匿名恢复，再核ALL玩家阵容3 SUB及零费用MAIN、共享进度/掉落，继续其他归档模式和奖励补领。旧会话升级、practiceTimes官方语义、noCostCnt历史更新、完整列举玩法/原版消费/成熟Windows/离线Golden/两小时/完整性能/HarmonyOS仍未完成。不重打旧关，不恢复剿灭验收。当前无测试/服务/REA在途。
+验证证据：.cache/crisis-20261206/all-player-scope-checks-20261207-v1.json、shared-sub-drop-catalogs-20261207-v1、shared-sub-real-api-20261207-v1、zero-player-real-api-20261207-v1。最后两份组件均初版通过；零费规则完成前SUB组件的两个MAIN501是历史边界，当前MAIN另20请求已验，不能拿旧501覆盖当前。
 
-前STATE原raw：state-archive/STATE-20261207-before-modern-battle-validated-a93e94426ab0.md，SHAa93e94426ab06a5122d3e039f3dbc15d8e5a0a9f8c9661f4a20a35f3ba5022e8。
-
-
-ALL只读初探c99d2e/0：双档当前main_14-20为基表MAIN/NORMAL/ALL，AP/退款0、不能演习或代理、前置easy_14-19；36条ALL含15非剧情（MAIN12/SUB3），其他字段/结算仍须单独核，尚未新接ALL源码。本地all-stage-contract-research-20261207-v1/actual-all-stage-projection.json。
-
-本次公开前STATE原raw：state-archive/STATE-20261207-before-public-modern-battle-85c3d8247df4.md，SHA85c3d8247df4e368635e325befc599485eacb22633ec0b270d777ce14ecf3a82。
+前STATE原raw：state-archive/STATE-20261207-before-all-player-validated-ffba0d6393a4.md，SHAffba0d6393a4843542466488c9d52d4702bae3c9a6e8b8de37534bef14e4f89d。
 
 
-ALL REA：v1五方法1748字节/2c832299，32591首次provider_timeout且其余入口保留Hotfix/terminal局部限制；v2单方法准备因helper拒绝空未知调用而失败/依赖报告未产生。v3复用原artifact仅请求32字节32591，66250完成/5453be、wrapper0，无额外重试，公共close/子退出0。原生偏移23dff6核stageType0x10/isPredefined0xea/appearanceStyle0xf0；撤回把0x10当appearanceStyle的中间猜测，不用受保护枚举默认值冒称整数4绑定。协议null squad原版消费未验。v1真实API65437/1把旧收据delta套到较新快照，已仅修工具并保留新v2现场；任意较新快照的迟到增量安全仍未证。详细失败与证据见ALL报告。
-
-本次ALL验证前STATE原raw：state-archive/STATE-20261207-before-shared-fixed-validated-ac74b970dc01.md，SHAac74b970dc016d0f96c669fdf12e9efab4085a27b4f868dbe0180c6d9ee344f7。
+2026-12-07 实物补核：a73前两次网络失败的clone目录已由Git失败清理，现不存在；仅失败日志、空配置及错误回执实际保留，v3成功公开HEAD与完整源码恢复目录存在。撤回此前“两个失败clone目录保留”的文字推断，未重建假副本、未删除成功历史或保存。证据public-checkpoint-a73a92a-20261207-v1/failed-clone-path-existence-review.json。

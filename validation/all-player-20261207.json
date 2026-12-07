@@ -1,0 +1,58 @@
+{
+  "description": "已接v077的ALL玩家分支：3个SUB各18AP，普通编队/冻结定义/完整统计/退款/演习/代理；main_12-14严格全零资源与完整首次OP对象匹配，不依赖缺失统计、不用万能空成功，显式已校验自定义优先。与已公开11固定ALL合计15个非剧情ALL后台类型有实现。14新增/247限定不同检查、公共路径157复验、两档SUB36组件与MAIN20组件及各89表逐行恢复/冷收据/源SHA通过。SUB后两关目标前置由前关API自然产生，外部前章/前关/代理门槛/200理智是审计QA；0原版/Android/管理/现用保存/新EXE。目录343→346且旧343与默认v1的289逐对象保持。两个夹具理智不足失败/旧文档patch拒绝和先前Git网络失败/自动清理记录保留，未为通过放宽生产规则。NORMAL/EASY/TOUGH自然联动、完整高级模式/奖励补领、旧会话升级/迟到增量、原版消费、成熟Windows/离线Golden/两小时/全性能/HarmonyOS仍未完成，完整目标ACTIVE。",
+  "full_game_delivered": false,
+  "new_feature_cases": 14,
+  "scoped_distinct_cases": 247,
+  "final_common_regression_cases": 157,
+  "actual_gamedata_profiles": 2,
+  "shared_sub_component_requests": 36,
+  "shared_sub_component_statuses": {
+    "200": 32,
+    "503": 2,
+    "501_historical_before_free_main_implementation": 2
+  },
+  "zero_main_component_requests": 20,
+  "zero_main_component_statuses": {
+    "200": 14,
+    "400": 6
+  },
+  "all_nonstory_stage_categories_covered": 15,
+  "shared_paid_sub_stages": 3,
+  "zero_cost_player_main_stages": 1,
+  "previous_fixed_all_stages": 11,
+  "prepared_selected_drop_rules": 346,
+  "previous_343_selected_rules_exact": true,
+  "legacy_v1_289_model_and_rules_exact": true,
+  "target_sub_stage_prerequisite_chain_from_real_api": true,
+  "qa_external_prerequisites_and_sanity_explicit": true,
+  "zero_main_declared_first_op_only_with_exact_schema": true,
+  "validated_custom_policy_preferred": true,
+  "tables_restored_per_profile": 89,
+  "original_client_inputs": 0,
+  "android_commands": 0,
+  "admin_browser_inputs": 0,
+  "new_exe": false,
+  "current_saves_modified": false,
+  "failed_funded_synthetic_fixture_cases_retained": 2,
+  "source_goal_status": "active",
+  "no_schema_change": true,
+  "native_consumption_or_natural_full_mainline_verified": false,
+  "reports": [
+    "docs/shared-sub-stages-2026-12-07.md",
+    "docs/zero-cost-player-stage-2026-12-07.md"
+  ],
+  "pending": [
+    "NORMAL EASY TOUGH natural progression and rewards",
+    "all advanced modes",
+    "reward trails",
+    "legacy active fee upgrade",
+    "late receipt synchronization",
+    "original client consumption",
+    "mature Windows release",
+    "offline Golden Playthrough",
+    "two-hour play",
+    "full performance",
+    "HarmonyOS"
+  ],
+  "source_commit": "7947b39f9163dce60d2d9b118e56fc23f276ffbc"
+}

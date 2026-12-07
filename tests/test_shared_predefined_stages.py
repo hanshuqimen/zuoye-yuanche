@@ -92,7 +92,10 @@ def test_shared_label_does_not_authorize_other_costs_or_modes(fixed):
     rt, secret, client = fixed
     held = rows(rt.database.path)
     reply = begin(client, secret, {**body(), "stageId": "shared", "squad": None})
-    assert reply.status_code == 501, reply.text
+    expected = 503 if rt.data.stage("shared")["stageType"] == "SUB" else 501
+    assert reply.status_code == expected, reply.text
+    if expected == 503:
+        assert "DROP_RULE_MISSING" in reply.text
     assert rows(rt.database.path) == held
 
 

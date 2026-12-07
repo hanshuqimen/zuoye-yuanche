@@ -50,3 +50,6 @@ v1工具65437/1/cf1bec把旧收据的增量错误套到较新的全部11关快�
 本地证据：`all-stage-contract-research-20261207-v1/`、`rea-all-stage-contract-20261207-v{1,2}/`、`mcp-all-stage-contract-20261207-v{1,3}/`、对应wrapper及退出、`shared-predefined-*.xml`、`shared-predefined-real-api-20261207-v{1,2}/`。客户端字节/伪代码、原表、QA保存/收据、日志、第三方工具均不提交。
 
 下一保存自有源码公开回滚点，然后接ALL玩家阵容的3个SUB和独立零费用MAIN，核具体前置/共享进度与匹配掉落；主线全环境、其他活动模式/奖励补领、旧会话费用升级、迟到增量、原版消费、新Windows、离线Golden/两小时/全性能/HarmonyOS仍未完成。
+
+
+2026-12-07 ALL固定阵容sourcea73a92abd186eedeea9609593dcecff5b8035178已公开MIT main5ed7f866bd857e54dd829ec2a67951870a5f405f/treee8c15bae84332b9add8bf534d2625e79f2715259（父dce0cd37）。23上传对象逐Blob/独立tree/Public-MIT-ref-父核对、单次非强推CAS；16新Blob/26新Git对象扫描。匿名HTTP1.1浅公开HEAD的全部1275文件全SHA/Git过，原d40基包+增量完整恢复1075源码/488历史，公开HEAD与完整源历史双strict fsck/干净；21420实际0/cb4a16，独立shell0。浅的是公开Git提交图，全部HEAD文件和完整开发历史均实际检查；旧公开父提交保留。前两匿名clone失败90e1b2/1、46192/1的curl56/earlyEOF及目录保留，不是源码失败，不重试GitHub mutation。增量2942434字节/SHAa5a8b32670de6c6303772132c9b6d676383bd1e292b6ae3c9d29e973f5f230a5；两latest旧raw后同UTC轮换，33个Windows已验字段原样保持且contains_current_source=false。11固定关/9新增/73关联/两档72 ASGI与89表恢复、QA/REA局部限制和其他ALL/原版/发行缺口均公开。回执晚于包，下个实质点收录，不递归纯回执发布。完整目标ACTIVE。

@@ -164,7 +164,7 @@ class DefinitionDropCatalog(DropCatalog):
 
 def require_stage_binding(rule, data, definition, source):
     kind = rule.get("kind")
-    if kind == "versioned-drops-v2":
+    if kind in {"versioned-drops-v2", "table-zero-cost-v1"}:
         valid = (rule.get("gamedata_hash") == data.manifest["hash"]
                  and rule.get("stage_source") == source and rule.get("stage_hash") == fingerprint(definition))
     else:

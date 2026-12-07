@@ -15,7 +15,7 @@ from pathlib import Path
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.battle_rules import available as modern_rules
 from terralocal.server.gamedata.drops import DefinitionDropCatalog, DropCatalog, read_json
-from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_ranges
+from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_ranges, shared_sub_mode
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.gamedata.stage_validity import timestamp
 
@@ -25,10 +25,10 @@ LOCAL_FIRST_PASS = "GameData ONCE display entries; local quantity=1 where the ta
 FURNITURE_POLICY = "Local uniform choice from GameData furniture labelled lucky stage drops; official pool weights unknown"
 
 
-def ordinary_stage(stage, protection, diff_groups=None, stages=None, *, modern=False, archive=False) -> bool:
+def ordinary_stage(stage, protection, diff_groups=None, stages=None, *, modern=False, archive=False, data=None) -> bool:
     mode = (modern and stage.get("stageType") in {"MAIN", "SUB", "ACTIVITY"}
             and stage.get("difficulty") == "NORMAL" and stage.get("diffGroup") == "NONE") if archive else ordinary_mode(
-                stage, diff_groups, stages)
+                stage, diff_groups, stages) or modern and shared_sub_mode(data, stage)
     return (mode and not stage.get("isStoryOnly")
             and not stage.get("isPredefined") and not stage.get("isHardPredefined")
             and not stage.get("isStagePatch") and stage.get("apCost", -1) >= 0
@@ -188,7 +188,7 @@ def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="offic
                 continue
             definition = selected.data if selected else base
             archive = selected is not None and selected.source == "retro_table"
-            if not ordinary_stage(definition, protection, diff_groups, data.stages, modern=modern, archive=archive):
+            if not ordinary_stage(definition, protection, diff_groups, data.stages, modern=modern, archive=archive, data=data):
                 continue
             public = by_stage.get(stage_id)
             if archive:
