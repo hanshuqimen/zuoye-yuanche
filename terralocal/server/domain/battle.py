@@ -13,6 +13,7 @@ from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
+from terralocal.server.domain.stage_access import StageAccess, battle_definition
 from terralocal.server.gamedata.conditions import required_stars
 from terralocal.server.gamedata.drops import select_rewards
 from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_active, protection_ranges
@@ -54,8 +55,12 @@ def member_snapshot(ctx, member):
     return value
 
 
-def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None) -> bool:
-    definition = ctx.data.stage(stage_id)
+def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None, access: StageAccess | None = None) -> bool:
+    access = StageAccess(ctx) if access is None else access
+    selected = access.select(stage_id)
+    if selected is None:
+        return False
+    definition = selected.data
 
     def saved(key):
         return (ctx.session.get(m.StageProgress, (ctx.account_id, key))
@@ -69,7 +74,7 @@ def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None) -> bo
         chapters = ctx.data.table("zone_table").get("mainlineAdditionInfo", {})
         chapter = chapters.get(zone_id)
         if chapter:
-            if chapter.get("zoneOpenTime", -1) > ctx.now:
+            if chapter.get("zoneOpenTime", -1) > access.at:
                 return False
             previous = chapter.get("preposedZoneId")
             if previous:
@@ -90,7 +95,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     from terralocal.server.domain.rogue_battle import ensure_no_active
 
     ensure_no_active(ctx)
-    definition = ctx.data.stage(stage_id)
+    definition = battle_definition(ctx, stage_id)
     if definition.get("stageType") == "CAMPAIGN":
         raise DomainError("CAMPAIGN_BATTLE_UNSUPPORTED", "剿灭战斗需使用独立结算流程，当前未扣除理智", 501)
     if definition["isStoryOnly"]:
@@ -159,7 +164,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
 
 def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[dict | None] | None,
                  *, drop_rules: dict, replay: bool = False) -> dict:
-    definition = ctx.data.stage(stage_id)
+    definition = battle_definition(ctx, stage_id)
     predefined = bool(definition.get("isPredefined"))
     table = ctx.data.table("stage_table")
     if (not ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages)

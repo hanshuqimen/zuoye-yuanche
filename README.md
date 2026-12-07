@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `3452d71`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `74c02d7`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -604,3 +604,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/activity-retro-wallet-2026-12-07.md) · [验证摘要](validation/retro-wallet-20261207.json)。
 
 [本次完整历史增量](history/source-updates-3452d71.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 归档入口、剧情通关与费用选择
+
+归档剧情按完整所选定义接精确提交/关卡三星/首通源石/任务和增量，MAIN/ACTIVITY/SPECIAL_STORY共130绑定；旧读flags仅授权后修进度且不补未知奖励，区块解锁同一增量修复。25新增+76关联去重101通过，最终34复验79197/0/42d33c；与入口190合并为228不同通过，不能与钱包249重复相加。双档组件36 ASGI（30正常/6预期锁定），89表全行恢复/冷收据同，5886完成/bf8611/shell0；ACTIVITY与SPECIAL各1行前置、旧读账号为显式QA夹具，0实际战斗，非自然玩法链。未提交ET零值守卫曾误拒34主线，936e67/1保留且撤回；460字节REA74222/0/6d4dc5及字段赋值确认仅非空etItemId启用etCost，最终允许未启用-1，双档130归档+43MAIN当前规则全部通过9de938/0。v1 API工具AuditLog列名错误cab623/1保留，v2只修工具与新现场。0原版/Android/管理/新EXE，归档战斗/保护/奖励补领仍未完成，完整目标ACTIVE。
+
+[静态依据、工具和失败](docs/activity-retro-story-stages-2026-12-07.md) · [验证摘要](validation/retro-story-20261207.json)。
+
+[本次完整历史增量](history/source-updates-74c02d7.bundle)仅需原始d40完整包；所有旧检查点保持。

@@ -21,6 +21,7 @@ from terralocal.server.domain.retro import available as retro_available
 from terralocal.server.domain.retro import snapshot as retro_snapshot
 from terralocal.server.domain.rogue_topics import available as rogue_available
 from terralocal.server.domain.rogue_topics import snapshot as rogue_snapshot
+from terralocal.server.domain.stage_access import StageAccess
 from terralocal.server.persistence import models as m
 from terralocal.server.protocol.home import initial_display
 from terralocal.server.protocol.mission_state import snapshot as mission_snapshot
@@ -78,6 +79,7 @@ class SyncDataAssembler:
             squads[squad.squad_id] = {"squadId": squad.squad_id, "name": squad.name, "slots": squad_slots}
         replays = {r.stage_id for r in ctx.read_rows(m.StageReplay) if replay_available(ctx, r)}
         progress = {r.stage_id: r for r in ctx.read_rows(m.StageProgress)}
+        access = StageAccess(ctx, at=self.period_at)
         campaign = campaign_snapshot(ctx, at=self.period_at) if campaign_available(ctx.data) else None
         stages = {r.stage_id: {"stageId": r.stage_id,
                                "state": 3 if r.stars == 3 else 2 if r.stars else int(r.start_count > 0),
@@ -85,14 +87,19 @@ class SyncDataAssembler:
                                "startTimes": r.start_count, "practiceTimes": 0,
                                "hasBattleReplay": r.stage_id in replays, "noCostCnt": 0}
                   for r in progress.values()}
-        # Unlocked, unplayed mainline and SUB stages have a PlayerStage entry.
+        # Unlocked, unplayed mainline, SUB and selected archive stages have a PlayerStage entry.
         # Missing entries make the frozen client treat the first chapter as
         # locked. Derive these views from the same rules used for battle start;
         # reading the save must not invent a start, clear or persisted progress.
+        archive_ids = ctx.data.retro.stages if retro_available(ctx.data) else {}
         for stage_id, definition in ctx.data.table("stage_table")["stages"].items():
             known_campaign = campaign is not None and stage_id in campaign["instances"]
-            if ((definition.get("stageType") in ("MAIN", "SUB") or known_campaign) and stage_id not in stages
-                    and unlocked(ctx, stage_id, progress=progress)):
+            ordinary_view = definition.get("stageType") in ("MAIN", "SUB") or known_campaign
+            if stage_id in stages or not (ordinary_view or stage_id in archive_ids):
+                continue
+            selected = access.select(stage_id)
+            if (selected is not None and (ordinary_view or selected.source == "retro_table")
+                    and unlocked(ctx, stage_id, progress=progress, access=access)):
                 stages[stage_id] = {"stageId": stage_id, "state": 0, "completeTimes": 0,
                                     "startTimes": 0, "practiceTimes": 0, "hasBattleReplay": False, "noCostCnt": 0}
         inventory = {r.item_id: r.count for r in ctx.read_rows(m.InventoryItem)}
@@ -113,7 +120,7 @@ class SyncDataAssembler:
                   "buyApRemainTimes": 0,
                   "practiceTicket": 0, "apLimitUpFlag": 0, "avatarId": "0",
                   "globalVoiceLan": profile.flags.get("voiceLan", "JP"),
-                  "mainStageProgress": main_stage_progress(ctx, progress),
+                  "mainStageProgress": main_stage_progress(ctx, progress, access=access),
                   "progress": profile.flags.get("progress", 0),
                   "serverName": "TerraLocal",
                   "monthlySubscriptionStartTime": 0, "monthlySubscriptionEndTime": 0,

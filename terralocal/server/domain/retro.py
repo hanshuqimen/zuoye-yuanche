@@ -150,7 +150,27 @@ def unlock(ctx, ident):
                                     kind="UNLOCK", amount=-cost, balance_after=row.coin,
                                     created_at=ctx.now, retro_id=ident))
     ctx.session.flush()
+    from terralocal.server.domain.story import reconcile_stages
+
+    # Old read flags can suppress a new native commit. Once ownership is valid,
+    # repair their progression in this same delta without re-paying old rewards.
+    reconcile_stages(ctx)
     return {"result": 0}
+
+
+def _blocks(ctx):
+    blocks = ctx.read_rows(m.RetroBlock)
+    if {b.retro_id for b in blocks} != ctx.data.retro.activities.keys():
+        raise DomainError("RETRO_STATE_INCOMPATIBLE", "归档区块目录不完整", 503)
+    return blocks
+
+
+def unlocked_blocks(ctx, *, at=None):
+    """Bound ownership and release time only; stage prerequisites are separate."""
+    _account(ctx)
+    at = ctx.now if at is None else at
+    return frozenset(b.retro_id for b in _blocks(ctx)
+                     if not b.locked and ctx.data.retro.available_at(b.retro_id, at))
 
 
 def snapshot(ctx, *, at=None):
@@ -159,9 +179,7 @@ def snapshot(ctx, *, at=None):
     week = ctx.session.get(m.RetroWeek, (ctx.account_id, period))
     pending = (ctx.now >= row.observed_at and
                (period > row.highest_week or period == row.highest_week and week is not None and week.claimed_at is None))
-    blocks = ctx.read_rows(m.RetroBlock)
-    if {b.retro_id for b in blocks} != ctx.data.retro.activities.keys():
-        raise DomainError("RETRO_STATE_INCOMPATIBLE", "归档区块目录不完整", 503)
+    blocks = _blocks(ctx)
     # Fresh accounts have no record-restoration claims or reward permissions.
     # Their separate reward routes remain unsupported rather than minting any.
     return {"coin": row.coin, "supplement": bool(pending),

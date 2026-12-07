@@ -65,3 +65,5 @@ schema `0043_retro_accounts` 在原 85 表上增加 `retro_accounts`、`retro_bl
 本轮 0 原版输入、0 Android 命令、0 管理页面、0 战斗、0 新 EXE；Computer Use 的既有停止仍未归还。未重复游玩同关，未恢复剿灭。所有开发与隔离保存均在项目内，原实例/现用保存/旧发行物保持。
 
 目前玩家归档钱包和解锁已接源码及 QA API，不能称 44 个活动都已原版可玩。下一步接常驻归档入口、区域/前置/剧情、演习资格、所选完整关卡定义和冻结退款；首次失败计数需继续按具体消费者与匹配表研究。奖励补领、通用 ACTIVITY 战斗、main_14-20 ALL、原版/离线 Golden/两小时及成熟 Windows 仍未完成，完整后台目标 ACTIVE。
+
+2026-12-07 归档钱包/周补给/原子解锁source3452d71a6b77d7ea8ee8dd05e65c89e415c2d640已公开MIT main3a91d54c49063f50e766d9244eae693d1b629dee/tree3c7f16c49f4ea362789c17101862793246090b51，父63cae5ed。39上传对象/31新Blob/43新Git对象已扫描，每Blob与独立tree、Public/MIT/ref/父实读及单次非强推CAS核对；1246公开/1055源码/484历史匿名新Root全SHA/Git/双strict fsck/干净恢复。verifier25233已结束/c357e7，write_stdin未给exit_code，不补造0；后置完成证明准入425bbd实际0。增量2966862字节/SHA521a21dda1030ae8d948821cafa6d44e0f7bf9e834f6404ee6a0455ac40581c1，仅需原d40基包。纯FSidle明确未执行后只重读一次；create_commit返回仅SHA导致本地wrapper断言失败，保留原回执，随后实取commit树/父后继续，所有GitHub mutations无重试。两latest原raw保留后同一UTC轮换；旧Windows字段保留且contains_current_source=false。249限定不同检查/36钱包、双档20 ASGI/89表恢复、全部失败与本地策略/未实现范围已公开。本回执晚于bundle，下一实质点收录，不递归发布纯回执；完整目标ACTIVE。

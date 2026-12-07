@@ -2,7 +2,8 @@
 
 from terralocal.server.domain import battle
 from terralocal.server.domain.errors import DomainError
-from terralocal.server.gamedata.story_stages import POLICY, story_stage
+from terralocal.server.domain.stage_access import StageAccess
+from terralocal.server.gamedata.story_stages import POLICY, RETRO_POLICY, story_stage
 from terralocal.server.persistence import models as m
 
 
@@ -34,15 +35,21 @@ def finish(ctx, story_id: str) -> dict:
         raise DomainError("UNKNOWN_STORY", "剧情不在当前数据版本中", 404)
     if definition["disabled"] or not definition["needCommit"]:
         raise DomainError("STORY_NOT_COMMITTABLE", "此剧情没有可提交的完成状态")
-    stage = story_stage(ctx.data, definition)
     existing = ctx.session.get(m.StoryCompletion, (ctx.account_id, story_id))
     if existing or ctx.profile.flags.get("story", {}).get(story_id):
-        if stage is not None:
+        try:
+            stage = story_stage(ctx.data, definition, at=ctx.now)
+        except DomainError as error:
+            if error.code not in {"STORY_STAGE_UNSUPPORTED", "STORY_STAGE_NOT_OPEN", "RETRO_DATA_MISSING"}:
+                raise
+            stage = None
+        if stage is not None and StageAccess(ctx).select(stage["stageId"]) is not None:
             # Legacy story flags establish completion, not whether an old
             # external/GM save already received its OP. Repair progression
             # without retrospectively paying an unprovable award.
             complete_stage(ctx, stage, legacy=True)
         return {"items": []}
+    stage = story_stage(ctx.data, definition, at=ctx.now)
     if stage is not None and not battle.unlocked(ctx, stage["stageId"]):
         raise DomainError("STORY_LOCKED", "尚未满足剧情关的解锁条件")
     flags = {**ctx.profile.flags.get("story", {}), **{r.story_id: 1 for r in ctx.rows(m.StoryCompletion)}}
@@ -70,6 +77,9 @@ def finish(ctx, story_id: str) -> dict:
 
 def complete_stage(ctx, definition, *, legacy):
     stage_id = definition["stageId"]
+    selected = ctx.data.select_stage(stage_id, ctx.now)
+    if selected is None or selected.data != definition:
+        raise DomainError("STORY_STAGE_INCOMPATIBLE", "剧情关定义与当前版本或开放时间不匹配", 503)
     row = ctx.session.get(m.StageProgress, (ctx.account_id, stage_id))
     if (row is not None and row.stars == 3 and row.first_clear_claimed
             and row.unlocked and row.clear_count >= 1):
@@ -83,8 +93,10 @@ def complete_stage(ctx, definition, *, legacy):
         rewards = [{"id": "4002", "type": "DIAMOND", "count": definition["diamondOnceDrop"]}]
     row.stars, row.unlocked, row.first_clear_claimed = 3, True, True
     row.clear_count = max(1, row.clear_count)
-    ctx.emit("StoryStageFinished", stage_id=stage_id, policy=POLICY,
-             legacy_progress_only=legacy, gamedata_hash=ctx.data.manifest["hash"])
+    ctx.emit("StoryStageFinished", stage_id=stage_id,
+             policy=RETRO_POLICY if selected.source == "retro_table" else POLICY,
+             legacy_progress_only=legacy, gamedata_hash=ctx.data.manifest["hash"],
+             stage_source=selected.source, stage_definition_sha256=selected.sha256)
     ctx.session.flush()
     return rewards
 
@@ -100,17 +112,18 @@ def reconcile_stages(ctx) -> bool:
     completed = {r.story_id for r in ctx.rows(m.StoryCompletion)}
     completed.update(k for k, value in ctx.profile.flags.get("story", {}).items() if value)
     changed = False
+    access = StageAccess(ctx)
     for story_id in sorted(completed):
         definition = ctx.data.table("story_table").get(story_id)
         if definition is None or definition.get("disabled") or not definition.get("needCommit"):
             continue
         try:
-            stage = story_stage(ctx.data, definition)
+            stage = story_stage(ctx.data, definition, at=ctx.now)
         except DomainError as exc:
-            if exc.code == "STORY_STAGE_UNSUPPORTED":
+            if exc.code in {"STORY_STAGE_UNSUPPORTED", "STORY_STAGE_NOT_OPEN", "RETRO_DATA_MISSING"}:
                 continue
             raise
-        if stage is None:
+        if stage is None or access.select(stage["stageId"]) is None:
             continue
         row = ctx.session.get(m.StageProgress, (ctx.account_id, stage["stageId"]))
         if (row is None or row.stars < 3 or not row.first_clear_claimed

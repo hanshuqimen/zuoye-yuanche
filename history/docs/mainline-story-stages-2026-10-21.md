@@ -33,3 +33,5 @@ M54831 AVGUtils.FinishStoryAndCommit静态720字节，REA ev_4c204fc39293956390a
 证据在`.cache/rea-20261021-story-chain/`与`.cache/rea-20261021-story-commit/`；validation.json保存本轮业务指纹c10a1a1a3cf08ba578d541e1d15754cdac936e0e4334d6354127a7ae48531c09、逐源摘要、检查、43关/13终点覆盖。官方表、代码页、反编译输出不提交。
 
 仍需真实客户端代表场景与视觉验收；尚未为剧情专门模板CompleteAnyStage任务完成适配（冻结表act3mainssPermanent_8指向st_16-02），不以剧情关通过宣称该任务完成。普通战斗特殊干员前置、不同环境/保护和高级玩法、完整寻访、Golden/断网/两小时/性能/HarmonyOS与成熟发行目标仍未完成。用户停止剿灭游玩的优先级保持。
+
+2026-12-07 后续归档剧情复用本协议，按完整所选定义与区块资格接通130归档绑定；主线43定义按实际当前源34base/9retro全部复核，未启用ET的-1反例已修正。25新/76关联、双档组件36 API与QA前置范围、失败/票券REA及原版未验详见[当前归档剧情报告](activity-retro-story-stages-2026-12-07.md)。旧原始报告的范围和partial证据保留。

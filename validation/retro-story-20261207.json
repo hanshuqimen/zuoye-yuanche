@@ -1,0 +1,485 @@
+{
+  "new_story_cases": 25,
+  "story_distinct_checks_passed": 101,
+  "entry_distinct_checks_passed": 190,
+  "combined_distinct_checks_passed": 228,
+  "runs": [
+    {
+      "file": "retro-story-20261207-v1.xml",
+      "counts": {
+        "passed": 22
+      }
+    },
+    {
+      "file": "retro-story-related-20261207-v1.xml",
+      "counts": {
+        "passed": 76
+      }
+    },
+    {
+      "file": "retro-story-ticket-20261207-v2.xml",
+      "counts": {
+        "passed": 1
+      }
+    },
+    {
+      "file": "retro-story-final-20261207-v3.xml",
+      "counts": {
+        "passed": 34
+      }
+    }
+  ],
+  "api": {
+    "profiles": [
+      {
+        "gamedata_hash": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+        "requests": [
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_1_Dissociative_Recombination"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_sidestory_2_Heart_Of_Surging_Flame"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_2_Abnormal_Spectrum"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_1_Dissociative_Recombination"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "cold_exact_receipt": true
+          }
+        ],
+        "request_count": 18,
+        "story_samples": [
+          {
+            "stage_id": "st_15-01",
+            "story_id": "obt/main/level_st_15-01",
+            "stage_type": "MAIN",
+            "diamond_once": 1,
+            "retro_id": "permanent_main_1_Dissociative_Recombination",
+            "prepared_prerequisites": [],
+            "response_items": [
+              {
+                "id": "4002",
+                "type": "DIAMOND",
+                "count": 1
+              }
+            ],
+            "not_a_natural_playthrough": false
+          },
+          {
+            "stage_id": "a003_st01",
+            "story_id": "activities/act3d0/level_act3d0_st01",
+            "stage_type": "ACTIVITY",
+            "diamond_once": 1,
+            "retro_id": "permanent_sidestory_2_Heart_Of_Surging_Flame",
+            "prepared_prerequisites": [
+              {
+                "stage_id": "main_01-10",
+                "required_stars": 1,
+                "authored_qa_only_not_played": true
+              }
+            ],
+            "response_items": [
+              {
+                "id": "4002",
+                "type": "DIAMOND",
+                "count": 1
+              }
+            ],
+            "not_a_natural_playthrough": true
+          },
+          {
+            "stage_id": "spst_16-01",
+            "story_id": "obt/main/level_spst_16-01",
+            "stage_type": "SPECIAL_STORY",
+            "diamond_once": 0,
+            "retro_id": "permanent_main_2_Abnormal_Spectrum",
+            "prepared_prerequisites": [
+              {
+                "stage_id": "main_16-12",
+                "required_stars": 1,
+                "authored_qa_only_not_played": true
+              }
+            ],
+            "response_items": [],
+            "not_a_natural_playthrough": true
+          }
+        ],
+        "authored_prerequisite_rows": [
+          {
+            "stage_id": "main_01-10",
+            "required_stars": 1,
+            "authored_qa_only_not_played": true
+          },
+          {
+            "stage_id": "main_16-12",
+            "required_stars": 1,
+            "authored_qa_only_not_played": true
+          }
+        ],
+        "legacy_case_explicitly_authored_qa": true,
+        "backup_tables": 89,
+        "all_rows_recovered_and_cold_receipt_equal": true,
+        "original_table_hashes_held": true,
+        "native_inputs": 0,
+        "battles": 0,
+        "not_a_full_playthrough": true
+      },
+      {
+        "gamedata_hash": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+        "requests": [
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_1_Dissociative_Recombination"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_sidestory_2_Heart_Of_Surging_Flame"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "activities/act3d0/level_act3d0_st01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 400,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_2_Abnormal_Spectrum"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "exact_receipt": true
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_spst_16-01"
+            }
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "payload": {
+              "retroId": "permanent_main_1_Dissociative_Recombination"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "payload": {
+              "storyId": "obt/main/level_st_15-01"
+            }
+          },
+          {
+            "route": "/story/finishStory",
+            "status": 200,
+            "cold_exact_receipt": true
+          }
+        ],
+        "request_count": 18,
+        "story_samples": [
+          {
+            "stage_id": "st_15-01",
+            "story_id": "obt/main/level_st_15-01",
+            "stage_type": "MAIN",
+            "diamond_once": 1,
+            "retro_id": "permanent_main_1_Dissociative_Recombination",
+            "prepared_prerequisites": [],
+            "response_items": [
+              {
+                "id": "4002",
+                "type": "DIAMOND",
+                "count": 1
+              }
+            ],
+            "not_a_natural_playthrough": false
+          },
+          {
+            "stage_id": "a003_st01",
+            "story_id": "activities/act3d0/level_act3d0_st01",
+            "stage_type": "ACTIVITY",
+            "diamond_once": 1,
+            "retro_id": "permanent_sidestory_2_Heart_Of_Surging_Flame",
+            "prepared_prerequisites": [
+              {
+                "stage_id": "main_01-10",
+                "required_stars": 1,
+                "authored_qa_only_not_played": true
+              }
+            ],
+            "response_items": [
+              {
+                "id": "4002",
+                "type": "DIAMOND",
+                "count": 1
+              }
+            ],
+            "not_a_natural_playthrough": true
+          },
+          {
+            "stage_id": "spst_16-01",
+            "story_id": "obt/main/level_spst_16-01",
+            "stage_type": "SPECIAL_STORY",
+            "diamond_once": 0,
+            "retro_id": "permanent_main_2_Abnormal_Spectrum",
+            "prepared_prerequisites": [
+              {
+                "stage_id": "main_16-12",
+                "required_stars": 1,
+                "authored_qa_only_not_played": true
+              }
+            ],
+            "response_items": [],
+            "not_a_natural_playthrough": true
+          }
+        ],
+        "authored_prerequisite_rows": [
+          {
+            "stage_id": "main_01-10",
+            "required_stars": 1,
+            "authored_qa_only_not_played": true
+          },
+          {
+            "stage_id": "main_16-12",
+            "required_stars": 1,
+            "authored_qa_only_not_played": true
+          }
+        ],
+        "legacy_case_explicitly_authored_qa": true,
+        "backup_tables": 89,
+        "all_rows_recovered_and_cold_receipt_equal": true,
+        "original_table_hashes_held": true,
+        "native_inputs": 0,
+        "battles": 0,
+        "not_a_full_playthrough": true
+      }
+    ],
+    "only_new_owned_qa_saves": true
+  },
+  "static_counts": [
+    {
+      "gamedata_hash": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "archive_bindings": 130,
+      "mainline_bindings": 43,
+      "mainline_sources": {
+        "stage_table": 34,
+        "retro_table": 9
+      },
+      "inactive_mainline_et_minus_one": 34,
+      "archive_can_practice_true": 116
+    },
+    {
+      "gamedata_hash": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "archive_bindings": 130,
+      "mainline_bindings": 43,
+      "mainline_sources": {
+        "stage_table": 34,
+        "retro_table": 9
+      },
+      "inactive_mainline_et_minus_one": 34,
+      "archive_can_practice_true": 116
+    }
+  ],
+  "validated_product_git_blobs": {
+    "terralocal/server/gamedata/story_stages.py": "84c25d0c0367879e42ff767190ab71f1959899de",
+    "terralocal/server/domain/story.py": "ba777380fe6f791324a8d3245b717783923a132d",
+    "terralocal/server/domain/retro.py": "615ad75f0053ff0e2b548dfdc3076648265ea4ad",
+    "terralocal/server/domain/stage_access.py": "e53f04e226f09c7976d6026fe986fae37bf0bb87",
+    "terralocal/server/domain/battle.py": "5c450b0357c3fec4671d73731f084fa55cdef00f",
+    "terralocal/server/domain/progress.py": "8d3dbbab1281c0adf697728e01ae25c048dbcd51",
+    "terralocal/server/protocol/sync.py": "f34a50ad901fda1e72d371fd594a9243f126c0e2"
+  },
+  "ticket_research": {
+    "session": 74222,
+    "actual_exit": 0,
+    "terminal": "6d4dc5",
+    "method_bytes": 460,
+    "artifact_sha256": "05799d041c17666c3eaf8b687e6cfc815d46b4702a9d1dd70bb55ba591c3d28f"
+  },
+  "failed_et_guard_preserved_and_corrected": true,
+  "first_api_harness_exit": 1,
+  "final_api_harness_exit": 0,
+  "qa_prerequisites_explicitly_authored": true,
+  "schema": "0043_retro_accounts",
+  "native_inputs": 0,
+  "new_exe": false,
+  "archive_battles_implemented": false,
+  "full_goal_complete": false,
+  "source_commit": "74c02d78d8c31eb8d8cdd410b9ae0fae559ca2c3"
+}

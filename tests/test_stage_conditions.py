@@ -11,18 +11,19 @@ from terralocal.server.persistence import models as m
 from terralocal.server.protocol.sync import SyncDataAssembler
 
 
-def test_pass_condition_unlocks_after_partial_clear_and_complete_requires_three(runtime):
+@pytest.mark.parametrize(("condition", "partial_unlocked"), [("PASS", True), ("COMPLETE", False)])
+def test_pass_condition_unlocks_after_partial_clear_and_complete_requires_three(runtime, condition, partial_unlocked):
     data = runtime.data
-    data.stages["test_2"]["unlockCondition"][0]["completeState"] = "PASS"
+    # Each loaded catalog freezes a complete definition. Prepare each static
+    # fixture before the first lookup instead of rewriting that version midway.
+    data.stages["test_2"]["unlockCondition"][0]["completeState"] = condition
     with runtime.database.transaction() as session:
         ctx = Context(session, data, 1)
         assert not unlocked(ctx, "test_2")
         row = m.StageProgress(account_id=1, stage_id="test_1", stars=2, unlocked=True)
         session.add(row)
         session.flush()
-        assert unlocked(ctx, "test_2")
-        data.stages["test_2"]["unlockCondition"][0]["completeState"] = "COMPLETE"
-        assert not unlocked(ctx, "test_2")
+        assert unlocked(ctx, "test_2") is partial_unlocked
         row.stars = 3
         assert unlocked(ctx, "test_2")
 
