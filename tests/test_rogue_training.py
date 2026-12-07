@@ -447,7 +447,7 @@ def test_0028_migration_adds_only_empty_history_and_null_target_and_is_atomic(tr
     try:
         assert reopened.sync(token)["user"] == before_user
         after = rows(path)
-        assert len(before) == 74 and len(after) == 85
+        assert len(before) == 74 and len(after) == 89
         assert "operator_templates" not in before and after["operator_templates"] == []
         assert after["module_mission_progress"] == after["module_mission_events"] == []
         assert after["crisis_v2_accounts"] == after["crisis_v2_seasons"] == after["crisis_v2_maps"] == []

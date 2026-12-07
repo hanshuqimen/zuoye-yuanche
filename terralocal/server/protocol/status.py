@@ -46,10 +46,10 @@ def router(runtime) -> APIRouter:
         # Module numbers are bounded public protocol enums, never credentials.
         request.state.sync_modules = payload.modules
         with runtime.maintenance, runtime.database.transaction() as session:
-            account, _ = authenticate_session(session, *credentials(request))
+            account, local_session = authenticate_session(session, *credentials(request))
             if set(payload.params) - {"16"} or (payload.params and not payload.modules & SHOP_MODULE):
                 raise DomainError("INVALID_SYNC_MODULE", "刷新参数与所选模块不匹配")
-            ctx = Context(session, runtime.require_data(), account.id)
+            ctx = Context(session, runtime.require_data(), account.id, local_session=local_session)
             goods = payload.params["16"].goodIdMap if "16" in payload.params else {}
             result = prepare(ctx, payload.modules, goods)
             # A connected client can still hold the previous period's mission
@@ -61,6 +61,10 @@ def router(runtime) -> APIRouter:
             complete_refresh(ctx, payload.modules)
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
+            if is_calendar_refresh(payload.modules) and "retro" in after:
+                # Reassert the requested week opportunity even when the client
+                # crossed a boundary while holding a prior full snapshot.
+                delta["modified"]["retro"] = after["retro"]
             if delta["modified"] or delta["deleted"]:
                 ctx.profile.revision += 1
             if ctx.rows(m.ShopState):

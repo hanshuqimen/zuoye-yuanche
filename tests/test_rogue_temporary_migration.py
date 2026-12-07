@@ -72,7 +72,7 @@ def test_paid_history_and_all_rows_survive_0030_upgrade_or_atomic_rollback(train
     try:
         assert reopened.sync(token)["user"] == expected
         after = rows(runtime.database.path)
-        assert len(before) == 74 and len(after) == 85
+        assert len(before) == 74 and len(after) == 89
         assert "operator_templates" not in before and after["operator_templates"] == []
         assert [row[:-1] for row in after["operators"]] == before["operators"]
         assert all(row[-1] is None for row in after["operators"])

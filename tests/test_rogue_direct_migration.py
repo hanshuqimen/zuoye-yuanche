@@ -72,7 +72,9 @@ def test_schema32_elite_offer_scope_and_all_old_columns_survive_atomic_migration
     try:
         assert reopened.sync(token)["user"] == expected
         after = rows(runtime.database.path)
-        assert len(before) == 74 and len(after) == 85
+        assert len(before) == 74 and len(after) == 89
+        for name in ("retro_accounts", "retro_blocks", "retro_weeks", "retro_coin_events"):
+            assert name not in before and after[name] == []
         assert "operator_templates" not in before and after["operator_templates"] == []
         assert after["module_mission_progress"] == after["module_mission_events"] == []
         assert after["crisis_v2_accounts"] == after["crisis_v2_seasons"] == after["crisis_v2_maps"] == []

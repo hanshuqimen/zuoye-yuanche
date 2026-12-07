@@ -69,7 +69,11 @@ def complete_refresh(ctx, modules: int) -> None:
     initialize(ctx)
     advance(ctx)
     previous = last_refreshed_at(ctx)
-    if ctx.clock.period("daily", at=previous) != ctx.clock.period("daily", at=ctx.now):
+    day_changed = ctx.clock.period("daily", at=previous) != ctx.clock.period("daily", at=ctx.now)
+    from terralocal.server.domain.retro import signin
+
+    signin(ctx, calendar=day_changed)
+    if day_changed:
         ctx.profile.flags = {**ctx.profile.flags, "lastRefreshTs": ctx.now}
 
 

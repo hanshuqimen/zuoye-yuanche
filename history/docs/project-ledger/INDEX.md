@@ -1251,3 +1251,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 2026-12-07 账户REA v3 45525实际0/277bf4、984字节/status-close/子退出0/容器保持。190101 supplement=false走HAVE getter、true走DONT_HAVE，实际文本语义尚待绑定；其数组异常流落入下一函数，按partial保留，不以成功RPC冒称全函数正确。190433实际240字节，撤回计划中“大构造”估计，它没有读取noCostCnt。下一190431 RefreshData。初始化/周机会/保护/活动战斗仍未接，当前无REA在途。
 
 2026-12-07 按REA接归档币等级上限与独立开放时间查询，16新增检查全过（11等级+5时间），旧77未受影响不重跑，累计93只指目录/选择器/规则家族。双21/23实际档等级1/59取2、60/120取3，两档44活动开点/前一秒/零时钟与源字节均核。6个REA会话12不同方法5508字节完成status-close/子退出0；真实解锁路由及DTO已绑定，OnEnter异常越界partial与本地化/计数未知保留。没有发币、解锁、活动开战、原版输入或新EXE，完整目标ACTIVE。 当前无REA/服务在途。后续跟踪真实PlayerStage参数消费者/ISpecialStageInfo具体实现及当前资源I18N，不能把C++方法均为转发当作首次失败已还原。
+
+2026-12-07 已公开[归档等级/开放规则](../activity-retro-account-contract-2026-12-07.md)source470fea8/main63cae5ed，实际37590/0/15c901、1236/1048/483匿名恢复；回执见CHECKPOINTS末条。下一私有player-stage-typed-consumers-v1.json的19个类型参数候选仅检索，不当作完整字段引用或保护规则实现。
+
+2026-12-07 恢复核对HEAD470fea8/公开main63cae5ed及项目文件，前一goal turn为progress（新规则、REA与公开恢复均有实际证据）。当前补归档钱包/周机会/原子解锁。f75ba7/0与197034/0从已核APK单bundle22999275的dyn/i18n/string_map.txt取得实际文字：false走HAVE=已领取，true走DONT_HAVE=未领取；不按英文键名推反。资源投影仅本地retro-i18n-20261207-v1，非新Hotfix证明。准备schema0043独立余额/区块/周/流水，按匹配表初始2和每周机会/等级上限、精确ID及真事务接线；新账号初值/满库存保留机会、登录/跨日触发、open保留false、调时防重发另以有版本的本地策略记录，不冒称官方账户快照。旧兼容档/保存不改，现用EXE仍旧，0原版/Android/管理。
+
+2026-12-07 归档钱包/周补给/原子解锁已接schema0043四表（总89）与/retro/unlockRetroBlock；精确带撇号ID、同/新seq幂等、并发、回滚、跨日、会话ID重用、回退防重发、只读准入/恢复均有自有QA。JUnit最终249不同通过，含36钱包；初次夹具1 error/2 failure及API harness1失败均保留。双21/23实际表档20 ASGI（16正常/4预期拒绝），两次89表全行物理恢复相同，21031/0/9a3794。字幕真实资源已绑定supplement=true未领取。初始机会/满库存保留/登录时机/open=false/调时规则是有版本本地策略，不冒称官方账户快照；活动战斗/保护计数/奖励补领仍未接，0原版/Android/管理/新EXE，完整目标ACTIVE。 [完整报告](../activity-retro-wallet-2026-12-07.md)。

@@ -67,7 +67,7 @@ def test_0029_free_history_and_all_rows_preserved_or_transaction_rolled_back(tra
     try:
         assert reopened.sync(token)["user"] == before_user
         after = rows(runtime.database.path)
-        assert len(before) == 74 and len(after) == 85
+        assert len(before) == 74 and len(after) == 89
         assert "operator_templates" not in before and after["operator_templates"] == []
         assert [row[:-1] for row in after["operators"]] == before["operators"]
         assert all(row[-1] is None for row in after["operators"])

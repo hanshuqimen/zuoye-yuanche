@@ -177,6 +177,9 @@ def create_account(session, data, name: str, preset: str = "Vanilla", password: 
     from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
     initialize_crisis(ctx)
+    from terralocal.server.domain.retro import initialize as initialize_retro
+
+    initialize_retro(ctx)
     return account
 
 

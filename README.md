@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `470fea8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `3452d71`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -596,3 +596,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/activity-retro-account-contract-2026-12-07.md) · [验证摘要](validation/retro-account-20261207.json)。
 
 [本次完整历史增量](history/source-updates-470fea8.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 归档钱包、周补给与原子解锁
+
+归档钱包/周补给/原子解锁已接schema0043四表（总89）与/retro/unlockRetroBlock；精确带撇号ID、同/新seq幂等、并发、回滚、跨日、会话ID重用、回退防重发、只读准入/恢复均有自有QA。JUnit最终249不同通过，含36钱包；初次夹具1 error/2 failure及API harness1失败均保留。双21/23实际表档20 ASGI（16正常/4预期拒绝），两次89表全行物理恢复相同，21031/0/9a3794。字幕真实资源已绑定supplement=true未领取。初始机会/满库存保留/登录时机/open=false/调时规则是有版本本地策略，不冒称官方账户快照；活动战斗/保护计数/奖励补领仍未接，0原版/Android/管理/新EXE，完整目标ACTIVE。
+
+[静态依据、工具和失败](docs/activity-retro-wallet-2026-12-07.md) · [验证摘要](validation/retro-wallet-20261207.json)。
+
+[本次完整历史增量](history/source-updates-3452d71.bundle)仅需原始d40完整包；所有旧检查点保持。

@@ -265,6 +265,66 @@ class CampaignAccount(Base):
     initialized_at: Mapped[int] = mapped_column(Integer)
 
 
+class RetroAccount(Base):
+    __tablename__ = "retro_accounts"
+    __table_args__ = (CheckConstraint("coin >= 0 AND coin <= 2147483647"),
+                      CheckConstraint("initialized_at >= 0 AND observed_at >= initialized_at AND last_login_id >= 0"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy_version: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    coin: Mapped[int] = mapped_column(Integer)
+    initialized_at: Mapped[int] = mapped_column(Integer)
+    observed_at: Mapped[int] = mapped_column(Integer)
+    highest_week: Mapped[str] = mapped_column(String(10))
+    last_login_id: Mapped[int] = mapped_column(Integer, default=0)
+    last_login_binding: Mapped[str | None] = mapped_column(String(64))
+
+
+class RetroBlock(Base):
+    __tablename__ = "retro_blocks"
+    __table_args__ = (CheckConstraint("unlock_cost >= 0 AND unlock_cost <= 2147483647"),
+                      CheckConstraint("(locked = 1 AND unlocked_at IS NULL AND unlock_cost = 0) OR "
+                                      "(locked = 0 AND unlocked_at IS NOT NULL AND unlocked_at >= 0)"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("retro_accounts.account_id", ondelete="CASCADE"), primary_key=True)
+    retro_id: Mapped[str] = mapped_column(String(256), primary_key=True)
+    locked: Mapped[bool] = mapped_column(Boolean, default=True)
+    opened: Mapped[bool] = mapped_column(Boolean, default=False)
+    unlocked_at: Mapped[int | None] = mapped_column(Integer)
+    unlock_cost: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class RetroWeek(Base):
+    __tablename__ = "retro_weeks"
+    __table_args__ = (CheckConstraint("created_at >= 0 AND granted >= 0 AND granted <= 2147483647"),
+                      CheckConstraint("(claimed_at IS NULL AND granted = 0 AND claim_level IS NULL AND cap IS NULL) OR "
+                                      "(claimed_at >= created_at AND granted > 0 AND claim_level >= 1 AND cap >= 0)"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("retro_accounts.account_id", ondelete="CASCADE"), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    created_at: Mapped[int] = mapped_column(Integer)
+    claimed_at: Mapped[int | None] = mapped_column(Integer)
+    granted: Mapped[int] = mapped_column(Integer, default=0)
+    claim_level: Mapped[int | None] = mapped_column(Integer)
+    cap: Mapped[int | None] = mapped_column(Integer)
+
+
+class RetroCoinEvent(Base):
+    __tablename__ = "retro_coin_events"
+    __table_args__ = (UniqueConstraint("account_id", "event_key"),
+                      CheckConstraint("kind IN ('INITIAL','WEEKLY','UNLOCK')"),
+                      CheckConstraint("amount >= -2147483647 AND amount <= 2147483647 AND "
+                                      "balance_after >= 0 AND balance_after <= 2147483647 AND created_at >= 0"))
+    id: Mapped[int] = mapped_column(primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("retro_accounts.account_id", ondelete="CASCADE"), index=True)
+    event_key: Mapped[str] = mapped_column(String(280))
+    kind: Mapped[str] = mapped_column(String(16))
+    amount: Mapped[int] = mapped_column(Integer)
+    balance_after: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[int] = mapped_column(Integer)
+    retro_id: Mapped[str | None] = mapped_column(String(256))
+    period: Mapped[str | None] = mapped_column(String(10))
+
+
 class CampaignWeek(Base):
     __tablename__ = "campaign_weeks"
     __table_args__ = (CheckConstraint("length(period) = 10"),

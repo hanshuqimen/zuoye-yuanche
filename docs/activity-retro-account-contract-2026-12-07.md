@@ -44,3 +44,7 @@ v3 会话45525实际0/277bf4，190101 OnEnter 744字节和190433 ctor 240字节�
 开放时间查询available_at另5个新检查bed37a实际0/两文件Ruff，明确区别预览与通用有效期的非正时间回退；累计本限定家族93不同检查（前77+新增16），未重跑前77。1fb453实际0：双实际21/23档各44个活动当前达到定义开放时间，逐项起始包含、前一秒关闭、零时钟全部关闭，源文件SHA保持。这里仍不授予账号资格，不代表44活动全部可玩。等级/开放静态辅助之外的初始化、周领取、扣币解锁、首次失败计数和活动战斗继续未完成。
 
 六个会话总计12不同方法5508有界字节，REA全部正常终态只证明分析会话完成，不证明所有伪代码或整个原生消费正确。完整汇总本地activity-stage-contract-research-v1/account-phase-summary-v1.json，新增证据retro-real-opening-v1.json、retro-apk-lua-scope-probe-v1.json、retro-coin-caption-keys-v1.json、retro-special-handler-dispatch-v1.json。下一优先核实PlayerStage消费者/本地化实际文本与机会初始化，随后才写领域事务；不再沿无关SixStar名称泛化普通归档规则。
+
+2026-12-07 归档等级/开放规则source470fea85e632e3b6c669ea35880db167e4c5a112已公开MIT main63cae5edff3920d0c9b76cb47e2f394c232a8974/tree2036996ecd7051cfd646212082ce0a5abe22de6c（父469fcde）。23上传对象/15新Blob/24新Git对象已扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS过；1236公开/1048源码/483完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，37590实际0/15c901。增量2631305字节/SHA1fe04ce49506daa39e477a1de60f38ad5e6c556a32de50a143e67eb3274c597a，只需原d40基包；全部旧文件/备份/发行/保存/失败/Git历史保持。两latest存原raw后同一时间戳轮换，旧Windows已验字段及contains_current_source=false保持。Node纯FS闲置重置明确未执行，原返回保存后仅纯FS重读一次；GitHub mutations没有重试。16新检查/前77不重跑/限定累计93、双档规则与12方法/partial限制和未实现范围已公开。本回执晚于包，下一实质点自然收录，不递归发布纯回执。当前无REA/服务在途，完整目标ACTIVE。
+
+2026-12-07 后续：真实本地化已绑定supplement=true为未领取；钱包/周补给/解锁/恢复已接源码和隔离QA，版本化本地策略、首次失败与奖励/战斗缺口、全部失败与实际验证见[钱包报告](activity-retro-wallet-2026-12-07.md)。本页较早未实现段落保留为当时状态。

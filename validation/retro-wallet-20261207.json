@@ -1,0 +1,275 @@
+{
+  "scope": "Archive wallet/sign-in and unlock; owned synthetic and real-table ASGI only",
+  "schema": "0043_retro_accounts",
+  "new_wallet_cases": 36,
+  "distinct_final_checks_passed": 249,
+  "test_aggregation": {
+    "runs": [
+      {
+        "file": "retro-wallet-20261207-v1.xml",
+        "counts": {
+          "passed": 26
+        }
+      },
+      {
+        "file": "retro-wallet-invariants-20261207-v1.xml",
+        "counts": {
+          "passed": 5,
+          "error": 1
+        }
+      },
+      {
+        "file": "retro-wallet-unbound-20261207-v2.xml",
+        "counts": {
+          "passed": 1
+        }
+      },
+      {
+        "file": "retro-wallet-related-20261207-v1.xml",
+        "counts": {
+          "passed": 86
+        }
+      },
+      {
+        "file": "retro-wallet-backup-20261207-v1.xml",
+        "counts": {
+          "passed": 84,
+          "failed": 2
+        }
+      },
+      {
+        "file": "retro-wallet-migrations-20261207-v2.xml",
+        "counts": {
+          "passed": 54
+        }
+      },
+      {
+        "file": "retro-wallet-legacy-recovery-20261207-v3.xml",
+        "counts": {
+          "passed": 4
+        }
+      },
+      {
+        "file": "retro-wallet-preflight-20261207-v4.xml",
+        "counts": {
+          "passed": 15
+        }
+      }
+    ],
+    "unique_final": {
+      "passed": 249
+    },
+    "historical_failures": [
+      {
+        "file": "retro-wallet-invariants-20261207-v1.xml",
+        "id": "tests.test_retro_wallet::test_existing_unbound_or_disabled_archive_data_is_never_seeded",
+        "status": "error"
+      },
+      {
+        "file": "retro-wallet-backup-20261207-v1.xml",
+        "id": "tests.test_rogue_direct_migration::test_schema32_elite_offer_scope_and_all_old_columns_survive_atomic_migration[False]",
+        "status": "failed"
+      },
+      {
+        "file": "retro-wallet-backup-20261207-v1.xml",
+        "id": "tests.test_rogue_direct_migration::test_schema32_elite_offer_scope_and_all_old_columns_survive_atomic_migration[True]",
+        "status": "failed"
+      }
+    ]
+  },
+  "real_api": {
+    "profiles": [
+      {
+        "gamedata_hash": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+        "tables": 21,
+        "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+        "request_count": 10,
+        "requests": [
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 409,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 404,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          }
+        ],
+        "targets": [
+          "permanent_sidestory_15_Dorothy's_Vision",
+          "permanent_sidestory_13_Guiding_Ahead"
+        ],
+        "catalog_blocks": 44,
+        "initial_coin": 2,
+        "claimed_coin_cap": 2,
+        "claim_level": 1,
+        "authored_qa_level_growth": false,
+        "all_money_changes_domain_owned": true,
+        "exact_and_semantic_retry_checked": true,
+        "conflict_and_unknown_atomic": true,
+        "cold_receipts_exact": true,
+        "backup_tables": 89,
+        "physical_recovery_and_all_rows_equal": true,
+        "original_and_copy_table_hashes_held": true,
+        "native_inputs": 0,
+        "battles": 0,
+        "open_bit_transition_unimplemented_preserved_false": true,
+        "official_initial_state_policy_verified": false
+      },
+      {
+        "gamedata_hash": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+        "tables": 23,
+        "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+        "request_count": 10,
+        "requests": [
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 409,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 404,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "current before snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          },
+          {
+            "route": "/retro/unlockRetroBlock",
+            "status": 200,
+            "delta_or_atomic_rejection_checked": true,
+            "delta_basis": "originating snapshot"
+          }
+        ],
+        "targets": [
+          "permanent_sidestory_15_Dorothy's_Vision",
+          "permanent_sidestory_13_Guiding_Ahead"
+        ],
+        "catalog_blocks": 44,
+        "initial_coin": 2,
+        "claimed_coin_cap": 3,
+        "claim_level": 60,
+        "authored_qa_level_growth": true,
+        "all_money_changes_domain_owned": true,
+        "exact_and_semantic_retry_checked": true,
+        "conflict_and_unknown_atomic": true,
+        "cold_receipts_exact": true,
+        "backup_tables": 89,
+        "physical_recovery_and_all_rows_equal": true,
+        "original_and_copy_table_hashes_held": true,
+        "native_inputs": 0,
+        "battles": 0,
+        "open_bit_transition_unimplemented_preserved_false": true,
+        "official_initial_state_policy_verified": false
+      }
+    ],
+    "schema": "0043_retro_accounts",
+    "no_existing_settings_or_saves_modified": true,
+    "no_android_or_official_auth": true
+  },
+  "preflight_regression_exit": 0,
+  "legacy_recovery_regression_exit": 0,
+  "native_inputs": 0,
+  "android_commands": 0,
+  "admin_pages": 0,
+  "new_exe": false,
+  "local_policy_version": "retro-wallet-signin-v1",
+  "official_initial_state_policy_verified": false,
+  "archive_battles_implemented": false,
+  "record_restoration_implemented": false,
+  "full_goal_complete": false,
+  "source_commit": "3452d71a6b77d7ea8ee8dd05e65c89e415c2d640"
+}

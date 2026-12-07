@@ -426,6 +426,9 @@ class BackupService:
 
                 preflight_module_missions(self.runtime.data, candidate.path)
                 preflight_modules(self.runtime.data, candidate.path)
+                from terralocal.server.domain.retro import preflight as preflight_retro
+
+                preflight_retro(self.runtime.data, candidate.path)
                 candidate.initialize()
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog
 
@@ -439,6 +442,7 @@ class BackupService:
                 self.runtime.initialize_home(candidate)
                 self.runtime.initialize_campaign(candidate)
                 self.runtime.initialize_rogue_topics(candidate)
+                self.runtime.validate_retro(candidate)
                 _check_schema(candidate)
                 with closing(_open_readonly(candidate.path)) as source:
                     _check_integrity(source, {REVISION})

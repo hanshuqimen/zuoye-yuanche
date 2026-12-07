@@ -33,6 +33,10 @@ from terralocal.server.persistence.models import (
     OperatorAcquisition,
     OperatorTemplate,
     OwnedFurniture,
+    RetroAccount,
+    RetroBlock,
+    RetroCoinEvent,
+    RetroWeek,
     RogueBankVisit,
     RogueBankWallet,
     RogueBattle,
@@ -99,10 +103,12 @@ CRISIS_V2_BATTLE_REVISION = "0039_crisis_v2_battles"
 MODULE_MISSION_REVISION = "0040_module_mission_progress"
 CHARACTER_TEMPLATE_REVISION = "0041_character_templates"
 SQUAD_TEMPLATE_REVISION = "0042_squad_templates"
-REVISION = SQUAD_TEMPLATE_REVISION
+RETRO_REVISION = "0043_retro_accounts"
+REVISION = RETRO_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
-                     CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, REVISION)
+                     CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
+                     SQUAD_TEMPLATE_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -114,7 +120,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_FREE_REVISION, ROGUE_ELITE_REVISION, ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION,
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
                        CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION,
-                       CHARACTER_TEMPLATE_REVISION, REVISION}
+                       CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -344,6 +350,8 @@ def upgrade(engine) -> None:
                 def stamp_version():
                     _character_template_schema(connection, operations)
                     _squad_template_schema(connection, operations)
+                    for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
+                        entity.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -372,7 +380,7 @@ def upgrade(engine) -> None:
                     _crisis_v2_tables(connection)
                     _module_mission_tables(connection)
                     if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION,
-                                   MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION):
+                                   MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

@@ -195,6 +195,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
         operator_build,
         push,
         recruitment,
+        retro,
         roguelike,
         sdk,
         skin_shop,
@@ -217,6 +218,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(cash_shop.router(runtime))
     app.include_router(gift_packs.router(runtime))
     app.include_router(status.router(runtime))
+    app.include_router(retro.router(runtime))
     app.include_router(story.router(runtime))
     app.include_router(push.router(runtime))
     app.include_router(recruitment.router(runtime))

@@ -17,6 +17,8 @@ from terralocal.server.domain.progress import main_stage_progress
 from terralocal.server.domain.recruitment import snapshot as recruit_snapshot
 from terralocal.server.domain.refresh import last_refreshed_at, push_flags
 from terralocal.server.domain.replays import available as replay_available
+from terralocal.server.domain.retro import available as retro_available
+from terralocal.server.domain.retro import snapshot as retro_snapshot
 from terralocal.server.domain.rogue_topics import available as rogue_available
 from terralocal.server.domain.rogue_topics import snapshot as rogue_snapshot
 from terralocal.server.persistence import models as m
@@ -124,6 +126,7 @@ class SyncDataAssembler:
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
                   "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
+                **({"retro": retro_snapshot(ctx, at=self.period_at)} if retro_available(ctx.data) else {}),
                 # PlayerDataModel.campaign has JsonProperty("campaignsV2").
                 **({"campaignsV2": campaign} if campaign is not None else {}),
                 **({"rlv2": rogue_snapshot(ctx)} if rogue_available(ctx.data) else {}),

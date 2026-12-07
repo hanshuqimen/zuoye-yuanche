@@ -158,6 +158,9 @@ class StartupInputs:
         from terralocal.server.domain.modules import preflight as modules_preflight
 
         modules_preflight(self.data, database_path)
+        from terralocal.server.domain.retro import preflight as retro_preflight
+
+        retro_preflight(self.data, database_path)
 
     def require_data(self):
         if not self.data:
@@ -175,6 +178,15 @@ class StartupInputs:
         self.initialize_campaign(database)
         self.initialize_rogue_topics(database)
         self.initialize_crisis_v2(database)
+        self.validate_retro(database)
+
+    def validate_retro(self, database):
+        from terralocal.server.domain.retro import available, snapshot
+
+        if available(self.data):
+            with database.transaction(write=False) as session:
+                for account in session.scalars(select(m.Account)):
+                    snapshot(Context(session, self.data, account.id))
 
     def initialize_crisis_v2(self, database):
         from terralocal.server.domain.crisis_v2 import available, initialize, snapshot
@@ -296,8 +308,8 @@ class Runtime(StartupInputs):
         from terralocal.server.domain.story import reconcile_stages
 
         with self.maintenance, self.database.transaction() as session:
-            account, _ = authenticate_session(session, token, uid)
-            ctx = Context(session, self.require_data(), account.id)
+            account, local_session = authenticate_session(session, token, uid)
+            ctx = Context(session, self.require_data(), account.id, local_session=local_session)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
             if initialize_crisis(ctx):
@@ -312,6 +324,10 @@ class Runtime(StartupInputs):
             if reconcile_templates(ctx):
                 ctx.profile.revision += 1
             if advance(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.retro import signin as retro_signin
+
+            if retro_signin(ctx):
                 ctx.profile.revision += 1
             ctx.sanity()
             return {"result": 0, "user": SyncDataAssembler(ctx).assemble(), "ts": ctx.now,

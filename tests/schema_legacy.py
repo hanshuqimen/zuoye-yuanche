@@ -1,7 +1,15 @@
 """Remove only empty later entities when constructing historical test saves."""
 
 
+def remove_retro_tables(connection):
+    for name in ("retro_coin_events", "retro_weeks", "retro_blocks", "retro_accounts"):
+        if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone():
+            assert connection.execute('SELECT count(*) FROM "' + name + '"').fetchone()[0] == 0
+            connection.execute('DROP TABLE "' + name + '"')
+
+
 def remove_squad_template_state(connection):
+    remove_retro_tables(connection)
     if "template_state" in {row[1] for row in connection.execute("PRAGMA table_info(squad_slots)")}:
         assert not connection.execute("SELECT 1 FROM squad_slots WHERE template_state IS NOT NULL").fetchall()
         connection.execute("ALTER TABLE squad_slots DROP COLUMN template_state")
