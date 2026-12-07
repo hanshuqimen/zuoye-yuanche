@@ -1302,3 +1302,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 2026-12-07 归档剧情按完整所选定义接精确提交/关卡三星/首通源石/任务和增量，MAIN/ACTIVITY/SPECIAL_STORY共130绑定；旧读flags仅授权后修进度且不补未知奖励，区块解锁同一增量修复。25新增+76关联去重101通过，最终34复验79197/0/42d33c；与入口190合并为228不同通过，不能与钱包249重复相加。双档组件36 ASGI（30正常/6预期锁定），89表全行恢复/冷收据同，5886完成/bf8611/shell0；ACTIVITY与SPECIAL各1行前置、旧读账号为显式QA夹具，0实际战斗，非自然玩法链。未提交ET零值守卫曾误拒34主线，936e67/1保留且撤回；460字节REA74222/0/6d4dc5及字段赋值确认仅非空etItemId启用etCost，最终允许未启用-1，双档130归档+43MAIN当前规则全部通过9de938/0。v1 API工具AuditLog列名错误cab623/1保留，v2只修工具与新现场。0原版/Android/管理/新EXE，归档战斗/保护/奖励补领仍未完成，完整目标ACTIVE。 [剧情报告](docs/activity-retro-story-stages-2026-12-07.md)。
 
 2026-12-07 归档入口/剧情/费用选择source74c02d78d8c31eb8d8cdd410b9ae0fae559ca2c3已公开MIT maine4d01a58e7edcea74a8ac07b3a28871e2986774f/tree4f3637676ec9ed782fe439336a6016537740bc26（父3a91d54）。33上传对象/33新Blob/53新Git对象扫描，每Blob/独立tree/Public-MIT-ref-父实际核对及单次非强推CAS过；1257公开/1063源码/486历史匿名新Root全SHA/Git/双strict fsck/干净恢复。verifier48255已结束/3f3743，工具漏exit但独立shell捕获实际0，原文件保留不补造工具字段。增量2698828字节/SHAe4149e32572e6ef96ee14e529860efa03fd418e2a583308485a838bc0e885ffe，仅需原d40基包；全部旧备份/保存/失败/发行/Git历史保持。两latest旧raw保存后同UTC轮换，旧Windows已验字段保持且contains_current_source=false；GitHub mutations无重试。入口190、剧情101去重228/新特性43（另旧条件1场景拆2），双档入口110+剧情36组件ASGI，真实模式/QA前置/明确501/未完成边界和ET失败纠正均已公开。本回执晚于包，下一实质点自然收录，不递归发布纯回执。完整目标ACTIVE。
+
+
+2026-12-07 当前公开回滚点source7947b39 / mainbc178198，1286公开文件、1083源码、489完整开发历史匿名核对/新项目内恢复及双strict fsck通过，独立wrapper0；旧Windows仍不含本批代码。完整目标ACTIVE，下一检查难度自然进度及新Windows候选。[统一记录](docs/project-ledger/CHECKPOINTS.md)。
+
+
+2026-12-07 显式pry后台分支接入并通过26新增/237限定检查、双实际档18组件及89表恢复；独立pry0行为保持，旧v2/收据保持。官方EASY数量仍缺，7材料/23金币只是明确QA配置，不能标官方奖励/原版/整章完成。新源码未公开、无新EXE，下一先公开回读恢复。[统一报告](docs/mainline-difficulty-compatibility-2026-12-07.md)。

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import select
 
-from terralocal.server.domain import battle_rules
+from terralocal.server.domain import battle_environments, battle_rules
 from terralocal.server.domain.battle_usage import BattleUsage, restore_usage
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -16,6 +16,7 @@ from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
 from terralocal.server.domain.stage_access import StageAccess, battle_definition
 from terralocal.server.gamedata.conditions import required_stars
+from terralocal.server.gamedata.difficulty_groups import resolve as environment_group
 from terralocal.server.gamedata.drops import require_stage_binding, select_rewards
 from terralocal.server.gamedata.ordinary_stages import (
     ordinary_mode,
@@ -104,7 +105,8 @@ def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None, acces
 
 def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = False,
           *, predefined: bool = False, replay_members: tuple[BattleMember, ...] | None = None,
-          saved_members: tuple[BattleMember, ...] | None = None, retro: bool = False) -> dict:
+          saved_members: tuple[BattleMember, ...] | None = None, retro: bool = False,
+          environment: dict | None = None) -> dict:
     from terralocal.server.domain.rogue_battle import ensure_no_active
 
     ensure_no_active(ctx)
@@ -154,6 +156,10 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     snapshot = [member_snapshot(ctx, slot) for slot in slots]
     sanity = ctx.sanity()
     cost = 0 if practice else definition["apCost"]
+    if environment is not None:
+        if practice or retro:
+            raise DomainError("BATTLE_MODE_CONFLICT", "环境兼容记录不能用于演习或归档", 409)
+        cost += battle_environments.validate(ctx.data, definition, environment)
     if cost < 0:
         raise DomainError("UNSUPPORTED_STAGE_COST", "此关卡使用的特殊资源尚未实现", 501)
     if sanity.current < cost:
@@ -172,7 +178,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     if progress is None:
         progress = m.StageProgress(account_id=ctx.account_id, stage_id=stage_id, unlocked=True, start_count=0)
         ctx.session.add(progress)
-    battle_rules.bind(ctx, battle)
+    battle_rules.bind(ctx, battle, environment=environment)
     modern = battle.native_context is not None and battle_rules.KEY in battle.native_context
     if not (modern and practice):
         progress.start_count += 1
@@ -182,7 +188,8 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
 
 
 def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[dict | None] | None,
-                 *, drop_rules: dict, replay: bool = False, practice: bool = False, retro: bool = False) -> dict:
+                 *, drop_rules: dict, replay: bool = False, practice: bool = False, retro: bool = False,
+                 pry: int = 0) -> dict:
     modern = battle_rules.available(ctx.data)
     if practice and not modern:
         raise DomainError("BATTLE_MODE_UNSUPPORTED", "当前兼容版本尚未验证无限演习", 501)
@@ -201,7 +208,8 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
                     and not predefined)
     shared_fixed = not retro and shared_predefined_mode(ctx.data, definition)
     base_mode = not retro and (ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages)
-                              or shared_sub_mode(ctx.data, definition) or zero_cost_rule(ctx.data, definition) is not None)
+                              or shared_sub_mode(ctx.data, definition) or zero_cost_rule(ctx.data, definition) is not None
+                              or environment_group(ctx.data, definition) is not None)
     if (not (archive_mode or shared_fixed or base_mode)
             or definition.get("isHardPredefined")
             or definition.get("isStagePatch")):
@@ -216,6 +224,9 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         raise DomainError("DROP_RULE_MISSING", "此关卡尚未准备掉落规则，未扣除理智", 503)
     if not practice and not predefined:
         require_stage_binding(rule, ctx.data, definition, selected.source)
+        if environment_group(ctx.data, definition) is not None and definition["diffGroup"] == "EASY":
+            battle_environments.reward_rule(ctx.data, definition, drop_rules)
+    environment = battle_environments.prepare(ctx, definition, pry, drop_rules, practice=practice, retro=retro)
     if predefined:
         if replay or squad_id is not None or slots is not None:
             raise DomainError("PREDEFINED_SQUAD_CONFLICT", "固定阵容关卡不能提交玩家编队", 409)
@@ -230,15 +241,17 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
     if predefined:
         result = start(ctx, stage_id, None, practice=practice, predefined=True, retro=retro)
     elif proxy is not None:
-        result = start(ctx, stage_id, None, replay_members=proxy.members, retro=retro)
+        result = start(ctx, stage_id, None, replay_members=proxy.members, retro=retro, environment=environment)
     else:
-        result = _start_saved_squad(ctx, stage_id, squad_id, slots, practice=practice, retro=retro)
+        result = _start_saved_squad(ctx, stage_id, squad_id, slots, practice=practice, retro=retro,
+                                   environment=environment)
     login_time = ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)
     if type(login_time) is not int or not 0 <= login_time <= 253_402_271_999:
         raise DomainError("INVALID_LOGIN_TIME", "存档中的登录时间无效", 503)
     get_session(ctx, result["battleId"]).native_context = {
         **(get_session(ctx, result["battleId"]).native_context or {}),
-        "codec_version": battle_rules.CODEC if modern else NATIVE_CODEC_VERSION,
+        "codec_version": battle_rules.ENV_CODEC if environment is not None else (
+            battle_rules.CODEC if modern else NATIVE_CODEC_VERSION),
         "gamedata_hash": ctx.data.manifest["hash"],
         "login_time": login_time, "drop_rule_hash": fingerprint(rule),
         "formation_mode": "AUTO_BATTLE" if proxy else "CLIENT_PREDEFINED" if predefined else "PLAYER_SQUAD",
@@ -340,9 +353,10 @@ def _recover_previous_session(ctx: Context, drop_rules: dict) -> None:
     ctx.session.flush()
 
 
-def _start_saved_squad(ctx, stage_id, squad_id, slots, *, practice=False, retro=False):
+def _start_saved_squad(ctx, stage_id, squad_id, slots, *, practice=False, retro=False, environment=None):
     members = saved_squad(ctx, squad_id, slots)
-    return start(ctx, stage_id, squad_id, practice=practice, saved_members=members, retro=retro)
+    return start(ctx, stage_id, squad_id, practice=practice, saved_members=members, retro=retro,
+                 environment=environment)
 
 
 def saved_squad(ctx, squad_id, slots):
@@ -413,7 +427,8 @@ def require_non_crisis(ctx, source):
 def native_context(ctx: Context, battle_id: str) -> dict:
     battle = get_session(ctx, battle_id)
     context = battle.native_context
-    if (not isinstance(context, dict) or context.get("codec_version") not in {NATIVE_CODEC_VERSION, battle_rules.CODEC}
+    if (not isinstance(context, dict)
+            or context.get("codec_version") not in {NATIVE_CODEC_VERSION, battle_rules.CODEC, battle_rules.ENV_CODEC}
             or type(context.get("login_time")) is not int
             or not 0 <= context["login_time"] <= 253_402_271_999
             or not isinstance(context.get("gamedata_hash"), str)
@@ -536,21 +551,48 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         module_event_totals.credit(ctx, battle, total_events, stars)
         module_event_battles.credit(ctx, battle, usage, threshold_events, stars)
         module_damage.credit(ctx, battle, damage, stars, output_damage)
-    # Expose the verified native response fields. Extra battle modes were
-    # excluded at start, so their optional rewards/data are empty here.
+    # Keep environment rewards in their native PryResult groups. Other extra
+    # battle modes remain excluded at start.
     response = {key: value for key, value in result.items() if key != "stars"}
     response.update(itemReturn=[], overrideRewards=[], diamondMaterialRewards=[], extra=None)
-    for name in ("rewards", "firstRewards", "furnitureRewards"):
-        # The frozen native finish view inserts its EXP icon from the actual
-        # before/after player experience difference. Sending EXP_PLAYER again
-        # adds a second icon. Keep the award in the persisted settlement/delta;
-        # only omit that redundant service item from the native visual lists.
-        # GOLD has no matching native insertion and must remain here.
-        response[name] = [{**reward, "type": reward.get("type", ctx.data.item(reward["id"])["itemType"]),
-                           "charGet": reward.get("charGet")} for reward in response[name]
-                          if ctx.data.item(reward["id"])["itemType"] != "EXP_PLAYER"]
-    response["expScale"], response["goldScale"] = float(response["expScale"]), float(response["goldScale"])
+    response["pryResult"] = [dict(group) for group in response["pryResult"]]
+    for group in (response, *response["pryResult"]):
+        for name in ("rewards", "firstRewards", "furnitureRewards", "overrideRewards", "unusualRewards", "additionalRewards"):
+            # The existing EXP icon uses the full before/after player EXP
+            # difference, including lower environments. Persist every award,
+            # but omit redundant EXP_PLAYER items from all visual groups.
+            group[name] = [{**reward, "type": reward.get("type", ctx.data.item(reward["id"])["itemType"]),
+                            "charGet": reward.get("charGet")} for reward in group[name]
+                           if ctx.data.item(reward["id"])["itemType"] != "EXP_PLAYER"]
+        group["expScale"], group["goldScale"] = float(group["expScale"]), float(group["goldScale"])
     return response
+
+
+def _award_stage(ctx, definition, rule, progress, stars, seed):
+    versioned = rule.get("kind") in {"versioned-drops-v1", "versioned-drops-v2"}
+    rewards = (select_rewards(rule, seed, ctx.data) if versioned
+               else [dict(reward) for reward in rule.get("rewards", [])])
+    first_pass_rule = versioned or rule.get("kind") in {
+        "predefined-training-v1", "predefined-shared-stage-v1", "table-zero-cost-v1"}
+    first_rewards = []
+    if first_pass_rule and progress.clear_count == 0 and progress.stars == 0:
+        first_rewards = [dict(reward) for reward in rule["first_pass_rewards"]]
+    scale = ctx.data.constants["completeGainBonus"] if stars == 3 else 1
+    for item_id, key in (("4001", "goldGain"), ("5001", "expGain")):
+        count = int(definition[key] * scale)
+        if count:
+            rewards.append({"id": item_id, "count": count, "type": ctx.data.item(item_id)["itemType"]})
+    if not progress.first_clear_claimed and stars == 3:
+        first_rewards += [dict(reward) for reward in rule.get(
+            "first_complete_rewards" if first_pass_rule else "first_rewards", [])]
+        if definition["diamondOnceDrop"] > 0:
+            first_rewards.append({"id": "4002", "count": definition["diamondOnceDrop"], "type": "DIAMOND"})
+        progress.first_clear_claimed = True
+    rewards = ctx.rewards(rewards)
+    first_rewards = ctx.rewards(first_rewards)
+    progress.stars = max(progress.stars, stars)
+    progress.clear_count += 1
+    return rewards, first_rewards, scale
 
 
 def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
@@ -583,7 +625,7 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
     if definition.get("stageType") == "CAMPAIGN":
         raise DomainError("CAMPAIGN_BATTLE_UNSUPPORTED", "剿灭需使用独立结算流程，尚未提交此结算", 501)
     progress = ctx.session.get(m.StageProgress, (ctx.account_id, battle.stage_id))
-    rewards, first_rewards = [], []
+    rewards, first_rewards, pry_results = [], [], []
     returned, new_unlocks = 0, []
     if not battle.practice:
         if stars == 0:
@@ -591,44 +633,44 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
             returned = rules["failed_ap_return"] if rules is not None else min(battle.sanity_cost, definition["apFailReturn"])
             ctx.sanity().current += returned
         else:
+            frozen = battle_rules.require(ctx, battle)
+            environment = frozen.get("environment") if frozen is not None else None
+            lower_rows = battle_environments.settlement_rows(ctx, environment, drop_rules) if environment else []
             rule = _stage_reward_rule(ctx, battle.stage_id, definition, drop_rules,
                                       predefined=bool(battle.native_context and battle.native_context.get("formation_mode") == "CLIENT_PREDEFINED"))
             if rule is None:
                 raise DomainError("DROP_RULE_MISSING", "缺少经过确认的关卡掉落规则，未提交结算", 503)
             if not (battle.native_context and battle.native_context.get("formation_mode") == "CLIENT_PREDEFINED"):
-                frozen = battle_rules.require(ctx, battle)
                 require_stage_binding(rule, ctx.data, definition, frozen["stage_source"] if frozen else "stage_table")
-            versioned = rule.get("kind") in {"versioned-drops-v1", "versioned-drops-v2"}
-            rewards = (select_rewards(rule, battle.seed, ctx.data) if versioned
-                       else [dict(r) for r in rule.get("rewards", [])])
-            first_pass_rule = versioned or rule.get("kind") in {
-                "predefined-training-v1", "predefined-shared-stage-v1", "table-zero-cost-v1"}
-            if first_pass_rule and progress.clear_count == 0 and progress.stars == 0:
-                first_rewards = [dict(r) for r in rule["first_pass_rewards"]]
-            scale = ctx.data.constants["completeGainBonus"] if stars == 3 else 1
-            for item_id, key in (("4001", "goldGain"), ("5001", "expGain")):
-                count = int(definition[key] * scale)
-                if count:
-                    rewards.append({"id": item_id, "count": count, "type": ctx.data.item(item_id)["itemType"]})
-            if not progress.first_clear_claimed and stars == 3:
-                first_rewards += [dict(r) for r in rule.get(
-                    "first_complete_rewards" if first_pass_rule else "first_rewards", [])]
-                if definition["diamondOnceDrop"] > 0:
-                    first_rewards.append({"id": "4002", "count": definition["diamondOnceDrop"], "type": "DIAMOND"})
-                progress.first_clear_claimed = True
-            rewards = ctx.rewards(rewards)
-            first_rewards = ctx.rewards(first_rewards)
-            progress.stars = max(progress.stars, stars)
-            progress.clear_count += 1
-            trust_limit = maximum_trust(ctx.data)
+            rewards, first_rewards, scale = _award_stage(ctx, definition, rule, progress, stars, battle.seed)
+            completed = {battle.stage_id}
             trust_gain = definition["completeFavor" if stars == 3 else "passFavor"]
+            for lower, lower_rule, lower_progress in lower_rows:
+                ident, stage = lower["stage_id"], lower["definition"]
+                if lower_progress is None:
+                    lower_progress = m.StageProgress(account_id=ctx.account_id, stage_id=ident, unlocked=True,
+                                                     stars=0, start_count=0, clear_count=0, first_clear_claimed=False)
+                    ctx.session.add(lower_progress)
+                seed = int(fingerprint({"policy": battle_environments.POLICY,
+                                        "battle_seed": battle.seed, "stage_id": ident})[:16], 16)
+                lower_rewards, lower_first, lower_scale = _award_stage(
+                    ctx, stage, lower_rule, lower_progress, stars, seed)
+                furniture = [reward for reward in lower_rewards if ctx.data.item(reward["id"])["itemType"] == "FURN"]
+                lower_rewards = [reward for reward in lower_rewards if ctx.data.item(reward["id"])["itemType"] != "FURN"]
+                pry_results.append({"pryStage": ident, "expScale": lower_scale, "goldScale": lower_scale,
+                                    "rewards": lower_rewards, "firstRewards": lower_first,
+                                    "overrideRewards": [], "unusualRewards": [], "additionalRewards": [],
+                                    "furnitureRewards": furniture})
+                completed.add(ident)
+                trust_gain += stage["completeFavor" if stars == 3 else "passFavor"]
+            trust_limit = maximum_trust(ctx.data)
             for op in battle.squad_snapshot:
                 operator = ctx.operator(op["charInstId"])
                 operator.trust = min(trust_limit, operator.trust + trust_gain)
             ctx.emit("BattleFinished", stage_id=battle.stage_id, kills=kills, stars=stars, practice=False)
             ctx.session.flush()
             for stage_id, stage in ctx.data.stages.items():
-                if any(c["stageId"] == battle.stage_id for c in stage.get("unlockCondition") or []):
+                if any(c["stageId"] in completed for c in stage.get("unlockCondition") or []):
                     if unlocked(ctx, stage_id):
                         row = ctx.session.get(m.StageProgress, (ctx.account_id, stage_id))
                         if row is None:
@@ -645,7 +687,7 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
               "goldScale": scale if stars and not battle.practice else 1, "rewards": rewards,
               "firstRewards": first_rewards, "unlockStages": new_unlocks, "unusualRewards": [],
               "additionalRewards": [], "furnitureRewards": furniture_rewards, "alert": [], "suggestFriend": False,
-              "pryResult": []}
+              "pryResult": pry_results}
     battle.state = "FINISHED" if stars else "ABORTED"
     battle.finished_at, battle.request_hash, battle.settlement = ctx.now, request_hash, result
     return result

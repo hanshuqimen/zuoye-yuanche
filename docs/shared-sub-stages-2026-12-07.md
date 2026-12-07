@@ -49,3 +49,8 @@
 本地证据：`all-player-stage-research-20261207-v1/`、`shared-sub-drop-catalogs-20261207-v1/`、`shared-sub-*.xml`、`shared-sub-real-api-20261207-v1/`及wrapper退出；关联REA原始结果仅本地。公开仅自有源码、测试和事实说明，不含官方表/代码、统计、保存、收据、日志或第三方工具。
 
 下一保存本批ALL玩家分支公开回滚点并匿名恢复，继续自然进度联动与新Windows候选。完整环境联动、其他活动/高级玩法和奖励补领、旧会话费用升级、迟到增量、原版消费、成熟Windows、离线Golden/两小时、完整性能及HarmonyOS仍未完成。
+
+
+## 本批公开回滚点
+
+2026-12-07 ALL玩家分支source7947b39f9163dce60d2d9b118e56fc23f276ffbc已公开MIT mainbc17819826b1c41b3d77758fb7e8e2ecae12609c/tree71830a96badb64a2a9e4368598d2d150baba06a3（父5ed7f866）。30上传对象逐Blob/独立tree/Public-MIT-ref-父核对及单次非强推CAS，23新Blob/33新Git对象扫描。匿名HTTP1.1浅公开HEAD全部1286文件全SHA，原d40基包加新增量完整恢复1083源码/489历史，双strict fsck/干净通过；76665最终工具回执因上下文轮换未观察到，恢复后会话已不存在，独立PowerShell LASTEXITCODE文件明确0及完整proof存在，不补造terminal chunk。增量2969368字节/SHA63e7cfb4a1ad0cb9c5716846aa2f6a11e61c5850bea50dc5a92a783aa2730c35，仅需原d40基包。两latest旧raw保存后同UTC轮换，33个旧Windows已验字段原样保持，contains_current_source=false。首次回执工具误用系统Python导致本项目/随后alembic导入失败，均在写指针和备份目录前失败；修用项目.venv后0cca06实际0，生产源码/远程mutations未重试。14新增/247限定不同检查、157公共路径、双档SUB36及零费MAIN20组件/89表恢复和全部QA/失败/未完成范围已公开。本回执晚于源码包，下一实质点自然收录，不递归发布纯回执。完整目标ACTIVE；下一核NORMAL/EASY/TOUGH自然前置与奖励，不以手工EASY前置或mainStageId当通关联动依据。 [完整索引](project-ledger/CHECKPOINTS.md)。

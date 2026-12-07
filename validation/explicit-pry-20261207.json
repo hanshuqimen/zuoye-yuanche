@@ -1,0 +1,60 @@
+{
+  "full_game_delivered": false,
+  "new_feature_cases": 26,
+  "scoped_distinct_cases": 237,
+  "actual_gamedata_profiles": 2,
+  "component_requests": 18,
+  "component_statuses": {
+    "200": 14,
+    "503": 2,
+    "409": 2
+  },
+  "group_links_checked_per_profile": 103,
+  "definitions_source_and_mask_checked_per_profile": 291,
+  "tables_restored_per_profile": 89,
+  "explicit_pry_branch_implemented": true,
+  "zero_pry_preserves_independent_progress": true,
+  "new_environment_codec": "cn-android-2.7.71-battle-v3",
+  "prior_v2_and_receipts_preserved": true,
+  "official_easy_first_clear_quantities_verified": false,
+  "qa_lower_quantities_only": {
+    "30013": 7,
+    "4001": 23
+  },
+  "natural_three_stage_api_chain_under_declared_qa_policy": true,
+  "target_progress_not_authored": true,
+  "qa_external_prerequisites_and_sanity_explicit": true,
+  "frozen_policy_progress_and_restore_guards": true,
+  "four_rea_sessions_methods": 11,
+  "four_rea_method_bytes": 11792,
+  "four_rea_public_close_and_child_exits_zero": true,
+  "rea_hotfix_terminal_and_type_propagation_limitations_retained": true,
+  "initial_zero_pry_bug_interpretation_withdrawn": true,
+  "protected_high_registration_offsets_not_claimed": true,
+  "source_goal_status": "active",
+  "original_client_inputs": 0,
+  "android_commands": 0,
+  "admin_browser_inputs": 0,
+  "new_exe": false,
+  "current_saves_modified": false,
+  "no_schema_change": true,
+  "counter_trust_and_rng_policy_native_exactness_pending": true,
+  "reports": [
+    "docs/mainline-difficulty-compatibility-2026-12-07.md"
+  ],
+  "pending": [
+    "official EASY first-clear quantities",
+    "TOUGH missing drop policies",
+    "historical lower-environment reward claim",
+    "native consumption",
+    "full advanced modes",
+    "legacy active fee upgrade",
+    "late receipt synchronization",
+    "mature Windows release",
+    "offline Golden Playthrough",
+    "two-hour play",
+    "full performance",
+    "HarmonyOS"
+  ],
+  "source_commit": "7082d1c5df2dac7a25659bfedf4a45ac59102c46"
+}

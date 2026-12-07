@@ -11,11 +11,13 @@ from terralocal.server.gamedata.repository import fingerprint
 
 KEY = "gameplay_rules"
 CODEC = "cn-android-2.7.71-battle-v2"
+ENV_CODEC = "cn-android-2.7.71-battle-v3"
+ENV_POLICY = POLICY + "+explicit-pry-v1"
 _FIELDS = {"policy", "gamedata_hash", "battle_id", "account_id", "stage_id", "stage_source", "retro_id",
            "definition", "definition_sha256", "practice", "reserved_ap", "failed_ap_return", "hash"}
 
 
-def bind(ctx, source):
+def bind(ctx, source, *, environment=None):
     if not available(ctx.data):
         return
     selected = ctx.data.select_stage(source.stage_id, ctx.now)
@@ -30,6 +32,9 @@ def bind(ctx, source):
              "definition": definition, "definition_sha256": selected.sha256,
              "practice": source.practice, "reserved_ap": source.sanity_cost,
              "failed_ap_return": 0 if source.practice else source.sanity_cost}
+    if environment is not None:
+        value["policy"] = ENV_POLICY
+        value["environment"] = environment
     value["hash"] = fingerprint(value)
     source.native_context = {**(source.native_context or {}), KEY: value}
 
@@ -37,11 +42,15 @@ def bind(ctx, source):
 def validate(data, source):
     context = source.native_context
     value = context.get(KEY) if isinstance(context, dict) else None
-    if not (isinstance(context, dict) and (KEY in context or context.get("codec_version") == CODEC)):
+    if not (isinstance(context, dict) and (KEY in context or context.get("codec_version") in {CODEC, ENV_CODEC})):
         return None  # Preserve already-started legacy sessions and receipts.
-    if (not available(data) or type(value) is not dict or set(value) != _FIELDS
-            or context.get("codec_version") not in (None, CODEC)
-            or value["policy"] != POLICY or value["gamedata_hash"] != data.manifest["hash"]
+    fields = _FIELDS | {"environment"} if isinstance(value, dict) and "environment" in value else _FIELDS
+    if (not available(data) or type(value) is not dict or set(value) != fields
+            or context.get("codec_version") not in (None, CODEC, ENV_CODEC)
+            or context.get("codec_version") == ENV_CODEC and "environment" not in value
+            or context.get("codec_version") == CODEC and "environment" in value
+            or value["policy"] != (ENV_POLICY if "environment" in value else POLICY)
+            or value["gamedata_hash"] != data.manifest["hash"]
             or value["battle_id"] != source.id or value["account_id"] != source.account_id
             or value["stage_id"] != source.stage_id or type(value["practice"]) is not bool
             or value["practice"] != source.practice
@@ -56,11 +65,18 @@ def validate(data, source):
     if (selected is None or selected.retro_id != value["retro_id"]
             or selected.sha256 != value["definition_sha256"] or selected.data != value["definition"]):
         raise ValueError("战斗冻结定义与原数据表不匹配")
-    if context.get("codec_version") == CODEC and (
+    if context.get("codec_version") in {CODEC, ENV_CODEC} and (
             context.get("gamedata_hash") != value["gamedata_hash"]
             or context.get("level_id") != selected.data.get("levelId")):
         raise ValueError("原生战斗与冻结定义的版本或关卡资源不匹配")
-    cost = 0 if source.practice else selected.data["apCost"]
+    extra = 0
+    if "environment" in value:
+        from terralocal.server.domain.battle_environments import validate as validate_environment
+
+        if source.practice:
+            raise ValueError("演习不能包含未验证的环境兼容组合")
+        extra = validate_environment(data, selected.data, value["environment"])
+    cost = 0 if source.practice else selected.data["apCost"] + extra
     if (type(value["reserved_ap"]) is not int or type(value["failed_ap_return"]) is not int
             or source.sanity_cost != cost or value["reserved_ap"] != cost or value["failed_ap_return"] != cost):
         raise ValueError("战斗理智预扣与冻结全额退款规则不匹配")
@@ -90,7 +106,8 @@ def preflight(data, path):
             return
         for row in db.execute("SELECT id,account_id,stage_id,sanity_cost,practice,native_context FROM battle_sessions"):
             context = json.loads(row["native_context"]) if row["native_context"] is not None else None
-            if not isinstance(context, dict) or KEY not in context and context.get("codec_version") != CODEC:
+            if (not isinstance(context, dict)
+                    or KEY not in context and context.get("codec_version") not in {CODEC, ENV_CODEC}):
                 continue
             if row["practice"] not in (0, 1):
                 raise ValueError("战斗演习标记非法")
