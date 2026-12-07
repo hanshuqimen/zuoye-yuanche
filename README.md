@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `80703c5`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `a73a92a`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -620,3 +620,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/modern-battle-fees-and-archive-drops-2026-12-07.md) · [验证摘要](validation/modern-battle-20261207.json)。
 
 [本次完整历史增量](history/source-updates-80703c5.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## ALL固定阵容关卡与确定结算
+
+冻结v077下11个ALL固定阵容关已接：main_14-20等4个MAIN_PREDEFINED和tr_19–25；精确版本/两表/完整定义、0AP/常规收益、null squad、首次OP1和禁用演习代理。9新增/73相关检查、双实际21/23表72 ASGI、两89表逐行恢复、同登录冷收据/源SHA及各21条既有NONE规则原字典保持已验。前关/前章为审计QA，0原版/Android/管理/现用保存/新EXE。ALL另1个MAIN玩家阵容和3个18AP SUB未实现，不能把ALL当同一规则。REA五方法含首次provider_timeout和入口Hotfix/terminal局部限制；32字节getter另会话成功并绑定真实字段，受保护枚举默认值不作常量证明；工具失败/旧保存保留。完整目标ACTIVE，迟到增量/原版消费/全部玩法/成熟Windows/离线Golden/两小时/全性能/HarmonyOS仍未完成。
+
+[静态依据、工具和失败](docs/shared-predefined-stages-2026-12-07.md) · [验证摘要](validation/shared-predefined-20261207.json)。
+
+[本次完整历史增量](history/source-updates-a73a92a.bundle)仅需原始d40完整包；所有旧检查点保持。

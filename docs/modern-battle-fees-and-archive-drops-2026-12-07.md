@@ -74,3 +74,6 @@ CLI import/show 可读取两种格式；schema2 显示来源数量，按关 show
 本地证据均在 `.cache/crisis-20261206/`：`modern-battle-*.xml`、`selected-drops-*.xml`、`modern-battle-scope-checks-20261207-v2.json`、`selected-stage-drop-catalogs-20261207-v1/`、`selected-drops-cli-20261207-v1/`、`modern-battle-real-api-20261207-v{1,2,3,4}/`及 wrapper退出/日志；官方依据与逐行归档审计在 `activity-stage-contract-research-v1/`。客户端代码、原表、统计、保存、收据和日志不提交。
 
 下一保存自有源码公开检查点并匿名恢复，继续 main_14-20 的 ALL 共享模式及其费用/奖励定义、归档缺掉落与其他未接模式。旧会话升级、practiceTimes官方语义、noCostCnt历史更新、奖励补领、完整列举玩法、原版消费、成熟Windows、离线Golden/两小时、完整性能及HarmonyOS均未完成。
+
+
+2026-12-07 现代战斗source80703c5b6f36cb58e592f117b215950303ce0fcc已公开MIT maindce0cd3749534cca8c76503e88618730e16b803c/treee1778137022e3681af550d7dd57c017fecc08567（父e4d01a58）。35上传对象逐Blob/独立tree/Public-MIT-ref-父核对及单次非强推CAS过；28新Blob/40新Git对象扫描。1268公开/1071源码/487历史匿名全SHA/Git/双strict fsck/干净恢复，79045完成/280098，工具漏exit但独立shell捕获0；旧verifier49613/1因过期上一checkout路径保留，v2仅修工具并在新Root子目录恢复，无GitHub mutation重试。增量2917634字节/SHA73810324484b3a0c0c1c999a34bc1a7059d518348bfbc1051c30966e4f1c9b9b，仍仅需原d40基包；原保存/失败/发行/Git历史保持。两latest旧raw后同UTC轮换，Windows已验字段原样保持且contains_current_source=false。33新增/去重264检查、双档40 ASGI/89表恢复/343经验条目/CLI正负及QA、旧会话/原版/发行未完成边界均公开。本回执晚于包，下一实质点收录，不递归纯回执发布。完整目标ACTIVE。

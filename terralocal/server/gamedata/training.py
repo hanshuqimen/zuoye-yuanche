@@ -1,14 +1,25 @@
-"""Deterministic, zero-cost predefined training stages from matching GameData."""
+"""Deterministic zero-cost client-predefined stages from matching GameData."""
 
 from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.battle_rules import available as modern_rules
 from terralocal.server.gamedata.repository import fingerprint
 
 
-def training_rule(data, stage_id: str) -> dict:
-    stage = data.stage(stage_id)
-    if (stage.get("stageType") != "MAIN" or stage.get("appearanceStyle") != "TRAINING"
+def shared_predefined_mode(data, stage):
+    """Select the pinned shared subset; resource and reward guards follow."""
+    return (modern_rules(data) and stage.get("stageType") == "MAIN" and stage.get("difficulty") == "NORMAL"
+            and stage.get("diffGroup") == "ALL" and stage.get("isPredefined") is True
+            and stage.get("appearanceStyle") in ("TRAINING", "MAIN_PREDEFINED")
+            and isinstance(stage.get("stageId"), str) and stage.get("mainStageId") == stage["stageId"])
+
+
+def training_rule(data, stage_id: str, *, definition: dict | None = None) -> dict:
+    stage = data.stage(stage_id) if definition is None else definition
+    shared = shared_predefined_mode(data, stage)
+    if (stage.get("stageId") != stage_id or stage.get("stageType") != "MAIN"
+            or not (shared or stage.get("appearanceStyle") == "TRAINING" and stage.get("diffGroup") == "NONE")
             or not stage.get("isPredefined") or stage.get("difficulty") != "NORMAL"
-            or stage.get("diffGroup") != "NONE" or stage.get("isHardPredefined")
+            or stage.get("isHardPredefined")
             or stage.get("isStagePatch") or stage.get("isSkillSelectablePredefined")
             or stage.get("isStoryOnly") or stage.get("canPractice")
             or stage.get("canBattleReplay") or stage.get("canMultipleBattle")
@@ -39,7 +50,8 @@ def training_rule(data, stage_id: str) -> dict:
                     or data.item(reward["id"])["itemType"] != "CHAR"):
                 raise DomainError("TRAINING_REWARD_UNSUPPORTED", "训练关奖励缺少确定的数量依据", 501)
             first.append({"id": reward["id"], "type": "CHAR", "count": 1})
-    return {"kind": "predefined-training-v1", "gamedata_hash": data.manifest["hash"],
+    return {"kind": "predefined-shared-stage-v1" if shared else "predefined-training-v1",
+            "gamedata_hash": data.manifest["hash"],
             "stage_hash": fingerprint(stage), "level_id": stage["levelId"],
             "first_pass_basis": "explicit-firstPassRewards-or-single-ONCE-contract",
             "rewards": [], "first_pass_rewards": first, "first_complete_rewards": []}

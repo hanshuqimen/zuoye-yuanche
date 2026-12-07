@@ -1991,3 +1991,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-07 现代战斗源码已接全额退款/无限演习、精确isRetro、冻结完整定义与费用、v2来源掉落及回放、启动和三条恢复准入。当前33新增检查/关联去重264通过，双实际21/23表40 ASGI（38正常/2预期锁定）与各89表逐行恢复、cold和源SHA过，93777/0/1b4ef7及独立wrapper0；每档5个自有会话。前置/理智500为审计QA，非自然客户端；0原版/Android/管理/新EXE。CLI真实正负0/2、343目录相等、数据库SHA保持。新码尚待提交和公开，完整目标ACTIVE。 [详细报告](../modern-battle-fees-and-archive-drops-2026-12-07.md)。来源目录/CLI证明、264去重清单及v1–v4工具失败均保留在.cache/crisis-20261206；未改现用保存或原版客户端。
+
+
+2026-12-07 现代战斗source80703c5b6f36cb58e592f117b215950303ce0fcc已公开MIT maindce0cd3749534cca8c76503e88618730e16b803c/treee1778137022e3681af550d7dd57c017fecc08567（父e4d01a58）。35上传对象逐Blob/独立tree/Public-MIT-ref-父核对及单次非强推CAS过；28新Blob/40新Git对象扫描。1268公开/1071源码/487历史匿名全SHA/Git/双strict fsck/干净恢复，79045完成/280098，工具漏exit但独立shell捕获0；旧verifier49613/1因过期上一checkout路径保留，v2仅修工具并在新Root子目录恢复，无GitHub mutation重试。增量2917634字节/SHA73810324484b3a0c0c1c999a34bc1a7059d518348bfbc1051c30966e4f1c9b9b，仍仅需原d40基包；原保存/失败/发行/Git历史保持。两latest旧raw后同UTC轮换，Windows已验字段原样保持且contains_current_source=false。33新增/去重264检查、双档40 ASGI/89表恢复/343经验条目/CLI正负及QA、旧会话/原版/发行未完成边界均公开。本回执晚于包，下一实质点收录，不递归纯回执发布。完整目标ACTIVE。 [现代报告](../modern-battle-fees-and-archive-drops-2026-12-07.md)。
+
+
+2026-12-07 当前goal继续，前goal turn为progress：现代战斗80703c5已公开/全恢复，随后新增ALL固定阵容分支。main_14-20等4 MAIN_PREDEFINED及tr_19–25共11个，按冻结v077版本/两表/完整定义限定零费用、零常规收益、禁用演习代理和确定首次源石；其余MAIN玩家阵容1个与SUB玩家阵容3个保留未实现，不把ALL全当免费。9新增+关联共73检查过（35391完成/cf04bb、wrapper0），两档逐一11关共72组件ASGI过（87496完成/31ea50、wrapper0），各89表恢复、原/复制SHA及21条旧NONE训练规则原字典保持。前关/前章为审计QA，目标通关/OP走接口；0原版/Android/管理/现用保存/新EXE。新码尚未提交/公开，完整目标ACTIVE。 [报告/失败/REA/玩家审计](../shared-predefined-stages-2026-12-07.md)，证据all-stage-contract-research-20261207-v1、mcp-all-stage-contract-20261207-v1/v3、shared-predefined-*.xml及shared-predefined-real-api-v1/v2；不包含客户端/原表/保存/收据/日志。

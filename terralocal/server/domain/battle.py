@@ -20,7 +20,7 @@ from terralocal.server.gamedata.drops import require_stage_binding, select_rewar
 from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_active, protection_ranges
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.gamedata.stage_start import requirements
-from terralocal.server.gamedata.training import training_rule
+from terralocal.server.gamedata.training import shared_predefined_mode, training_rule
 from terralocal.server.persistence import models as m
 
 NATIVE_CODEC_VERSION = "cn-android-2.7.71-battle-v1"
@@ -111,7 +111,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     if practice and not definition["canPractice"]:
         raise DomainError("PRACTICE_UNAVAILABLE", "此关卡不允许演习")
     if predefined:
-        training_rule(ctx.data, stage_id)
+        training_rule(ctx.data, stage_id, definition=definition)
         if squad_id is not None or replay_members is not None or saved_members is not None:
             raise DomainError("PREDEFINED_SQUAD_CONFLICT", "固定阵容关卡不能使用玩家编队", 409)
         slots = []
@@ -187,7 +187,8 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
     archive_mode = (retro and definition.get("stageType") in {"MAIN", "SUB", "ACTIVITY"}
                     and definition.get("difficulty") == "NORMAL" and definition.get("diffGroup") == "NONE"
                     and not predefined)
-    if (not (archive_mode or not retro and ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages))
+    shared_fixed = not retro and shared_predefined_mode(ctx.data, definition)
+    if (not (archive_mode or shared_fixed or not retro and ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages))
             or definition.get("isHardPredefined")
             or definition.get("isStagePatch")):
         raise DomainError("NATIVE_STAGE_UNSUPPORTED", "此关卡类型尚未完成游戏端适配", 501)
@@ -196,7 +197,7 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
                        or protection_active(ranges, ctx.now)):
         raise DomainError("AP_PROTECTION_UNSUPPORTED", "此关卡的理智保护规则尚未实现", 501)
     rule = ({"kind": "practice-no-awards-v1", "stage_hash": fingerprint(definition)} if practice
-            else training_rule(ctx.data, stage_id) if predefined else drop_rules.get(stage_id))
+            else training_rule(ctx.data, stage_id, definition=definition) if predefined else drop_rules.get(stage_id))
     if rule is None:
         raise DomainError("DROP_RULE_MISSING", "此关卡尚未准备掉落规则，未扣除理智", 503)
     if not practice and not predefined:
@@ -479,7 +480,8 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         if context["gamedata_hash"] != ctx.data.manifest["hash"]:
             raise DomainError("BATTLE_DATA_CHANGED", "战斗期间 GameData 版本发生变化，尚未提交结算", 503)
         stars = 0 if complete_state == 1 else complete_state
-        rule = (training_rule(ctx.data, stage_id) if context.get("formation_mode") == "CLIENT_PREDEFINED"
+        rule = (training_rule(ctx.data, stage_id, definition=battle_rules.definition(ctx, battle))
+                if context.get("formation_mode") == "CLIENT_PREDEFINED"
                 else drop_rules.get(stage_id))
         if stars and not battle.practice and context["drop_rule_hash"] != fingerprint(rule):
             raise DomainError("BATTLE_DROP_RULE_CHANGED", "战斗期间掉落规则发生变化，尚未提交结算", 503)
@@ -576,7 +578,7 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
             returned = rules["failed_ap_return"] if rules is not None else min(battle.sanity_cost, definition["apFailReturn"])
             ctx.sanity().current += returned
         else:
-            rule = (training_rule(ctx.data, battle.stage_id)
+            rule = (training_rule(ctx.data, battle.stage_id, definition=definition)
                     if battle.native_context and battle.native_context.get("formation_mode") == "CLIENT_PREDEFINED"
                     else drop_rules.get(battle.stage_id))
             if rule is None:
@@ -587,7 +589,7 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
             versioned = rule.get("kind") in {"versioned-drops-v1", "versioned-drops-v2"}
             rewards = (select_rewards(rule, battle.seed, ctx.data) if versioned
                        else [dict(r) for r in rule.get("rewards", [])])
-            first_pass_rule = versioned or rule.get("kind") == "predefined-training-v1"
+            first_pass_rule = versioned or rule.get("kind") in {"predefined-training-v1", "predefined-shared-stage-v1"}
             if first_pass_rule and progress.clear_count == 0 and progress.stars == 0:
                 first_rewards = [dict(r) for r in rule["first_pass_rewards"]]
             scale = ctx.data.constants["completeGainBonus"] if stars == 3 else 1
