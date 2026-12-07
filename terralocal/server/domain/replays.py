@@ -3,7 +3,13 @@
 import hashlib
 from dataclasses import dataclass
 
-from terralocal.server.domain import battle_templates, module_equipment, module_missions, squad_templates
+from terralocal.server.domain import (
+    battle_rules,
+    battle_templates,
+    module_equipment,
+    module_missions,
+    squad_templates,
+)
 from terralocal.server.domain.battle import BattleMember, get_session, native_context, unlocked
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.operators import check_condition
@@ -64,15 +70,15 @@ def load_native(ctx, stage_id: str) -> dict:
 
 
 def _load(ctx, stage_id: str):
-    definition = ctx.data.stage(stage_id)
+    ctx.data.stage(stage_id)
     row = ctx.session.get(m.StageReplay, (ctx.account_id, stage_id))
     if row is None:
         raise DomainError("REPLAY_NOT_FOUND", "此账号尚未保存该关卡的代理记录", 404)
-    if not definition.get("canBattleReplay", False):
-        raise DomainError("REPLAY_UNAVAILABLE", "此关卡不能使用代理记录", 409)
     if not available(ctx, row):
         raise DomainError("INVALID_REPLAY_STATE", "代理记录版本或指纹无效，已有记录已保留", 503)
     battle = get_session(ctx, row.battle_id)
+    if not battle_rules.definition(ctx, battle).get("canBattleReplay", False):
+        raise DomainError("REPLAY_UNAVAILABLE", "此关卡不能使用代理记录", 409)
     if (battle.stage_id != stage_id or battle.practice or battle.state != "FINISHED"
             or not isinstance(battle.settlement, dict) or battle.settlement.get("stars") != 3):
         raise DomainError("INVALID_REPLAY_STATE", "代理记录缺少对应的成功战斗，已有记录已保留", 503)
@@ -191,7 +197,7 @@ def save_native(ctx, battle_id: str, record: ReplayRecord) -> dict:
     context = native_context(ctx, battle_id)
     if (battle.state != "FINISHED" or battle.practice
             or not isinstance(battle.settlement, dict) or battle.settlement.get("stars") != 3
-            or not ctx.data.stage(battle.stage_id).get("canBattleReplay", False)):
+            or not battle_rules.definition(ctx, battle).get("canBattleReplay", False)):
         raise DomainError("REPLAY_UNAVAILABLE", "此战斗不能保存代理记录")
     if context["gamedata_hash"] != ctx.data.manifest["hash"]:
         raise DomainError("BATTLE_DATA_CHANGED", "战斗与当前 GameData 版本不匹配", 503)

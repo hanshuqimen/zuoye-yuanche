@@ -41,10 +41,10 @@ class StageAccess:
         return selected
 
 
-def battle_definition(ctx, stage_id):
+def battle_definition(ctx, stage_id, *, allow_retro=False):
     selected = StageAccess(ctx).select(stage_id, required=True)
-    if selected.source == "retro_table":
-        # Base-mode names also occur in archives. Never charge their original
-        # revival cost or bypass archive first-failure protection accidentally.
+    if selected.source == "retro_table" and not allow_retro:
+        # Legacy entry points have no selected-source/fee binding. The matched
+        # modern native pipeline opts in after checking the archive flag.
         raise DomainError("RETRO_BATTLE_UNSUPPORTED", "归档战斗结算尚未完成适配，未扣除理智", 501)
     return selected.data

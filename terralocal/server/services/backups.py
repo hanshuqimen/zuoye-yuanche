@@ -429,6 +429,9 @@ class BackupService:
                 from terralocal.server.domain.retro import preflight as preflight_retro
 
                 preflight_retro(self.runtime.data, candidate.path)
+                from terralocal.server.domain.battle_rules import preflight as preflight_battle_rules
+
+                preflight_battle_rules(self.runtime.data, candidate.path)
                 candidate.initialize()
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog
 

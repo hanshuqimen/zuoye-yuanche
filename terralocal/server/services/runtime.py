@@ -161,6 +161,9 @@ class StartupInputs:
         from terralocal.server.domain.retro import preflight as retro_preflight
 
         retro_preflight(self.data, database_path)
+        from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
+
+        battle_rules_preflight(self.data, database_path)
 
     def require_data(self):
         if not self.data:

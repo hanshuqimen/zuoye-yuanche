@@ -77,6 +77,7 @@ def main() -> int:
     compiler.add_argument("--out", type=Path, required=True, help="输出规则和相邻的编译报告；不激活")
     compiler.add_argument("--mode", choices=("official-like", "guaranteed", "custom", "debug"),
                           default="official-like")
+    compiler.add_argument("--at", type=int, help="按明确的服务器 Unix 秒选择完整关卡来源，生成 v2 目录")
     drop_importer = drop_commands.add_parser("import", help="校验并保存规则，服务重启后启用")
     drop_importer.add_argument("file", type=Path)
     drop_importer.add_argument("--dry-run", action="store_true", help="只校验，不修改激活文件或存档")
@@ -204,7 +205,7 @@ def main() -> int:
 
                 if args.out.exists() or args.out.with_suffix(".report.json").exists():
                     raise ValueError("输出文件已存在，请选择新文件名以保留现有规则")
-                catalog, report = compile_penguin(args.patterns, args.stages, data, mode=args.mode)
+                catalog, report = compile_penguin(args.patterns, args.stages, data, mode=args.mode, at=args.at)
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 report_path = args.out.with_suffix(".report.json")
                 atomic_write(report_path, canonical(report))
@@ -224,6 +225,9 @@ def main() -> int:
                     if args.stage not in catalog.stages:
                         raise ValueError("该关卡没有已导入的掉落规则")
                     result.update(stage_id=args.stage, rule=catalog.stages[args.stage].model_dump())
+                    if catalog.schema_version == 2:
+                        rule = catalog.rules(data)[args.stage]
+                        result["binding"] = {key: rule[key] for key in ("stage_source", "stage_hash", "source_stage_id")}
                 output(result)
             return 0
         if args.command in {"serve", "launcher"}:

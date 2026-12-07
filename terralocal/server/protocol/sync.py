@@ -1,6 +1,6 @@
 """Reference-level CN fields. Client validation is tracked separately from domain tests."""
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from terralocal.server.domain.battle import unlocked
 from terralocal.server.domain.campaign import available as campaign_available
@@ -79,12 +79,15 @@ class SyncDataAssembler:
             squads[squad.squad_id] = {"squadId": squad.squad_id, "name": squad.name, "slots": squad_slots}
         replays = {r.stage_id for r in ctx.read_rows(m.StageReplay) if replay_available(ctx, r)}
         progress = {r.stage_id: r for r in ctx.read_rows(m.StageProgress)}
+        practice_counts = dict(ctx.session.execute(select(m.BattleSession.stage_id, func.count())
+            .where(m.BattleSession.account_id == ctx.account_id, m.BattleSession.practice.is_(True))
+            .group_by(m.BattleSession.stage_id)).all())
         access = StageAccess(ctx, at=self.period_at)
         campaign = campaign_snapshot(ctx, at=self.period_at) if campaign_available(ctx.data) else None
         stages = {r.stage_id: {"stageId": r.stage_id,
                                "state": 3 if r.stars == 3 else 2 if r.stars else int(r.start_count > 0),
                                "completeTimes": r.clear_count,
-                               "startTimes": r.start_count, "practiceTimes": 0,
+                               "startTimes": r.start_count, "practiceTimes": practice_counts.get(r.stage_id, 0),
                                "hasBattleReplay": r.stage_id in replays, "noCostCnt": 0}
                   for r in progress.values()}
         # Unlocked, unplayed mainline, SUB and selected archive stages have a PlayerStage entry.

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import select
 
+from terralocal.server.domain import battle_rules
 from terralocal.server.domain.battle_usage import BattleUsage, restore_usage
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -15,7 +16,7 @@ from terralocal.server.domain.operator_limits import maximum_trust
 from terralocal.server.domain.sessions import battle_binding
 from terralocal.server.domain.stage_access import StageAccess, battle_definition
 from terralocal.server.gamedata.conditions import required_stars
-from terralocal.server.gamedata.drops import select_rewards
+from terralocal.server.gamedata.drops import require_stage_binding, select_rewards
 from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_active, protection_ranges
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.gamedata.stage_start import requirements
@@ -91,11 +92,13 @@ def unlocked(ctx: Context, stage_id: str, *, progress: dict | None = None, acces
 
 def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = False,
           *, predefined: bool = False, replay_members: tuple[BattleMember, ...] | None = None,
-          saved_members: tuple[BattleMember, ...] | None = None) -> dict:
+          saved_members: tuple[BattleMember, ...] | None = None, retro: bool = False) -> dict:
     from terralocal.server.domain.rogue_battle import ensure_no_active
 
     ensure_no_active(ctx)
-    definition = battle_definition(ctx, stage_id)
+    if retro and not battle_rules.available(ctx.data):
+        raise DomainError("RETRO_BATTLE_UNSUPPORTED", "当前版本尚未验证归档战斗规则", 501)
+    definition = battle_definition(ctx, stage_id, allow_retro=retro)
     if definition.get("stageType") == "CAMPAIGN":
         raise DomainError("CAMPAIGN_BATTLE_UNSUPPORTED", "剿灭战斗需使用独立结算流程，当前未扣除理智", 501)
     if definition["isStoryOnly"]:
@@ -157,27 +160,47 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     if progress is None:
         progress = m.StageProgress(account_id=ctx.account_id, stage_id=stage_id, unlocked=True, start_count=0)
         ctx.session.add(progress)
-    progress.start_count += 1
-    return {"battleId": battle.id, "apFailReturn": definition["apFailReturn"],
+    battle_rules.bind(ctx, battle)
+    modern = battle.native_context is not None and battle_rules.KEY in battle.native_context
+    if not (modern and practice):
+        progress.start_count += 1
+    return {"battleId": battle.id,
+            "apFailReturn": battle.sanity_cost if modern else definition["apFailReturn"],
             "inApProtectPeriod": False, "isApProtect": 0, "notifyPowerScoreNotEnoughIfFailed": False}
 
 
 def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[dict | None] | None,
-                 *, drop_rules: dict, replay: bool = False) -> dict:
-    definition = battle_definition(ctx, stage_id)
+                 *, drop_rules: dict, replay: bool = False, practice: bool = False, retro: bool = False) -> dict:
+    modern = battle_rules.available(ctx.data)
+    if practice and not modern:
+        raise DomainError("BATTLE_MODE_UNSUPPORTED", "当前兼容版本尚未验证无限演习", 501)
+    if practice and replay:
+        raise DomainError("REPLAY_SQUAD_CONFLICT", "演习不能使用代理作战", 409)
+    if retro and not modern:
+        raise DomainError("BATTLE_MODE_UNSUPPORTED", "当前版本尚未验证归档战斗", 501)
+    selected = StageAccess(ctx).select(stage_id, required=True)
+    if modern and retro != (selected.source == "retro_table"):
+        raise DomainError("BATTLE_MODE_CONFLICT", "归档标记与当前关卡定义不一致", 409)
+    definition = battle_definition(ctx, stage_id, allow_retro=retro)
     predefined = bool(definition.get("isPredefined"))
     table = ctx.data.table("stage_table")
-    if (not ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages)
+    archive_mode = (retro and definition.get("stageType") in {"MAIN", "SUB", "ACTIVITY"}
+                    and definition.get("difficulty") == "NORMAL" and definition.get("diffGroup") == "NONE"
+                    and not predefined)
+    if (not (archive_mode or not retro and ordinary_mode(definition, table.get("diffGroupTable"), ctx.data.stages))
             or definition.get("isHardPredefined")
             or definition.get("isStagePatch")):
         raise DomainError("NATIVE_STAGE_UNSUPPORTED", "此关卡类型尚未完成游戏端适配", 501)
     ranges = protection_ranges(definition, table.get("apProtectZoneInfo", {}))
-    if (definition.get("apProtectTimes", 0) != 0 or ranges is None
-            or protection_active(ranges, ctx.now)):
+    if not modern and (definition.get("apProtectTimes", 0) != 0 or ranges is None
+                       or protection_active(ranges, ctx.now)):
         raise DomainError("AP_PROTECTION_UNSUPPORTED", "此关卡的理智保护规则尚未实现", 501)
-    rule = training_rule(ctx.data, stage_id) if predefined else drop_rules.get(stage_id)
+    rule = ({"kind": "practice-no-awards-v1", "stage_hash": fingerprint(definition)} if practice
+            else training_rule(ctx.data, stage_id) if predefined else drop_rules.get(stage_id))
     if rule is None:
         raise DomainError("DROP_RULE_MISSING", "此关卡尚未准备掉落规则，未扣除理智", 503)
+    if not practice and not predefined:
+        require_stage_binding(rule, ctx.data, definition, selected.source)
     if predefined:
         if replay or squad_id is not None or slots is not None:
             raise DomainError("PREDEFINED_SQUAD_CONFLICT", "固定阵容关卡不能提交玩家编队", 409)
@@ -190,16 +213,18 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         proxy = proxy_formation(ctx, stage_id, squad_id, slots)
     _recover_previous_session(ctx, drop_rules)
     if predefined:
-        result = start(ctx, stage_id, None, predefined=True)
+        result = start(ctx, stage_id, None, practice=practice, predefined=True, retro=retro)
     elif proxy is not None:
-        result = start(ctx, stage_id, None, replay_members=proxy.members)
+        result = start(ctx, stage_id, None, replay_members=proxy.members, retro=retro)
     else:
-        result = _start_saved_squad(ctx, stage_id, squad_id, slots)
+        result = _start_saved_squad(ctx, stage_id, squad_id, slots, practice=practice, retro=retro)
     login_time = ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)
     if type(login_time) is not int or not 0 <= login_time <= 253_402_271_999:
         raise DomainError("INVALID_LOGIN_TIME", "存档中的登录时间无效", 503)
     get_session(ctx, result["battleId"]).native_context = {
-        "codec_version": NATIVE_CODEC_VERSION, "gamedata_hash": ctx.data.manifest["hash"],
+        **(get_session(ctx, result["battleId"]).native_context or {}),
+        "codec_version": battle_rules.CODEC if modern else NATIVE_CODEC_VERSION,
+        "gamedata_hash": ctx.data.manifest["hash"],
         "login_time": login_time, "drop_rule_hash": fingerprint(rule),
         "formation_mode": "AUTO_BATTLE" if proxy else "CLIENT_PREDEFINED" if predefined else "PLAYER_SQUAD",
         "session_binding": battle_binding(ctx.local_session),
@@ -300,9 +325,9 @@ def _recover_previous_session(ctx: Context, drop_rules: dict) -> None:
     ctx.session.flush()
 
 
-def _start_saved_squad(ctx, stage_id, squad_id, slots):
+def _start_saved_squad(ctx, stage_id, squad_id, slots, *, practice=False, retro=False):
     members = saved_squad(ctx, squad_id, slots)
-    return start(ctx, stage_id, squad_id, saved_members=members)
+    return start(ctx, stage_id, squad_id, practice=practice, saved_members=members, retro=retro)
 
 
 def saved_squad(ctx, squad_id, slots):
@@ -373,7 +398,7 @@ def require_non_crisis(ctx, source):
 def native_context(ctx: Context, battle_id: str) -> dict:
     battle = get_session(ctx, battle_id)
     context = battle.native_context
-    if (not isinstance(context, dict) or context.get("codec_version") != NATIVE_CODEC_VERSION
+    if (not isinstance(context, dict) or context.get("codec_version") not in {NATIVE_CODEC_VERSION, battle_rules.CODEC}
             or type(context.get("login_time")) is not int
             or not 0 <= context["login_time"] <= 253_402_271_999
             or not isinstance(context.get("gamedata_hash"), str)
@@ -384,6 +409,7 @@ def native_context(ctx: Context, battle_id: str) -> dict:
     from terralocal.server.domain.module_equipment import require_battle
 
     require_battle(ctx.data, battle)
+    battle_rules.require(ctx, battle)
     return context
 
 
@@ -455,7 +481,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         stars = 0 if complete_state == 1 else complete_state
         rule = (training_rule(ctx.data, stage_id) if context.get("formation_mode") == "CLIENT_PREDEFINED"
                 else drop_rules.get(stage_id))
-        if stars and context["drop_rule_hash"] != fingerprint(rule):
+        if stars and not battle.practice and context["drop_rule_hash"] != fingerprint(rule):
             raise DomainError("BATTLE_DROP_RULE_CHANGED", "战斗期间掉落规则发生变化，尚未提交结算", 503)
         result = finish(ctx, battle_id, stars, drop_rules=drop_rules, kills=kills, duration=duration)
         battle.native_context = {**context, "settlement_hash": outcome_hash}
@@ -538,7 +564,7 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
         return battle.settlement
     if battle.state != "STARTED":
         raise DomainError("INVALID_BATTLE_STATE", "战斗会话状态不允许结算", 409)
-    definition = ctx.data.stage(battle.stage_id)
+    definition = battle_rules.definition(ctx, battle)
     if definition.get("stageType") == "CAMPAIGN":
         raise DomainError("CAMPAIGN_BATTLE_UNSUPPORTED", "剿灭需使用独立结算流程，尚未提交此结算", 501)
     progress = ctx.session.get(m.StageProgress, (ctx.account_id, battle.stage_id))
@@ -546,7 +572,8 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
     returned, new_unlocks = 0, []
     if not battle.practice:
         if stars == 0:
-            returned = min(battle.sanity_cost, definition["apFailReturn"])
+            rules = battle_rules.require(ctx, battle)
+            returned = rules["failed_ap_return"] if rules is not None else min(battle.sanity_cost, definition["apFailReturn"])
             ctx.sanity().current += returned
         else:
             rule = (training_rule(ctx.data, battle.stage_id)
@@ -554,7 +581,10 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
                     else drop_rules.get(battle.stage_id))
             if rule is None:
                 raise DomainError("DROP_RULE_MISSING", "缺少经过确认的关卡掉落规则，未提交结算", 503)
-            versioned = rule.get("kind") == "versioned-drops-v1"
+            if not (battle.native_context and battle.native_context.get("formation_mode") == "CLIENT_PREDEFINED"):
+                frozen = battle_rules.require(ctx, battle)
+                require_stage_binding(rule, ctx.data, definition, frozen["stage_source"] if frozen else "stage_table")
+            versioned = rule.get("kind") in {"versioned-drops-v1", "versioned-drops-v2"}
             rewards = (select_rewards(rule, battle.seed, ctx.data) if versioned
                        else [dict(r) for r in rule.get("rewards", [])])
             first_pass_rule = versioned or rule.get("kind") == "predefined-training-v1"

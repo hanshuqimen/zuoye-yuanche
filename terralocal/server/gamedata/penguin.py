@@ -13,9 +13,11 @@ from collections import defaultdict
 from pathlib import Path
 
 from terralocal.server.domain.errors import DomainError
-from terralocal.server.gamedata.drops import DropCatalog, read_json
+from terralocal.server.gamedata.battle_rules import available as modern_rules
+from terralocal.server.gamedata.drops import DefinitionDropCatalog, DropCatalog, read_json
 from terralocal.server.gamedata.ordinary_stages import ordinary_mode, protection_ranges
 from terralocal.server.gamedata.repository import fingerprint
+from terralocal.server.gamedata.stage_validity import timestamp
 
 PATTERN_URL = "https://penguin-stats.io/PenguinStats/api/v2/result/pattern?server=CN&show_all_patterns=true"
 STAGE_URL = "https://penguin-stats.io/PenguinStats/api/v2/stages"
@@ -23,12 +25,15 @@ LOCAL_FIRST_PASS = "GameData ONCE display entries; local quantity=1 where the ta
 FURNITURE_POLICY = "Local uniform choice from GameData furniture labelled lucky stage drops; official pool weights unknown"
 
 
-def ordinary_stage(stage, protection, diff_groups=None, stages=None) -> bool:
-    return (ordinary_mode(stage, diff_groups, stages) and not stage.get("isStoryOnly")
+def ordinary_stage(stage, protection, diff_groups=None, stages=None, *, modern=False, archive=False) -> bool:
+    mode = (modern and stage.get("stageType") in {"MAIN", "SUB", "ACTIVITY"}
+            and stage.get("difficulty") == "NORMAL" and stage.get("diffGroup") == "NONE") if archive else ordinary_mode(
+                stage, diff_groups, stages)
+    return (mode and not stage.get("isStoryOnly")
             and not stage.get("isPredefined") and not stage.get("isHardPredefined")
             and not stage.get("isStagePatch") and stage.get("apCost", -1) >= 0
-            and stage.get("apProtectTimes", 0) == 0
-            and protection_ranges(stage, protection) is not None)
+            and (modern or stage.get("apProtectTimes", 0) == 0
+                 and protection_ranges(stage, protection) is not None))
 
 
 def reward(data, item_id, count):
@@ -76,7 +81,8 @@ def stage_patterns(data, definition, public, records):
     # Penguin labels mainline side stages SUB; the frozen client keeps their
     # stageType MAIN and distinguishes them with appearanceStyle SUB. Require
     # that explicit pair, rather than admitting every SUB/public type mismatch.
-    source_types = ({"SUB"} if definition.get("stageType") == "SUB" else
+    source_types = ({"ACTIVITY"} if definition.get("stageType") == "ACTIVITY" else
+                    {"SUB"} if definition.get("stageType") == "SUB" else
                     {"MAIN", "SUB"} if definition.get("appearanceStyle") == "SUB" else {"MAIN"})
     if public.get("apCost") != definition["apCost"] or public.get("stageType") not in source_types:
         raise ValueError("来源关卡类型或理智费用与 GameData 不匹配")
@@ -145,7 +151,11 @@ def stage_patterns(data, definition, public, records):
             "first_pass_basis": basis}
 
 
-def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="official-like"):
+def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="official-like", at=None):
+    if at is not None:
+        timestamp(at)
+        if at <= 0:
+            raise ValueError("编译完整关卡来源必须提供正数服务器时间")
     patterns, stages = read_json(patterns_path), read_json(stages_path)
     if not isinstance(patterns, dict) or not isinstance(patterns.get("pattern_matrix"), list):
         raise ValueError("组合文件必须含 pattern_matrix 列表")
@@ -164,14 +174,38 @@ def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="offic
     source_hashes = [hashlib.sha256(path.read_bytes()).hexdigest() for path in (patterns_path, stages_path)]
     table = data.table("stage_table")
     protection, diff_groups = table.get("apProtectZoneInfo", {}), table.get("diffGroupTable")
-    imported, excluded = {}, {}
-    for stage_id, definition in data.stages.items():
-        if not ordinary_stage(definition, protection, diff_groups, data.stages):
-            continue
+    by_location = defaultdict(list)
+    for row in by_stage.values():
+        zone, code = row.get("zoneId"), row.get("code")
+        if isinstance(zone, str) and isinstance(code, str):
+            by_location[(zone, code)].append(row)
+    imported, excluded, stage_sources, source_ids = {}, {}, {}, {}
+    modern = at is not None and modern_rules(data)
+    for stage_id, base in data.stages.items():
         try:
-            if stage_id not in by_stage:
+            selected = data.select_stage(stage_id, at) if at is not None else None
+            if at is not None and selected is None:
+                continue
+            definition = selected.data if selected else base
+            archive = selected is not None and selected.source == "retro_table"
+            if not ordinary_stage(definition, protection, diff_groups, data.stages, modern=modern, archive=archive):
+                continue
+            public = by_stage.get(stage_id)
+            if archive:
+                matches = by_location[(definition.get("zoneId"), definition.get("code"))]
+                if len(matches) != 1:
+                    raise ValueError("归档区域及关卡代号没有唯一对应的统计来源")
+                public = matches[0]
+            if public is None:
                 raise ValueError("来源关卡目录缺失")
-            imported[stage_id] = stage_patterns(data, definition, by_stage[stage_id], grouped[stage_id])
+            row = stage_patterns(data, definition, public, grouped[public["stageId"]])
+            if archive:
+                window = data.retro.validity.get(stage_id)
+                if window is None or window.start < 0 or window.end >= 0 or row["interval_start"] != window.start * 1000:
+                    raise ValueError("归档统计时间范围与完整关卡开放定义不同")
+            imported[stage_id] = row
+            if selected:
+                stage_sources[stage_id], source_ids[stage_id] = selected.source, public["stageId"]
         except (ValueError, KeyError, TypeError, DomainError) as exc:
             excluded[stage_id] = exc.message if isinstance(exc, DomainError) else str(exc)
     if not imported:
@@ -185,12 +219,16 @@ def compile_penguin(patterns_path: Path, stages_path: Path, data, *, mode="offic
                        for name, url, digest in zip(("joint patterns", "stage bounds"),
                                                     (PATTERN_URL, STAGE_URL), source_hashes, strict=True)],
            "furniture_pool": furniture, "furniture_policy": FURNITURE_POLICY, "stages": imported}
-    catalog = DropCatalog.model_validate(raw)
+    if at is not None:
+        raw.update(schema_version=2, stage_sources=stage_sources, source_stage_ids=source_ids,
+                   policy_version=f"penguin-cn-selected-v2-{source_hashes[0][:12]}")
+    catalog = (DefinitionDropCatalog if at is not None else DropCatalog).model_validate(raw)
     catalog.validate_data(data)
     reasons = defaultdict(int)
     for reason in excluded.values():
         reasons[reason] += 1
     return catalog, {"supported_stages": len(imported), "excluded_stages": excluded,
+                     "selected_at": at, "stage_sources": stage_sources, "source_stage_ids": source_ids,
                      "excluded_reasons": dict(reasons), "policy_notes": [LOCAL_FIRST_PASS, FURNITURE_POLICY,
                          "Observed joint patterns are empirical; no claim of official probability equivalence",
                          "Guaranteed/custom defaults use observed per-item minima; debug uses maxima"]}

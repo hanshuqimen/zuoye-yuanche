@@ -51,3 +51,5 @@ ACTIVITY 和 SPECIAL_STORY 的实际剧情都有战斗前置，不能把合成�
 本地证据：`retro-story-*.xml`、`retro-story-real-api-20261207-v{1,2}`、`mcp-story-ticket-contract-20261207-v1`、`rea-story-ticket-contract-20261207-v1`、`activity-stage-contract-research-v1/{retro-story-stage-audit-v1,retro-story-stage-audit-v2-failure-reviewed,story-stage-et-review,retro-story-stage-audit-v3}.json`。原始官方表、伪代码、账号保存、运行收据和日志不提交；公开记录只包含自有实现、脱敏事实与未完成范围。
 
 下一保存本批源码并公开匿名恢复，继续归档冻结战斗、退款/首次失败和掉落。完整模式/原版消费/成熟 Windows/离线 Golden/两小时/HarmonyOS仍未交付。
+
+2026-12-07 归档入口/剧情/费用选择source74c02d78d8c31eb8d8cdd410b9ae0fae559ca2c3已公开MIT maine4d01a58e7edcea74a8ac07b3a28871e2986774f/tree4f3637676ec9ed782fe439336a6016537740bc26（父3a91d54）。33上传对象/33新Blob/53新Git对象扫描，每Blob/独立tree/Public-MIT-ref-父实际核对及单次非强推CAS过；1257公开/1063源码/486历史匿名新Root全SHA/Git/双strict fsck/干净恢复。verifier48255已结束/3f3743，工具漏exit但独立shell捕获实际0，原文件保留不补造工具字段。增量2698828字节/SHAe4149e32572e6ef96ee14e529860efa03fd418e2a583308485a838bc0e885ffe，仅需原d40基包；全部旧备份/保存/失败/发行/Git历史保持。两latest旧raw保存后同UTC轮换，旧Windows已验字段保持且contains_current_source=false；GitHub mutations无重试。入口190、剧情101去重228/新特性43（另旧条件1场景拆2），双档入口110+剧情36组件ASGI，真实模式/QA前置/明确501/未完成边界和ET失败纠正均已公开。本回执晚于包，下一实质点自然收录，不递归发布纯回执。完整目标ACTIVE。

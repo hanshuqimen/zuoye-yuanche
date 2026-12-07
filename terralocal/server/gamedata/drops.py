@@ -62,6 +62,9 @@ class DropCatalog(Command):
     furniture_policy: str = Field(min_length=1, max_length=256)
     stages: dict[Identifier, StageDrops] = Field(min_length=1, max_length=10_000)
 
+    def stage_definition(self, data, stage_id):
+        return data.stage(stage_id)
+
     def validate_data(self, data) -> None:
         if self.gamedata_hash != data.manifest["hash"]:
             raise ValueError("掉落规则与所选 GameData 指纹不同")
@@ -71,7 +74,7 @@ class DropCatalog(Command):
             if data.item(item_id)["itemType"] != "FURN":
                 raise ValueError("家具抽选池引用了非家具对象")
         for stage_id, row in self.stages.items():
-            stage = data.stage(stage_id)
+            stage = self.stage_definition(data, stage_id)
             if row.ap_cost != stage["apCost"]:
                 raise ValueError(f"关卡理智费用不同：{stage_id}")
             if sum(outcome.weight for outcome in row.patterns) != row.sample_count:
@@ -120,6 +123,59 @@ class DropCatalog(Command):
                 "catalog_hash": fingerprint(self.model_dump())}
 
 
+class DefinitionDropCatalog(DropCatalog):
+    """A source-specific catalog; v1 serialization and rule hashes stay intact."""
+
+    schema_version: Literal[2]
+    stage_sources: dict[Identifier, Literal["stage_table", "retro_table"]] = Field(min_length=1, max_length=10_000)
+    source_stage_ids: dict[Identifier, Identifier] = Field(default_factory=dict, max_length=10_000)
+
+    def stage_definition(self, data, stage_id):
+        source = self.stage_sources.get(stage_id)
+        if source == "stage_table":
+            selected = data.stage_catalog.stages.get(stage_id)
+        elif source == "retro_table" and "retro_table" in data.manifest["tables"]:
+            selected = data.retro.stages.get(stage_id)
+        else:
+            selected = None
+        if selected is None:
+            raise ValueError(f"掉落规则缺少匹配的完整关卡来源：{stage_id}")
+        return selected.data
+
+    def validate_data(self, data):
+        if self.stage_sources.keys() != self.stages.keys() or not self.source_stage_ids.keys() <= self.stages.keys():
+            raise ValueError("掉落关卡与来源绑定不完整")
+        super().validate_data(data)
+
+    def rules(self, data):
+        rules = super().rules(data)
+        return {stage_id: {**rule, "kind": "versioned-drops-v2",
+                           "stage_source": self.stage_sources[stage_id],
+                           "source_stage_id": self.source_stage_ids.get(stage_id),
+                           "stage_hash": fingerprint(self.stage_definition(data, stage_id))}
+                for stage_id, rule in rules.items()}
+
+    def summary(self):
+        result = super().summary()
+        result["stage_sources"] = {source: sum(value == source for value in self.stage_sources.values())
+                                   for source in ("stage_table", "retro_table")}
+        return result
+
+
+def require_stage_binding(rule, data, definition, source):
+    kind = rule.get("kind")
+    if kind == "versioned-drops-v2":
+        valid = (rule.get("gamedata_hash") == data.manifest["hash"]
+                 and rule.get("stage_source") == source and rule.get("stage_hash") == fingerprint(definition))
+    else:
+        # A v1 policy is validated against the base table. It cannot be silently
+        # reused for a same-named archive row, even when its AP cost is equal.
+        valid = source == "stage_table" and (
+            kind != "versioned-drops-v1" or rule.get("gamedata_hash") == data.manifest["hash"])
+    if not valid:
+        raise DomainError("DROP_STAGE_CHANGED", "掉落规则与所选关卡来源或完整定义不匹配，未提交战斗", 503)
+
+
 def unique_object(pairs):
     result = {}
     for key, value in pairs:
@@ -136,7 +192,9 @@ def read_json(path: Path):
 
 
 def read_catalog(path: Path, data) -> DropCatalog:
-    catalog = DropCatalog.model_validate(read_json(path))
+    raw = read_json(path)
+    model = DefinitionDropCatalog if isinstance(raw, dict) and raw.get("schema_version") == 2 else DropCatalog
+    catalog = model.model_validate(raw)
     catalog.validate_data(data)
     return catalog
 

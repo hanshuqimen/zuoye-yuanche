@@ -85,8 +85,7 @@ def router(runtime) -> APIRouter:
         def begin(ctx):
             # Enum constants are frozen metadata: Common=0, Continuous=1,
             # MULTIPLE=2. None of the additional modes is silently discarded.
-            if (payload.usePracticeTicket or payload.isRetro
-                    or payload.pry != 0 or payload.battleType != 0
+            if (payload.pry != 0 or payload.battleType != 0
                     or payload.assistFriend is not None or payload.multiple is not None
                     or payload.extra is not None):
                 raise DomainError("BATTLE_MODE_UNSUPPORTED", "此战斗模式尚未实现", 501)
@@ -95,7 +94,8 @@ def router(runtime) -> APIRouter:
             return battle.native_start(ctx, payload.stageId, payload.squad.squadId if payload.squad else None,
                                        [slot.wire() if slot else None
                                         for slot in payload.squad.slots] if payload.squad else None,
-                                       drop_rules=runtime.drop_rules, replay=payload.isReplay)
+                                       drop_rules=runtime.drop_rules, replay=payload.isReplay,
+                                       practice=payload.usePracticeTicket, retro=payload.isRetro)
 
         return runtime.mutate(token, uid, key, "native-battle-start", command, begin)
 

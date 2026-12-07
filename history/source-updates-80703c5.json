@@ -1,0 +1,13 @@
+{
+  "path": "history/source-updates-80703c5.bundle",
+  "bytes": 2917634,
+  "sha256": "73810324484b3a0c0c1c999a34bc1a7059d518348bfbc1051c30966e4f1c9b9b",
+  "git_blob": "c0368193ab2172771d256b3e97428b4dc4403eb6",
+  "source_commit": "80703c5b6f36cb58e592f117b215950303ce0fcc",
+  "branch": "codex/development",
+  "source_files": 1071,
+  "source_history_commits": 487,
+  "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
+  "base_bundle": "history/source-history-d40aee9.bundle",
+  "base_bundle_sha256": "b4888ed42cd987b5e7531c8d49a5123b1ecb835f04526bf1d483c35d34784f83"
+}
