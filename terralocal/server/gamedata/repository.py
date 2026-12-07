@@ -20,7 +20,7 @@ ROOTS = {"item_table": "items", "stage_table": "stages", "zone_table": "zones",
          "mission_table": "missions", "skin_table": "charSkins", "uniequip_table": "equipDict",
          "campaign_table": "campaigns", "roguelike_topic_table": "topics",
          "crisis_v2_table": "seasonInfoDataMap", "crisis_v2_server_table": "seasons",
-         "char_patch_table": "infos"}
+         "char_patch_table": "infos", "retro_table": "stageList"}
 TABLE_NAME = re.compile(r"[a-z][a-z0-9_]{0,95}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -82,6 +82,12 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         counts[name] = len(entries)
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
+    if "retro_table" in tables:
+        from terralocal.server.gamedata.retro import RetroCatalog
+        from terralocal.server.gamedata.stage_selection import StageCatalog
+
+        retro = RetroCatalog(tables["retro_table"], tables["stage_table"], tables.get("activity_table"))
+        StageCatalog(tables["stage_table"], retro)
     patches = missions = None
     if "char_patch_table" in tables:
         from terralocal.server.gamedata.character_patches import CharacterPatchCatalog
@@ -358,6 +364,22 @@ class GameData:
     @cached_property
     def stages(self) -> dict:
         return self.table("stage_table")["stages"]
+
+    @cached_property
+    def retro(self):
+        from terralocal.server.gamedata.retro import RetroCatalog
+
+        return RetroCatalog(self.table("retro_table"), self.table("stage_table"), self.table("activity_table"))
+
+    @cached_property
+    def stage_catalog(self):
+        from terralocal.server.gamedata.stage_selection import StageCatalog
+
+        retro = self.retro if "retro_table" in self.manifest["tables"] else None
+        return StageCatalog(self.table("stage_table"), retro)
+
+    def select_stage(self, stage_id: str, at: int):
+        return self.stage_catalog.select(stage_id, at)
 
     @cached_property
     def mainline_progress_order(self) -> tuple[str, ...]:
@@ -700,4 +722,9 @@ def diff_data(left: GameData, right: GameData) -> dict:
         result[name] = {"added": sorted(y.keys() - x.keys()), "removed": sorted(x.keys() - y.keys()),
                         "changed": [k for k in x.keys() & y.keys() if x[k] != y[k]],
                         "schema_changed": sorted(a.keys()) != sorted(b.keys()) if root else False}
+        if name == "retro_table":
+            # Stage bodies alone do not describe an archive revision: validity,
+            # zone bindings and coin definitions also affect later consumers.
+            result[name]["metadata_changed"] = sorted(
+                key for key in a.keys() | b.keys() if key != root and a.get(key) != b.get(key))
     return result

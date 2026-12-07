@@ -1,0 +1,46 @@
+{
+  "distinct_checks_passed": 77,
+  "new_cases": 50,
+  "related_gamedata_cases": 27,
+  "new_pytest_failures": 0,
+  "initial_real_import_failures_retained": 1,
+  "first_import_terminal": "6d0c44",
+  "real_import_final_session": 3798,
+  "real_import_final_exit": 0,
+  "real_import_final_terminal": "4bc62a",
+  "pytest_and_ruff_terminal": "163f4d",
+  "pytest_and_ruff_exit": 0,
+  "retro_records_each_profile": 1466,
+  "retro_activities_each_profile": 44,
+  "retro_zones_each_profile": 107,
+  "profiles": [
+    {
+      "old_hash": "d2eb4be8e5482e865ce1660553600a06cd296a3d5cdd4d7100e5037d365961c8",
+      "new_hash": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 21,
+      "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0"
+    },
+    {
+      "old_hash": "fe97d07bcf6122828617628380748bd5e632f72d59d0700cf8ecafdce26a73a0",
+      "new_hash": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 23,
+      "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0"
+    }
+  ],
+  "practice_cost_negative_one_records": 99,
+  "all_existing_table_hashes_and_source_bytes_held": true,
+  "data_imported_only_to_new_root_subdirectories": true,
+  "stage_selection_implemented": true,
+  "archive_account_rules_implemented": false,
+  "archive_battle_enabled": false,
+  "new_api_requests": 0,
+  "native_gameplay_inputs": 0,
+  "new_windows_build": false,
+  "full_goal_complete": false,
+  "rea_v3_actual_exit": 0,
+  "rea_v5_actual_exit": 0,
+  "rea_v2_cleanup_failure_retained": true,
+  "hotfix_not_run": true,
+  "no_official_data_or_raw_code_published": true,
+  "source_commit": "1cc56f6ecb2a2fcc429645365fd96d23429a3b46"
+}

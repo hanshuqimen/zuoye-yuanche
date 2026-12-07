@@ -42,3 +42,5 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 证据`.cache/crisis-20261206/stage-mode-contract-research-v1/validation-summary.json`、`group-reference-probe.json`、`time-range-interface.json`及三个REA会话；`ordinary-stage-mode-catalogs-v1/verification.json`、`ordinary-modes-real-api-v1/verification.json`及两restore目录，原始C/表/概率/保存/日志只本地。
 
 时序补记：64043真实数据脚本在sync的stageType成员判断改为tuple前已加载模块；合法字符串行为等值，随后仅新增坏stageType单例覆盖该防TypeError变更并通过，未重跑未受影响的28真实接口。最终6文件Ruff efe4e6/0覆盖此变更；194旧通过加该1为当前195，不把167或22重复累加。
+
+2026-12-06 普通标准环境/SUB source2ff0b3772b4543190a75ac90dd6a7129475f941f已公开MIT mainecfef6bc9ab33a57b86dc6511083505c87f624d3/treec88e5e3db0e1312d32f3ec4be880081404f99d81（父05cc6a2）。28上传对象/20新Blob/31新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS过；1214公开/1032源码/481完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，81286实际0/b6f543。增量2741165字节/SHA72b8d7a70021492b42f0a02319da4eca0e3c4c30fb2f9920aa6bba1356d5c3a9，只需原d40基包。两latest存原raw后同一时间戳轮换，Windows cacf8679已验旧字段及不含当前模式保持；旧包/发行/数据/失败/Git历史保留。Node纯FS闲置重置明确未执行，保存后仅纯FS重读一次；GitHub mutations无重试。195检查、28真实数据ASGI/85表恢复及REA timeout/反例修正已公开；本回执晚于包，下一实质点自然收录，不递归发布纯回执。

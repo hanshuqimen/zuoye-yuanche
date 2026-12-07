@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `2ff0b37`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1cc56f6`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -580,3 +580,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [静态依据、工具和失败](docs/stage-mode-contract-research-2026-12-06.md) · [验证摘要](validation/ordinary-stage-modes-20261206.json)。
 
 [本次完整历史增量](history/source-updates-2ff0b37.bundle)仅需原始d40完整包；所有旧检查点保持。
+
+## 活动归档目录与时间选择器
+
+活动归档已接可选完整stageList导入、不可变目录与按服务端时间的显式定义选择；按REA确认原表有效优先、原表失效才回退有效归档。77不同检查通过（50新+27关联），两实际档20→21/22→23，逐条核1466定义/44活动/107区域，旧表哈希和原字节保持；两指定关当前退款12/21而旧复刻11/20。首次实际导入因99条practiceTicketCost=-1而退出1，已纠正并补代表，失败保留。当前仅数据/选择器，归档账号解锁/周币/保护次数/战斗及原版仍未完成，0新API/原版/EXE；全目标ACTIVE。
+
+[静态依据、工具和失败](docs/activity-retro-catalog-2026-12-07.md) · [验证摘要](validation/retro-catalog-20261207.json)。
+
+[本次完整历史增量](history/source-updates-1cc56f6.bundle)仅需原始d40完整包；所有旧检查点保持。

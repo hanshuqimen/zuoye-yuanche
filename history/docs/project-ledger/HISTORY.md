@@ -1933,3 +1933,22 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 [范围与证据](../stage-mode-contract-research-2026-12-06.md)。
 
 时序补记：64043真实数据脚本在sync的stageType成员判断改为tuple前已加载模块；合法字符串行为等值，随后仅新增坏stageType单例覆盖该防TypeError变更并通过，未重跑未受影响的28真实接口。最终6文件Ruff efe4e6/0覆盖此变更；194旧通过加该1为当前195，不把167或22重复累加。
+
+2026-12-06 普通标准环境/SUB source2ff0b3772b4543190a75ac90dd6a7129475f941f已公开MIT mainecfef6bc9ab33a57b86dc6511083505c87f624d3/treec88e5e3db0e1312d32f3ec4be880081404f99d81（父05cc6a2）。28上传对象/20新Blob/31新Git对象扫描，独立tree/每Blob/Public-MIT-ref-父实读及单次非强推CAS过；1214公开/1032源码/481完整历史匿名新Root全SHA/Git/双strict fsck/干净恢复，81286实际0/b6f543。增量2741165字节/SHA72b8d7a70021492b42f0a02319da4eca0e3c4c30fb2f9920aa6bba1356d5c3a9，只需原d40基包。两latest存原raw后同一时间戳轮换，Windows cacf8679已验旧字段及不含当前模式保持；旧包/发行/数据/失败/Git历史保留。Node纯FS闲置重置明确未执行，保存后仅纯FS重读一次；GitHub mutations无重试。195检查、28真实数据ASGI/85表恢复及REA timeout/反例修正已公开；本回执晚于包，下一实质点自然收录，不递归发布纯回执。
+证据.cache/crisis-20261206/public-checkpoint-2ff0b37-20261206-v1/readback-verification.json、pointer-rotation-complete.json及旧raw。
+
+2026-12-06 当前转活动归档研究，无新活动实现或GameData导入。现有20/22表含activity_table但无retro_table；两目标旧复刻act19sre/act16sre均已结束。固定a550f5e...目录确认retro_table，连接器blob读取Transport closed（原因未知，不记作大小限制）；同提交raw HTTPS实际下载5436139字节，Git blobbdf6463fe70567de722c6aff1a98212371bf238a/SHA30d80abcc7d25445a1d52c7d0dc2fcfb3396133482b0b592de46e2a278ebd759匹配，6b113a实际0，仅Root。初投影假定旧stages为dict，实际stages=null导致8cefef实际1，原错误保存；新stageList为1466完整StageData，不能据单空字段否定归档。
+
+34caad实际0：act19side_03归档区域permanent_sidestory_15_zone1/retroid permanent_sidestory_15_Dorothy's_Vision，act16side_07为permanent_sidestory_13_zone1/retroid permanent_sidestory_13_Guiding_Ahead；归档失败返12/21全额，原复刻返11/20，apCost12/21、apProtectTimes仍1。两个stageValidInfo均start已到/end=-1，归档起始1690833600/1678132800；仍需玩家block/open/资源资格，不能仅据时间默认开放。资源表init2/每周3/cap等级0为2与60为3/解锁成本1/预览604800，是定义而非已实施发放。
+
+35218实际0/4790fc，REA四RPC/public status-close/子退出0/容器保持；119832及27462有界伪代码把stage选择后的区域映射到retroid，27465修改字串成员但具体字段/时机未核。大119831有type-propagation warning，异常分支越入下一119832，按部分证据保留，不称完整请求构造已逆向。下一核StageDataUtil.FindStageData、StageDB选择与RetroDB.OnInit，需独立确定普通/归档数据选择和wire isRetro/自定义插件；然后实现可选目录/新兼容档，保留20/22与旧保存。无新Native/活动路由成功宣称，完整目标保持。
+[活动归档范围](../activity-retro-stage-contract-research-2026-12-06.md)。
+
+2026-12-06 精确方法名纠正：0x45e4528按metadata实际为M33971 StageDataUtil.GetStageOrNull，先前研究暂称FindStageData已纠正当前报告/STATE，非另一已验证函数。尚不据名字推断base/retro优先级。
+
+2026-12-06 活动选择REA第二批11221实际1/8d9c7a：33971 GetStageOrNull、27524 StageDB.OnInit、27461 RetroDB.OnInit三个RPC成功，close返回cleanup_incomplete/owned launcher identity observed java vs expected绝对路径，子进程实际0/容器保持；不改写为public close成功。7baa44实际0的8秒只读WSL观察确认本批Linux493/548/550及Root唯一项目rea-ghidra-FV0u0F均不存在，未发信号/未删文件/未重启WSL。新增Getter33971以DateTimeUtil.timeStampNow调用33975 TryGetStage(stageId,curTs,out stage)，需继续核其实际选择顺序；不按方法名或时间推断base/retro优先级。1466归档记录中还含64 MAIN/12 SUB及其他难度，不能全局按ACTIVITY或名称替换。无新产品源码/配置/原版输入。
+
+2026-12-07 恢复先核账本、Git与文件：HEAD仍2ff0b3772b4543190a75ac90dd6a7129475f941f，工作区仅后续记录，宿主full access/network/never有效；没有要求逐次授权，不新增沙箱参数。未恢复Computer Use/Android/管理。活动归档研究继续：REA v3 90820实际0/89fce2与v5 8132实际0/af2b82，status/close/子退出0、输入/容器保持。33975的真实8字节island为ldr+b回原continuation，补真实代码页后Ghidra仍将island作独立函数，保留薄wrapper限制；33977实现已取得有界伪代码。342124实际0解析两个usage6 MethodRef为ConstTable<StageTable,StageDB>.get_data与ConstTable<RetroStageTable,RetroDB>.get_data，非误作TypeInfo。两表父object且前部字段均引用，字段次序对应base0x10/0x58及retro0x18/0x38。选择顺序：base有效期缺失/有效→仅base查找；base明确失效→须retro有效期存在且有效→retro.stageList；base路径查不到不回退。通用时间规则保持start包含/end排除、end<0无上界、start<0直接有效、非正时间/空info有效；Hotfix未运行。当前开始可选retro_table导入、不可变目录与显式选择器；尚无活动账户解锁/周币/保护次数或战斗接入，不把目录支持标为活动可玩。
+
+
+2026-12-07 活动归档已接可选完整stageList导入、不可变目录与按服务端时间的显式定义选择；按REA确认原表有效优先、原表失效才回退有效归档。77不同检查通过（50新+27关联），两实际档20→21/22→23，逐条核1466定义/44活动/107区域，旧表哈希和原字节保持；两指定关当前退款12/21而旧复刻11/20。首次实际导入因99条practiceTicketCost=-1而退出1，已纠正并补代表，失败保留。当前仅数据/选择器，归档账号解锁/周币/保护次数/战斗及原版仍未完成，0新API/原版/EXE；全目标ACTIVE。 163f4d实际0/77检查及Ruff；导入3798实际0/4bc62a。首次6d0c44实际1与1c541e反例保留。下一REA核block/coin/noCostCnt及实际unlock协议，归档领域事务未接。源码准备提交公开，不把当前文档当成已上传。
