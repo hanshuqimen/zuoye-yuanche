@@ -2178,3 +2178,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-08 已加载磨难目录：39项783572/0、Ruff3824c1/0；双档de918f/0、.cache/crisis-20261208/loaded-tough-catalogs-v5/verification.json和各档报告/目录/audit-corrected.json，对应wrapper均0；14相关文件直接字节比较、旧248规则字段比较；未算文件SHA/未新验证来源SHA/未用Runtime/原版/现用保存/新EXE。266f72/1、3bda5c/1、83中间89fdba/0与f993e4/1失败原样保留。 [已加载数据与磨难目录](../loaded-tough-drop-catalogs-2026-12-08.md)
+
+
+2026-12-08 已加载磨难源码5d37e52e1c015078b29541ee8b4a77393182b99e已公开Public MIT main7e529990b95d0ba77de2351d4b8bf94dfe38eb4d/tree05c59672438e2697817487e66ce9fb9a35fee610（父c0eb8697）。27更新对象、25新Blob/40新Git对象扫描、完整1305文件树按既有/服务器返回Git标识核对，单次非强推CAS；连接器重新下载27更新及原d40基包共28文件，直接字节相等。项目内新恢复1096源码/492完整历史，逐源码字节/清单及完整提交图相等、干净，e0b97d实际0/独立wrapper0。全程未计算文件SHA/未跑新strict fsck，不声称本次匿名下载或未变公开文件全量重下。新bundle3015015字节，仅需原d40基包；新SOURCE-MANIFEST清单对更新项记录字节方法、旧SHA仅保留历史，新bundle无自算SHA。两latest旧raw和33旧Windows字段保持，contains_current_source=false，e9e69b/0。39纯对象检查/双档431候选及84磨难+1标准SUB、缺样本与未Runtime/结算/原版/发行范围均已公开。最初Node空闲重置明确未执行，重新初始化后完成，未重试远程mutation；无新权限或安全边界绕过。本回执晚于包，下一实质检查点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+
+2026-12-08 已验副本：cfb4d5/0（78）、4f9db0/0（8文件Ruff）；组件v1整体72b7b7/1但首21表档5请求通过，23表档隐藏SHA在计算/建库前被guard拒绝；v2只重跑23表档341dab/0，.cache/crisis-20261208/accepted-tough-runtime-v2/verification.json。.cache/crisis-20261208/accepted-tough-recovery-v2/verification.json两档冻结定义/完整组合/89表新Runtime恢复/篡改后已有DB字节保持，906cf6/0，0重复开战。各wrapper0（v1组件1），原失败c83060/1、页面标题跨标签b1eeab/1保留；新原版/发行/官方数量未验。[完整证据范围](../accepted-data-runtime-2026-12-08.md)。

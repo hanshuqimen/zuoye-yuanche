@@ -1310,3 +1310,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-08：[已加载数据与磨难目录](../loaded-tough-drop-catalogs-2026-12-08.md)，新入口/明确来源/84磨难+1标准SUB/双431候选/39检查/旧248相等/失败及未验边界。
+
+
+2026-12-08：[已加载磨难阶段](../loaded-tough-drop-catalogs-2026-12-08.md)已公开源码5d37e52/公开main7e529990；回读证明.cache/crisis-20261208/public-checkpoint-5d37e52-v1/readback-verification-bytes-v1.json，指针pointer-rotation-byte-complete-v1.json；28文件直接字节/1096源码/492历史新恢复，非匿名全量或文件SHA验收。
+
+
+2026-12-08：[已验副本完整加载与磨难结算](../accepted-data-runtime-2026-12-08.md)，显式参考信任/完整结构验证/默认校验保持；39新增/78关联，双档10ASGI/431目录/89表恢复/写库前拒绝、隐藏SHA拦截及EASY/REA缺口。

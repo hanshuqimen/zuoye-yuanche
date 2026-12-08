@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.accepted_data import AcceptedDataSnapshot
 from terralocal.server.gamedata.conditions import required_stars
 
 REQUIRED = {"character_table", "item_table", "stage_table", "skill_table", "gamedata_const"}
@@ -33,7 +34,7 @@ def fingerprint(value: Any) -> str:
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def validate_manifest(manifest: Any) -> dict:
+def validate_manifest_shape(manifest: Any) -> dict:
     if not isinstance(manifest, dict) or type(manifest.get("schema")) is not int or manifest["schema"] != 1:
         raise ValueError("GameData manifest schema 非法")
     if manifest.get("adapter") != "cn-json-v1":
@@ -53,6 +54,12 @@ def validate_manifest(manifest: Any) -> dict:
         raise ValueError("GameData 表计数非法")
     if not isinstance(manifest.get("source"), str) or type(manifest.get("client_verified")) is not bool:
         raise ValueError("GameData 来源或验证标记非法")
+    return manifest
+
+
+def validate_manifest(manifest: Any) -> dict:
+    manifest = validate_manifest_shape(manifest)
+    tables = manifest["tables"]
     actual = fingerprint({"adapter": manifest["adapter"], "version": manifest["version"], "tables": tables})
     if actual != manifest["hash"]:
         raise ValueError("GameData 总指纹校验失败")
@@ -67,7 +74,8 @@ def excel_directory(folder: Path) -> Path:
     raise ValueError("找不到 character_table.json，请提供解码后的 excel 目录")
 
 
-def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> dict[str, int]:
+def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage_identity=None,
+                    accepted_snapshot: AcceptedDataSnapshot | None = None) -> dict[str, int]:
     missing = REQUIRED - tables.keys()
     if missing:
         raise ValueError(f"缺少必要表: {', '.join(sorted(missing))}")
@@ -86,8 +94,9 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
 
-        retro = RetroCatalog(tables["retro_table"], tables["stage_table"], tables.get("activity_table"))
-        StageCatalog(tables["stage_table"], retro)
+        retro = RetroCatalog(tables["retro_table"], tables["stage_table"], tables.get("activity_table"),
+                             base_identity=stage_identity)
+        StageCatalog(tables["stage_table"], retro, base_identity=stage_identity)
     patches = missions = None
     if "char_patch_table" in tables:
         from terralocal.server.gamedata.character_patches import CharacterPatchCatalog
@@ -217,7 +226,7 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None) -> di
     if "crisis_v2_server_table" in tables:
         from terralocal.server.gamedata.crisis_v2_catalog import validate_crisis_v2
 
-        validate_crisis_v2(tables, version)
+        validate_crisis_v2(tables, version, accepted_snapshot=accepted_snapshot)
     return counts
 
 
@@ -260,16 +269,26 @@ def import_data(folder: Path, cache: Path, *, source: str = "user-local") -> dic
 
 
 class GameData:
-    def __init__(self, directory: Path, *, expected_hash: str | None = None):
+    def __init__(self, directory: Path, *, expected_hash: str | None = None,
+                 accepted_snapshot: AcceptedDataSnapshot | None = None):
         self.requested_directory = directory
         self.directory = directory.resolve()
         self.expected_hash = expected_hash
+        if accepted_snapshot is not None and (
+                type(accepted_snapshot) is not AcceptedDataSnapshot or self.directory != accepted_snapshot.directory
+                or expected_hash != accepted_snapshot.expected_hash):
+            raise ValueError("GameData 已验快照与加载配置不匹配")
+        self._accepted_snapshot = accepted_snapshot
         self.manifest = self._read_manifest()
         self._tables: dict[str, dict] = {}
 
     def _read_manifest(self) -> dict:
         try:
-            manifest = validate_manifest(json.loads((self.directory / "manifest.json").read_bytes()))
+            if self._accepted_snapshot is not None:
+                self._accepted_snapshot.verify_current()
+                manifest = validate_manifest_shape(self._accepted_snapshot.manifest)
+            else:
+                manifest = validate_manifest(json.loads((self.directory / "manifest.json").read_bytes()))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             raise ValueError("GameData manifest 无法读取") from exc
         if self.expected_hash is not None and manifest["hash"] != self.expected_hash:
@@ -285,20 +304,28 @@ class GameData:
             # Explicit verification always reads disk; cached tables cannot
             # hide a file changed since a previous successful verification.
             try:
-                path = self.directory / f"{name}.json"
-                if path.stat().st_size > 128 * 1024 * 1024:
-                    raise ValueError(f"GameData 单表超过 128 MiB: {name}")
-                tables[name] = json.loads(path.read_bytes())
+                if self._accepted_snapshot is not None:
+                    tables[name] = self._accepted_snapshot.table(name)
+                else:
+                    path = self.directory / f"{name}.json"
+                    if path.stat().st_size > 128 * 1024 * 1024:
+                        raise ValueError(f"GameData 单表超过 128 MiB: {name}")
+                    tables[name] = json.loads(path.read_bytes())
             except (OSError, UnicodeError, json.JSONDecodeError) as exc:
                 raise ValueError(f"GameData 表无法读取: {name}") from exc
-            hashes[name] = fingerprint(tables[name])
-            if hashes[name] != expected:
-                raise ValueError(f"GameData 校验失败: {name}")
-        actual = fingerprint({"adapter": manifest["adapter"], "version": manifest["version"], "tables": hashes})
-        if actual != manifest["hash"]:
-            raise ValueError("GameData 总指纹校验失败")
+            if self._accepted_snapshot is None:
+                hashes[name] = fingerprint(tables[name])
+                if hashes[name] != expected:
+                    raise ValueError(f"GameData 校验失败: {name}")
+        if self._accepted_snapshot is None:
+            actual = fingerprint({"adapter": manifest["adapter"], "version": manifest["version"], "tables": hashes})
+            if actual != manifest["hash"]:
+                raise ValueError("GameData 总指纹校验失败")
         try:
-            counts = validate_tables(tables, version=manifest["version"])
+            identity = (self._accepted_snapshot.identity("stage_table", tables["stage_table"])
+                        if self._accepted_snapshot is not None else None)
+            counts = validate_tables(tables, version=manifest["version"], stage_identity=identity,
+                                     accepted_snapshot=self._accepted_snapshot)
         except (KeyError, TypeError, AttributeError, DomainError) as exc:
             raise ValueError("GameData 表结构校验失败") from exc
         if counts != manifest["counts"]:
@@ -310,7 +337,8 @@ class GameData:
         if name not in self.manifest["tables"]:
             raise DomainError("GAMEDATA_MISSING", f"当前数据缺少 {name}", 503)
         if name not in self._tables:
-            self._tables[name] = json.loads((self.directory / f"{name}.json").read_bytes())
+            self._tables[name] = (self._accepted_snapshot.table(name) if self._accepted_snapshot is not None else
+                                  json.loads((self.directory / f"{name}.json").read_bytes()))
         return self._tables[name]
 
     @cached_property
@@ -369,14 +397,18 @@ class GameData:
     def retro(self):
         from terralocal.server.gamedata.retro import RetroCatalog
 
-        return RetroCatalog(self.table("retro_table"), self.table("stage_table"), self.table("activity_table"))
+        stage = self.table("stage_table")
+        identity = self._accepted_snapshot.identity("stage_table", stage) if self._accepted_snapshot is not None else None
+        return RetroCatalog(self.table("retro_table"), stage, self.table("activity_table"), base_identity=identity)
 
     @cached_property
     def stage_catalog(self):
         from terralocal.server.gamedata.stage_selection import StageCatalog
 
         retro = self.retro if "retro_table" in self.manifest["tables"] else None
-        return StageCatalog(self.table("stage_table"), retro)
+        stage = self.table("stage_table")
+        identity = self._accepted_snapshot.identity("stage_table", stage) if self._accepted_snapshot is not None else None
+        return StageCatalog(stage, retro, base_identity=identity)
 
     def select_stage(self, stage_id: str, at: int):
         return self.stage_catalog.select(stage_id, at)

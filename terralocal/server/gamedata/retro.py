@@ -12,6 +12,7 @@ from types import MappingProxyType
 
 from terralocal.server.gamedata.conditions import required_stars
 from terralocal.server.gamedata.stage_validity import StageValidity, timestamp
+from terralocal.server.gamedata.table_identity import TableIdentity
 
 _FIELDS = {"zoneToRetro", "stageValidInfo", "stages", "retroActList", "retroTrailList", "stageList",
            "ruleData", "customData", "initRetroCoin", "retroCoinPerWeek", "retroCoinMaxOfLevels",
@@ -86,7 +87,9 @@ class RetroCatalog:
     coin_rules: RetroCoinRules
     payload: bytes
 
-    def __init__(self, table, stage_table, activity_table):
+    def __init__(self, table, stage_table, activity_table, *, base_identity: TableIdentity | None = None):
+        if base_identity is not None and type(base_identity) is not TableIdentity:
+            raise ValueError("原始关卡表需要明确的已验内容身份")
         if type(table) is not dict or set(table) != _FIELDS or table["stages"] is not None:
             raise ValueError("归档表需要已适配的完整stageList格式")
         for key in ("zoneToRetro", "stageValidInfo", "retroActList", "retroTrailList", "stageList",
@@ -179,7 +182,9 @@ class RetroCatalog:
             raise ValueError("归档币缺少初始等级上限")
         rules = RetroCoinRules(_amount(table["initRetroCoin"]), _amount(table["retroCoinPerWeek"]),
                                _amount(table["retroUnlockCost"]), tuple(sorted(caps)))
-        for name, value in (("base_table_hash", hashlib.sha256(_encoded(stage_table)).hexdigest()),
+        base_hash = (base_identity.require("stage_table", stage_table) if base_identity is not None else
+                     hashlib.sha256(_encoded(stage_table)).hexdigest())
+        for name, value in (("base_table_hash", base_hash),
                             ("stages", MappingProxyType(stages)), ("validity", MappingProxyType(windows)),
                             ("zones", MappingProxyType(zones)), ("activities", MappingProxyType(activities)),
                             ("coin_rules", rules), ("payload", _encoded(table))):

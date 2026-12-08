@@ -1,0 +1,47 @@
+{
+  "source_commit": "83f465481345a3aeaa314ac4be58e7abb2ab8f15",
+  "new_tests": 39,
+  "current_distinct_tests": 78,
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "profiles": [
+    {
+      "profile": 1,
+      "completed_api_requests": 5,
+      "completed_target": "tough_11-18",
+      "frozen_definition_exact": true,
+      "actual_joint_outcome_in_exact_tough_catalog": true,
+      "first_op_exact_and_no_pry_duplicates": true,
+      "restored_runtime_rules": 431,
+      "restored_tables_equal": 89,
+      "changed_data_rejected_before_existing_database_touched": true,
+      "failure": "GameData 已验副本内容在加载后改变：stage_table",
+      "source_bytes_held": true,
+      "original_v1_overall_failure_not_erased": true
+    },
+    {
+      "profile": 2,
+      "completed_api_requests": 5,
+      "completed_target": "tough_11-18",
+      "frozen_definition_exact": true,
+      "actual_joint_outcome_in_exact_tough_catalog": true,
+      "first_op_exact_and_no_pry_duplicates": true,
+      "restored_runtime_rules": 431,
+      "restored_tables_equal": 89,
+      "changed_data_rejected_before_existing_database_touched": true,
+      "failure": "GameData 已验副本内容在加载后改变：stage_table",
+      "source_bytes_held": true,
+      "original_v1_overall_failure_not_erased": false
+    }
+  ],
+  "file_sha_computed": false,
+  "original_component_requests": 10,
+  "restoration_scope": "Database SQLite snapshot + full Runtime reopen, not the backup CLI/archive service",
+  "new_native_or_current_save_access": false,
+  "official_easy_quantities_verified": false,
+  "new_exe": false,
+  "first_component_v1_overall_exit": 1,
+  "second_profile_v2_exit": 0,
+  "recovery_exit": 0,
+  "evidence_scope": "Full Runtime + isolated ASGI and SQLite snapshot reopen; no native or new release"
+}

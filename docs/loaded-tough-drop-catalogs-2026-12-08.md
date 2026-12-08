@@ -38,3 +38,10 @@
 ## 玩家体验与下一步
 
 0 新原版/Android/管理操作，0 现用保存读写，0 新 EXE，无 DDL。源码和候选数据准备已验；正式客户端消费、服务器重启与存档恢复、新发行物、官方 EASY 数量、旧高环境低奖励补领、缺样本关及完整高级模式仍未完成。当前保持停止的 Computer Use 状态，不重打旧关、不恢复剿灭。下一先保存本阶段公开回滚点，再推进不重算文件 SHA 的加载/结算检查，保留完整交付目标。
+
+
+## 公开回滚点与后续范围
+
+2026-12-08 已加载磨难源码5d37e52e1c015078b29541ee8b4a77393182b99e已公开Public MIT main7e529990b95d0ba77de2351d4b8bf94dfe38eb4d/tree05c59672438e2697817487e66ce9fb9a35fee610（父c0eb8697）。27更新对象、25新Blob/40新Git对象扫描、完整1305文件树按既有/服务器返回Git标识核对，单次非强推CAS；连接器重新下载27更新及原d40基包共28文件，直接字节相等。项目内新恢复1096源码/492完整历史，逐源码字节/清单及完整提交图相等、干净，e0b97d实际0/独立wrapper0。全程未计算文件SHA/未跑新strict fsck，不声称本次匿名下载或未变公开文件全量重下。新bundle3015015字节，仅需原d40基包；新SOURCE-MANIFEST清单对更新项记录字节方法、旧SHA仅保留历史，新bundle无自算SHA。两latest旧raw和33旧Windows字段保持，contains_current_source=false，e9e69b/0。39纯对象检查/双档431候选及84磨难+1标准SUB、缺样本与未Runtime/结算/原版/发行范围均已公开。最初Node空闲重置明确未执行，重新初始化后完成，未重试远程mutation；无新权限或安全边界绕过。本回执晚于包，下一实质检查点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+具体证据：`.cache/crisis-20261208/public-checkpoint-5d37e52-v1/readback-verification-bytes-v1.json`、`restore-wrapper-exit.json`、`pointer-rotation-byte-complete-v1.json`。恢复目录 `restored-development-bytes-v1` 在同一检查点目录内。

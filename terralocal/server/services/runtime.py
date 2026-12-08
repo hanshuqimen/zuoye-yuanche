@@ -18,6 +18,7 @@ from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.sessions import account_receipt_key, authenticate_session, receipt_key
 from terralocal.server.gamedata import GameData
+from terralocal.server.gamedata.accepted_data import AcceptedDataSnapshot
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 from terralocal.server.persistence.database import Database
@@ -28,8 +29,10 @@ from terralocal.server.protocol.sync import SyncDataAssembler
 class StartupInputs:
     """Validate startup data and bindings against the supplied save path."""
 
-    def __init__(self, settings: Settings, database_path: Path):
+    def __init__(self, settings: Settings, database_path: Path, *, accepted_snapshot: AcceptedDataSnapshot | None = None):
         self.settings = settings
+        if accepted_snapshot is not None and not settings.gamedata_hash:
+            raise ValueError("已验数据快照必须绑定明确的 GameData 配置")
         self.protocol_profile = native_profile(settings.client_profile)
         if settings.client_profile == CAMPAIGN_CLIENT_PROFILE and settings.gamedata_hash != CAMPAIGN_DATA_HASH:
             raise ValueError("独立剿灭测试配置只接受已冻结的19表GameData，不转换原存档")
@@ -39,7 +42,8 @@ class StartupInputs:
                 and settings.gamedata_hash != CRISIS_NATIVE_PROFILES[settings.client_profile]):
             raise ValueError("独立危机合约测试配置只接受已冻结的20表GameData，不转换原存档")
         self.data = GameData(settings.data_dir / "cache" / settings.gamedata_hash,
-                             expected_hash=settings.gamedata_hash) if settings.gamedata_hash else None
+                             expected_hash=settings.gamedata_hash,
+                             accepted_snapshot=accepted_snapshot) if settings.gamedata_hash else None
         if self.data:
             self.data.verify()
         self.rogue_content_source = None
@@ -232,9 +236,9 @@ class StartupInputs:
 
 
 class Runtime(StartupInputs):
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, *, accepted_snapshot: AcceptedDataSnapshot | None = None):
         settings.prepare()
-        super().__init__(settings, settings.database_path)
+        super().__init__(settings, settings.database_path, accepted_snapshot=accepted_snapshot)
         self.maintenance = RLock()
         self.backup_files = Lock()
         # Reject incompatible policies before upgrading or touching a save.

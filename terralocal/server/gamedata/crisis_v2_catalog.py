@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from types import MappingProxyType, SimpleNamespace
 
 from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.accepted_data import AcceptedDataSnapshot
 from terralocal.server.gamedata.crisis_v2 import CLIENT_ELF_SHA256, CrisisV2MapRules
 from terralocal.server.gamedata.repository import fingerprint
 
@@ -188,13 +189,18 @@ class CrisisV2Catalog:
         return self._comment_rules[key]
 
 
-def validate_crisis_v2(tables, version):
+def validate_crisis_v2(tables, version, *, accepted_snapshot: AcceptedDataSnapshot | None = None):
     if SERVER_TABLE not in tables:
         return
     if version is None or "crisis_v2_table" not in tables:
         raise ValueError("危机合约信息源需要同版本共享表和data_version")
-    hashes = {name: fingerprint(table) for name, table in tables.items()}
-    digest = fingerprint({"adapter": "cn-json-v1", "version": version, "tables": hashes})
+    if accepted_snapshot is not None:
+        if type(accepted_snapshot) is not AcceptedDataSnapshot:
+            raise ValueError("危机合约校验需要明确的已验数据快照")
+        digest = accepted_snapshot.require_tables(tables, version=version)
+    else:
+        hashes = {name: fingerprint(table) for name, table in tables.items()}
+        digest = fingerprint({"adapter": "cn-json-v1", "version": version, "tables": hashes})
     items = tables["item_table"]["items"]
     CrisisV2Catalog(SimpleNamespace(table=tables.__getitem__, item=items.__getitem__,
                                   manifest={"hash": digest, "version": version}))

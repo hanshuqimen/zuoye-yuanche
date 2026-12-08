@@ -8,6 +8,7 @@ from types import MappingProxyType
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.retro import RetroCatalog, StageDefinition, _encoded
 from terralocal.server.gamedata.stage_validity import StageValidity, timestamp, valid_at
+from terralocal.server.gamedata.table_identity import TableIdentity
 
 
 @dataclass(frozen=True, init=False)
@@ -16,13 +17,19 @@ class StageCatalog:
     validity: Mapping[str, StageValidity | None]
     retro: RetroCatalog | None
 
-    def __init__(self, stage_table, retro: RetroCatalog | None = None):
+    def __init__(self, stage_table, retro: RetroCatalog | None = None, *, base_identity: TableIdentity | None = None):
+        if base_identity is not None and type(base_identity) is not TableIdentity:
+            raise ValueError("原始关卡表需要明确的已验内容身份")
         if type(stage_table) is not dict or type(stage_table.get("stages")) is not dict:
             raise ValueError("关卡目录缺少原始关卡表")
         times = stage_table.get("stageValidInfo", {})
         if type(times) is not dict or not times.keys() <= stage_table["stages"].keys():
             raise ValueError("原始关卡有效期引用非法")
-        if retro is not None and retro.base_table_hash != hashlib.sha256(_encoded(stage_table)).hexdigest():
+        if base_identity is not None:
+            value = base_identity.require("stage_table", stage_table)
+            if retro is not None and retro.base_table_hash != value:
+                raise ValueError("归档目录与已验原始关卡表身份不匹配")
+        elif retro is not None and retro.base_table_hash != hashlib.sha256(_encoded(stage_table)).hexdigest():
             raise ValueError("归档目录与原始关卡表指纹不匹配")
         stages = {}
         for ident, row in stage_table["stages"].items():
