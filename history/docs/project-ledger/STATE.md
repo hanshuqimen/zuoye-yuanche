@@ -1,21 +1,19 @@
 # 当前状态与按需入口
 
-完整原版客户端本地后台目标ACTIVE，未完整交付。宿主full access/network/never有效，无需逐次授权；新增开发/缓存/临时/恢复仅本项目，Python先tools/env.ps1并用.venv，每pytest新basetemp。旧保存/失败/发行/Git历史保留，不reset/clean/强推。Computer Use既有Esc停止未归还，本批0原版/Android/管理/现用保存；不读官方认证/浏览器凭据。
+完整原版客户端本地后台目标ACTIVE，尚未完整交付。用户要求不计算任何文件SHA：不运行旧散列入口、不重算，既有身份/Git标识只读保留；用直接内容比较及项目内新恢复核对检查点，不静默删除产品校验。宿主full access/network/never有效，已授权非破坏性操作无需逐次询问。新增开发/测试/缓存/恢复仅本项目，Python先tools/env.ps1并用.venv。旧保存/失败/发行/Git历史保持。Computer Use既有Esc停止未归还，0原版/Android/被阻止管理/现用保存，不读官方或浏览器认证。
 
-当前本地HEAD7947b39f9163dce60d2d9b118e56fc23f276ffbc，以下新pry源码/报告尚未提交。已公开MIT mainbc17819826b1c41b3d77758fb7e8e2ecae12609c/tree71830a96badb64a2a9e4368598d2d150baba06a3：30上传/23新Blob/33新对象扫描，单次非强推CAS；匿名HTTP1.1浅公开HEAD1286文件全SHA、1083源码/489完整历史恢复、双strict fsck/干净过。76665最终工具回执缺失不补造chunk，独立wrapper0及完整proof已读；两latest原raw及33旧Windows字段保持，contains_current_source=false。增量2969368字节/SHA63e7cfb4a1ad0cb9c5716846aa2f6a11e61c5850bea50dc5a92a783aa2730c35，仅需原d40基包。[检查点](CHECKPOINTS.md)。晚到回执下个实质点收录。
+当前完成[已加载数据与磨难目录](../loaded-tough-drop-catalogs-2026-12-08.md)的源码与候选数据准备：compile_penguin_documents分离文件I/O，消费预加载对象和既有来源元数据，明确没有重新验证来源SHA；旧文件入口保持未运行。正数时点/冻结v077及完整显式组、独立关卡ID/费用/完整联合统计、未知首次数量拒绝均接通。SUB/MAIN_NORMAL的11-20只在冻结完整组对应公开同ID MAIN分类，不放宽其他SUB或按mainStageId合并。
 
-[新显式pry环境兼容](../mainline-difficulty-compatibility-2026-12-07.md)：依据冻结客户端REA与匹配v077两表，按明确组/位标记/已有星数，冻结参与定义/费用/策略/原状态，合并AP与全退，分别通过PryResult发奖及产生低环境进度/后续解锁。兼容新会话battle-v3，旧v2/收据保持；缺数量在恢复旧会话或扣费前503，不猜1/不发空成功。独立pry0保持；撤回把pry0控制结果直接判为结算bug的推断，真实缺口为旧适配器拒绝非零pry。原控制响应/保存及纠正保留。
+两档各85个显式TOUGH成员中84个有合格组合；tough_13-15（13-17，21AP）缺完整样本，明确排除。另补main_11-18标准环境1条，合并为各431候选规则：旧346完整保留，248基础逐条相等，stage_table333/retro_table98，家具263。14个相关数据文件与已验QA副本直接字节相等；公开统计复制/编译前后字节保持。来源指纹仅沿用旧目录，未重新计算或声称重验。窄AcceptedDataView不是完整GameData/Runtime/RetroCatalog校验，归档只读投影不证明当前开放；具体时点仍1796601600。
 
-26新增、去重237限定检查过：236共同46313实际0/447f7b，最后26项df7e45实际0；Ruff已过，提交前再查最新6文件。双21/23实际档各103组/291定义在1796601600实际选择stage_table并核mask；18组件（14正常200/2缺低数量503/2错mask409）及各89表逐行恢复、冷状态/原响应不改库/源与复制SHA过。19593完成/0a1fb0，工具漏exit但独立wrapper0。main12-13→easy12-13→main12-14进度来自接口；仅外部main12-12/前章/200AP为QA，EASY7材料/23金币明确QA策略，**官方数量仍未取得**，不是291关奖励/原版/自然全章已验。最后守卫只拒绝战斗中外改当前星数，26项已补验，既有组件正常条件保持，不为记录重跑未受影响流程。
+39项纯对象检查783572实际0/wrapper0，两档数据de918f实际0/wrapper0，2文件Ruff3824c1实际0。新检查不使用Runtime/文件散列；旧237项未为记录重跑。原只读审计sum(times)会重复计数已撤回，统一times并核quantity合计；85同ID费用/84有组合仍成立。19个额外TOUGH标签H关不在显式组。初次工具过宽TOUGH断言266f72/1、缺旧归档投影3bda5c/1、v3类型差异仅83中间结果89fdba/0、测试夹具相互破坏f993e4/1均保留；后续更正有明确证据。详细日志/目录在.cache/crisis-20261208/loaded-tough-catalogs-v5与报告。本阶段0原版/Android/管理/现用保存/新EXE，无DDL，新源码待提交/公开。
 
-4次REA共11不同方法/11792字节，wrapper/子进程/公开close全0且ELF不改，Hotfix/terminal及大型方法类型传播限制保持。受保护0x646464xx注册值不能当偏移，已撤回误读；PryResult及阶段读取/费用求和分别有元数据/REA依据。只实际关增加start_count，兼容低关成功加clear_count，只发一次实际战斗事件；信赖合计与独立派生随机流为本地策略，官方精确计数/信赖待验。初次测试路径b75782/4未执行、导入/查询/控制断言等失败保持。误新建的未跟踪根PROGRESS已核HEAD不存在后整体保留到本批.cache，没有删除旧文档或覆盖公开生成的PROGRESS。
+已公开业务source7082d1c5df2dac7a25659bfedf4a45ac59102c46，Public MIT mainc0eb8697bd7f3788c6fbb3cc1c43adaf5bb77196/treeaf840062c5d9ae1df1b17887e140b9dc0b453de8，父bc178198。27更新/19新Blob/30新对象的扫描与单次非强推CAS在禁止SHA修订前完成。修订后连接器实际下载27更新及原d40基包共28文件直接字节相等，完整1295项公开树继承回读，1089源码/490历史在新Root子目录恢复，全源码字节/清单相等，86734/0/26730f及wrapper0。没有此次匿名下载/新strict fsck/未变1295文件全量重下证明。两latest旧raw及33旧Windows字段保持，contains_current_source=false。本阶段不在该旧包内，下一实质检查点自然收录晚到回执与新约束。详见[CHECKPOINTS](CHECKPOINTS.md)。实际HEAD以Git核对，不凭旧完成段落。
 
-此前[共享SUB](../shared-sub-stages-2026-12-07.md)、[零费玩家关](../zero-cost-player-stage-2026-12-07.md)、[固定ALL11关](../shared-predefined-stages-2026-12-07.md)、[现代战斗](../modern-battle-fees-and-archive-drops-2026-12-07.md)及[入口](../activity-retro-entry-2026-12-07.md)/[剧情](../activity-retro-story-stages-2026-12-07.md)/[钱包](../activity-retro-wallet-2026-12-07.md)/[普通模式](../stage-mode-contract-research-2026-12-06.md)既有证据保持，不叠加数量冒充全系统。原346目录、旧343规则与默认v1的289模型保持；新EASY数量仅另存QA目录。21/23全hash755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8、93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749不改，schema0043_retro_accounts/89表无DDL。
+[显式pry](../mainline-difficulty-compatibility-2026-12-07.md)业务：冻结103组/291定义、位掩码和进度，v3兼容会话/合并AP/全退/独立PryResult及低环境进度，旧v2/收据保持；pry0独立行为不改。缺EASY官方数量仍503，本轮没有解除该门槛。26新增/去重237旧限定检查与双档18组件/89表恢复是前阶段已验范围；REA4会话/11方法/11792字节有Hotfix/类型传播限制。计数/信赖/随机流为明示本地策略，旧高环境低奖励补领仍未实现。其他ALL/SUB/现代退款/归档阶段见报告链接，不累加成全游戏验收。schema仍0043_retro_accounts/89表。
 
-已验Windows仍dist/releases/20261206T100445.800684Z-cacf8679，业务source5e1a05b/旧schema0042、14407533字节/SHA913cad23d8c04badbb78bed9756108b155e6a366c7eb98e623ab608478f1260a。2CLI/419TLS与顺序性能仅旧候选，不含后来普通/归档/钱包/剧情/现代/ALL/pry，旧发行保持。[范围](../windows-admission-performance-candidate-2026-12-06.md)。
+已验Windows仍dist/releases/20261206T100445.800684Z-cacf8679，业务5e1a05b/旧schema0042，2CLI/419TLS及旧性能只对应旧候选；不含后来普通/归档/现代/ALL/pry或本轮新编译入口。旧发行保持。[发行范围](../windows-admission-performance-candidate-2026-12-06.md)。
 
-下一先保存pry源码公开回滚点并匿名全HEAD/完整历史恢复，再核官方EASY数量、TOUGH等缺失策略/旧高环境低奖励补领及含新源码Windows候选。旧会话升级、迟到旧收据对任意较新快照安全、精确practiceTimes/noCostCnt、全列举模式/原版消费/成熟Windows/断网Golden/两小时/全性能/HarmonyOS未完。不重打实际旧关，不恢复剿灭。当前无测试/REA/服务在途。
+下一先提交并公开本阶段自有源码/测试/文档，直接字节回读和项目内新恢复后才轮换latest；再推进不重算文件SHA的加载/结算检查、官方EASY数量、缺样本关和旧补领。旧加载器/GameData构造、Runtime StartupInputs、旧REA NativeTypes/frozen_view及文件编译入口会重算文件或表级SHA，不盲跑，不把窄视图写成生产校验已过。全部列举玩法、原版消费、新Windows、离线Golden/两小时/完整性能/HarmonyOS与迟到增量等仍未完成。不重打旧关，不恢复剿灭；本turn为progress，无在途测试/REA/服务，无complete/blocked条件。
 
-最新本地证据：.cache/crisis-20261206/environment-scope-checks-20261207-v2.json、pry-actual-profiles-20261207-v1/verification.json及wrapper退出，REA/失败/公开回执均由本报告索引。
-
-前STATE原raw：state-archive/STATE-20261207-before-explicit-pry-b463cb715ca9.md，SHAb463cb715ca97099075936708b60ec4724a78f95222a62b271011cd262749d19。
+覆盖前原字节：state-archive/STATE-before-loaded-tough-20261208T001918Z.md。本次没有计算文件SHA。

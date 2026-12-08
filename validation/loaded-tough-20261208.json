@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "profiles": [
+    {
+      "profile": 1,
+      "data_identity_read_only": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "accepted_copy_byte_checks": [
+        {
+          "file": "manifest.json",
+          "bytes": 2473,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "stage_table.json",
+          "bytes": 12442585,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "item_table.json",
+          "bytes": 1357129,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "character_table.json",
+          "bytes": 7905318,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "building_data.json",
+          "bytes": 3632745,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "gamedata_const.json",
+          "bytes": 44900,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "retro_table.json",
+          "bytes": 3632709,
+          "equal_to_accepted_copy": true
+        }
+      ],
+      "prior_base_stage_rules_equal": 248,
+      "prior_total_stage_rules_retained": 346,
+      "explicit_tough_definitions": 85,
+      "imported_tough_stages": 84,
+      "combined_catalog_stages": 431,
+      "exclusions": {
+        "tough_13-15": "没有开放时间范围的完整组合样本"
+      },
+      "sub_environment_exact_ids": [
+        "main_11-18",
+        "tough_11-18"
+      ],
+      "source_kinds": {
+        "retro_table": 98,
+        "stage_table": 333
+      },
+      "furniture_candidates": 263,
+      "sample_count_is_uniform_times_not_summed_repeated_times": true
+    },
+    {
+      "profile": 2,
+      "data_identity_read_only": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "accepted_copy_byte_checks": [
+        {
+          "file": "manifest.json",
+          "bytes": 2697,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "stage_table.json",
+          "bytes": 12442585,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "item_table.json",
+          "bytes": 1357129,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "character_table.json",
+          "bytes": 7905318,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "building_data.json",
+          "bytes": 3632745,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "gamedata_const.json",
+          "bytes": 44900,
+          "equal_to_accepted_copy": true
+        },
+        {
+          "file": "retro_table.json",
+          "bytes": 3632709,
+          "equal_to_accepted_copy": true
+        }
+      ],
+      "prior_base_stage_rules_equal": 248,
+      "prior_total_stage_rules_retained": 346,
+      "explicit_tough_definitions": 85,
+      "imported_tough_stages": 84,
+      "combined_catalog_stages": 431,
+      "exclusions": {
+        "tough_13-15": "没有开放时间范围的完整组合样本"
+      },
+      "sub_environment_exact_ids": [
+        "main_11-18",
+        "tough_11-18"
+      ],
+      "source_kinds": {
+        "retro_table": 98,
+        "stage_table": 333
+      },
+      "furniture_candidates": 263,
+      "sample_count_is_uniform_times_not_summed_repeated_times": true
+    }
+  ],
+  "selected_at": 1796601600,
+  "file_sha_computed": false,
+  "source_identities_reused_from_prior_catalog": true,
+  "source_checksums_newly_verified": false,
+  "source_input_snapshots_direct_byte_equal": true,
+  "previous_audit_repeated_times_sum_withdrawn": true,
+  "new_runtime_or_database_used": false,
+  "current_saves_accessed": false,
+  "native_inputs": 0,
+  "new_exe": false,
+  "official_probabilities_or_lower_reward_quantities_claimed": false,
+  "source_commit": "5d37e52e1c015078b29541ee8b4a77393182b99e",
+  "new_tests": 39,
+  "ruff_passed": true,
+  "evidence_scope": "Loaded-data preparation only; not Runtime, battle settlement, native, or new release"
+}

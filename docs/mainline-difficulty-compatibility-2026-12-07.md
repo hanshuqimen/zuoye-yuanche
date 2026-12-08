@@ -55,3 +55,13 @@ battle_environments.py在开战前核验每个来源、完整定义和明确奖�
 本地证据均在.cache/crisis-20261206：mainline-difficulty-progression-research-20261207-v1、mainline-difficulty-gap-reproduction-20261207-v1、rea/mcp-mainline-difficulty-contract-20261207-v1至v4、environment-*.xml、environment-scope-checks-20261207-v1.json、pry-actual-profiles-20261207-v1及所有wrapper退出。公开仅自有实现、合成检查与事实说明，不包含官方表/代码页、外部统计原件、QA保存、收据、日志或工具。
 
 下一保存公开源码回滚点、匿名回读及新项目内完整恢复，再继续获取可核对的EASY数量、TOUGH等缺失掉落策略与历史低环境补领，并制作包含新源码的新Windows候选。原版消费/全部高级模式/成熟Windows/断网Golden/两小时/完整性能/HarmonyOS及完整交付仍未完成。
+
+
+## 2026-12-08 公开回滚点及新验证约束
+
+2026-12-08 显式pry源码7082d1c5df2dac7a25659bfedf4a45ac59102c46已完成公开回读和新项目内完整恢复：mainc0eb8697bd7f3788c6fbb3cc1c43adaf5bb77196/treeaf840062c5d9ae1df1b17887e140b9dc0b453de8，父bc178198。27对象/19新Blob/30新对象的准备、扫描、独立tree、单次非强推CAS均在禁止文件SHA修订前完成。修订后不运行原SHA恢复器、不重算任何文件SHA；完整1295项公开树按已有Git标识与上一已验树/27更新比对，连接器实际下载27更新及原d40基包共28文件直接字节相等，1089源码逐文件与提交内容直接相等，490完整历史在新Root子目录恢复。86734实际0/26730f，独立wrapper0。未重下全部未变公开文件、未跑strict fsck、此次没有匿名下载证明；不是匿名全1295文件SHA或新fsck验收。两latest旧raw保留后同UTC轮换，33个Windows已验字段原样保持且contains_current_source=false。既有bundle指纹只读保留、未重新计算。两个Git匿名下载分别因schannel握手及OpenSSL EOF以a44383/1、f072d5/1失败，Git已自动清理失败目录；仅日志/错误回执实际保留，未重建假目录。直接raw下载也TLS失败；连接器通用文本/Blob方法拒绝二进制后，按其支持的fetch_file(base64)成功回读。一次大型内联数据代码超过64KB审查上限、未执行；改为小段固定文件写入接收数据，无权限扩大。旧goal-turn临时变量缺失在任何写入前报错后已从既有准备文件载入。26新增/237限定检查、双档18组件/89表恢复、REA局部限制与官方EASY数量缺口均在已公开源码内；新SHA约束及本晚到回执在其后形成，下个实质点自然收录，不递归发布纯回执。完整目标ACTIVE。 [需求修订](project-ledger/sources/objective-2026-12-08-no-file-sha.md)。
+
+
+## 无文件SHA条件下的下一批数据审查
+
+2026-12-08 按新约束只读审查后确认：GameData构造时的manifest校验、Runtime内StartupInputs的verify、NativeTypes及metadata frozen_view都会重算文件或文件衍生SHA，当前不运行这些旧入口，也未删除产品校验。直接字节对比两档manifest/stage_table/zone_table与先前实际QA接受副本后，用纯JSON读取查到85个TOUGH明确组均有公开同ID且AP一致，84个有组合记录；tough_13-15（13-17、21AP）没有组合记录，明确不是免费空奖，不能套NORMAL统计。这里只是具体版本/模式/来源在旧已验时点的研究，不是新目录已编译、当前开放或原版验收。下一先增加消费已加载且有明确来源数据的编译入口，避免旧编译器重新计算输入文件SHA，再逐条核类型/区间/引用。 两档输入与先前接受副本直接比较，未重跑SHA、未调用GameData/Runtime/REA旧启动器；不为记录重跑通过检查。

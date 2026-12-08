@@ -1298,3 +1298,15 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-07 显式pry环境兼容后台已实现，尚未提交/公开。保留pry0独立请求；撤回把最初pry0控制结果直接解释成结算bug的推断，真实缺口是适配器拒绝所有非零pry。新分支按冻结v077/两表散列及diffGroupTable校验位标记、独立ID、原进度/完整来源/明确数量，合并理智、全额退款和PryResult分组奖励，v3冻结规则/旧v2及收据保持；缺EASY数量在恢复旧会话/扣款前503，未猜1或发空成功。26新增/去重237限定检查过，46313实际0/447f7b、末26项df7e45实际0；早期错误测试路径b75782/4未执行用例，原失败保持。4次REA的11方法/11792字节，wrapper/子进程/公开close均0，仍有Hotfix/terminal/类型传播限制；受保护0x646464xx字段值不当偏移，已纠正。两档各103组/291定义在1796601600实际来源与mask校验，18组件（14正常200/2缺数量503/2错误掩码409）和各89表逐行恢复、冷缓存/源SHA过，19593完成/0a1fb0、工具漏exit但独立wrapper0。main12-13→easy12-13→main12-14进度来自接口；仅外部main12-12/前章/200理智为QA，低环境7材料/23金币明确QA策略，不是官方数量。0原版/Android/管理/现用保存/新EXE。官方EASY数量/TOUGH缺失策略/旧高环境低奖励补领/原版消费/全玩法/新Windows等仍未完，完整目标ACTIVE。 [报告、原始失败与下一步](../mainline-difficulty-compatibility-2026-12-07.md)。 证据mainline-difficulty-progression-research-20261207-v1、environment-scope-checks-20261207-v2.json、mcp/rea-mainline-difficulty-contract-20261207-v1至v4、pry-actual-profiles-20261207-v1及wrapper；均在本项目.cache/crisis-20261206。
+
+
+2026-12-08 收到新增约束：不要计算任何文件的SHA。此前文件散列准备已结束，原7082d1c的SHA恢复脚本尚未启动，当前无测试/REA/服务会话在途。已更新需求/入口，后续恢复改为直接内容比较；既有指纹和历史保持。上一goal turn为progress：实现pry、26新增/237检查、双档18组件并实际公开源码，不是无进展。完整目标ACTIVE。 [约束与执行方法](sources/objective-2026-12-08-no-file-sha.md)。
+
+
+2026-12-08 显式pry源码7082d1c5df2dac7a25659bfedf4a45ac59102c46已完成公开回读和新项目内完整恢复：mainc0eb8697bd7f3788c6fbb3cc1c43adaf5bb77196/treeaf840062c5d9ae1df1b17887e140b9dc0b453de8，父bc178198。27对象/19新Blob/30新对象的准备、扫描、独立tree、单次非强推CAS均在禁止文件SHA修订前完成。修订后不运行原SHA恢复器、不重算任何文件SHA；完整1295项公开树按已有Git标识与上一已验树/27更新比对，连接器实际下载27更新及原d40基包共28文件直接字节相等，1089源码逐文件与提交内容直接相等，490完整历史在新Root子目录恢复。86734实际0/26730f，独立wrapper0。未重下全部未变公开文件、未跑strict fsck、此次没有匿名下载证明；不是匿名全1295文件SHA或新fsck验收。两latest旧raw保留后同UTC轮换，33个Windows已验字段原样保持且contains_current_source=false。既有bundle指纹只读保留、未重新计算。两个Git匿名下载分别因schannel握手及OpenSSL EOF以a44383/1、f072d5/1失败，Git已自动清理失败目录；仅日志/错误回执实际保留，未重建假目录。直接raw下载也TLS失败；连接器通用文本/Blob方法拒绝二进制后，按其支持的fetch_file(base64)成功回读。一次大型内联数据代码超过64KB审查上限、未执行；改为小段固定文件写入接收数据，无权限扩大。旧goal-turn临时变量缺失在任何写入前报错后已从既有准备文件载入。26新增/237限定检查、双档18组件/89表恢复、REA局部限制与官方EASY数量缺口均在已公开源码内；新SHA约束及本晚到回执在其后形成，下个实质点自然收录，不递归发布纯回执。完整目标ACTIVE。 [功能与未完成范围](../mainline-difficulty-compatibility-2026-12-07.md)；本地proof为public-checkpoint-7082d1c-20261207-v1/readback-verification-connector-bytes-20261208-v1.json，原回执/数据分段/失败/新恢复均在同目录。
+
+
+2026-12-08 按新约束只读审查后确认：GameData构造时的manifest校验、Runtime内StartupInputs的verify、NativeTypes及metadata frozen_view都会重算文件或文件衍生SHA，当前不运行这些旧入口，也未删除产品校验。直接字节对比两档manifest/stage_table/zone_table与先前实际QA接受副本后，用纯JSON读取查到85个TOUGH明确组均有公开同ID且AP一致，84个有组合记录；tough_13-15（13-17、21AP）没有组合记录，明确不是免费空奖，不能套NORMAL统计。这里只是具体版本/模式/来源在旧已验时点的研究，不是新目录已编译、当前开放或原版验收。下一先增加消费已加载且有明确来源数据的编译入口，避免旧编译器重新计算输入文件SHA，再逐条核类型/区间/引用。 本地证据.cache/crisis-20261208/tough-statistics-audit-v1/audit.json；缺统计的具体表项见10c4e1输出，未发奖/改保存。
+
+
+2026-12-08：[已加载数据与磨难目录](../loaded-tough-drop-catalogs-2026-12-08.md)，新入口/明确来源/84磨难+1标准SUB/双431候选/39检查/旧248相等/失败及未验边界。
