@@ -2033,3 +2033,14 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-08 已验副本逐字节加载入口已接GameData/StartupInputs/Runtime，默认SHA入口保留；独立参考/初始字节/完整结构引用计数均检查，归档表身份和23表危机合约校验复用既有内容身份，不伪造新指纹。39新检查+39已加载目录共78项cfb4d5/0，8文件Ruff4f9db0/0。两实际21/23档各431规则，tough_11-18（11-20，SUB/TOUGH，24AP）共10 ASGI、活动会话/完成后冷启动/原响应/重复不发奖通过；前置/已完成低环境/200AP为QA，目标通关奖励走API。两SQL快照各89表恢复到新Runtime并保持，篡改隔离数据在已有数据库字节变更前拒绝，906cf6/0。实表v1整体72b7b7/1：首档5请求通过，第二档在建库前被guard拦下隐藏整表SHA，未算；修正后只复验受影响第二档341dab/0，首档未重打。恢复工具小写finished断言失败c83060/1修为实际FINISHED，失败保留。0文件SHA/原版/Android/管理/现用保存/新EXE，无DDL；官方EASY数量仍缺、未取社区默认图标数量。新源码待提交公开，完整目标ACTIVE。 [报告](../accepted-data-runtime-2026-12-08.md)。
+
+
+2026-12-08 已验副本完整加载/结算source83f465481345a3aeaa314ac4be58e7abb2ab8f15已公开Public MIT main3db9ef91b641939fff0069c5920920f47fa1c8fd/tree7ff1972664c2153c585505421b1d15efaaebc2a8（父7e529990）。28更新/26新Blob/41新Git对象扫描、完整1314文件树按继承/服务器Git标识核对，单次非强推CAS；连接器重下28更新及原d40基包共29文件，直接字节相同。新项目内目录完整恢复1102源码/494开发提交，全部源码字节、清单、完整提交图相等且干净，55abbc实际0/独立wrapper0。未计算文件SHA/未跑新strict fsck/未证本次匿名下载或未变公开文件全量重下。增量2900693字节、只需原d40基包，无自算SHA；两latest旧raw和33旧Windows字段保持，contains_current_source=false，e95c4c/0。39新增/78相关检查、8文件Ruff、双档431规则/10ASGI/两89表SQL快照Runtime恢复、隐藏SHA在计算前拒绝的v1整体失败和只复验受影响第二档、全部QA与原版/发行/EASY缺口均已公开。Node初次空闲重置明确未执行，初始化后成功，未重试远程mutation。当前回执晚于包，下一实质点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+## 20261208T050024Z 自动授权续作与主线笔记本合同
+
+用户再次要求脱离沙箱/自动授权；当前full access/network/never已实际有效，继续既有授权，不请求重复确认。Computer Use旧Esc停止、项目内路径与不算文件SHA保持。读取本阶段账本后核对HEAD055383a和干净工作区，确认v5真实wrapper0，不重跑旧片段。新增v6/v7候选有界方法、mainline JsonProperty参数和73个实际领奖ID/三任务反例；研究及尚未实施范围见[报告](../mainline-record-rewards-2026-12-08.md)。STATE原字节保存在docs/project-ledger/state-archive/STATE-before-mainline-records-20261208T050024Z.md。
+
+## 20261208T051541Z 主线笔记本源码、真实目录与恢复验证
+
+接 /quest/getMainlineRecordRewards、独立领取/头像、0044加表及mainline/头像同步。匹配四章35页/75展示行/73ID，实际65可领，8限时包阻塞含3暗探任务；3新干员/5头像，摩根未支付。32新增+39回归71项f4c8e4/0、11文件Ruff586246/0。两实档共12 ASGI和各91表快照完整Runtime恢复、最终无新奖准入40b1ee/0；QA资格、原生/发行/完整目标缺口及所有失败见[报告](../mainline-record-rewards-2026-12-08.md)。首档工具预期4CHAR错误281297/1后复用原现场续做，新序号空收据cold与第二档正向原收据cold分开记录，98789最终30c126/0。无文件SHA；原保存/失败/旧发行/Git历史保持。STATE原字节docs/project-ledger/state-archive/STATE-before-mainline-records-verified-20261208T051541Z.md。

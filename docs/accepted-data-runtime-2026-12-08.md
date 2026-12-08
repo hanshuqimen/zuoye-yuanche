@@ -45,3 +45,10 @@ SQLite 快照在 89 张表上与原保存一致。另在新项目内目录安装
 ## 尚未完成
 
 完整目标保持 ACTIVE。官方 EASY 数量、旧高环境低奖励补领、tough_13-15 完整样本仍缺；没有全关原版消费或全部活动/集成战略/卫戍/剿灭/危机合约完成证明。新入口尚未进入 Windows 发行，旧 Windows 仍保留；离线 Golden、两小时和完整性能/HarmonyOS 也未补验。0 新原版/Android/管理/现用保存，无 DDL，仍 0043_retro_accounts/89 表。不重打原版旧关、不恢复剿灭；下一先保存公开回滚点，再推进真实缺口。
+
+
+## 公开回滚点
+
+2026-12-08 已验副本完整加载/结算source83f465481345a3aeaa314ac4be58e7abb2ab8f15已公开Public MIT main3db9ef91b641939fff0069c5920920f47fa1c8fd/tree7ff1972664c2153c585505421b1d15efaaebc2a8（父7e529990）。28更新/26新Blob/41新Git对象扫描、完整1314文件树按继承/服务器Git标识核对，单次非强推CAS；连接器重下28更新及原d40基包共29文件，直接字节相同。新项目内目录完整恢复1102源码/494开发提交，全部源码字节、清单、完整提交图相等且干净，55abbc实际0/独立wrapper0。未计算文件SHA/未跑新strict fsck/未证本次匿名下载或未变公开文件全量重下。增量2900693字节、只需原d40基包，无自算SHA；两latest旧raw和33旧Windows字段保持，contains_current_source=false，e95c4c/0。39新增/78相关检查、8文件Ruff、双档431规则/10ASGI/两89表SQL快照Runtime恢复、隐藏SHA在计算前拒绝的v1整体失败和只复验受影响第二档、全部QA与原版/发行/EASY缺口均已公开。Node初次空闲重置明确未执行，初始化后成功，未重试远程mutation。当前回执晚于包，下一实质点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+实际证明 `.cache/crisis-20261208/public-checkpoint-83f4654-v1/readback-verification-bytes-v1.json`，`restore-wrapper-exit.json` 和 `pointer-rotation-byte-complete-v1.json`；恢复在同目录 `restored-development-bytes-v1`。本回执文档不冒称已在冻结的83f包内。

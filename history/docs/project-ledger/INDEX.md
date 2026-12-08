@@ -1316,3 +1316,8 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-08：[已验副本完整加载与磨难结算](../accepted-data-runtime-2026-12-08.md)，显式参考信任/完整结构验证/默认校验保持；39新增/78关联，双档10ASGI/431目录/89表恢复/写库前拒绝、隐藏SHA拦截及EASY/REA缺口。
+
+
+2026-12-08：[已验副本加载与磨难结算](../accepted-data-runtime-2026-12-08.md)已公开source83f4654/main3db9ef91；.cache/crisis-20261208/public-checkpoint-83f4654-v1/readback-verification-bytes-v1.json、pointer-rotation-byte-complete-v1.json：29直接字节/1102源码/494完整历史恢复，无文件SHA。
+
+- [2026-12-08 主线笔记本奖励合同、匹配数据反例与实施范围](../mainline-record-rewards-2026-12-08.md)

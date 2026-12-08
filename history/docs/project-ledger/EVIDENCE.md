@@ -2184,3 +2184,10 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-08 已验副本：cfb4d5/0（78）、4f9db0/0（8文件Ruff）；组件v1整体72b7b7/1但首21表档5请求通过，23表档隐藏SHA在计算/建库前被guard拒绝；v2只重跑23表档341dab/0，.cache/crisis-20261208/accepted-tough-runtime-v2/verification.json。.cache/crisis-20261208/accepted-tough-recovery-v2/verification.json两档冻结定义/完整组合/89表新Runtime恢复/篡改后已有DB字节保持，906cf6/0，0重复开战。各wrapper0（v1组件1），原失败c83060/1、页面标题跨标签b1eeab/1保留；新原版/发行/官方数量未验。[完整证据范围](../accepted-data-runtime-2026-12-08.md)。
+
+
+2026-12-08 已验副本完整加载/结算source83f465481345a3aeaa314ac4be58e7abb2ab8f15已公开Public MIT main3db9ef91b641939fff0069c5920920f47fa1c8fd/tree7ff1972664c2153c585505421b1d15efaaebc2a8（父7e529990）。28更新/26新Blob/41新Git对象扫描、完整1314文件树按继承/服务器Git标识核对，单次非强推CAS；连接器重下28更新及原d40基包共29文件，直接字节相同。新项目内目录完整恢复1102源码/494开发提交，全部源码字节、清单、完整提交图相等且干净，55abbc实际0/独立wrapper0。未计算文件SHA/未跑新strict fsck/未证本次匿名下载或未变公开文件全量重下。增量2900693字节、只需原d40基包，无自算SHA；两latest旧raw和33旧Windows字段保持，contains_current_source=false，e95c4c/0。39新增/78相关检查、8文件Ruff、双档431规则/10ASGI/两89表SQL快照Runtime恢复、隐藏SHA在计算前拒绝的v1整体失败和只复验受影响第二档、全部QA与原版/发行/EASY缺口均已公开。Node初次空闲重置明确未执行，初始化后成功，未重试远程mutation。当前回执晚于包，下一实质点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+- 主线笔记本研究：`.cache/crisis-20261208/diff-reward-callers-bytes-v1` 至 `v7`；v5 wrapper0、v6 5f9794/0、v7 84dde7/0；`mainline-json-field-attributes-v1.json`（a094f5/0）。直接比较APK成员和四个旧捕获页，无新文件SHA/REA进程/原生输入，非新热修复证明。受保护字符串误映射和单一null推广已排除，详见主线报告。
+
+- 主线笔记本实现：`.cache/crisis-20261208/pytest-mainline-final-v5.log` f4c8e4/0与wrapper0（71=32新+39回归）；Ruff-v3 586246/0；`mainline-record-runtime-bytes-v2/verification.json`（98789最终30c126/0、wrapper0）；`mainline-record-final-admission-v1/verification.json`（25196最终40b1ee/0、wrapper0）。各91表完整Runtime恢复，0新原版/文件SHA/EXE。原v1及各测试夹具失败保留，具体范围见主线报告。

@@ -219,6 +219,9 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(gift_packs.router(runtime))
     app.include_router(status.router(runtime))
     app.include_router(retro.router(runtime))
+    from terralocal.server.protocol import mainline_records
+
+    app.include_router(mainline_records.router(runtime))
     app.include_router(story.router(runtime))
     app.include_router(push.router(runtime))
     app.include_router(recruitment.router(runtime))

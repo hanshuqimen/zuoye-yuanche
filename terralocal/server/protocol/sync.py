@@ -10,6 +10,9 @@ from terralocal.server.domain.crisis_v2 import available as crisis_available
 from terralocal.server.domain.crisis_v2 import snapshot as crisis_snapshot
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.headhunting import snapshot as headhunting_snapshot
+from terralocal.server.domain.mainline_records import available as mainline_records_available
+from terralocal.server.domain.mainline_records import avatar_snapshot as mainline_avatar_snapshot
+from terralocal.server.domain.mainline_records import snapshot as mainline_record_snapshot
 from terralocal.server.domain.module_missions import snapshot as module_mission_snapshot
 from terralocal.server.domain.modules import owned_view as module_owned_view
 from terralocal.server.domain.operators import check_condition
@@ -136,6 +139,8 @@ class SyncDataAssembler:
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
                   "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
+                **({"mainline": mainline_record_snapshot(ctx), "avatar": mainline_avatar_snapshot(ctx)}
+                   if mainline_records_available(ctx.data) else {}),
                 **({"retro": retro_snapshot(ctx, at=self.period_at)} if retro_available(ctx.data) else {}),
                 # PlayerDataModel.campaign has JsonProperty("campaignsV2").
                 **({"campaignsV2": campaign} if campaign is not None else {}),

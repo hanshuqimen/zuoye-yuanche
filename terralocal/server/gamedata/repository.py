@@ -227,6 +227,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.crisis_v2_catalog import validate_crisis_v2
 
         validate_crisis_v2(tables, version, accepted_snapshot=accepted_snapshot)
+    if "zone_table" in tables and tables["zone_table"].get("zoneRecordGroupedData"):
+        from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
+
+        MainlineRecordCatalog(tables["zone_table"], stages)
     return counts
 
 
@@ -483,6 +487,12 @@ class GameData:
     def furnitures(self) -> dict:
         return (self.table("building_data").get("customData", {}).get("furnitures", {})
                 if "building_data" in self.manifest["tables"] else {})
+
+    @cached_property
+    def mainline_records(self):
+        from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
+
+        return MainlineRecordCatalog(self.table("zone_table"), self.stages)
 
     @cached_property
     def recruitment(self):

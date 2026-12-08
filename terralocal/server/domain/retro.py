@@ -203,10 +203,10 @@ def preflight(data, path):
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        from terralocal.server.persistence.migrations import RETRO_REVISION
+        from terralocal.server.persistence.migrations import RETRO_REVISION, revision_at_least
 
         revision = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
-        if revision and revision[0] == RETRO_REVISION and _TABLES - tables:
+        if revision and revision_at_least(revision[0], RETRO_REVISION) and _TABLES - tables:
             raise ValueError("归档数据库版本缺少必要数据表")
         owners = db.execute("SELECT id FROM accounts").fetchall() if "accounts" in tables else []
         records = db.execute("SELECT * FROM retro_accounts").fetchall() if "retro_accounts" in tables else []

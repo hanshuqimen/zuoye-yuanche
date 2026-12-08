@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "83f465481345a3aeaa314ac4be58e7abb2ab8f15",
+  "source_commit": "fb931c2bd28300a7687607df5d17e48f82620ffa",
   "baseline_source_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
   "license": "MIT",
   "files": [
@@ -35,8 +35,8 @@
     {
       "source_path": "CHANGELOG.md",
       "published_path": "history/CHANGELOG.md",
-      "original_git_blob": "ae35b7e94c860cb8272e817c783b9b80556bc21f",
-      "public_bytes": 306900,
+      "original_git_blob": "fe8cf394fc2f87c2945ef29375f6f7a642d38dea",
+      "public_bytes": 308641,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -58,31 +58,31 @@
       "source_path": "README.md",
       "published_path": "README.md",
       "original_git_blob": "422d305ac0154f467439d54fb772c4cb366d5b72",
-      "public_bytes": 74060,
+      "public_bytes": 75272,
       "modified_for_publication": true,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "ROADMAP.md",
       "published_path": "history/ROADMAP.md",
-      "original_git_blob": "57fae61a0a83aad350762391662bad9abf94605f",
-      "public_bytes": 267581,
+      "original_git_blob": "f646adc45322ab5234b43eede1668ec7fc7aa224",
+      "public_bytes": 269322,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "STATUS.md",
       "published_path": "history/STATUS.md",
-      "original_git_blob": "b2a6a11b0ce108f58ed7664e202fbb8fb8c39150",
-      "public_bytes": 302755,
+      "original_git_blob": "5d238ff08f7ffc976adfa2376c3f74336e1107a5",
+      "public_bytes": 304496,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "docs/accepted-data-runtime-2026-12-08.md",
       "published_path": "docs/accepted-data-runtime-2026-12-08.md",
-      "original_git_blob": "ec5ce41d83a1611ace0d19654d9df4b939348002",
-      "public_bytes": 7767,
+      "original_git_blob": "77cc4eba23c3d1cad44647654ba7f17fe22b34ce",
+      "public_bytes": 9296,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -656,8 +656,8 @@
     {
       "source_path": "docs/github-checkpoints.md",
       "published_path": "history/docs/github-checkpoints.md",
-      "original_git_blob": "be26fca203a4fa45ff21e99d39ee304613ec75b0",
-      "public_bytes": 65078,
+      "original_git_blob": "56edfba492efbb938c3af526ddf2e54aab1bf065",
+      "public_bytes": 66301,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -767,6 +767,14 @@
       "published_path": "history/docs/mainline-missions-2026-10-21.md",
       "public_sha256": "71266916cfd8879639b2d3c40bea371fe110ec33ff14083532f006f69166ab78",
       "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/mainline-record-rewards-2026-12-08.md",
+      "published_path": "docs/mainline-record-rewards-2026-12-08.md",
+      "original_git_blob": "ca6dc2f9a4f8c8a9aa5f6fd1a99e7bb2d682382b",
+      "public_bytes": 9582,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "docs/mainline-story-stages-2026-10-21.md",
@@ -988,32 +996,32 @@
     {
       "source_path": "docs/project-ledger/CHECKPOINTS.md",
       "published_path": "history/docs/project-ledger/CHECKPOINTS.md",
-      "original_git_blob": "18c9a48df7ba9e23eb8f6977ade14f072e14028f",
-      "public_bytes": 203126,
+      "original_git_blob": "32dba5d8eca0e3bd818384dd29512e6fc68f632f",
+      "public_bytes": 204349,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "docs/project-ledger/EVIDENCE.md",
       "published_path": "history/docs/project-ledger/EVIDENCE.md",
-      "original_git_blob": "8af77e14ee1d2b1e9f28322a748cffcbfd647466",
-      "public_bytes": 495975,
+      "original_git_blob": "759bd9224bad1df82e2b770d468457a2bcca9a30",
+      "public_bytes": 498034,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "docs/project-ledger/HISTORY.md",
       "published_path": "history/docs/project-ledger/HISTORY.md",
-      "original_git_blob": "4cd18d2a547b11ea22baf1f30dc5cea5d1a8b3de",
-      "public_bytes": 569200,
+      "original_git_blob": "111487fd8ac7e2a0da10ad1eb17649fa91010540",
+      "public_bytes": 571981,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "docs/project-ledger/INDEX.md",
       "published_path": "history/docs/project-ledger/INDEX.md",
-      "original_git_blob": "551bd1ed082aa023037ca1ce553e6abb46c49590",
-      "public_bytes": 272370,
+      "original_git_blob": "07ea8eb915b180e839bd65691a99e8ca709afd50",
+      "public_bytes": 272817,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -1050,8 +1058,8 @@
     {
       "source_path": "docs/project-ledger/STATE.md",
       "published_path": "history/docs/project-ledger/STATE.md",
-      "original_git_blob": "a466eeb16ffcf51a7c18edf531a0b651670c75e3",
-      "public_bytes": 5245,
+      "original_git_blob": "cead7671cd71701d151d638cf79f185527215eda",
+      "public_bytes": 4187,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -2409,6 +2417,14 @@
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-accepted-runtime-public-20261208T010920Z.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-accepted-runtime-public-20261208T010920Z.md",
+      "original_git_blob": "a466eeb16ffcf51a7c18edf531a0b651670c75e3",
+      "public_bytes": 5245,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-before-bank-awards-2026-10-31.md",
       "original_git_blob": "1c450a80dbf2cd8c2a2d69648a91013e78c0195c",
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-bank-awards-2026-10-31.md",
@@ -2498,6 +2514,22 @@
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-loaded-tough-public-20261208T003119Z.md",
       "original_git_blob": "4be2bb7e974656f8314a5cdab9559f2ddd7fdc3e",
       "public_bytes": 5013,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-mainline-records-20261208T050024Z.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-mainline-records-20261208T050024Z.md",
+      "original_git_blob": "2dd93318aebb294402782a0729fa34bf89fab9da",
+      "public_bytes": 6067,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-mainline-records-verified-20261208T051541Z.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-mainline-records-verified-20261208T051541Z.md",
+      "original_git_blob": "fe3744e7a2a1e6be10b041eee13c6d4e0ab7e61d",
+      "public_bytes": 6676,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -4045,6 +4077,14 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "terralocal/server/domain/mainline_records.py",
+      "published_path": "terralocal/server/domain/mainline_records.py",
+      "original_git_blob": "04d9a5b9833ecadcde4f9c64991114275c946574",
+      "public_bytes": 10622,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
       "source_path": "terralocal/server/domain/mission_rules.py",
       "original_git_blob": "fcc1c6b31849ef1222ada20215b6c6df2ff3bd7e",
       "published_path": "terralocal/server/domain/mission_rules.py",
@@ -4186,10 +4226,11 @@
     },
     {
       "source_path": "terralocal/server/domain/retro.py",
-      "original_git_blob": "615ad75f0053ff0e2b548dfdc3076648265ea4ad",
       "published_path": "terralocal/server/domain/retro.py",
-      "public_sha256": "fe3262c4734183d2020da079d33d3337cd22ff9496ff6d49133483b76f9c62c6",
-      "modified_for_publication": false
+      "original_git_blob": "86ad22d93a357ef9bdee532fc4c8d723505e1fc8",
+      "public_bytes": 16823,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "terralocal/server/domain/rogue_band_records.py",
@@ -4670,6 +4711,14 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "terralocal/server/gamedata/mainline_records.py",
+      "published_path": "terralocal/server/gamedata/mainline_records.py",
+      "original_git_blob": "3bdf00de3b657448c14283a3d4dc912fd5b62e72",
+      "public_bytes": 7354,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
       "source_path": "terralocal/server/gamedata/module_missions.py",
       "original_git_blob": "b500ca064e83adb7d1252a26bd21e9cc41cd6724",
       "published_path": "terralocal/server/gamedata/module_missions.py",
@@ -4715,8 +4764,8 @@
     {
       "source_path": "terralocal/server/gamedata/repository.py",
       "published_path": "terralocal/server/gamedata/repository.py",
-      "original_git_blob": "c68aabc9ee600a4c900433dc7c362d3a72880683",
-      "public_bytes": 34566,
+      "original_git_blob": "85601e928ef91aa4c6df9bf3c63d7ff44bf730ff",
+      "public_bytes": 35015,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -5124,10 +5173,11 @@
     },
     {
       "source_path": "terralocal/server/main.py",
-      "original_git_blob": "43c0831d84b42876df58f704caf82b37551c8154",
       "published_path": "terralocal/server/main.py",
-      "public_sha256": "e3cfbe11eff6f6f7d84f65cbd4f41f03346ad6bad1928c4c348be445aac7a280",
-      "modified_for_publication": false
+      "original_git_blob": "468831d05a8463f8221ed2545328c08bfa9acab8",
+      "public_bytes": 10935,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "terralocal/server/observability.py",
@@ -5152,17 +5202,19 @@
     },
     {
       "source_path": "terralocal/server/persistence/migrations.py",
-      "original_git_blob": "2e90057cff867969657b22122f58b965eafe2c87",
       "published_path": "terralocal/server/persistence/migrations.py",
-      "public_sha256": "fdb0f6aa4367f976b4c3da39c829ef47a3bd46427b8ff9b8a125025a3a412e7c",
-      "modified_for_publication": false
+      "original_git_blob": "5bc8d5994cbe1732def0cef85b5a61d4c031256d",
+      "public_bytes": 31633,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "terralocal/server/persistence/models.py",
-      "original_git_blob": "d741ec4b0177d904e2db1f4989c8587a695a45c5",
       "published_path": "terralocal/server/persistence/models.py",
-      "public_sha256": "70507e7e23843e24840b1a964f7cbdf780faf20738cb6dcff3b7ab818e5d03e2",
-      "modified_for_publication": false
+      "original_git_blob": "adb9774ae9ae71c54586ffcc578c968ff3a8238d",
+      "public_bytes": 62457,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "terralocal/server/protocol/__init__.py",
@@ -5361,6 +5413,14 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "terralocal/server/protocol/mainline_records.py",
+      "published_path": "terralocal/server/protocol/mainline_records.py",
+      "original_git_blob": "b58999d4c240d158a313d5a95e435a379b21c022",
+      "public_bytes": 942,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+    },
+    {
       "source_path": "terralocal/server/protocol/mission_state.py",
       "original_git_blob": "dce0d282a524b2aac0082e2b5e3071fe8b389a50",
       "published_path": "terralocal/server/protocol/mission_state.py",
@@ -5481,10 +5541,11 @@
     },
     {
       "source_path": "terralocal/server/protocol/sync.py",
-      "original_git_blob": "ff183f8b84bf8498a2861abc5150ba79b99e5739",
       "published_path": "terralocal/server/protocol/sync.py",
-      "public_sha256": "b89e1ac6a2cf688088bbcbfb679bfbcf779c26fa4387d0ff7ac9381462f5610f",
-      "modified_for_publication": false
+      "original_git_blob": "6193ec14e7a06153966c9f4b1b56812defd2de03",
+      "public_bytes": 11707,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "terralocal/server/protocol/voice.py",
@@ -5552,8 +5613,8 @@
     {
       "source_path": "terralocal/server/services/runtime.py",
       "published_path": "terralocal/server/services/runtime.py",
-      "original_git_blob": "0e9d6aea5d14a53f6e1dc752efed0288d4af49af",
-      "public_bytes": 18038,
+      "original_git_blob": "26e0b864bace607c0beefd080cbd8450fc91f525",
+      "public_bytes": 18200,
       "modified_for_publication": false,
       "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
@@ -6236,6 +6297,14 @@
       "published_path": "tests/test_mainline_progress.py",
       "public_sha256": "ddb0710e5ab2c2a00015e1cfa3db74a26c5cd7e59d47c2996de0db2a7149cc75",
       "modified_for_publication": false
+    },
+    {
+      "source_path": "tests/test_mainline_records.py",
+      "published_path": "tests/test_mainline_records.py",
+      "original_git_blob": "3800c9c589a1092031cf56a3dd9edf7a73ed864f",
+      "public_bytes": 18559,
+      "modified_for_publication": false,
+      "verification_method": "Direct byte comparison; no public file SHA recalculated"
     },
     {
       "source_path": "tests/test_mainline_story_stages.py",
@@ -7752,12 +7821,12 @@
     }
   ],
   "latest_history_bundle": {
-    "path": "history/source-updates-83f4654.bundle",
-    "bytes": 2900693,
-    "source_commit": "83f465481345a3aeaa314ac4be58e7abb2ab8f15",
+    "path": "history/source-updates-fb931c2.bundle",
+    "bytes": 3116318,
+    "source_commit": "fb931c2bd28300a7687607df5d17e48f82620ffa",
     "branch": "codex/development",
-    "source_files": 1102,
-    "source_history_commits": 494,
+    "source_files": 1110,
+    "source_history_commits": 496,
     "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
     "base_bundle": "history/source-history-d40aee9.bundle",
     "verification_method": "Direct byte readback and full Git restore; no file SHA calculation"

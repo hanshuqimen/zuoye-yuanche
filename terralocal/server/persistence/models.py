@@ -122,6 +122,32 @@ class StoryCompletion(Base):
     completed_at: Mapped[int] = mapped_column(Integer)
 
 
+class MainlineRecordClaim(Base):
+    __tablename__ = "mainline_record_claims"
+    __table_args__ = (CheckConstraint("claimed_at >= 0"),)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    stage_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    zone_id: Mapped[str] = mapped_column(String(96))
+    record_id: Mapped[str] = mapped_column(String(96))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    rewards: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    claimed_at: Mapped[int] = mapped_column(Integer)
+
+
+class MainlineRecordAvatar(Base):
+    """Only ownership originating in this notebook ledger, not all avatar systems."""
+
+    __tablename__ = "mainline_record_avatars"
+    __table_args__ = (ForeignKeyConstraint(["account_id", "source_stage_id"],
+        ["mainline_record_claims.account_id", "mainline_record_claims.stage_id"], ondelete="CASCADE"),
+        CheckConstraint("obtained_at >= 0"))
+    account_id: Mapped[int] = mapped_column(primary_key=True)
+    avatar_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    source_stage_id: Mapped[str] = mapped_column(String(96))
+    obtained_at: Mapped[int] = mapped_column(Integer)
+
+
 class Currency(Base):
     __tablename__ = "currencies"
     __table_args__ = (CheckConstraint("balance >= 0"),)
