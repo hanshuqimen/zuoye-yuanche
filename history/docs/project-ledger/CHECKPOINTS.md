@@ -1,5 +1,10 @@
 # 既有检查点记录索引
 
+## 2026-12-12 核对公开回滚点 fb931c2
+
+源码 fb931c2 对应[公开 MIT 检查点 9bae18a](https://github.com/hanshuqimen/zuoye-yuanche/commit/9bae18a2ad73b1ba711f5921f8434799d44ceeea)。连接器回读 32 个更新文件及 1 个基包，新目录恢复 1,110 个源码文件和 496 条提交，文件字节和历史一致。 源码提交 `fb931c2bd28300a7687607df5d17e48f82620ffa`，公开树 `b6e3b4477ef01a3abb097dd6a7c48dcc4c0abbd7` 共 1,325 个文件。恢复使用 `history/source-history-d40aee9.bundle` 和 `history/source-updates-fb931c2.bundle`。恢复 62d943 和指针更新 865a21 的工具与包装进程均退出 0。保留旧指针及 33 个 Windows 字段。未新算文件 SHA，未验证匿名下载，未重新下载所有未变文件或执行严格 fsck。 本地证据位于 `.cache/crisis-20261208/public-checkpoint-fb931c2-v1/`，包括 `readback-verification-bytes-v1.json`、`restored-development-bytes-v1/` 和 `pointer-rotation-byte-complete-v1.json`。
+
+
 2026-12-02 资源命令与Windows候选记录source7ba6b4e43a57317eff2c9b0ab2b7fd32cc710ffe已完整公开main ea99d44105f5a0423a12aef5ff77fe360bf949d8/tree0cd4a0026037cebe2272b06f5ad751a880cbd02e，父89085f8。29Blob与独立tree一致、37新增Blob格式扫描、Public/MIT/ref/commit/非强推CAS通过。908公开文件匿名下载、819源码415完整开发历史在项目新目录恢复，全SHA/Git/双fsck/干净通过，21275实际退出0。增量1,354,259字节，SHA-256 ab8151e9782ca8a87be73bab7edd2e5a12b5a245be6ef7c0a9ad497e94ebde8c，只需原d40完整包；恢复后才轮换两latest、旧索引原字节和旧包保持。候选源码bc2167f与所发源码terralocal/tools/tests无差异，7真实EXE命令/1083发行文件校验在记录中；二进制及官方数据仅本地。37当前检查/4HTTPS及历史通过结果未重跑，原版展示/战斗和完整交付仍未验。本回执晚于源码包，下次实质检查点纳入，不发布纯回执递归包。 [详细回读](../github-checkpoints.md#2026-12-02-资源命令与windows候选公开回滚点)。
 
 2026-12-02 适龄文本修复source8a9b019ad464f890fbda39d05b0567e87c9a6617已完整公开至main89085f8e7340a32916fb24ec1a7fc7f28e1b04f6/tree3e3038a127f11bcef1e0709badea021ae566ea9d，父ce33f69。29上传Blob与独立tree吻合、27新增Blob格式扫描、Public/MIT/ref/commit及非强推CAS核过。896公开文件匿名下载，810源码/412完整开发历史在项目内新目录恢复，全SHA/Git、双fsck与干净工作区通过，90583实际退出0。增量1,325,602字节，SHA-256 8b9e69b7e84160239d7d59a9f1088ce8706454ad92497f1c21131118ca8fdcd8，只需原d40完整包。两latest在恢复后轮换，旧索引原bytes及旧包保持。首次恢复脚本漏改指针，安全断言在网络/写入前拒绝使用旧恢复副本，原错误/脚本保留；新v2断言输出/source/remote后通过。26定向检查17新/7REA1844字节沿用已有结果，原版文本展示/自然战斗未验，未构建新EXE；本回执晚于该源码包，下次实质检查点纳入，不造纯回执递归包。 [详细回执](../github-checkpoints.md#2026-12-02-原版12文本源码回滚点)。

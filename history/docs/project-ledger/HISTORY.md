@@ -1,5 +1,15 @@
 # 统一开发与决定记录
 
+## 2026-12-12 过期许可证与常驻奖励
+
+恢复功能开发，纠正将兼容服务端开发整体排除的表述。完成已知 EP12 过期许可证过滤，两个既有 QA 保存各只新增五包含摩根，70/73。18 新增+32 受影响检查通过，4 文件 Ruff、10 ASGI、91 表完整 Runtime 恢复通过。夹具缺 zoneId 的初次失败及原子补丁拒绝保留，实物优先。完整目标仍 ACTIVE。
+
+
+## 2026-12-12 核对公开回滚点 fb931c2
+
+源码 fb931c2 对应[公开 MIT 检查点 9bae18a](https://github.com/hanshuqimen/zuoye-yuanche/commit/9bae18a2ad73b1ba711f5921f8434799d44ceeea)。连接器回读 32 个更新文件及 1 个基包，新目录恢复 1,110 个源码文件和 496 条提交，文件字节和历史一致。 恢复目录 HEAD 与回执相符。复核 D 盘根目录无 zy* 目录，项目 .cache/moved 下有指定的 22 个目录。本次未再次迁移。读取短回执时固定长度截取越界，改为完整读取后核实。
+
+
 ## 2026-11-25：危机合约本地功能公开回滚点
 
 2026-11-25 已验证回滚点：独立 GitHub 分支 [`checkpoint/crisis-v2-20261125`](https://github.com/hanshuqimen/zuoye-yuanche/tree/checkpoint/crisis-v2-20261125)，提交 [`775eea4`](https://github.com/hanshuqimen/zuoye-yuanche/commit/775eea4f1406716ce8a14cb63773c84de357ebb8)，以公开 main `e1157d6` 为父提交，未合并或改动 main。仅发布经核查的 23 个自有源码、测试和报告文件；历史未提交的启动器和客户端绑定改动、原始资料、配置、凭据、存档和缓存未上传。匿名克隆 789 文件，Git 对象严格检查通过，工作区干净，23 个 Blob 逐个吻合，恢复副本 19 项定向测试通过。证据 `.cache/dot-github-restore-20261125-121545-209/.cache/checkpoint-test/verification.json`。这是公开基线加精选变更的源码回滚分支，不是现用存档备份或原生验收，也不替换先前完整开发历史包的索引。

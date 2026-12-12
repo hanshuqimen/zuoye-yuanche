@@ -7,6 +7,34 @@ NORMAL view carries a reward; those views must not become three payments.
 from dataclasses import dataclass
 from types import MappingProxyType
 
+PERMIT_ID = "Logistics_Special_Permit"
+PERMIT_ZONE = "main_12"
+
+
+@dataclass(frozen=True)
+class PermitWindow:
+    starts_at: int
+    ends_at: int
+
+
+def _permit_window(override_drops, claims):
+    # This filter is proved for the EP12 plugin, not every LIMITED_BUFF item.
+    if not any(c.zone_id == PERMIT_ZONE and any(r.item_id == PERMIT_ID and r.item_type == "LIMITED_BUFF"
+            for r in c.rewards) for c in claims.values()):
+        return None
+    if override_drops is None:
+        return None  # Incomplete data keeps the affected reward unsupported.
+    if type(override_drops) is not dict:
+        raise ValueError("主线笔记本后勤许可证的限时目录非法")
+    row = override_drops.get(PERMIT_ID)
+    if row is None:
+        return None
+    if (type(row) is not dict or row.get("itemId") != PERMIT_ID or row.get("zoneRange") != PERMIT_ZONE
+            or type(row.get("startTs")) is not int or type(row.get("endTs")) is not int
+            or not 0 <= row["startTs"] <= row["endTs"] < 2**63):
+        raise ValueError("主线笔记本后勤许可证的标识、章节或有效时间非法")
+    return PermitWindow(row["startTs"], row["endTs"])
+
 
 def identifier(value):
     return type(value) is str and 1 <= len(value) <= 96 and value.strip() == value
@@ -48,7 +76,7 @@ def _rewards(value):
 
 
 class MainlineRecordCatalog:
-    def __init__(self, zones, stages):
+    def __init__(self, zones, stages, override_drops=None):
         groups, reward_map = zones.get("zoneRecordGroupedData"), zones.get("zoneRecordRewardData")
         if type(groups) is not dict or not groups or type(reward_map) is not dict or groups.keys() != reward_map.keys():
             raise ValueError("主线笔记本分组或服务端领奖清单缺失")
@@ -127,4 +155,5 @@ class MainlineRecordCatalog:
                 raise ValueError("主线笔记本展示行与去重领奖清单不一致")
         if set(missions) - self.claims.keys():
             raise ValueError("主线笔记本附加任务引用了未知领奖关卡")
+        self.permit_window = _permit_window(override_drops, self.claims)
         self.claims = MappingProxyType(self.claims)

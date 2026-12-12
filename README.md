@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `fb931c2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `fdc5d31`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -668,3 +668,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [实现、具体数据与保留失败](docs/mainline-record-rewards-2026-12-08.md) · [验证摘要](validation/mainline-records-20261208.json)。
 
 本阶段不计算文件SHA，清单对新内容记录直接字节比较方式；旧指纹仅保留历史。[完整开发历史增量](history/source-updates-fb931c2.bundle)配原d40基包使用，旧检查点与旧发行均保留。
+
+## 过期许可证与常驻笔记本奖励
+
+修复EP12过期后勤许可证阻塞常驻笔记本奖励。新增有界REA派生方法解读与匹配活动窗口，按具体物品/章节/原领取时间过滤。旧65领取不变，两个QA档仅新增五包含摩根，各70/73。18新增及32受影响回归通过、4文件Ruff、共10ASGI、91表SQL快照完整Runtime恢复通过。资格沿用人工QA，零新战斗或原生。3暗探任务、有效期内许可消耗、缓存补领/EASY数量、全模式及新版Windows仍未完成。没有新文件SHA计算或新EXE，不承诺零bug。
+
+[实现与证据](docs/mainline-expired-permits-2026-12-12.md) · [验证摘要](validation/mainline-expired-permits-20261212.json)。
+
+[完整开发历史增量](history/source-updates-fdc5d31.bundle)配原d40基包恢复，旧检查点保留。

@@ -1,5 +1,12 @@
 # 主线笔记本奖励：冻结客户端合同与实现记录
 
+## 2026-12-12 核对公开回滚点 fb931c2
+
+源码 fb931c2 对应[公开 MIT 检查点 9bae18a](https://github.com/hanshuqimen/zuoye-yuanche/commit/9bae18a2ad73b1ba711f5921f8434799d44ceeea)。连接器回读 32 个更新文件及 1 个基包，新目录恢复 1,110 个源码文件和 496 条提交，文件字节和历史一致。 本地证据位于 `.cache/crisis-20261208/public-checkpoint-fb931c2-v1/`，包括 `readback-verification-bytes-v1.json`、`restored-development-bytes-v1/` 和 `pointer-rotation-byte-complete-v1.json`。
+
+发布时 Node 会话闲置重置，初始化未执行，随后两次写入缺少 fsMainline。准备工具 948513 因缺 repo-before.json 退出 1，尚未修改远程。重新初始化并保存回读后 010d86 退出 0。首个 blob 创建成功，但错误地解析了不存在的 content 字段。复用已返回的对象标识，未重复上传首个对象。分支仅以非强制方式更新一次。源码提交 `fb931c2bd28300a7687607df5d17e48f82620ffa`，公开树 `b6e3b4477ef01a3abb097dd6a7c48dcc4c0abbd7` 共 1,325 个文件。恢复使用 `history/source-history-d40aee9.bundle` 和 `history/source-updates-fb931c2.bundle`。恢复 62d943 和指针更新 865a21 的工具与包装进程均退出 0。保留旧指针及 33 个 Windows 字段。未新算文件 SHA，未验证匿名下载，未重新下载所有未变文件或执行严格 fsck。
+
+
 本阶段目标是主线笔记本领奖，不是关卡首次通关奖励，也不以章节收藏奖励填补 EASY 首次奖励数量。完整服务端目标仍未交付。
 
 ## 依据与限制

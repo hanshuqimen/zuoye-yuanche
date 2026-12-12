@@ -1,17 +1,13 @@
 # 当前状态与按需入口
 
-完整原版客户端本地后台目标ACTIVE，尚未完整交付。full access/network/never有效，已授权非破坏性操作无需逐项确认；所有新增文件仅限本项目。用户禁止新算文件SHA；既有身份/Git标识只读引用，用直接字节比较/新项目内恢复。默认产品校验功能保留，不运行会散列文件的旧研究/构建入口。Python先tools/env.ps1并用.venv，pytest独立basetemp。旧保存/失败/发行/Git历史保持。Computer Use旧Esc停止未归还；0新原版/Android/管理/现用保存/官方或浏览器认证。
+用户于 2026-12-12 恢复完整原版客户端本地后台目标，ACTIVE，尚未完整交付。full access/network/never 有效，已授权非破坏性操作无需逐项确认。所有新增文件仅限本项目，禁止新算文件 SHA，Python 先 tools/env.ps1 并使用 .venv，各 pytest 新目录。旧存档/失败/发行/Git 历史保留，原生旧 Esc 停止未归还。
 
-当前完成[主线笔记本领奖](../mainline-record-rewards-2026-12-08.md)源码及组件范围：原版stageId数组与mainline别名、去重ItemGet；独立领取/头像实体、0044_mainline_record_claims加表、GameData/启动只读预检、事务发奖/收据及全量增量同步。35页/75展示行实际73领奖ID，EP11 PREDEFINED共用ID只支付一次。两冻结21/23档当前各65可领；8限时许可阻塞，其中3另有暗探任务（并集8）。当前3名新干员/5头像，摩根也在未支持许可包中。普通通关非必须三星；三暗探任务不能由普通通关代替。领取值1/头像src空串/新序号空items为本地策略，非完整官方语义。缓存来源/旧补领、许可证/附加任务事件、完整头像及mainline其他系统仍未完成。
+当前完成[过期许可证修复](../mainline-expired-permits-2026-12-12.md)。先前 REA 恢复变换新增 M191838/192083/191824 有界解读，匹配 EP12 活动窗口已结束，客户端会移除过期后勤许可证。服务端按具体物品/章节/窗口过滤，保留常驻奖励。新实发记录采用 expired-permit-v2，按领取时间验证，原 v1 不变，无新迁移。
 
-最终32新增+39已验加载回归共71项 f4c8e4实际0/wrapper0；11文件Ruff586246实际0。两实档各65实际奖励批量及预期拒绝，共12 ASGI；资格由QA写为两星一次通关，0新战斗，不冒称自然资格。全量/增量、去重、各91表SQL快照新完整Runtime恢复相等；最终源码无新领奖再准入两档各65领取/5头像/91表不变，40b1ee实际0/wrapper0。v1 281297/1为工具误把摩根算入已支持四人，首档已通过的领奖不重发，v2在原QA保存续做；首档冷请求证明新序号空收据，旧正向收据保留，第二档证明原正向收据冷响应。98789最终30c126实际0。夹具主页、缺序号401预期、缺归档503预期及Ruff多余导入等失败见报告，未放松校验。文件/整表SHA guard保持，0新EXE。
+18 新检查与 32 受影响笔记本回归通过，4 文件 Ruff 通过。两个既有 65 领取的 QA 快照仅各新增五包及摩根，总计 70/73，原 65 不重发。共 10 ASGI、全量增量一致、冷原收据与各 91 表完整 Runtime SQL 恢复相等；新资格仍来自既有人工 QA，0 新战斗/原生/EXE。首轮夹具缺 zoneId 的 3 失败/15 错误保留。证据 .cache/crisis-20261212/expired-notebook-runtime-v1/verification.json，最终工具/包装退出 0。
 
-当前本轮源码待提交/公开。既有已验公开回滚点仍source83f465481345a3aeaa314ac4be58e7abb2ab8f15 → Public MIT main3db9ef91b641939fff0069c5920920f47fa1c8fd/tree7ff1972664c2153c585505421b1d15efaaebc2a8；28更新+基包29文件直接回读、1314远程树/1102源码/494完整提交新目录恢复55abbc/0，两latest/33旧Windows字段保持。证明.cache/crisis-20261208/public-checkpoint-83f4654-v1/readback-verification-bytes-v1.json。本轮修改不能冒称在旧包内；下一公开将收录上轮晚到055383a回执。
+本轮源码尚待提交和公开。既有 source fb931c2 → Public MIT main 9bae18a 的字节回读及 1110 源码/496 提交恢复保持，晚到本地文档为 5dad6ba，不能说本轮修复已在旧包内。
 
-[已验副本完整Runtime](../accepted-data-runtime-2026-12-08.md)与[431目录](../loaded-tough-drop-catalogs-2026-12-08.md)保持：两档各431规则，tough_11-18/11-20/SUB/TOUGH/24AP共10既有ASGI、旧89表恢复；本次未重打。[pry103组/291定义](../mainline-difficulty-compatibility-2026-12-07.md)及旧v2收据/显式mask/v3结算保持。官方EASY首次明确数量、旧高环境补低奖励、tough_13-15完整样本仍缺；章节收藏奖励不能替代首次数量，局部REA不等于完整逆向。此次候选方法基于先前REA变换及4旧代码捕获页当前字节相等，非新热修复/原生证明。
+剩余三项暗探任务必须来自三星及指定 reachExit 敌人事件，事件生产者合同待解。活动内许可证、缓存补领、EASY 数量、含后续业务 Windows 和全部列举模式仍有未完成范围。下一先保存公开回滚点，再推进暗探日志合同。已验副本与 431 规则、pry 103 组/291 定义沿用既有报告，不重跑未受影响的旧关或取消的剿灭。
 
-已验Windows仍dist/releases/20261206T100445.800684Z-cacf8679，业务5e1a05b/旧schema0042；不含后来普通/归档/现代/ALL/pry/已验副本/笔记本业务。原发行保持，[范围](../windows-admission-performance-candidate-2026-12-06.md)。
-
-下一先完成本轮公开回读/新恢复/指针，再解决笔记本限时许可和暗探事件、缓存补领/EASY数量及含新业务Windows。其他完整列举玩法、真实消费、离线Golden/两小时/性能/HarmonyOS等仍未完成。不重打原版旧关、不恢复剿灭。goal本turn有新实现与实证，非blocked/complete；当前无在途测试/REA/服务。
-
-覆盖前STATE原字节：state-archive/STATE-before-mainline-records-verified-20261208T051541Z.md，未计算文件SHA。
+旧 Windows 仍 dist/releases/20261206T100445.800684Z-cacf8679，业务 5e1a05b/schema0042。旧状态原字节在 state-archive/STATE-before-expired-permits-20261212-v1.md，完整既有依据由该归档及 INDEX 定位。

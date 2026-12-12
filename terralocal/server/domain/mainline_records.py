@@ -12,11 +12,12 @@ from terralocal.server.domain.clock import MAX_TIMESTAMP
 from terralocal.server.domain.context import CURRENCY_TYPES
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.stage_access import StageAccess
-from terralocal.server.gamedata.mainline_records import identifier
+from terralocal.server.gamedata.mainline_records import PERMIT_ID, PERMIT_ZONE, identifier
 from terralocal.server.json_values import same_json_value
 from terralocal.server.persistence import models as m
 
 POLICY = "mainline-record-presence-v1"
+EXPIRED_PERMIT_POLICY = "mainline-record-expired-permit-v2"
 SUPPORTED = CURRENCY_TYPES | {"MATERIAL", "CARD_EXP", "CHAR", "FURN", "PLAYER_AVATAR", "EXP_PLAYER"}
 TABLES = {"mainline_record_claims", "mainline_record_avatars"}
 
@@ -26,14 +27,30 @@ def available(data):
             and bool(data.table("zone_table").get("zoneRecordGroupedData")))
 
 
+def _reward_plan(data, definition, timestamp):
+    window = data.mainline_records.permit_window
+    if definition.zone_id != PERMIT_ZONE or window is None or timestamp <= window.ends_at:
+        return POLICY, definition.rewards
+    expired = tuple(r for r in definition.rewards if r.item_id == PERMIT_ID and r.item_type == "LIMITED_BUFF")
+    if not expired:
+        return POLICY, definition.rewards
+    if data.item(PERMIT_ID)["itemType"] != "LIMITED_BUFF":
+        raise ValueError("已过期后勤许可证与匹配物品目录类型不符")
+    return EXPIRED_PERMIT_POLICY, tuple(r for r in definition.rewards if r not in expired)
+
+
 def _validate_claim(row, data):
     definition = data.mainline_records.claims.get(row["stage_id"])
-    if (definition is None or row["gamedata_hash"] != data.manifest["hash"] or row["policy"] != POLICY
+    if (definition is None or row["gamedata_hash"] != data.manifest["hash"]
+            or row["policy"] not in {POLICY, EXPIRED_PERMIT_POLICY}
             or row["zone_id"] != definition.zone_id or row["record_id"] != definition.record_id
-            or not same_json_value(row["rewards"], [r.wire() for r in definition.rewards])
             or type(row["claimed_at"]) is not int or not 0 <= row["claimed_at"] <= MAX_TIMESTAMP):
         raise ValueError("主线笔记本领取记录与匹配数据或策略不符")
-    if definition.mission_id is not None or any(r.item_type not in SUPPORTED for r in definition.rewards):
+    expected_policy, rewards = ((POLICY, definition.rewards) if row["policy"] == POLICY
+                                else _reward_plan(data, definition, row["claimed_at"]))
+    if row["policy"] != expected_policy or not same_json_value(row["rewards"], [r.wire() for r in rewards]):
+        raise ValueError("主线笔记本实发奖励与领取时的限时规则不符")
+    if definition.mission_id is not None or any(r.item_type not in SUPPORTED for r in rewards):
         raise ValueError("主线笔记本领取记录包含尚未支持的任务或奖励")
 
 
@@ -100,7 +117,11 @@ def claim(ctx, stage_ids):
             raise DomainError("MAINLINE_RECORD_PROGRESS_INVALID", "笔记本所需通关记录非法，请保留原存档", 503)
         if progress is None or progress.stars < 1 or progress.clear_count < 1:
             raise DomainError("MAINLINE_RECORD_NOT_ELIGIBLE", "此账号尚未通关对应的具体环境关卡", 409)
-        for reward in definition.rewards:
+        try:
+            policy, rewards = _reward_plan(ctx.data, definition, ctx.now)
+        except ValueError as error:
+            raise DomainError("MAINLINE_RECORD_EXPIRY_DATA_INVALID", str(error), 503) from error
+        for reward in rewards:
             if reward.item_type not in SUPPORTED:
                 raise DomainError("MAINLINE_RECORD_REWARD_UNSUPPORTED", "此奖励包含尚未适配的限时或特殊物品", 501)
             if reward.item_type == "PLAYER_AVATAR":
@@ -113,14 +134,14 @@ def claim(ctx, stage_ids):
                     raise DomainError("MAINLINE_AVATAR_NOT_OPEN", "此头像奖励尚未开放", 409)
             elif ctx.data.item(reward.item_id)["itemType"] != reward.item_type:
                 raise DomainError("MAINLINE_REWARD_TYPE_MISMATCH", "奖励类型与匹配物品目录不一致", 503)
-        pending.append(definition)
+        pending.append((definition, policy, rewards))
     items = []
-    for definition in pending:
+    for definition, policy, rewards in pending:
         ctx.session.add(m.MainlineRecordClaim(account_id=ctx.account_id, stage_id=definition.stage_id,
             zone_id=definition.zone_id, record_id=definition.record_id, gamedata_hash=ctx.data.manifest["hash"],
-            policy=POLICY, rewards=[r.wire() for r in definition.rewards], claimed_at=ctx.now))
+            policy=policy, rewards=[r.wire() for r in rewards], claimed_at=ctx.now))
         ctx.session.flush()
-        for reward in definition.rewards:
+        for reward in rewards:
             if reward.item_type == "PLAYER_AVATAR":
                 owned = ctx.session.get(m.MainlineRecordAvatar, (ctx.account_id, reward.item_id))
                 if owned is None:
@@ -131,7 +152,7 @@ def claim(ctx, stage_ids):
                 granted = ctx.rewards([reward.wire()])
             items.extend({**entry, "charGet": entry.get("charGet")} for entry in granted)
         ctx.emit("MainlineRecordClaimed", stage_id=definition.stage_id, record_id=definition.record_id,
-                 policy=POLICY, gamedata_hash=ctx.data.manifest["hash"])
+                 policy=policy, gamedata_hash=ctx.data.manifest["hash"])
     ctx.session.flush()
     return {"items": items}
 

@@ -230,7 +230,7 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
     if "zone_table" in tables and tables["zone_table"].get("zoneRecordGroupedData"):
         from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 
-        MainlineRecordCatalog(tables["zone_table"], stages)
+        MainlineRecordCatalog(tables["zone_table"], stages, tables["stage_table"].get("overrideDropInfo"))
     return counts
 
 
@@ -492,7 +492,8 @@ class GameData:
     def mainline_records(self):
         from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 
-        return MainlineRecordCatalog(self.table("zone_table"), self.stages)
+        return MainlineRecordCatalog(self.table("zone_table"), self.stages,
+                                     self.table("stage_table").get("overrideDropInfo"))
 
     @cached_property
     def recruitment(self):

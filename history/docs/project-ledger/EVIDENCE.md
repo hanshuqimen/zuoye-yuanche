@@ -1,5 +1,15 @@
 # 验证证据登记
 
+## 2026-12-12 过期许可证与常驻奖励
+
+.cache/crisis-20261212/notebook-permit-callers-bytes-v1 和 v2 为 REA 恢复变换新增候选方法。pytest-expired-permits-v2.log 18 通过、pytest-mainline-affected-v1.log 32 通过、ruff-expired-permits-v1.log 四文件通过。expired-notebook-runtime-v1/verification.json 两档各五包/70 领取/91 表恢复，工具及包装退出 0。非新运行时或原生证明。
+
+
+## 2026-12-12 核对公开回滚点 fb931c2
+
+本地证据位于 `.cache/crisis-20261208/public-checkpoint-fb931c2-v1/`，包括 `readback-verification-bytes-v1.json`、`restored-development-bytes-v1/` 和 `pointer-rotation-byte-complete-v1.json`。 两个 latest 的 source_commit 和 remote_commit 与验证记录一致。
+
+
 2026-11-25 危机合约证据：`.cache/dot-crisis-final-20261125-121008-633/junit.xml`（382）；`.cache/dot-crisis-shop-legacy-fixed-20261125-121035-056/junit.xml`（36）；`.cache/dot-crisis-extras-https-20261125-120824-548/verification.json`（冻结首季六符文与本地商店）。
 
 2026-11-25 [本地宝藏领奖](../crisis-local-claims-2026-11-25.md)：最终 `.cache/dot-crisis-pack-20261125-120207-139/` 中保留 JUnit 和 HTTPS 验收；冻结数据/测试档不入 Git。

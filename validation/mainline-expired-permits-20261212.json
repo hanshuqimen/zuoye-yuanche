@@ -1,0 +1,139 @@
+{
+  "source_commit": "fdc5d318407c30160a533a98fcb353d15b6d0d77",
+  "new_tests": 18,
+  "affected_regression_tests": 32,
+  "current_distinct_tests": 50,
+  "ruff_files": 4,
+  "ruff_passed": true,
+  "profiles": [
+    {
+      "profile": 1,
+      "old_claims_preserved": 65,
+      "new_claims": [
+        "main_12-03",
+        "main_12-06",
+        "main_12-11",
+        "main_12-15",
+        "main_12-18"
+      ],
+      "total_claims": 70,
+      "mission_blocked": [
+        "tough_12-06",
+        "tough_12-11",
+        "tough_12-18"
+      ],
+      "new_character": "摩根",
+      "new_avatar_count": 0,
+      "requests": [
+        {
+          "key": "five-expired-permit-packs",
+          "status": 200,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "five-new-sequence",
+          "status": 200,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "mission-still-requires-event",
+          "status": 501,
+          "claim_count": 2,
+          "cached": false
+        },
+        {
+          "key": "other-account-no-clear",
+          "status": 409,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "five-expired-permit-packs",
+          "status": 200,
+          "claim_count": 5,
+          "cached": true
+        }
+      ],
+      "snapshot_tables": 91,
+      "cold_original_positive_receipt": true,
+      "full_runtime_sql_restore": true,
+      "source_database_and_data_bytes_held": true,
+      "eligibility_from_prior_authored_qa": true,
+      "new_battles": 0,
+      "new_native_inputs": 0,
+      "file_sha_computed": false
+    },
+    {
+      "profile": 2,
+      "old_claims_preserved": 65,
+      "new_claims": [
+        "main_12-03",
+        "main_12-06",
+        "main_12-11",
+        "main_12-15",
+        "main_12-18"
+      ],
+      "total_claims": 70,
+      "mission_blocked": [
+        "tough_12-06",
+        "tough_12-11",
+        "tough_12-18"
+      ],
+      "new_character": "摩根",
+      "new_avatar_count": 0,
+      "requests": [
+        {
+          "key": "five-expired-permit-packs",
+          "status": 200,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "five-new-sequence",
+          "status": 200,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "mission-still-requires-event",
+          "status": 501,
+          "claim_count": 2,
+          "cached": false
+        },
+        {
+          "key": "other-account-no-clear",
+          "status": 409,
+          "claim_count": 5,
+          "cached": false
+        },
+        {
+          "key": "five-expired-permit-packs",
+          "status": 200,
+          "claim_count": 5,
+          "cached": true
+        }
+      ],
+      "snapshot_tables": 91,
+      "cold_original_positive_receipt": true,
+      "full_runtime_sql_restore": true,
+      "source_database_and_data_bytes_held": true,
+      "eligibility_from_prior_authored_qa": true,
+      "new_battles": 0,
+      "new_native_inputs": 0,
+      "file_sha_computed": false
+    }
+  ],
+  "file_sha_computed": false,
+  "component_requests": 10,
+  "new_native_or_current_save_access": false,
+  "new_exe": false,
+  "new_rea_process": false,
+  "reverse_basis": "Bounded candidate methods from previously REA-recovered transformation, not live/hotfix proof",
+  "active_permit_consumption_supported": false,
+  "all_notebook_rewards_supported": false,
+  "cache_claim_supported": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Two previous QA saves, five new claims each; ASGI and complete SQL Runtime restoration"
+}

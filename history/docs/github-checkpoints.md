@@ -1,5 +1,10 @@
 # GitHub 回滚检查点
 
+## 2026-12-12 核对公开回滚点 fb931c2
+
+源码 fb931c2 对应[公开 MIT 检查点 9bae18a](https://github.com/hanshuqimen/zuoye-yuanche/commit/9bae18a2ad73b1ba711f5921f8434799d44ceeea)。连接器回读 32 个更新文件及 1 个基包，新目录恢复 1,110 个源码文件和 496 条提交，文件字节和历史一致。 源码提交 `fb931c2bd28300a7687607df5d17e48f82620ffa`，公开树 `b6e3b4477ef01a3abb097dd6a7c48dcc4c0abbd7` 共 1,325 个文件。恢复使用 `history/source-history-d40aee9.bundle` 和 `history/source-updates-fb931c2.bundle`。恢复 62d943 和指针更新 865a21 的工具与包装进程均退出 0。保留旧指针及 33 个 Windows 字段。未新算文件 SHA，未验证匿名下载，未重新下载所有未变文件或执行严格 fsck。
+
+
 ## 2026-11-20 主结算合同及首季挑战组件
 
 source `c06199fcab36cc2345a82fa7d8799595048854db`已公开至Public/MIT main `21b8a17ca3b47fe5c35073d4b67de5f19c1c68d8`，树`f7dd2f82a2c1329e1c5b264b03ae6745d2d889d6`。25新增文本blob扫描无凭据格式命中，21发布对象逐项Git ID对应；项目内匿名下载720文件全部SHA-256/Git对象匹配，原始完整包加143,504字节新包实际恢复694源码/370完整提交，两目录严格fsck/干净工作区通过后才轮换两个索引，旧字节及全部历史包保留。
