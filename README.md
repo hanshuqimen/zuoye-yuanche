@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `fdc5d31`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `ddeea41`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -676,3 +676,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [实现与证据](docs/mainline-expired-permits-2026-12-12.md) · [验证摘要](validation/mainline-expired-permits-20261212.json)。
 
 [完整开发历史增量](history/source-updates-fdc5d31.bundle)配原d40基包恢复，旧检查点保留。
+
+## 主线笔记本暗探任务
+
+接通匹配版本三项磨难暗探任务，同战斗三星+指定enemyStats/REACH_EXIT，开战冻结、0045独立任务表、事实/任务/结算/收据事务和additionalMission同步、领奖及只读准入。旧三星/旧战斗不补造任务，正向事实存在但任务记录丢失时拒绝恢复。38新增+50受影响检查、十文件Ruff通过。两个旧70领取QA快照各补三项，当前四章笔记本73/73，32ASGI/6个模拟战斗及92表完整Runtime SQL恢复，最终无新请求再准入相等。原版自然事件/UI、新EXE、活动内许可、缓存补领/EASY数量及完整游戏仍未完成。0文件SHA。
+
+[实现与实证范围](docs/mainline-record-missions-2026-12-12.md) · [验证摘要](validation/mainline-record-missions-20261212.json)。
+
+[完整开发历史增量](history/source-updates-ddeea41.bundle)配原d40基包恢复，旧检查点和发行目录保留。

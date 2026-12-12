@@ -8,6 +8,7 @@ import json
 import sqlite3
 from contextlib import closing
 
+from terralocal.server.domain import mainline_record_missions
 from terralocal.server.domain.clock import MAX_TIMESTAMP
 from terralocal.server.domain.context import CURRENCY_TYPES
 from terralocal.server.domain.errors import DomainError
@@ -50,7 +51,8 @@ def _validate_claim(row, data):
                                 else _reward_plan(data, definition, row["claimed_at"]))
     if row["policy"] != expected_policy or not same_json_value(row["rewards"], [r.wire() for r in rewards]):
         raise ValueError("主线笔记本实发奖励与领取时的限时规则不符")
-    if definition.mission_id is not None or any(r.item_type not in SUPPORTED for r in rewards):
+    if ((definition.mission_id is not None and definition.stage_id not in data.mainline_records.missions)
+            or any(r.item_type not in SUPPORTED for r in rewards)):
         raise ValueError("主线笔记本领取记录包含尚未支持的任务或奖励")
 
 
@@ -75,9 +77,19 @@ def snapshot(ctx):
     try:
         for row in records:
             _validate_claim(row._mapping, ctx.data)
+            if ctx.data.mainline_records.claims[row.stage_id].mission_id is not None:
+                _claimed_mission(ctx, row.stage_id)
     except ValueError as error:
         raise DomainError("MAINLINE_RECORD_STATE_INCOMPATIBLE", str(error), 503) from error
-    return {"record": {r.stage_id: 1 for r in records}, "cache": [], "additionalMission": {}, "missionArchive": {}}
+    return {"record": {r.stage_id: 1 for r in records}, "cache": [],
+            "additionalMission": mainline_record_missions.snapshot(ctx), "missionArchive": {}}
+
+
+def _claimed_mission(ctx, stage_id):
+    try:
+        mainline_record_missions.require(ctx, stage_id)
+    except DomainError as error:
+        raise DomainError("MAINLINE_RECORD_STATE_INCOMPATIBLE", "已领任务奖励缺少对应完成证据", 503) from error
 
 
 def avatar_snapshot(ctx):
@@ -105,12 +117,14 @@ def claim(ctx, stage_ids):
                     ("stage_id", "zone_id", "record_id", "gamedata_hash", "policy", "rewards", "claimed_at")}, ctx.data)
             except ValueError as error:
                 raise DomainError("MAINLINE_RECORD_STATE_INCOMPATIBLE", str(error), 503) from error
+            if definition.mission_id is not None:
+                _claimed_mission(ctx, stage_id)
             continue  # A new-sequence retry cannot pay the same claim again.
         if definition.opens_at >= 0 and ctx.now < definition.opens_at:
             raise DomainError("MAINLINE_RECORD_NOT_OPEN", "此章节笔记本尚未开放", 409)
         access.select(stage_id, required=True)
         if definition.mission_id is not None:
-            raise DomainError("MAINLINE_RECORD_MISSION_UNSUPPORTED", "此奖励的暗探附加任务来源尚未接通", 501)
+            mainline_record_missions.require(ctx, stage_id)
         progress = ctx.session.get(m.StageProgress, (ctx.account_id, stage_id))
         if progress is not None and (type(progress.stars) is not int or not 0 <= progress.stars <= 3
                 or type(progress.clear_count) is not int or progress.clear_count < 0):
@@ -158,6 +172,7 @@ def claim(ctx, stage_ids):
 
 
 def preflight(data, path):
+    completed_missions = mainline_record_missions.preflight(data, path)
     enabled = available(data)
     if enabled:
         data.mainline_records  # Validate the matched catalog before creating/migrating a database.
@@ -189,6 +204,9 @@ def preflight(data, path):
             if row["account_id"] not in owners:
                 raise ValueError("主线笔记本领取记录缺少所属账号")
             _validate_claim(entry, data)
+            if (data.mainline_records.claims[row["stage_id"]].mission_id is not None
+                    and (row["account_id"],row["stage_id"]) not in completed_missions):
+                raise ValueError("已领主线附加任务奖励缺少对应完成证据")
             claims[(row["account_id"], row["stage_id"])] = entry
         known_avatars = _avatars(data) if avatars else {}
         owned_avatars = {(r["account_id"], r["avatar_id"]) for r in avatars}

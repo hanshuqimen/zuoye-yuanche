@@ -42,3 +42,11 @@ GameData 在加载笔记本目录时核对已知许可证的物品标识、章�
 还剩 `tough_12-06`、`tough_12-11`、`tough_12-18` 三项暗探附加任务。实际 `ZoneRecordMissionData` 要求三星及特定 `reachExit` 敌人事件，不能用普通通关代替。`extra_battlelog_table` 没有直接提供该事件的现成键，须继续核对战斗日志写入者和消费者。有效期内许可证库存/每天次数/消耗/固定三倍掉落、缓存补领、EASY 首次数量及其他完整列举玩法仍未完成。
 
 本轮零新原生操作、战斗、管理页面、现用存档或认证访问，零新 EXE。旧 Windows 发行仍不包含此次修复。没有重算文件 SHA，没有把局部测试或 HTTP 200 当成系统完整。源码公开回读和新恢复完成后另行追加实际回执。
+
+## 2026-12-12 公开回读及暗探来源续记
+
+源码 `fdc5d318407c30160a533a98fcb353d15b6d0d77` 已公开为 [8ef861496fb15dc73b14c43c6ee0fc07dd292467](https://github.com/hanshuqimen/zuoye-yuanche/commit/8ef861496fb15dc73b14c43c6ee0fc07dd292467)，树 `304bb9a2bf4672e2f891bed5b8f7398d61da7f7b`，父 `9bae18a2ad73b1ba711f5921f8434799d44ceeea`。一次非强制 CAS，26 文件上传、27 文件逐字节回读含原 d40 基包，1333 公共文件条目核对旧树继承和新对象。新项目内目录恢复 1115 源码文件、498 条完整提交，文件字节、完整树/历史和干净工作区一致。完整增量包 `history/source-updates-fdc5d31.bundle` 为 2968080 字节，配原 `history/source-history-d40aee9.bundle` 恢复。
+
+新 24 blob/40 对象检查未发现禁止路径或凭据标记。没有重新下载全部未变公共字节，没有新增文件 SHA、严格 fsck 或匿名下载证明。恢复 be8cc9、指针更新 4b318e 工具与包装均退出 0。两 latest 一致，保留 33 个旧 Windows 字段和指针原字节。权威证明 `.cache/crisis-20261212/public-checkpoint-fdc5d31-v1/readback-verification-bytes-v1.json`，新恢复目录同级 `restored-development-bytes-v1/`，原指针在 `pointers-before-expired-permits-v1/`。本段晚于公开包，保留为后续检查点的本地回执。
+
+暗探事件的候选代码已从普通 GameMode/Enemy 出口路径跟进到 BattleLogger.OnEnemyFinish，继续检查 TakeSnapShot 的 enemyStats 复制。M75663/81292 及 M66415/66437 的新有界解读在 `.cache/crisis-20261212/notebook-mission-callers-bytes-v1`、`v2`，工具分别 5131d4/0、1ff555/0，包装均 0。M66415 对完成原因分支后向 runtime BattleStats +0x20 的 EnemyStatKey 计数池累加；M66437 将 +0x20 复制到快照 +0x20。既有[危机合约计数记录](crisis-comment-counters-2026-11-21.md)已有加载偏移和 StringEnumConverter 依据，当前解析器 `protocol/crisis_v2_counters.py` 读取 `enemyStats` 的 enemyId/counterType/isInvalidKilled。接下来应复用或抽取该格式，分别核对真实 REACH_EXIT 与 DEADLIKE_REACH_EXIT、三星、具体磨难关卡和任务的绑定及事务，不再搜索 extraBattleInfo 的臆造键。元数据中的 1684300xxx 保护值没有被解释成真实字段偏移。此阶段尚未增加任务资格或路由响应。

@@ -594,3 +594,9 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-08 已验副本完整加载/结算source83f465481345a3aeaa314ac4be58e7abb2ab8f15已公开Public MIT main3db9ef91b641939fff0069c5920920f47fa1c8fd/tree7ff1972664c2153c585505421b1d15efaaebc2a8（父7e529990）。28更新/26新Blob/41新Git对象扫描、完整1314文件树按继承/服务器Git标识核对，单次非强推CAS；连接器重下28更新及原d40基包共29文件，直接字节相同。新项目内目录完整恢复1102源码/494开发提交，全部源码字节、清单、完整提交图相等且干净，55abbc实际0/独立wrapper0。未计算文件SHA/未跑新strict fsck/未证本次匿名下载或未变公开文件全量重下。增量2900693字节、只需原d40基包，无自算SHA；两latest旧raw和33旧Windows字段保持，contains_current_source=false，e95c4c/0。39新增/78相关检查、8文件Ruff、双档431规则/10ASGI/两89表SQL快照Runtime恢复、隐藏SHA在计算前拒绝的v1整体失败和只复验受影响第二档、全部QA与原版/发行/EASY缺口均已公开。Node初次空闲重置明确未执行，初始化后成功，未重试远程mutation。当前回执晚于包，下一实质点自然收录，不递归发布纯回执；完整目标ACTIVE。
+
+## 2026-12-12 公开回读及暗探来源续记
+
+源码 `fdc5d318407c30160a533a98fcb353d15b6d0d77` 已公开为 [8ef861496fb15dc73b14c43c6ee0fc07dd292467](https://github.com/hanshuqimen/zuoye-yuanche/commit/8ef861496fb15dc73b14c43c6ee0fc07dd292467)，树 `304bb9a2bf4672e2f891bed5b8f7398d61da7f7b`，父 `9bae18a2ad73b1ba711f5921f8434799d44ceeea`。一次非强制 CAS，26 文件上传、27 文件逐字节回读含原 d40 基包，1333 公共文件条目核对旧树继承和新对象。新项目内目录恢复 1115 源码文件、498 条完整提交，文件字节、完整树/历史和干净工作区一致。完整增量包 `history/source-updates-fdc5d31.bundle` 为 2968080 字节，配原 `history/source-history-d40aee9.bundle` 恢复。
+
+新 24 blob/40 对象检查未发现禁止路径或凭据标记。没有重新下载全部未变公共字节，没有新增文件 SHA、严格 fsck 或匿名下载证明。恢复 be8cc9、指针更新 4b318e 工具与包装均退出 0。两 latest 一致，保留 33 个旧 Windows 字段和指针原字节。权威证明 `.cache/crisis-20261212/public-checkpoint-fdc5d31-v1/readback-verification-bytes-v1.json`，新恢复目录同级 `restored-development-bytes-v1/`，原指针在 `pointers-before-expired-permits-v1/`。本段晚于公开包，保留为后续检查点的本地回执。

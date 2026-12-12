@@ -1,5 +1,10 @@
 # 验证证据登记
 
+## 2026-12-12 暗探附加任务
+
+证据.cache/crisis-20261212/pytest-record-missions-v5.log最终38通过，5559ed/0；pytest-record-mission-affected-v1.log 50通过，3cfd5d/0；ruff-record-missions-v3.log十文件通过，1c3805/0。mainline-mission-runtime-v1/verification.json双档各3新任务/73领取/16ASGI/92表恢复，efa532/0；mainline-mission-final-admission-v1/verification.json最终无新请求再准入两档完整92表不变，030fe5/0。各包装0，文件/整表SHA拦截保持。
+
+
 ## 2026-12-12 过期许可证与常驻奖励
 
 .cache/crisis-20261212/notebook-permit-callers-bytes-v1 和 v2 为 REA 恢复变换新增候选方法。pytest-expired-permits-v2.log 18 通过、pytest-mainline-affected-v1.log 32 通过、ruff-expired-permits-v1.log 四文件通过。expired-notebook-runtime-v1/verification.json 两档各五包/70 领取/91 表恢复，工具及包装退出 0。非新运行时或原生证明。
@@ -2201,3 +2206,11 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 - 主线笔记本研究：`.cache/crisis-20261208/diff-reward-callers-bytes-v1` 至 `v7`；v5 wrapper0、v6 5f9794/0、v7 84dde7/0；`mainline-json-field-attributes-v1.json`（a094f5/0）。直接比较APK成员和四个旧捕获页，无新文件SHA/REA进程/原生输入，非新热修复证明。受保护字符串误映射和单一null推广已排除，详见主线报告。
 
 - 主线笔记本实现：`.cache/crisis-20261208/pytest-mainline-final-v5.log` f4c8e4/0与wrapper0（71=32新+39回归）；Ruff-v3 586246/0；`mainline-record-runtime-bytes-v2/verification.json`（98789最终30c126/0、wrapper0）；`mainline-record-final-admission-v1/verification.json`（25196最终40b1ee/0、wrapper0）。各91表完整Runtime恢复，0新原版/文件SHA/EXE。原v1及各测试夹具失败保留，具体范围见主线报告。
+
+## 2026-12-12 公开回读及暗探来源续记
+
+源码 `fdc5d318407c30160a533a98fcb353d15b6d0d77` 已公开为 [8ef861496fb15dc73b14c43c6ee0fc07dd292467](https://github.com/hanshuqimen/zuoye-yuanche/commit/8ef861496fb15dc73b14c43c6ee0fc07dd292467)，树 `304bb9a2bf4672e2f891bed5b8f7398d61da7f7b`，父 `9bae18a2ad73b1ba711f5921f8434799d44ceeea`。一次非强制 CAS，26 文件上传、27 文件逐字节回读含原 d40 基包，1333 公共文件条目核对旧树继承和新对象。新项目内目录恢复 1115 源码文件、498 条完整提交，文件字节、完整树/历史和干净工作区一致。完整增量包 `history/source-updates-fdc5d31.bundle` 为 2968080 字节，配原 `history/source-history-d40aee9.bundle` 恢复。
+
+新 24 blob/40 对象检查未发现禁止路径或凭据标记。没有重新下载全部未变公共字节，没有新增文件 SHA、严格 fsck 或匿名下载证明。恢复 be8cc9、指针更新 4b318e 工具与包装均退出 0。两 latest 一致，保留 33 个旧 Windows 字段和指针原字节。权威证明 `.cache/crisis-20261212/public-checkpoint-fdc5d31-v1/readback-verification-bytes-v1.json`，新恢复目录同级 `restored-development-bytes-v1/`，原指针在 `pointers-before-expired-permits-v1/`。本段晚于公开包，保留为后续检查点的本地回执。
+
+暗探事件的候选代码已从普通 GameMode/Enemy 出口路径跟进到 BattleLogger.OnEnemyFinish，继续检查 TakeSnapShot 的 enemyStats 复制。M75663/81292 及 M66415/66437 的新有界解读在 `.cache/crisis-20261212/notebook-mission-callers-bytes-v1`、`v2`，工具分别 5131d4/0、1ff555/0，包装均 0。M66415 对完成原因分支后向 runtime BattleStats +0x20 的 EnemyStatKey 计数池累加；M66437 将 +0x20 复制到快照 +0x20。既有[危机合约计数记录](../crisis-comment-counters-2026-11-21.md)已有加载偏移和 StringEnumConverter 依据，当前解析器 `protocol/crisis_v2_counters.py` 读取 `enemyStats` 的 enemyId/counterType/isInvalidKilled。接下来应复用或抽取该格式，分别核对真实 REACH_EXIT 与 DEADLIKE_REACH_EXIT、三星、具体磨难关卡和任务的绑定及事务，不再搜索 extraBattleInfo 的臆造键。元数据中的 1684300xxx 保护值没有被解释成真实字段偏移。此阶段尚未增加任务资格或路由响应。

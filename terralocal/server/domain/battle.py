@@ -285,6 +285,9 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
                                  module_event_totals.KEY:module_event_totals.freeze(ctx, source),
                                  module_event_battles.KEY:module_event_battles.freeze(ctx, source),
                                  module_damage.KEY:module_damage.freeze(ctx, source)}
+    from terralocal.server.domain.mainline_record_missions import bind as bind_record_mission
+
+    bind_record_mission(ctx, get_session(ctx, result["battleId"]))
     # DefaultStartBattleResponse declares bool; AP protection above is excluded.
     return {**result, "isApProtect": False}
 
@@ -446,7 +449,8 @@ def native_context(ctx: Context, battle_id: str) -> dict:
 def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state: int,
                   interrupted: bool, give_up: bool, percent: float, kills: int, valid_kills: int,
                   duration: int, drop_rules: dict, usage: BattleUsage | None = None,
-                  event_counters=None, total_events=None, threshold_events=None, damage=None, output_damage=None) -> dict:
+                  event_counters=None, total_events=None, threshold_events=None, damage=None, output_damage=None,
+                  mainline_exits=None) -> dict:
     if (type(complete_state) is not int or complete_state not in {1, 2, 3}
             or type(interrupted) is not bool or type(give_up) is not bool
             or type(percent) not in (int, float) or not 0 <= percent <= 100 or not math.isfinite(percent)
@@ -462,6 +466,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     if stage_id != battle.stage_id:
         raise DomainError("BATTLE_STAGE_CONFLICT", "结算关卡与战斗记录不一致", 409)
     from terralocal.server.domain import (
+        mainline_record_missions,
         module_damage,
         module_event_battles,
         module_event_missions,
@@ -472,6 +477,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
     total_events = module_event_totals.prepare_counters(ctx, battle, total_events)
     threshold_events = module_event_battles.prepare_counters(ctx, battle, threshold_events)
     damage, output_damage = module_damage.prepare_facts(ctx, battle, damage, output_damage)
+    mainline_exits = mainline_record_missions.prepare(ctx, battle, mainline_exits)
     usage_value = None
     if usage is not None:
         try:
@@ -491,6 +497,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         module_event_totals.check_retry(ctx, battle, total_events)
         module_event_battles.check_retry(ctx, battle, threshold_events)
         module_damage.check_retry(ctx, battle, damage, output_damage)
+        mainline_record_missions.check_retry(ctx, battle, mainline_exits)
         if "usage_stats" in context or "usage_hash" in context:
             try:
                 stored = restore_usage(context.get("usage_stats")).canonical()
@@ -551,6 +558,7 @@ def native_finish(ctx: Context, battle_id: str, stage_id: str, *, complete_state
         module_event_totals.credit(ctx, battle, total_events, stars)
         module_event_battles.credit(ctx, battle, usage, threshold_events, stars)
         module_damage.credit(ctx, battle, damage, stars, output_damage)
+        mainline_record_missions.credit(ctx, battle, mainline_exits, stars)
     # Keep environment rewards in their native PryResult groups. Other extra
     # battle modes remain excluded at start.
     response = {key: value for key, value in result.items() if key != "stars"}

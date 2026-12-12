@@ -4,11 +4,26 @@ The frozen EP11 PREDEFINED page has three views of one claim ID. Only its
 NORMAL view carries a reward; those views must not become three payments.
 """
 
+import re
 from dataclasses import dataclass
 from types import MappingProxyType
 
 PERMIT_ID = "Logistics_Special_Permit"
 PERMIT_ZONE = "main_12"
+REACH_EXIT_MISSION = re.compile(
+    r"以3评价通关关卡([A-Za-z0-9_-]+)，且reachExit事件的([A-Za-z0-9_;-]+)事件id组\(;区分\)数量发生至少([1-9][0-9]{0,5})次")
+
+
+@dataclass(frozen=True)
+class RecordMission:
+    stage_id: str
+    mission_id: str
+    enemies: tuple[str, ...]
+    target: int
+
+    def wire(self):
+        return {"stage_id": self.stage_id, "mission_id": self.mission_id, "stars": 3,
+                "enemies": list(self.enemies), "target": self.target}
 
 
 @dataclass(frozen=True)
@@ -156,4 +171,18 @@ class MainlineRecordCatalog:
         if set(missions) - self.claims.keys():
             raise ValueError("主线笔记本附加任务引用了未知领奖关卡")
         self.permit_window = _permit_window(override_drops, self.claims)
+        supported_missions = {}
+        for stage_id, row in missions.items():
+            description = row.get("templateDesc")
+            match = REACH_EXIT_MISSION.fullmatch(description) if type(description) is str else None
+            if match is None:
+                continue  # Other task grammars retain their explicit unsupported response.
+            bound_stage, group, target = match.groups()
+            enemies = tuple(sorted(group.split(";")))
+            if (bound_stage != stage_id or stages[stage_id].get("diffGroup") != "TOUGH"
+                    or any(not identifier(x) for x in enemies) or len(enemies) > 32
+                    or len(enemies) != len(set(enemies)) or int(target) > 100_000):
+                raise ValueError("主线笔记本出口事件任务与具体磨难关卡或目标不符")
+            supported_missions[stage_id] = RecordMission(stage_id, row["missionId"], enemies, int(target))
+        self.missions = MappingProxyType(supported_missions)
         self.claims = MappingProxyType(self.claims)

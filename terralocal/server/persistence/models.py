@@ -148,6 +148,20 @@ class MainlineRecordAvatar(Base):
     obtained_at: Mapped[int] = mapped_column(Integer)
 
 
+class MainlineRecordMission(Base):
+    """A completed notebook task supported by one owned, settled battle."""
+
+    __tablename__ = "mainline_record_missions"
+    __table_args__ = (CheckConstraint("achieved_at >= 0"),)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    stage_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    mission_id: Mapped[str] = mapped_column(String(96))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    battle_id: Mapped[str] = mapped_column(ForeignKey("battle_sessions.id"), unique=True)
+    achieved_at: Mapped[int] = mapped_column(Integer)
+
+
 class Currency(Base):
     __tablename__ = "currencies"
     __table_args__ = (CheckConstraint("balance >= 0"),)

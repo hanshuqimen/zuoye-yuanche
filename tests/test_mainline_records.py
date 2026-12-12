@@ -15,7 +15,7 @@ from terralocal.server.domain.context import Context
 from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 from terralocal.server.main import create_game_app
 from terralocal.server.persistence import models as m
-from terralocal.server.persistence.migrations import MAINLINE_RECORD_REVISION
+from terralocal.server.persistence.migrations import REVISION
 from terralocal.server.protocol.delta import apply
 from terralocal.server.services.runtime import Runtime, StartupInputs
 
@@ -274,7 +274,7 @@ def test_additive_0043_migration_preserves_every_existing_row(notebook_runtime):
     restarted = Runtime(runtime.settings, accepted_snapshot=runtime.qa_accepted)
     restarted.database.close()
     with sqlite3.connect(path) as db:
-        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (MAINLINE_RECORD_REVISION,)
+        assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (REVISION,)
         for name, rows in before.items():
             assert list(db.execute(f'SELECT * FROM "{name}"')) == rows
         assert db.execute("SELECT COUNT(*) FROM mainline_record_claims").fetchone() == (0,)

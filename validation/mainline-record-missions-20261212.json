@@ -1,0 +1,290 @@
+{
+  "source_commit": "ddeea41f8bfa31b2c72436f284ef96be91274fb0",
+  "new_tests": 38,
+  "affected_regression_tests": 50,
+  "current_distinct_tests": 88,
+  "ruff_files": 10,
+  "ruff_passed": true,
+  "schema": "0045_mainline_record_missions",
+  "profiles": [
+    {
+      "profile": 1,
+      "old_claims_preserved": 70,
+      "new_tasks_and_claims": [
+        "tough_12-06",
+        "tough_12-11",
+        "tough_12-18"
+      ],
+      "total_claims": 73,
+      "mission_source": "Owned ASGI encrypted finish with authored enemyStats, not native observation",
+      "new_asgi_battles": 3,
+      "new_native_battles": 0,
+      "requests": [
+        {
+          "route": "/quest/squadFormation",
+          "seq": "mission-formation",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "other-account-no-task",
+          "status": 409,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-new-seq",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-new-seq",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-changed-facts",
+          "status": 409,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-3",
+          "status": 200,
+          "cached": true
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-3",
+          "status": 200,
+          "cached": true
+        }
+      ],
+      "sqlite_tables": 92,
+      "schema": "0045_mainline_record_missions",
+      "migration_preserved_old_rows": true,
+      "cold_receipts_equal": true,
+      "full_runtime_sql_restore": true,
+      "original_save_and_data_bytes_held": true,
+      "all_73_notebook_claims_supported_at_expired_permit_time": true
+    },
+    {
+      "profile": 2,
+      "old_claims_preserved": 70,
+      "new_tasks_and_claims": [
+        "tough_12-06",
+        "tough_12-11",
+        "tough_12-18"
+      ],
+      "total_claims": 73,
+      "mission_source": "Owned ASGI encrypted finish with authored enemyStats, not native observation",
+      "new_asgi_battles": 3,
+      "new_native_battles": 0,
+      "requests": [
+        {
+          "route": "/quest/squadFormation",
+          "seq": "mission-formation",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-1",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-2",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleStart",
+          "seq": "mission-start-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-3",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "other-account-no-task",
+          "status": 409,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-new-seq",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-new-seq",
+          "status": 200,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-changed-facts",
+          "status": 409,
+          "cached": false
+        },
+        {
+          "route": "/quest/battleFinish",
+          "seq": "mission-finish-3",
+          "status": 200,
+          "cached": true
+        },
+        {
+          "route": "/quest/getMainlineRecordRewards",
+          "seq": "mission-claim-3",
+          "status": 200,
+          "cached": true
+        }
+      ],
+      "sqlite_tables": 92,
+      "schema": "0045_mainline_record_missions",
+      "migration_preserved_old_rows": true,
+      "cold_receipts_equal": true,
+      "full_runtime_sql_restore": true,
+      "original_save_and_data_bytes_held": true,
+      "all_73_notebook_claims_supported_at_expired_permit_time": true
+    }
+  ],
+  "final_admission": {
+    "passed": true,
+    "profiles": [
+      {
+        "profile": 1,
+        "sqlite_tables_unchanged": 92,
+        "tasks_unchanged": 3,
+        "claims_unchanged": 73,
+        "new_asgi_requests": 0,
+        "new_awards": 0,
+        "source_bytes_held": true,
+        "passed": true
+      },
+      {
+        "profile": 2,
+        "sqlite_tables_unchanged": 92,
+        "tasks_unchanged": 3,
+        "claims_unchanged": 73,
+        "new_asgi_requests": 0,
+        "new_awards": 0,
+        "source_bytes_held": true,
+        "passed": true
+      }
+    ],
+    "file_sha_computed": false,
+    "whole_file_or_table_sha_guard_active": true,
+    "new_native_inputs": 0,
+    "current_saves_accessed": false,
+    "new_exe": false
+  },
+  "component_requests": 32,
+  "new_asgi_battles": 6,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "new_rea_process": false,
+  "reverse_basis": "Previously REA-recovered code and existing field/enum evidence",
+  "native_task_telemetry_observed": false,
+  "expired_window_73_claims_supported": true,
+  "active_permit_consumption_supported": false,
+  "cache_claim_supported": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Two prior QA saves, three newly supported task battles each; authored encrypted counters, complete SQL Runtime restoration"
+}

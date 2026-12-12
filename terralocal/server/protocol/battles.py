@@ -6,6 +6,7 @@ from pydantic import Field, field_validator
 from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain import (
     battle,
+    mainline_record_missions,
     module_damage,
     module_event_battles,
     module_event_missions,
@@ -20,6 +21,7 @@ from terralocal.server.protocol.battle_damage import decode_damage
 from terralocal.server.protocol.battle_events import decode_events
 from terralocal.server.protocol.battle_output_damage import decode_output_damage
 from terralocal.server.protocol.battle_usage import decode_usage
+from terralocal.server.protocol.mainline_record_missions import decode_exit_facts
 from terralocal.server.protocol.replay_codec import MAX_WIRE, decode_replay
 from terralocal.server.protocol.squad_slots import NativeSquadSlot
 
@@ -116,6 +118,7 @@ def router(runtime) -> APIRouter:
             total_keys = module_event_totals.counter_keys(ctx, source)
             threshold_keys = module_event_battles.counter_keys(ctx, source)
             damage_operators, output_keys = module_damage.counter_selections(ctx, source)
+            mission = mainline_record_missions.rule_for_counters(ctx, source)
             return battle.native_finish(
                 ctx, data.battleId, data.stageId, complete_state=data.completeState,
                 interrupted=data.interrupt, give_up=data.giveUp, percent=data.percent,
@@ -127,7 +130,8 @@ def router(runtime) -> APIRouter:
                 total_events=decode_events(data.battleData.stats, total_keys) if total_keys else None,
                 threshold_events=decode_events(data.battleData.stats, threshold_keys) if threshold_keys else None,
                 damage=decode_damage(data.battleData.stats, damage_operators) if damage_operators else None,
-                output_damage=decode_output_damage(data.battleData.stats, output_keys) if output_keys else None)
+                output_damage=decode_output_damage(data.battleData.stats, output_keys) if output_keys else None,
+                mainline_exits=decode_exit_facts(data.battleData.stats, mission) if mission else None)
 
         return runtime.mutate(token, uid, key, "native-battle-finish", payload.model_dump(), settle)
 

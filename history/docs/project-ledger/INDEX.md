@@ -1,5 +1,10 @@
 # 全部项目记录索引
 
+## 2026-12-12 暗探附加任务
+
+[三项暗探任务](../mainline-record-missions-2026-12-12.md)记录匹配关卡/模式/版本、REA派生出口证据、会话绑定/0045/任务投影、88检查与双实档32ASGI、92表恢复及未完成范围。
+
+
 ## 2026-12-12 过期许可证与常驻奖励
 
 [主线过期许可证](../mainline-expired-permits-2026-12-12.md)记录 REA 派生方法、窗口与过滤范围、领取时间版本、50 检查及双实档仅五包新增、未完成三暗探任务。
@@ -1331,3 +1336,7 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 2026-12-08：[已验副本加载与磨难结算](../accepted-data-runtime-2026-12-08.md)已公开source83f4654/main3db9ef91；.cache/crisis-20261208/public-checkpoint-83f4654-v1/readback-verification-bytes-v1.json、pointer-rotation-byte-complete-v1.json：29直接字节/1102源码/494完整历史恢复，无文件SHA。
 
 - [2026-12-08 主线笔记本奖励合同、匹配数据反例与实施范围](../mainline-record-rewards-2026-12-08.md)
+
+## 2026-12-12 公开回读及暗探来源续记
+
+[过期许可证与公开回滚点](../mainline-expired-permits-2026-12-12.md)现有 fdc5d31→8ef8614 字节回读/新恢复回执。附加任务候选来源继续定位到 enemyStats，尚无任务入账。

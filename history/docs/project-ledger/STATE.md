@@ -1,13 +1,15 @@
 # 当前状态与按需入口
 
-用户于 2026-12-12 恢复完整原版客户端本地后台目标，ACTIVE，尚未完整交付。full access/network/never 有效，已授权非破坏性操作无需逐项确认。所有新增文件仅限本项目，禁止新算文件 SHA，Python 先 tools/env.ps1 并使用 .venv，各 pytest 新目录。旧存档/失败/发行/Git 历史保留，原生旧 Esc 停止未归还。
+用户完整原版客户端本地后台目标 ACTIVE，尚未完整交付。full access/network/never 有效。所有新增文件仅限本项目，禁止新算文件 SHA；Python 先 tools/env.ps1 并使用 .venv，各 pytest 新目录。旧存档/失败/发行/Git 历史保留，原生旧 Esc 停止未归还。
 
-当前完成[过期许可证修复](../mainline-expired-permits-2026-12-12.md)。先前 REA 恢复变换新增 M191838/192083/191824 有界解读，匹配 EP12 活动窗口已结束，客户端会移除过期后勤许可证。服务端按具体物品/章节/窗口过滤，保留常驻奖励。新实发记录采用 expired-permit-v2，按领取时间验证，原 v1 不变，无新迁移。
+当前完成[主线笔记本三项暗探任务](../mainline-record-missions-2026-12-12.md)源码及组件验证。匹配 TOUGH 关卡的三星+指定 enemyStats/REACH_EXIT，开战冻结任务、保存选中事实和独立完成记录、0045 加表、只读预检、additionalMission 增量与领奖资格。旧三星/旧未绑定战斗、演习、两星、HP_ZERO/DEADLIKE_REACH_EXIT、其他敌人或缺失计数不能供资格。同一来源事实变更拒绝，正向事实存在但任务记录丢失也拒绝恢复，不自动补空。state=1/封顶进度为本地投影，非全部官方枚举语义。
 
-18 新检查与 32 受影响笔记本回归通过，4 文件 Ruff 通过。两个既有 65 领取的 QA 快照仅各新增五包及摩根，总计 70/73，原 65 不重发。共 10 ASGI、全量增量一致、冷原收据与各 91 表完整 Runtime SQL 恢复相等；新资格仍来自既有人工 QA，0 新战斗/原生/EXE。首轮夹具缺 zoneId 的 3 失败/15 错误保留。证据 .cache/crisis-20261212/expired-notebook-runtime-v1/verification.json，最终工具/包装退出 0。
+最终 38 新检查通过（5559ed/0），50 受影响笔记本回归通过（3cfd5d/0），十文件 Ruff 通过（1c3805/0）。首次夹具 mode/sources 和 favor_table 缺失失败保留。两冻结21/23表档从既有70领取的QA快照仅各补三目标，各73/73目录领奖、3任务；旧70行不变。共32 ASGI、6个模拟战斗、0新原版战斗，来源为人工enemyStats及既有QA资格。92表完整Runtime SQL恢复和冷原收据通过（efa532/0）；最终加固后无新请求再准入两档92表/3任务/73领奖不变（030fe5/0）。证据.cache/crisis-20261212/mainline-mission-runtime-v1/verification.json及mainline-mission-final-admission-v1/verification.json。
 
-本轮源码尚待提交和公开。既有 source fb931c2 → Public MIT main 9bae18a 的字节回读及 1110 源码/496 提交恢复保持，晚到本地文档为 5dad6ba，不能说本轮修复已在旧包内。
+[过期许可证过滤](../mainline-expired-permits-2026-12-12.md)保持，v1领取/expired-permit-v2共存，按原领取时间验证。当前73/73只指本匹配版本四章笔记本的服务端组件，未证明新原版显示、自然敌人事件或完整游戏。
 
-剩余三项暗探任务必须来自三星及指定 reachExit 敌人事件，事件生产者合同待解。活动内许可证、缓存补领、EASY 数量、含后续业务 Windows 和全部列举模式仍有未完成范围。下一先保存公开回滚点，再推进暗探日志合同。已验副本与 431 规则、pry 103 组/291 定义沿用既有报告，不重跑未受影响的旧关或取消的剿灭。
+本轮源码尚待提交/公开。已验回滚点仍 source fdc5d31 → Public MIT main 8ef8614，1115 源码/498完整提交、27文件字节回读、新项目内恢复。晚到本地回执 ffa55a3 随本次源码保存，不能冒称本轮任务代码已在旧包。
 
-旧 Windows 仍 dist/releases/20261206T100445.800684Z-cacf8679，业务 5e1a05b/schema0042。旧状态原字节在 state-archive/STATE-before-expired-permits-20261212-v1.md，完整既有依据由该归档及 INDEX 定位。
+下一先保存本轮公开回滚点，再推进主线缓存补领/EASY数量或有效期内许可证，后续仍需含新业务Windows和全部列举模式。旧Windows仍 dist/releases/20261206T100445.800684Z-cacf8679，业务5e1a05b/schema0042，不含后续源码。原版/管理界面、断网Golden、两小时/性能/HarmonyOS及完整交付未完成，不重打已过旧关或取消的剿灭。
+
+更新前原文在 state-archive/STATE-before-record-missions-verified-20261212.md，既有数据版本/431目录/pry103组291定义及全部历史由 INDEX 和原状态归档定位。无在途测试/REA/服务。
