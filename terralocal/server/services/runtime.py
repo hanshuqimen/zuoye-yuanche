@@ -168,6 +168,9 @@ class StartupInputs:
         from terralocal.server.domain.mainline_records import preflight as mainline_record_preflight
 
         mainline_record_preflight(self.data, database_path)
+        from terralocal.server.domain.mainline_cache import preflight as mainline_cache_preflight
+
+        mainline_cache_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)

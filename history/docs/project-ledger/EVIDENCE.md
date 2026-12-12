@@ -2214,3 +2214,18 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 新 24 blob/40 对象检查未发现禁止路径或凭据标记。没有重新下载全部未变公共字节，没有新增文件 SHA、严格 fsck 或匿名下载证明。恢复 be8cc9、指针更新 4b318e 工具与包装均退出 0。两 latest 一致，保留 33 个旧 Windows 字段和指针原字节。权威证明 `.cache/crisis-20261212/public-checkpoint-fdc5d31-v1/readback-verification-bytes-v1.json`，新恢复目录同级 `restored-development-bytes-v1/`，原指针在 `pointers-before-expired-permits-v1/`。本段晚于公开包，保留为后续检查点的本地回执。
 
 暗探事件的候选代码已从普通 GameMode/Enemy 出口路径跟进到 BattleLogger.OnEnemyFinish，继续检查 TakeSnapShot 的 enemyStats 复制。M75663/81292 及 M66415/66437 的新有界解读在 `.cache/crisis-20261212/notebook-mission-callers-bytes-v1`、`v2`，工具分别 5131d4/0、1ff555/0，包装均 0。M66415 对完成原因分支后向 runtime BattleStats +0x20 的 EnemyStatKey 计数池累加；M66437 将 +0x20 复制到快照 +0x20。既有[危机合约计数记录](../crisis-comment-counters-2026-11-21.md)已有加载偏移和 StringEnumConverter 依据，当前解析器 `protocol/crisis_v2_counters.py` 读取 `enemyStats` 的 enemyId/counterType/isInvalidKilled。接下来应复用或抽取该格式，分别核对真实 REACH_EXIT 与 DEADLIKE_REACH_EXIT、三星、具体磨难关卡和任务的绑定及事务，不再搜索 extraBattleInfo 的臆造键。元数据中的 1684300xxx 保护值没有被解释成真实字段偏移。此阶段尚未增加任务资格或路由响应。
+
+## 2026-12-12 暗探任务公开回滚点
+
+源码 `ddeea41f8bfa31b2c72436f284ef96be91274fb0` 已公开为 [193dd6c2e64cb125bfbd2299312c1d240ccb5c42](https://github.com/hanshuqimen/zuoye-yuanche/commit/193dd6c2e64cb125bfbd2299312c1d240ccb5c42)，树 `883497f91ed946391c8fbc4334f44d037f25b191`，父 `8ef861496fb15dc73b14c43c6ee0fc07dd292467`。新增29个blob/46个Git对象检查未发现禁止路径或凭据标记，31更新文件经单次非强制CAS发布，1343个完整公共文件条目核对旧树继承和新对象。
+
+31更新及原d40基包共32个文件从固定公开提交地址匿名HTTPS下载，0重试，全部直接字节比较相等。完整增量 `history/source-updates-ddeea41.bundle` 为2997244字节，配原 `history/source-history-d40aee9.bundle` 恢复。新项目内目录恢复1122源码文件和500条完整提交，所有源码字节、清单、树及完整提交图相等，工作区干净。没有新文件SHA或严格fsck，没有重下全部未变公共文件。下载3ba74f、恢复97a23e、指针更新322a71工具和包装均退出0。两个latest一致，33个旧Windows字段与原指针字节保留。
+
+权威 `.cache/crisis-20261212/public-checkpoint-ddeea41-v1/readback-verification-bytes-v1.json`，匿名下载证明 `anonymous-byte-readback-verification-v1.json`，新恢复 `restored-development-bytes-v1/`，原指针 `pointers-before-record-missions-v1/`。本段晚于源码包，只保存本地回执，随下一实质源码自然发布。
+
+发布工具恢复过程也保留。Node首次空闲重置明确未执行，纯初始化重试成功；后续计划读取时连接关闭，js_reset也返回Transport closed。普通Git可读取公开main，但禁交互推送实际退出128，未宣称获得Git登录。一个普通stdin辅助进程因EOF正常退出0，PTY辅助进程ping可用但大文本输出不完整，随后同一会话ping确认仍响应，再正常stop退出0。改用普通项目内CLI分块读取计划、GitHub连接器创建对象及一次非强制主分支更新，下载改为不带认证头的公开raw HTTPS，完成字节核对。没有重新执行已过的游戏流程、读取浏览器凭据、改变应用权限或请求用户手动操作。记录在同检查点 `local-transfer-recovery.json`、`native-git-read-probe-v1.json`、`native-git-push-attempt-v1.json` 以及会话回执。
+
+
+## 2026-12-12 主线缓存组件
+
+报告 mainline-cache-claims-2026-12-12.md。新增pytest v1 c710bc/1（26过3认证夹具错）、v2 e4af81/0（3修正+2新）、v3 c40e20/0（2新）；4回归e16510/0；Ruff e9daee/0，最终检查日志ruff-mainline-cache-final-v1.log；JS f74a8b/0。双实档873fa0/0和包装0，verification.json保存16组件请求/93表恢复，源字节保持并拦截文件及整表SHA；QA GM非官方补偿来源。REA038957/0及缓存回调d3c8e3/0，均旧变换/四页参照，不是新原生消费。

@@ -1340,3 +1340,12 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-12 公开回读及暗探来源续记
 
 [过期许可证与公开回滚点](../mainline-expired-permits-2026-12-12.md)现有 fdc5d31→8ef8614 字节回读/新恢复回执。附加任务候选来源继续定位到 enemyStats，尚无任务入账。
+
+## 2026-12-12 暗探任务公开回滚点
+
+[暗探任务报告](../mainline-record-missions-2026-12-12.md)追加ddeea41→193dd6c公开回滚点及真实工具恢复记录，32文件匿名字节下载与1122源码/500提交完整恢复通过。
+
+
+## 2026-12-12 主线缓存消费及本地补发
+
+[源码、REA依据、策略、失败和验收](../mainline-cache-claims-2026-12-12.md)。33新增/4受影响检查、双21/23档16ASGI及93表恢复。官方历史补偿和有效期许可仍缺，不重复原版或已过旧功能。私有证明 .cache/crisis-20261212/mainline-cache-runtime-v1/verification.json；元数据合同 mainline-cache-metadata-contract-v1.json；代码页 mainline-cache-callers-bytes-v1。

@@ -162,6 +162,23 @@ class MainlineRecordMission(Base):
     achieved_at: Mapped[int] = mapped_column(Integer)
 
 
+class MainlineCacheGrant(Base):
+    """Identified local compensation; retained after its native cache claim."""
+
+    __tablename__ = "mainline_cache_grants"
+    __table_args__ = (CheckConstraint("created_at >= 0"),
+                     CheckConstraint("claimed_at IS NULL OR claimed_at >= 0"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    source_audit_id: Mapped[int] = mapped_column(ForeignKey("audit_log.id"), unique=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    reason: Mapped[str] = mapped_column(String(256))
+    rewards: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    created_at: Mapped[int] = mapped_column(Integer)
+    claimed_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
 class Currency(Base):
     __tablename__ = "currencies"
     __table_args__ = (CheckConstraint("balance >= 0"),)

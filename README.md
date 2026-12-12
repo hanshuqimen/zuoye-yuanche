@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `ddeea41`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `d175f99`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -684,3 +684,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [实现与实证范围](docs/mainline-record-missions-2026-12-12.md) · [验证摘要](validation/mainline-record-missions-20261212.json)。
 
 [完整开发历史增量](history/source-updates-ddeea41.bundle)配原d40基包恢复，旧检查点和发行目录保留。
+
+## 主线缓存领取与本地补发
+
+接通主线缓存空请求、ItemBundle、增量与0046持久化补发/原始审计。生产者仅为明确编号/原因/数量的本地GM，不猜官方历史高环境补偿。同/不同序号及补发编号防重、回滚、冷启、数据版本与损坏准入均已检查。33新增不同用例加4受影响回归、八Python Ruff和JS语法过。两21/23冻结QA档16ASGI和93表完整Runtime恢复，旧各73笔记本领取及3任务保持。后勤许可证REA已确认代理资格/自动使用，固定数量及分组仍缺；官方补偿/EASY数量、原版显示、新EXE与完整游戏未完成，0新原版操作/文件SHA。
+
+[实现与实证范围](docs/mainline-cache-claims-2026-12-12.md) · [验证摘要](validation/mainline-cache-20261212.json)。
+
+[完整开发历史增量](history/source-updates-d175f99.bundle)配原d40基包恢复，旧检查点和发行目录保留。

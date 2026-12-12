@@ -81,7 +81,9 @@ def snapshot(ctx):
                 _claimed_mission(ctx, row.stage_id)
     except ValueError as error:
         raise DomainError("MAINLINE_RECORD_STATE_INCOMPATIBLE", str(error), 503) from error
-    return {"record": {r.stage_id: 1 for r in records}, "cache": [],
+    from terralocal.server.domain.mainline_cache import snapshot as cache_snapshot
+
+    return {"record": {r.stage_id: 1 for r in records}, "cache": cache_snapshot(ctx),
             "additionalMission": mainline_record_missions.snapshot(ctx), "missionArchive": {}}
 
 

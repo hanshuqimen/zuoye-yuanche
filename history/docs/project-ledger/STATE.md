@@ -1,15 +1,15 @@
 # 当前状态与按需入口
 
-用户完整原版客户端本地后台目标 ACTIVE，尚未完整交付。full access/network/never 有效。所有新增文件仅限本项目，禁止新算文件 SHA；Python 先 tools/env.ps1 并使用 .venv，各 pytest 新目录。旧存档/失败/发行/Git 历史保留，原生旧 Esc 停止未归还。
+用户完整原版客户端本地后台目标 ACTIVE，尚未完整交付。full access/network/never 有效。新增文件仅在本项目，禁止新算文件 SHA；Python 先 tools/env.ps1，各 pytest 新目录。旧存档/失败/发行/Git 历史保留，原生旧 Esc 停止未归还。
 
-当前完成[主线笔记本三项暗探任务](../mainline-record-missions-2026-12-12.md)源码及组件验证。匹配 TOUGH 关卡的三星+指定 enemyStats/REACH_EXIT，开战冻结任务、保存选中事实和独立完成记录、0045 加表、只读预检、additionalMission 增量与领奖资格。旧三星/旧未绑定战斗、演习、两星、HP_ZERO/DEADLIKE_REACH_EXIT、其他敌人或缺失计数不能供资格。同一来源事实变更拒绝，正向事实存在但任务记录丢失也拒绝恢复，不自动补空。state=1/封顶进度为本地投影，非全部官方枚举语义。
+当前完成[主线缓存领取](../mainline-cache-claims-2026-12-12.md)源码和隔离服务端验证。/quest/getMainlineCache 空请求、ItemBundle 响应、mainline.cache 增量、0046 独立补发账本和原始审计。管理面板资源页可提交编号/原因/数量的本地补发。相同编号不重复，已领保留，领取/全部库存/收据原子提交；审计缺失、丢行、损坏、摘除匹配版本均只读拒绝。
 
-最终 38 新检查通过（5559ed/0），50 受影响笔记本回归通过（3cfd5d/0），十文件 Ruff 通过（1c3805/0）。首次夹具 mode/sources 和 favor_table 缺失失败保留。两冻结21/23表档从既有70领取的QA快照仅各补三目标，各73/73目录领奖、3任务；旧70行不变。共32 ASGI、6个模拟战斗、0新原版战斗，来源为人工enemyStats及既有QA资格。92表完整Runtime SQL恢复和冷原收据通过（efa532/0）；最终加固后无新请求再准入两档92表/3任务/73领奖不变（030fe5/0）。证据.cache/crisis-20261212/mainline-mission-runtime-v1/verification.json及mainline-mission-final-admission-v1/verification.json。
+缓存唯一来源是明确本地 GM 补发，不是官方历史高环境补偿。33 新用例累计通过（26+5含原3失败复验+2新），4 受影响回归通过；八 Python Ruff 和 JS 语法过。两冻结21/23表档各8 ASGI请求、从0045新增一表，原91业务表不变；各原73笔记本领取/3任务保持，93表完整Runtime恢复和原收据通过（873fa0/0、包装0）。证明.cache/crisis-20261212/mainline-cache-runtime-v1/verification.json。只使用QA补发，0新原版战斗，0新EXE。
 
-[过期许可证过滤](../mainline-expired-permits-2026-12-12.md)保持，v1领取/expired-permit-v2共存，按原领取时间验证。当前73/73只指本匹配版本四章笔记本的服务端组件，未证明新原版显示、自然敌人事件或完整游戏。
+[三暗探任务](../mainline-record-missions-2026-12-12.md)和[过期许可证过滤](../mainline-expired-permits-2026-12-12.md)保持。REA 新核实有效期许可证需要 saved hasBattleReplay、自动优先使用、日限2及具体34关。固定数量、普通/额外分组与 ts 全语义仍缺，未启用猜测。原生/官方旧高环境补偿/EASY首次数量、完整模式继续未完成。
 
-本轮源码尚待提交/公开。已验回滚点仍 source fdc5d31 → Public MIT main 8ef8614，1115 源码/498完整提交、27文件字节回读、新项目内恢复。晚到本地回执 ffa55a3 随本次源码保存，不能冒称本轮任务代码已在旧包。
+最后已完成公开回滚点仍源码ddeea41→Public MIT main193dd6c/tree883497f，31更新+原基包共32匿名HTTPS字节相等，新1122源码文件/500完整提交恢复通过。证据.cache/crisis-20261212/public-checkpoint-ddeea41-v1/readback-verification-bytes-v1.json。当前新源码正在整理提交与新的公开回读，不能据旧指针说已备份。Node传输关闭、Git非交互推送128的旧失败保留，不重试权限流程。
 
-下一先保存本轮公开回滚点，再推进主线缓存补领/EASY数量或有效期内许可证，后续仍需含新业务Windows和全部列举模式。旧Windows仍 dist/releases/20261206T100445.800684Z-cacf8679，业务5e1a05b/schema0042，不含后续源码。原版/管理界面、断网Golden、两小时/性能/HarmonyOS及完整交付未完成，不重打已过旧关或取消的剿灭。
+下一完成本次公开回读/新恢复，再推进官方缓存来源、EASY数量或许可证数据缺口和其他未完游戏功能。旧Windows仍dist/releases/20261206T100445.800684Z-cacf8679，业务5e1a05b/schema0042，不含后续源码；原版/管理视觉、断网Golden、两小时/性能/HarmonyOS及完整交付未完成。不重打旧关或取消的剿灭。
 
-更新前原文在 state-archive/STATE-before-record-missions-verified-20261212.md，既有数据版本/431目录/pry103组291定义及全部历史由 INDEX 和原状态归档定位。无在途测试/REA/服务。
+更新前原文在state-archive/STATE-before-mainline-cache-validated-20261212.md，更早STATE和数据/431目录/协议历史由INDEX定位。无在途测试/REA/服务。

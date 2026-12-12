@@ -1,0 +1,60 @@
+{
+  "source_commit": "d175f9904e2421a25265f972c4a003f2630836c2",
+  "new_tests": 33,
+  "affected_regression_tests": 4,
+  "current_distinct_tests": 37,
+  "test_method": "26 prior passing + 5 (3 corrected failed requests, 2 new) + 2 new error paths; no unaffected retest",
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "javascript_syntax_passed": true,
+  "schema": "0046_mainline_cache_grants",
+  "profiles": [
+    {
+      "profile": 1,
+      "tables": 21,
+      "catalog_rules": 431,
+      "asgi_requests": {
+        "admin": 4,
+        "game": 4
+      },
+      "old_tables_preserved_on_migration": 91,
+      "full_restored_sqlite_tables": 93,
+      "old_claims_unchanged": 73,
+      "old_tasks_unchanged": 3,
+      "source_database_and_import_bytes_held": true,
+      "native_gameplay": false,
+      "source_policy": "Explicit local GM QA deposit",
+      "passed": true
+    },
+    {
+      "profile": 2,
+      "tables": 23,
+      "catalog_rules": 431,
+      "asgi_requests": {
+        "admin": 4,
+        "game": 4
+      },
+      "old_tables_preserved_on_migration": 91,
+      "full_restored_sqlite_tables": 93,
+      "old_claims_unchanged": 73,
+      "old_tasks_unchanged": 3,
+      "source_database_and_import_bytes_held": true,
+      "native_gameplay": false,
+      "source_policy": "Explicit local GM QA deposit",
+      "passed": true
+    }
+  ],
+  "component_requests": 16,
+  "new_asgi_battles": 0,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "new_rea_process": false,
+  "reverse_basis": "Previously REA-recovered code and frozen request/response/consumer evidence",
+  "cache_claim_supported": true,
+  "cache_producer": "Explicit local audited GM deposit only",
+  "official_historical_compensation_supported": false,
+  "active_permit_consumption_supported": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Two accepted QA saves, local GM API deposits, full SQL Runtime restoration"
+}

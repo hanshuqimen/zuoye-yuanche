@@ -35,7 +35,8 @@ class GM(s.Command):
 
     @model_validator(mode="after")
     def required_identifier(self):
-        if self.action in {"grant-item", "set-item", "grant-operator", "set-acquisition-count", "unlock-stage"}:
+        if self.action in {"grant-item", "set-item", "grant-operator", "set-acquisition-count", "unlock-stage",
+                           "queue-mainline-cache"}:
             if self.id is None:
                 raise ValueError("该 GM 操作需要标识")
         return self
@@ -231,12 +232,17 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     raise DomainError("MAIL_TITLE_REQUIRED", "请填写邮件标题")
                 session.add(m.Mail(account_id=ctx.account_id, title=payload.title, body=payload.text or "",
                                    rewards=rewards, created_at=ctx.now))
+            elif payload.action == "queue-mainline-cache":
+                from terralocal.server.domain.mainline_cache import queue
+
+                outcome = queue(ctx, payload.id, payload.title, [r.model_dump() for r in payload.rewards])
             else:
                 raise DomainError("NOT_IMPLEMENTED", "该 GM 操作尚未实现", 501)
             ctx.profile.revision += 1
             audit(session, payload.action, ctx.account_id, id=payload.id, value=payload.value,
                   title=payload.title, rewards=[r.model_dump() for r in payload.rewards], outcome=outcome)
-            extra = ({"roster": outcome} if payload.action == "complete-roster" else
+            extra = ({"cache": outcome} if payload.action == "queue-mainline-cache" else
+                     {"roster": outcome} if payload.action == "complete-roster" else
                      {"acquisition": outcome}) if outcome else {}
             return {"ok": True, "revision": ctx.profile.revision, **extra}
 

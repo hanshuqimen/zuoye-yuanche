@@ -28,6 +28,7 @@ from terralocal.server.persistence.models import (
     LocalPackClaim,
     LocalPackOrder,
     LowShopProgress,
+    MainlineCacheGrant,
     MainlineRecordAvatar,
     MainlineRecordClaim,
     MainlineRecordMission,
@@ -109,11 +110,13 @@ SQUAD_TEMPLATE_REVISION = "0042_squad_templates"
 RETRO_REVISION = "0043_retro_accounts"
 MAINLINE_RECORD_REVISION = "0044_mainline_record_claims"
 MAINLINE_MISSION_REVISION = "0045_mainline_record_missions"
-REVISION = MAINLINE_MISSION_REVISION
+MAINLINE_CACHE_REVISION = "0046_mainline_cache_grants"
+REVISION = MAINLINE_CACHE_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
-                     SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION, REVISION)
+                     SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION,
+                     MAINLINE_MISSION_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -126,7 +129,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
                        CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION,
                        CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION, RETRO_REVISION,
-                       MAINLINE_RECORD_REVISION, REVISION}
+                       MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -361,6 +364,7 @@ def upgrade(engine) -> None:
                     for entity in (MainlineRecordClaim, MainlineRecordAvatar):
                         entity.__table__.create(connection, checkfirst=True)
                     MainlineRecordMission.__table__.create(connection, checkfirst=True)
+                    MainlineCacheGrant.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -390,7 +394,7 @@ def upgrade(engine) -> None:
                     _module_mission_tables(connection)
                     if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION,
                                    MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION,
-                                   RETRO_REVISION, MAINLINE_RECORD_REVISION):
+                                   RETRO_REVISION, MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

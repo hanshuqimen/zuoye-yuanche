@@ -600,3 +600,11 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 源码 `fdc5d318407c30160a533a98fcb353d15b6d0d77` 已公开为 [8ef861496fb15dc73b14c43c6ee0fc07dd292467](https://github.com/hanshuqimen/zuoye-yuanche/commit/8ef861496fb15dc73b14c43c6ee0fc07dd292467)，树 `304bb9a2bf4672e2f891bed5b8f7398d61da7f7b`，父 `9bae18a2ad73b1ba711f5921f8434799d44ceeea`。一次非强制 CAS，26 文件上传、27 文件逐字节回读含原 d40 基包，1333 公共文件条目核对旧树继承和新对象。新项目内目录恢复 1115 源码文件、498 条完整提交，文件字节、完整树/历史和干净工作区一致。完整增量包 `history/source-updates-fdc5d31.bundle` 为 2968080 字节，配原 `history/source-history-d40aee9.bundle` 恢复。
 
 新 24 blob/40 对象检查未发现禁止路径或凭据标记。没有重新下载全部未变公共字节，没有新增文件 SHA、严格 fsck 或匿名下载证明。恢复 be8cc9、指针更新 4b318e 工具与包装均退出 0。两 latest 一致，保留 33 个旧 Windows 字段和指针原字节。权威证明 `.cache/crisis-20261212/public-checkpoint-fdc5d31-v1/readback-verification-bytes-v1.json`，新恢复目录同级 `restored-development-bytes-v1/`，原指针在 `pointers-before-expired-permits-v1/`。本段晚于公开包，保留为后续检查点的本地回执。
+
+## 2026-12-12 暗探任务公开回滚点
+
+源码 `ddeea41f8bfa31b2c72436f284ef96be91274fb0` 已公开为 [193dd6c2e64cb125bfbd2299312c1d240ccb5c42](https://github.com/hanshuqimen/zuoye-yuanche/commit/193dd6c2e64cb125bfbd2299312c1d240ccb5c42)，树 `883497f91ed946391c8fbc4334f44d037f25b191`，父 `8ef861496fb15dc73b14c43c6ee0fc07dd292467`。新增29个blob/46个Git对象检查未发现禁止路径或凭据标记，31更新文件经单次非强制CAS发布，1343个完整公共文件条目核对旧树继承和新对象。
+
+31更新及原d40基包共32个文件从固定公开提交地址匿名HTTPS下载，0重试，全部直接字节比较相等。完整增量 `history/source-updates-ddeea41.bundle` 为2997244字节，配原 `history/source-history-d40aee9.bundle` 恢复。新项目内目录恢复1122源码文件和500条完整提交，所有源码字节、清单、树及完整提交图相等，工作区干净。没有新文件SHA或严格fsck，没有重下全部未变公共文件。下载3ba74f、恢复97a23e、指针更新322a71工具和包装均退出0。两个latest一致，33个旧Windows字段与原指针字节保留。
+
+权威 `.cache/crisis-20261212/public-checkpoint-ddeea41-v1/readback-verification-bytes-v1.json`，匿名下载证明 `anonymous-byte-readback-verification-v1.json`，新恢复 `restored-development-bytes-v1/`，原指针 `pointers-before-record-missions-v1/`。本段晚于源码包，只保存本地回执，随下一实质源码自然发布。
