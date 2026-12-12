@@ -9,6 +9,8 @@
 3. 核对该任务实际Git/相关文件与必要的进程或会话。共享迁移、认证、资源、备份等依赖确实受影响时，再读涉及的其他系统记录。
 4. 旧失败/来源/检查点需查证时，用[INDEX](INDEX.md)、[EVIDENCE](EVIDENCE.md)、[CHECKPOINTS](CHECKPOINTS.md)定位具体证据；不全量加载。原始需求仍在[Prompt.md](../../Prompt.md)及[sources](sources)，新功能/验收审计按对应要求读取，不缩减完整目标。
 
+2026-12-12 最新用户禁止任何下载校验，及时上传但不再重下载、比较下载内容或运行下载恢复验收。旧检查点验证要求仅保留为历史；按实际上传回执记录，不把上传冒称恢复通过。见[最新目标](sources/objective-2026-12-12-no-download-verification.md)。
+
 ## 更新与证据
 
 - STATE只保留当前基线、正在做什么、实际运行状态、下一步与必要入口，保持简短。详细过程追加[HISTORY](HISTORY.md)和对应系统报告，证据登记到EVIDENCE/INDEX。旧STATE原文保存在[state-archive](state-archive)，不因精简删除失败或历史。
@@ -21,3 +23,6 @@
 建立账本前的全部修改无法补造追溯；[SOURCE_HISTORY](SOURCE_HISTORY.md)为建立时已提交历史。更晚以实际Git为准。
 
 2026-12-04 检查目录约定：每个pytest命令显式使用新的本阶段`--basetemp`，不共享全局pytest-tmp，也不重用失败现场；并发检查前先核对资源独立。一次共享目录冲突及后续独立308复验见模组材料解锁报告。
+
+
+按用户要求的当前全部系统概况见[功能清单](FEATURES.md)，具体证据由STATE和INDEX定位。

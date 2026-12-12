@@ -22,7 +22,7 @@ from terralocal.server.gamedata.repository import fingerprint
 
 
 class PoolRule(Command):
-    rule_type: Literal["SINGLE", "DOUBLE", "CLASSIC_DOUBLE", "SPECIAL"]
+    rule_type: Literal["SINGLE", "DOUBLE", "CLASSIC_DOUBLE", "SPECIAL", "LIMITED"]
     detail: dict
 
 
@@ -98,10 +98,12 @@ class HeadHuntingRules(Command):
                     if not token or data.item(token)["itemType"] != "MATERIAL":
                         raise ValueError("寻访信物引用不匹配")
                 characters[rarity], weights[rarity] = list(ids), round(percent * 10000)
-            if set(characters) != {2, 3, 4, 5} or info.get("limitedChar") or info.get("weightUpCharInfoList"):
+            limited = row.rule_type == "LIMITED"
+            if (set(characters) != {2, 3, 4, 5}
+                    or not limited and (info.get("limitedChar") or info.get("weightUpCharInfoList"))):
                 raise ValueError("当前规则不支持此稀有度或限定权重")
             single = row.rule_type == "SINGLE"
-            featured_counts = {3: 1, 4: 2, 5: 1} if single else {4: 3, 5: 2}
+            featured_counts = {3: 1, 4: 1, 5: 2} if limited else {3: 1, 4: 2, 5: 1} if single else {4: 3, 5: 2}
             up, up_rates = {}, {}
             for entry in info["upCharInfo"]["perCharList"]:
                 rarity, ids = entry["rarityRank"], entry["charIdList"]
@@ -112,7 +114,8 @@ class HeadHuntingRules(Command):
                         or type(entry["count"]) is not int or entry["count"] != len(ids)
                         or len(set(ids)) != len(ids) or not set(ids) < set(characters[rarity])
                         or type(percent) not in {int, float} or not math.isfinite(percent)
-                        or not math.isclose(percent * len(ids), .2 if rarity == 3 else .5, abs_tol=1e-6)):
+                        or not math.isclose(percent * len(ids), .7 if limited and rarity == 5 else
+                                            .2 if rarity == 3 else .5, abs_tol=1e-6)):
                     raise ValueError("寻访概率提升名单非法")
                 up[rarity] = list(ids)
                 up_rates[rarity] = round(percent * len(ids) * 10000)
@@ -134,12 +137,22 @@ class HeadHuntingRules(Command):
                 if (set(up[5]) != {meta["main6RarityCharId"], meta["sub6RarityCharId"]}
                         or set(up[4]) != set(meta["rare5CharList"])):
                     raise ValueError("中坚 UP 与客户端元数据不同")
+            limited_rule = None
+            if limited:
+                from terralocal.server.gamedata.limited_headhunting import bind
+
+                limited_rule = bind(data, definition, info, characters, up)
             result[pool_id] = {"characters": characters, "weights": weights, "up": up, "price": price,
                                "rule_type": row.rule_type, "up_rates": up_rates,
-                               "group": "CLASSIC" if row.rule_type == "CLASSIC_DOUBLE" else "STANDARD",
+                               "group": "LIMITED_" + pool_id if limited else
+                                        "CLASSIC" if row.rule_type == "CLASSIC_DOUBLE" else "STANDARD",
                                "start": opens, "end": closes, "first_guarantee": guarantee,
                                "definition": deepcopy(definition), "detail": deepcopy(detail),
                                "hash": fingerprint({"rule": row.model_dump(), "definition": definition})}
+            if limited:
+                result[pool_id]["limited"] = limited_rule
+                result[pool_id]["hash"] = fingerprint({"rule": row.model_dump(), "definition": definition,
+                                                       "limited": limited_rule})
         return result
 
 

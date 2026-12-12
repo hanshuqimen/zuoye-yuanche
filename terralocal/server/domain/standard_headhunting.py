@@ -42,6 +42,8 @@ def require_pool(ctx, pool_id):
         raise DomainError("UNKNOWN_GACHA_POOL", "寻访卡池不在当前版本中", 404)
     if not pool["start"] <= ctx.now <= pool["end"]:
         raise DomainError("GACHA_POOL_CLOSED", "寻访尚未开放或已经结束", 409)
+    if pool["rule_type"] == "LIMITED":
+        raise NotImplementedFeature("限定寻访的完整交易规则")
     return pool
 
 

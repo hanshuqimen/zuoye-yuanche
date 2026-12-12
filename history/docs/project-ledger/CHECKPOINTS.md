@@ -608,3 +608,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 31更新及原d40基包共32个文件从固定公开提交地址匿名HTTPS下载，0重试，全部直接字节比较相等。完整增量 `history/source-updates-ddeea41.bundle` 为2997244字节，配原 `history/source-history-d40aee9.bundle` 恢复。新项目内目录恢复1122源码文件和500条完整提交，所有源码字节、清单、树及完整提交图相等，工作区干净。没有新文件SHA或严格fsck，没有重下全部未变公共文件。下载3ba74f、恢复97a23e、指针更新322a71工具和包装均退出0。两个latest一致，33个旧Windows字段与原指针字节保留。
 
 权威 `.cache/crisis-20261212/public-checkpoint-ddeea41-v1/readback-verification-bytes-v1.json`，匿名下载证明 `anonymous-byte-readback-verification-v1.json`，新恢复 `restored-development-bytes-v1/`，原指针 `pointers-before-record-missions-v1/`。本段晚于源码包，只保存本地回执，随下一实质源码自然发布。
+
+
+## 2026-12-12 主线缓存领取与本地补发
+
+源码 d175f9904e2421a25265f972c4a003f2630836c2 → Public MIT main [a2762cb129d8a6172ccc47777464468262e490ef](https://github.com/hanshuqimen/zuoye-yuanche/commit/a2762cb129d8a6172ccc47777464468262e490ef)，树fd7382b6fcaf78c04987a55e3c0633a1c8f01af6，父193dd6c。31更新+原d40包共32匿名文件字节相等，1352完整公共文件条目核对，新项目内1128源码文件/502完整提交恢复相等且干净。完整增量history/source-updates-d175f99.bundle为3022354字节，依赖原history/source-history-d40aee9.bundle；无新文件SHA/strict fsck。证明.cache/crisis-20261212/public-checkpoint-mainline-cache-20261212-v1/readback-verification-bytes-v1.json；下载cf6b6b/0、恢复0c1119/0、指针538c22/0及包装0。两latest一致、旧raw与33Windows字段保留。33新+4受影响检查、双实档16ASGI/93表恢复已在包；官方补偿生产/有效期许可/EASY/原版/发行等未完成。晚到回执及FEATURES留待下个实质点，完整目标ACTIVE。

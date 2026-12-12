@@ -1349,3 +1349,14 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-12 主线缓存消费及本地补发
 
 [源码、REA依据、策略、失败和验收](../mainline-cache-claims-2026-12-12.md)。33新增/4受影响检查、双21/23档16ASGI及93表恢复。官方历史补偿和有效期许可仍缺，不重复原版或已过旧功能。私有证明 .cache/crisis-20261212/mainline-cache-runtime-v1/verification.json；元数据合同 mainline-cache-metadata-contract-v1.json；代码页 mainline-cache-callers-bytes-v1。
+
+
+[全部系统功能概况](FEATURES.md)按2026-12-12用户总结请求核对范围；缓存公开maina2762cb/source d175f99 的下载、失败、树重建与完整恢复见[报告末段](../mainline-cache-claims-2026-12-12.md)和CHECKPOINTS。
+
+
+[2026-12-12 禁止下载校验及及时上传的完整目标](sources/objective-2026-12-12-no-download-verification.md)。覆盖旧远程下载/恢复验收约定，其余完整目标及项目路径保持。
+
+
+## 2026-12-12 限定寻访目录与交易研究
+
+[限定寻访阶段报告](../headhunting-limited-2026-12-12.md)。单UP漏报更正、12方法/8900字节旧REA变换候选、useTkt3/独立300领取、30新检查、双实档145/119保持及尚未开抽范围；证据.cache/gacha-20261212/limited-catalogs-v1/verification.json。下一交易持久化/免费来源/额外领取，不重复旧89检查。

@@ -133,6 +133,8 @@ def snapshot(ctx) -> dict:
             progress = single_progress[key]
             single[key] = {**normal[key], "singleEnsureCnt": -1 if progress.pending else progress.misses,
                            "singleEnsureUse": progress.used, "singleEnsureChar": progress.target}
+        elif pool["rule_type"] == "LIMITED":
+            continue  # The explicit LIMITED consumer is added with its transaction ledger.
         else:
             count = banner.total_pulls if banner else 0
             hits = banner.double_guarantees if banner else 0

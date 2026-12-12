@@ -2229,3 +2229,12 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-12 主线缓存组件
 
 报告 mainline-cache-claims-2026-12-12.md。新增pytest v1 c710bc/1（26过3认证夹具错）、v2 e4af81/0（3修正+2新）、v3 c40e20/0（2新）；4回归e16510/0；Ruff e9daee/0，最终检查日志ruff-mainline-cache-final-v1.log；JS f74a8b/0。双实档873fa0/0和包装0，verification.json保存16组件请求/93表恢复，源字节保持并拦截文件及整表SHA；QA GM非官方补偿来源。REA038957/0及缓存回调d3c8e3/0，均旧变换/四页参照，不是新原生消费。
+
+
+缓存公开检查点完成：.cache/crisis-20261212/public-checkpoint-mainline-cache-20261212-v1/readback-verification-bytes-v1.json；download-wrapper-exit.json/restore-wrapper-exit.json/record-wrapper-exit.json均0，对应cf6b6b、0c1119、538c22。32匿名文件直接字节相等、1352公共文件条目及新1128源码/502完整历史核对。created-tree-readback-patch.json保留连接器全树与旧树的46变化条目，非匿名API403的失败结果。两latest及33Windows字段保持，晚到文档不冒称已在d175包。
+
+
+限定目录：pytest-limited-catalog-v1.log 37f90f/0和包装0（30新增）；ruff-limited-catalog-v1.log aaf416/0（六文件）；limited-catalogs-v1/verification.json d225b1/0和包装0（两21/23表档、各145、原119保持）；文件SHA/下载校验/新Runtime/原版均无。12候选方法目录limited-callers-v1/payment-callers-v1/v2/send-callers-v1，旧REA变换无新导入。仅目录，抽取未接。
+
+
+目录来源错误增补 .cache/gacha-20261212/pytest-limited-source-errors-v1.log，048cb5/0，五新用例/30未重跑；ruff-limited-source-errors-v1.log同命令退出0。当前35不同目录检查通过，交易仍未启用。

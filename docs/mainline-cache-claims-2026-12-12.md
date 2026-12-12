@@ -39,4 +39,15 @@
 
 实表脚本 873fa0/0、包装退出 0，证明 .cache/crisis-20261212/mainline-cache-runtime-v1/verification.json。原始数据库及源/参考/新缓存字节保持，所有文件/整表 SHA 拦截有效。最终仅错误类型提前校验的调整由 v3 两项针对性检查验证，未为记录重复整套实表请求。零新原版输入、原版战斗、Android、管理浏览器、现用存档或 EXE。
 
-工具过程保留在项目缓存。一次文档组合补丁因 STATE 行只匹配部分而原子拒绝，未部分应用，按完整文本修正；几次查询列名、缓存根结构及 PowerShell 通配路径误用已纠正，未当作产品故障。网页工具一度拒绝打开 Wiki，改用同一公开 Wiki API 只读获取页面，未绕过本地管理阻止或读取凭据。GitHub 公共回读及新源码恢复回执将在完成后追加，当前尚未记为完成。
+工具过程保留在项目缓存。一次文档组合补丁因 STATE 行只匹配部分而原子拒绝，未部分应用，按完整文本修正；几次查询列名、缓存根结构及 PowerShell 通配路径误用已纠正，未当作产品故障。网页工具一度拒绝打开 Wiki，改用同一公开 Wiki API 只读获取页面，未绕过本地管理阻止或读取凭据。GitHub 公共回读及新源码恢复已完成，实际回执如下。
+
+
+## 公开回读与恢复完成
+
+源码 d175f9904e2421a25265f972c4a003f2630836c2 已公开至 [Public MIT main a2762cb](https://github.com/hanshuqimen/zuoye-yuanche/commit/a2762cb129d8a6172ccc47777464468262e490ef)，树 fd7382b6fcaf78c04987a55e3c0633a1c8f01af6，父 193dd6c2e64cb125bfbd2299312c1d240ccb5c42。31 更新对象，29 新 blob/48 对象已检查，单次非强制 CAS。连接器完整树 1,386 条含 1,352 公共文件均与旧树继承/新对象相符；为减少重复传输，仅保存 46 个实际变化条目与原树，重建完整回读条目。匿名 API GET 另遇 403 限流，未改权限或取凭据；完整树依据仍为连接器实际回读。
+
+32 文件含原 d40 基包匿名 raw HTTPS 下载，字节直接相等、0 GET 重试。下载在用户中断后仍有活句柄 63567，恢复时只轮询同一会话，实际 cf6b6b/0，未重启下载。新项目内恢复 1,128 源码文件及 502 条完整源历史，源码字节、树/完整提交图、清单及干净工作区一致，0c1119/0、包装0。未重下全部未变公共文件，未新算文件 SHA 或 strict fsck。
+
+完整增量 history/source-updates-d175f99.bundle 为 3,022,354 字节，配原 history/source-history-d40aee9.bundle 恢复。证明 .cache/crisis-20261212/public-checkpoint-mainline-cache-20261212-v1/readback-verification-bytes-v1.json。两 latest 同步，33 个旧 Windows 字段和旧指针原字节保留，contains_current_source=false，538c22/0、包装0。源码分支未重复尝试旧失败推送，本次经已授权连接器发布。
+
+传输准备曾因跨用户消息后内存上下文缺失、helper 少一个 read-plan 数量参数失败，均在分支变更前；临时取匿名 API 403 后，后续未生成的 helper 调用退出2，失败包装及日志以 failed-setup-v1 保存。改为实际连接器树差异和独立 helper 后完成，不重复 GitHub 变更。全程无新原版操作、现用保存改动或新 EXE。本文晚到回执和功能总览只在本地后续记录，随下一实质源码包自然收录，不递归发布纯回执。

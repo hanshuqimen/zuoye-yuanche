@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `d175f99`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `eebdb56`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -692,3 +692,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [实现与实证范围](docs/mainline-cache-claims-2026-12-12.md) · [验证摘要](validation/mainline-cache-20261212.json)。
 
 [完整开发历史增量](history/source-updates-d175f99.bundle)配原d40基包恢复，旧检查点和发行目录保留。
+
+## 限定寻访目录阶段
+
+新增26期LIMITED明确目录，参数版本0/1、当期提升/历史五倍权重、具体免费0/1窗口及本期契约。新增freeze_loaded不读文件/不算来源文件SHA，使用已记录来源标识。35新增目录检查/六文件Ruff过，两21/23档各145规则且原119业务对象保持。纠正先前漏报：35普通单UP早已实现，旧四类合计119。限定抽取交易/免费消耗/300独立领取尚未接，有效期内明确501未扣款，不冒充double。12方法8900字节沿用REA变换，0新Runtime/DB/原版/EXE。遵用户新规：及时上传，仅记录上传回执，不下载或做下载恢复/文件SHA校验；完整目标未完成。
+
+[阶段范围](docs/headhunting-limited-2026-12-12.md) · [验证摘要](validation/limited-headhunting-catalog-20261212.json)。
+
+[源码历史增量](history/source-updates-eebdb56.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
