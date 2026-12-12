@@ -174,6 +174,9 @@ class StartupInputs:
         from terralocal.server.domain.limited_headhunting import preflight as limited_preflight
 
         limited_preflight(self.data, database_path)
+        from terralocal.server.domain.timed_gacha_vouchers import preflight as voucher_preflight
+
+        voucher_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)
@@ -298,6 +301,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.limited_contracts import reconcile as reconcile_contracts
 
             reconcile_contracts(ctx)
+            from terralocal.server.domain.timed_gacha_vouchers import reconcile as reconcile_vouchers
+
+            reconcile_vouchers(ctx)
             result = action(ctx)
             from terralocal.server.domain.character_templates import reconcile as reconcile_templates
 
@@ -351,6 +357,10 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.limited_contracts import reconcile as reconcile_contracts
 
             if reconcile_contracts(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.timed_gacha_vouchers import reconcile as reconcile_vouchers
+
+            if reconcile_vouchers(ctx):
                 ctx.profile.revision += 1
             if advance(ctx):
                 ctx.profile.revision += 1

@@ -25,6 +25,7 @@ from terralocal.server.domain.retro import snapshot as retro_snapshot
 from terralocal.server.domain.rogue_topics import available as rogue_available
 from terralocal.server.domain.rogue_topics import snapshot as rogue_snapshot
 from terralocal.server.domain.stage_access import StageAccess
+from terralocal.server.gamedata.timed_gacha_vouchers import KINDS as TIMED_VOUCHER_KINDS
 from terralocal.server.persistence import models as m
 from terralocal.server.protocol.home import initial_display
 from terralocal.server.protocol.mission_state import snapshot as mission_snapshot
@@ -108,7 +109,8 @@ class SyncDataAssembler:
                     and unlocked(ctx, stage_id, progress=progress, access=access)):
                 stages[stage_id] = {"stageId": stage_id, "state": 0, "completeTimes": 0,
                                     "startTimes": 0, "practiceTimes": 0, "hasBattleReplay": False, "noCostCnt": 0}
-        inventory = {r.item_id: r.count for r in ctx.read_rows(m.InventoryItem)}
+        inventory = {r.item_id: r.count for r in ctx.read_rows(m.InventoryItem)
+                     if ctx.data.item(r.item_id)["itemType"] not in TIMED_VOUCHER_KINDS}
         furniture = ctx.read_rows(m.OwnedFurniture)
         skins = ctx.read_rows(m.OwnedSkin)
         status = {"uid": account.uid, "nickName": profile.nickname, "level": profile.level, "exp": profile.exp,
@@ -163,6 +165,7 @@ class SyncDataAssembler:
 
     def consumables(self):
         from terralocal.server.domain.limited_contracts import snapshot
+        from terralocal.server.domain.timed_gacha_vouchers import snapshot as voucher_snapshot
 
-        lots = snapshot(self.ctx)
+        lots = {**snapshot(self.ctx), **voucher_snapshot(self.ctx)}
         return {"consumable": lots} if lots else {}

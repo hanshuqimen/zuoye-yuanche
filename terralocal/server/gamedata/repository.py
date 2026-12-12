@@ -502,6 +502,12 @@ class GameData:
         return RecruitCatalog(self)
 
     @cached_property
+    def timed_gacha_vouchers(self):
+        from terralocal.server.gamedata.timed_gacha_vouchers import catalog
+
+        return catalog(self)
+
+    @cached_property
     def campaigns(self):
         from terralocal.server.gamedata.campaigns import CampaignCatalog
 

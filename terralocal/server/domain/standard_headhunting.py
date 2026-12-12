@@ -196,7 +196,7 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
         pay_free(ctx, pool_id, pool, count, item_id, items)
     else:
         charge(ctx, count, mode, classic=pool["group"] == "CLASSIC",
-               price=pool["price"], item_id=item_id, items=items)
+               price=pool["price"], item_id=item_id, items=items, pool_id=pool_id, pool=pool)
     results = []
     for _ in range(count):
         rng = random.Random(f"{POLICY}:{state.gamedata_hash}:{pool['group']}:{state.seed}:{state.rng_counter}")

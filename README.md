@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `820db5d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `432a2ae`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -708,3 +708,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/headhunting-limited-2026-12-12.md) · [验证摘要](validation/limited-headhunting-transactions-20261212.json)。
 
 [源码历史增量](history/source-updates-820db5d.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 限时专用寻访券阶段
+
+新增0048限时寻访券独立发放/花费/作废来源、单抽useTkt4与十连combine9/混合付款，消耗品投影和回拨保护。两实际21/23表各46条明确目录；限定券不猜池号，专用/联动券严格匹配明示池。33新增+4受影响回归=37检查过、11文件Ruff过；两实档各6ASGI（5正常/1联动501）。0047加一空表保留旧96表，97表cold/新Runtime恢复过；第二档旧4账号的日历刷新按具体时钟派生逐字段核对。父目录setup/import排序及恢复原断言失败完整保留，未重跑成功第一档或旧请求。LINKAGE券库存不等于联动抽取；自然赠券、契约兑换所、原版和新EXE及完整游戏目标未完。仅及时上传回执，无文件SHA、下载校验或下载恢复，旧历史/发行/保存保留。
+
+[阶段范围](docs/headhunting-vouchers-2026-12-13.md) · [验证摘要](validation/timed-gacha-vouchers-20261213.json)。
+
+[源码历史增量](history/source-updates-432a2ae.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

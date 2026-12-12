@@ -52,6 +52,12 @@ class Context:
 
     def balance(self, item_id: str) -> int:
         definition = self.data.item(item_id)
+        from terralocal.server.gamedata.timed_gacha_vouchers import KINDS
+
+        if definition["itemType"] in KINDS:
+            from terralocal.server.domain.timed_gacha_vouchers import balance
+
+            return balance(self, item_id)
         if definition["itemType"] == "CHAR_SKIN":
             return int(self.session.get(m.OwnedSkin, (self.account_id, item_id)) is not None)
         cls = item_entity(definition["itemType"])
@@ -60,6 +66,13 @@ class Context:
 
     def change_item(self, item_id: str, amount: int) -> None:
         definition = self.data.item(item_id)
+        from terralocal.server.gamedata.timed_gacha_vouchers import KINDS
+
+        if definition["itemType"] in KINDS:
+            from terralocal.server.domain.timed_gacha_vouchers import change
+
+            change(self, item_id, amount)
+            return
         if definition["itemType"] == "LMTGS_COIN":
             from terralocal.server.domain.limited_contracts import change
 

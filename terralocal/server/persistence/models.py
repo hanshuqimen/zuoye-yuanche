@@ -598,6 +598,25 @@ class LimitedContract(Base):
         "AND credited >= spent + converted", name="limited_contract_values"),)
 
 
+class TimedGachaVoucher(Base):
+    """An explicit grant/spend/expiry ledger, never a reconstructed login gift."""
+
+    __tablename__ = "timed_gacha_vouchers"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[int] = mapped_column(Integer)
+    credited: Mapped[int] = mapped_column(Integer, default=0)
+    spent: Mapped[int] = mapped_column(Integer, default=0)
+    expired: Mapped[int] = mapped_column(Integer, default=0)
+    expired_at: Mapped[int | None] = mapped_column(Integer)
+    __table_args__ = (CheckConstraint("credited >= 0 AND spent >= 0 AND expired >= 0 "
+        "AND credited >= spent + expired", name="timed_gacha_voucher_values"),)
+
+
 class OperatorAcquisition(Base):
     __tablename__ = "operator_acquisitions"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

@@ -66,6 +66,7 @@ from terralocal.server.persistence.models import (
     ShopCatalogCycle,
     ShopProgress,
     StoryCompletion,
+    TimedGachaVoucher,
 )
 
 LEGACY_REVISION = "0001_normalized_state"
@@ -115,12 +116,13 @@ MAINLINE_RECORD_REVISION = "0044_mainline_record_claims"
 MAINLINE_MISSION_REVISION = "0045_mainline_record_missions"
 MAINLINE_CACHE_REVISION = "0046_mainline_cache_grants"
 LIMITED_HEADHUNTING_REVISION = "0047_limited_headhunting"
-REVISION = LIMITED_HEADHUNTING_REVISION
+TIMED_GACHA_VOUCHER_REVISION = "0048_timed_gacha_vouchers"
+REVISION = TIMED_GACHA_VOUCHER_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
                      SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION,
-                     MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, REVISION)
+                     MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -133,7 +135,8 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        ROGUE_BANK_REVISION, ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION,
                        CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION,
                        CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION, RETRO_REVISION,
-                       MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, REVISION}
+                       MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION,
+                       LIMITED_HEADHUNTING_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -371,6 +374,7 @@ def upgrade(engine) -> None:
                     MainlineCacheGrant.__table__.create(connection, checkfirst=True)
                     for entity in (LimitedHeadHunting, LimitedFreeDraw, LimitedContract):
                         entity.__table__.create(connection, checkfirst=True)
+                    TimedGachaVoucher.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -401,7 +405,7 @@ def upgrade(engine) -> None:
                     if current in (ROGUE_LOOT_REVISION, CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION,
                                    MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION,
                                    RETRO_REVISION, MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION,
-                                   MAINLINE_CACHE_REVISION):
+                                   MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

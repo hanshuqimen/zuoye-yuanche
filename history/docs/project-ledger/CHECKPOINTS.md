@@ -1,5 +1,7 @@
 # 既有检查点记录索引
 
+2026-12-12 限定交易源码820db5d → [Public MIT main0abf626](https://github.com/hanshuqimen/zuoye-yuanche/commit/0abf626d2672e133e68a078f34808e0080185203)，树2165d7d、父812dad1，33对象/1144源文件/506源提交，增量3275463字节配原d40基包。单次非强制CAS与逐对象上传回执成功，69f512/0；索引.cache/github-checkpoints/upload-latest.json。本次按用户要求不做下载/文件回读/下载恢复，readback_verified=false，无新文件SHA；旧最后已验证heartbeat/local指针与所有旧包/发行保持。76分阶段检查、两档86ASGI/96表恢复及全部失败和未完成范围已上传；本晚到回执下个实质点收录。[阶段](../headhunting-limited-2026-12-12.md)
+
 ## 2026-12-12 核对公开回滚点 fb931c2
 
 源码 fb931c2 对应[公开 MIT 检查点 9bae18a](https://github.com/hanshuqimen/zuoye-yuanche/commit/9bae18a2ad73b1ba711f5921f8434799d44ceeea)。连接器回读 32 个更新文件及 1 个基包，新目录恢复 1,110 个源码文件和 496 条提交，文件字节和历史一致。 源码提交 `fb931c2bd28300a7687607df5d17e48f82620ffa`，公开树 `b6e3b4477ef01a3abb097dd6a7c48dcc4c0abbd7` 共 1,325 个文件。恢复使用 `history/source-history-d40aee9.bundle` 和 `history/source-updates-fb931c2.bundle`。恢复 62d943 和指针更新 865a21 的工具与包装进程均退出 0。保留旧指针及 33 个 Windows 字段。未新算文件 SHA，未验证匿名下载，未重新下载所有未变文件或执行严格 fsck。 本地证据位于 `.cache/crisis-20261208/public-checkpoint-fb931c2-v1/`，包括 `readback-verification-bytes-v1.json`、`restored-development-bytes-v1/` 和 `pointer-rotation-byte-complete-v1.json`。
