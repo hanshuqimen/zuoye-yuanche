@@ -42,8 +42,6 @@ def require_pool(ctx, pool_id):
         raise DomainError("UNKNOWN_GACHA_POOL", "寻访卡池不在当前版本中", 404)
     if not pool["start"] <= ctx.now <= pool["end"]:
         raise DomainError("GACHA_POOL_CLOSED", "寻访尚未开放或已经结束", 409)
-    if pool["rule_type"] == "LIMITED":
-        raise NotImplementedFeature("限定寻访的完整交易规则")
     return pool
 
 
@@ -67,6 +65,10 @@ def validate_banner(ctx, pool_id, pool, banner):
             or guarantee is not None and len(history) >= guarantee
             and not any(row.rarity >= 4 for row in history[:guarantee])):
         raise DomainError("INVALID_HEADHUNTING_STATE", "寻访历史与计数或首轮五星保底不一致", 503)
+    if pool["rule_type"] == "LIMITED":
+        if banner.selected_up is not None or banner.double_guarantees or banner.first_target is not None:
+            raise DomainError("INVALID_HEADHUNTING_STATE", "限定卡池不能含有普通卡池的选调记录", 503)
+        return None
     if pool["rule_type"] == "SINGLE":
         if banner.selected_up is not None or banner.double_guarantees or banner.first_target is not None:
             raise DomainError("INVALID_HEADHUNTING_STATE", "定向选调存档含有其他卡池的选择", 503)
@@ -183,10 +185,18 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
     if pool["rule_type"] == "SPECIAL" and banner.selected_up is None:
         raise DomainError("GACHA_SELECTION_REQUIRED", "请先锁定概率提升的干员", 409)
     state = group_state(ctx, pool)
+    limited = pool["rule_type"] == "LIMITED"
+    if limited:
+        from terralocal.server.domain.limited_headhunting import begin, pay_free
+
+        begin(ctx, pool_id, pool, banner)
     if state.total_pulls + count >= 2_000_000_000 or banner.total_pulls + count >= 2_000_000_000:
         raise DomainError("HEADHUNTING_LIMIT", "寻访计数超出范围")
-    charge(ctx, count, mode, classic=pool["group"] == "CLASSIC",
-           price=pool["price"], item_id=item_id, items=items)
+    if limited and mode == 3:
+        pay_free(ctx, pool_id, pool, count, item_id, items)
+    else:
+        charge(ctx, count, mode, classic=pool["group"] == "CLASSIC",
+               price=pool["price"], item_id=item_id, items=items)
     results = []
     for _ in range(count):
         rng = random.Random(f"{POLICY}:{state.gamedata_hash}:{pool['group']}:{state.seed}:{state.rng_counter}")
@@ -210,7 +220,10 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
             char_id = rng.choice(up)
         else:
             available = [c for c in pool["characters"][rarity] if c not in up]
-            char_id = rng.choice(available)
+            if limited and rarity == 5:
+                char_id = rng.choices(available, weights=[pool["limited"]["weights"].get(c, 100) for c in available], k=1)[0]
+            else:
+                char_id = rng.choice(available)
         if single is not None:
             single.record(rarity, char_id)
         if pool["group"] == "CLASSIC":
@@ -224,8 +237,13 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
                 banner.first_target = char_id
             banner.double_guarantees += 1
         results.append(result)
-        ctx.session.add(m.GachaHistory(account_id=ctx.account_id, banner_id=pool_id, char_id=char_id,
-                                        rarity=rarity, is_new=result["isNew"], drawn_at=ctx.now))
+        entry = m.GachaHistory(account_id=ctx.account_id, banner_id=pool_id, char_id=char_id,
+                              rarity=rarity, is_new=result["isNew"], drawn_at=ctx.now)
+        ctx.session.add(entry)
+        if limited:
+            from terralocal.server.domain.limited_headhunting import record_draw
+
+            record_draw(ctx, pool_id, pool, entry, result, free=mode == 3)
         ctx.emit("HeadHuntCompleted", pool_id=pool_id, char_id=char_id, group=pool["group"])
         banner.total_pulls += 1
         banner.guarantee_used = banner.guarantee_used or rarity >= 4

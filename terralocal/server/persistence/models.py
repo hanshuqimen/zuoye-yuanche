@@ -554,6 +554,50 @@ class HeadHuntingBanner(Base):
     selected_up: Mapped[dict | None] = mapped_column(JSON)
 
 
+class LimitedHeadHunting(Base):
+    __tablename__ = "limited_headhunting"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    pool_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[int] = mapped_column(Integer)
+    free_draw_count: Mapped[int] = mapped_column(Integer, default=0)
+    extra_claimed_at: Mapped[int | None] = mapped_column(Integer)
+    extra_source_id: Mapped[int | None] = mapped_column(ForeignKey("gacha_history.id"))
+    extra_reward: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+
+
+class LimitedFreeDraw(Base):
+    __tablename__ = "limited_free_draws"
+    account_id: Mapped[int] = mapped_column(primary_key=True)
+    pool_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    history_id: Mapped[int] = mapped_column(ForeignKey("gacha_history.id"), unique=True)
+    used_at: Mapped[int] = mapped_column(Integer)
+    __table_args__ = (ForeignKeyConstraint(["account_id", "pool_id"],
+        ["limited_headhunting.account_id", "limited_headhunting.pool_id"], ondelete="CASCADE"),)
+
+
+class LimitedContract(Base):
+    """One stable local lot per contract; conversion and spending are monotone."""
+
+    __tablename__ = "limited_contracts"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[int] = mapped_column(Integer)
+    credited: Mapped[int] = mapped_column(Integer, default=0)
+    spent: Mapped[int] = mapped_column(Integer, default=0)
+    converted: Mapped[int] = mapped_column(Integer, default=0)
+    converted_at: Mapped[int | None] = mapped_column(Integer)
+    __table_args__ = (CheckConstraint("credited >= 0 AND spent >= 0 AND converted >= 0 "
+        "AND credited >= spent + converted", name="limited_contract_values"),)
+
+
 class OperatorAcquisition(Base):
     __tablename__ = "operator_acquisitions"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

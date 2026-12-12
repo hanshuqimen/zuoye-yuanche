@@ -147,16 +147,22 @@ class SyncDataAssembler:
                 **({"rlv2": rogue_snapshot(ctx)} if rogue_available(ctx.data) else {}),
                 **({"crisisV2": crisis_snapshot(ctx)} if crisis_available(ctx.data) else {}),
                 **({"recruit": recruit_snapshot(ctx)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
-                **({"gacha": headhunting_snapshot(ctx)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
+                **({"gacha": headhunting_snapshot(ctx, at=self.period_at)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
                 **initial_display(ctx),
                 **({"building": {"furniture": {row.item_id: {"count": row.count, "inUse": 0}
                                                for row in furniture}}} if furniture else {}),
                 "troop": {"chars": {str(o.id): self.operator(o, skills, equipment.get(o.id)) for o in operators}, "squads": squads,
                           "curCharInstId": max((o.id for o in operators), default=0),
                           "curSquadCount": len(squads), "charGroup": {}},
-                "inventory": inventory, "dungeon": {"stages": stages},
+                "inventory": inventory, **self.consumables(), "dungeon": {"stages": stages},
                 "shop": purchase_counters(ctx, at=self.period_at),
                 "skin": {"characterSkins": {r.skin_id: 1 for r in skins},
                          "skinTs": {r.skin_id: r.obtained_at for r in skins}, "skinSp": {}},
                 "pushFlags": push_flags(ctx), "storyreview": {"groups": {}, "tags": {}},
                 "mission": mission_snapshot(ctx, at=self.period_at)}
+
+    def consumables(self):
+        from terralocal.server.domain.limited_contracts import snapshot
+
+        lots = snapshot(self.ctx)
+        return {"consumable": lots} if lots else {}

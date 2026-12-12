@@ -1,0 +1,129 @@
+{
+  "source_commit": "820db5df9d9f551958aae8c7dee957ecebf151fd",
+  "unique_current_checks": 76,
+  "catalog_checks": 44,
+  "transaction_checks": 30,
+  "affected_regression_checks": 2,
+  "single_full_batch": false,
+  "test_method": "Eight recorded JUnit stages; known fixture/assertion failures retained; no unaffected native replay",
+  "ruff_files": 13,
+  "ruff_passed": true,
+  "schema": "0047_limited_headhunting",
+  "profiles": [
+    {
+      "profile": 1,
+      "gamedata_identity_read_only": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 21,
+      "api_requests": 43,
+      "cases": [
+        {
+          "pool": "LIMITED_61_0_1",
+          "version": 1,
+          "free_quota": 1,
+          "extra_enabled": true,
+          "ordinary_draws": 301,
+          "model_count": 1806,
+          "extra_claimed": true
+        },
+        {
+          "pool": "LIMITED_50_0_1",
+          "version": 0,
+          "free_quota": 1,
+          "extra_enabled": true,
+          "ordinary_draws": 11,
+          "model_count": 66,
+          "extra_claimed": false
+        },
+        {
+          "pool": "LIMITED_14_0_1",
+          "version": 0,
+          "free_quota": 1,
+          "extra_enabled": false,
+          "ordinary_draws": 11,
+          "model_count": 66,
+          "extra_claimed": false
+        },
+        {
+          "pool": "LIMITED_16_0_1",
+          "version": 0,
+          "free_quota": 0,
+          "extra_enabled": false,
+          "ordinary_draws": 10,
+          "model_count": 60,
+          "extra_claimed": false
+        }
+      ],
+      "restored_tables": 96,
+      "cold_and_full_runtime_restore": true,
+      "original_client_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "profile": 2,
+      "gamedata_identity_read_only": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 23,
+      "api_requests": 43,
+      "cases": [
+        {
+          "pool": "LIMITED_61_0_1",
+          "version": 1,
+          "free_quota": 1,
+          "extra_enabled": true,
+          "ordinary_draws": 301,
+          "model_count": 1806,
+          "extra_claimed": true
+        },
+        {
+          "pool": "LIMITED_50_0_1",
+          "version": 0,
+          "free_quota": 1,
+          "extra_enabled": true,
+          "ordinary_draws": 11,
+          "model_count": 66,
+          "extra_claimed": false
+        },
+        {
+          "pool": "LIMITED_14_0_1",
+          "version": 0,
+          "free_quota": 1,
+          "extra_enabled": false,
+          "ordinary_draws": 11,
+          "model_count": 66,
+          "extra_claimed": false
+        },
+        {
+          "pool": "LIMITED_16_0_1",
+          "version": 0,
+          "free_quota": 0,
+          "extra_enabled": false,
+          "ordinary_draws": 10,
+          "model_count": 60,
+          "extra_claimed": false
+        }
+      ],
+      "restored_tables": 96,
+      "cold_and_full_runtime_restore": true,
+      "original_client_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "component_requests": 86,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "new_rea_process": false,
+  "reverse_basis": "Existing REA-recovered transform; bounded static consumers and attributes, not live/Hotfix proof",
+  "limited_ordinary_and_daily_free_draw_implemented": true,
+  "limited_extra_claim_implemented": true,
+  "limited_contract_expiry_conversion_implemented": true,
+  "dedicated_vouchers_complete": false,
+  "exchange_shop_complete": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Source and isolated actual-data component runtime; original-client and new EXE unverified"
+}

@@ -613,3 +613,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-12 主线缓存领取与本地补发
 
 源码 d175f9904e2421a25265f972c4a003f2630836c2 → Public MIT main [a2762cb129d8a6172ccc47777464468262e490ef](https://github.com/hanshuqimen/zuoye-yuanche/commit/a2762cb129d8a6172ccc47777464468262e490ef)，树fd7382b6fcaf78c04987a55e3c0633a1c8f01af6，父193dd6c。31更新+原d40包共32匿名文件字节相等，1352完整公共文件条目核对，新项目内1128源码文件/502完整提交恢复相等且干净。完整增量history/source-updates-d175f99.bundle为3022354字节，依赖原history/source-history-d40aee9.bundle；无新文件SHA/strict fsck。证明.cache/crisis-20261212/public-checkpoint-mainline-cache-20261212-v1/readback-verification-bytes-v1.json；下载cf6b6b/0、恢复0c1119/0、指针538c22/0及包装0。两latest一致、旧raw与33Windows字段保留。33新+4受影响检查、双实档16ASGI/93表恢复已在包；官方补偿生产/有效期许可/EASY/原版/发行等未完成。晚到回执及FEATURES留待下个实质点，完整目标ACTIVE。
+
+
+## 2026-12-12 限定目录（仅上传）
+
+源码eebdb5623160c0c257493d02c2d67c66bd554e6b → [Public MIT main812dad186ebb35a68034adbf215fc4d5e23e43c0](https://github.com/hanshuqimen/zuoye-yuanche/commit/812dad186ebb35a68034adbf215fc4d5e23e43c0)，树6010a5b00bd9d058ed336f39b5384b69fdec5d00、父a2762cb。32上传对象、35新blob/58对象扫描；源1137文件/505提交，增量history/source-updates-eebdb56.bundle为3057857字节。单次非强制CAS成功，03c05b/0。按用户新规无下载/远程文件回读/下载恢复/文件SHA；仅上传回执，不能记恢复验证完成。新upload-latest与publication-result.json保存当前点，旧heartbeat/local latest保持为旧已验点。35目录检查、双档145/119保持及限定交易仍未接均在源码包；晚到回执下次实质点保存，完整目标ACTIVE。

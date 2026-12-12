@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from terralocal.server.domain import headhunting, standard_headhunting
-from terralocal.server.domain.errors import NotImplementedFeature
+from terralocal.server.domain import standard_headhunting
+from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.headhunting_rules import HeadHuntingRules
 from tools.research.import_headhunting_rules import freeze_loaded
 
@@ -24,6 +24,7 @@ def fixture_data():
             chars[char] = {"rarity": f"TIER_{rarity + 1}", "potentialItemId": "token_" + char}
             items["token_" + char] = {"itemType": "MATERIAL"}
     items["coin_qa"] = {"itemType": "LMTGS_COIN"}
+    items["EPGS_COIN"] = {"itemType": "EPGS_COIN"}
     definition = {"gachaPoolId": POOL, "gachaRuleType": "LIMITED", "openTime": 100,
         "endTime": 1000, "guarantee5Avail": 1, "guarantee5Count": 10, "LMTGSID": "coin_qa",
         "limitParam": {"version": 0, "freeCount": 300, "hasFreeChar": True, "limitedCharId": roster[5][0]}}
@@ -35,8 +36,9 @@ def fixture_data():
             {"rarityRank": 4, "charIdList": roster[4][:1], "percent": .5, "count": 1}]},
         "limitedChar": roster[5][:1], "weightUpCharInfoList": [{"rarityRank": 5, "charId": roster[5][2], "weight": 500}],
         "gachaObjList": [{"gachaObject": "AVAIL_CHAR", "type": 0, "imageType": 0, "param": None}]}
-    data = SimpleNamespace(manifest={"hash": "a" * 64}, constants={"advancedGachaCrystalCost": 600},
-        table=lambda key: table, character=lambda key: chars[key], item=lambda key: items[key],
+    shop = {"ls": [{"gachaPoolId": POOL, "LMTGSId": "coin_qa", "startTime": 100, "endTime": 1100}]}
+    data = SimpleNamespace(manifest={"hash": "a" * 64}, constants={"advancedGachaCrystalCost": 600, "LMTGSToEPGSRatio": 6}, shop=shop,
+        table=lambda key: shop if key == "shop_client_table" else table, character=lambda key: chars[key], item=lambda key: items[key],
         rarity=lambda char: int(char["rarity"][-1]) - 1)
     detail = {"detailInfo": info, "gachaObjGroupType": 0, "hasRateUp": False}
     return data, table, chars, items, detail
@@ -59,7 +61,8 @@ def test_concrete_metadata_binds_separate_pity_coin_free_window_and_extra(versio
     assert rule["up_rates"] == {5: 7000, 4: 5000}
     assert rule["limited"] == {"version": version, "extra_count": 300 if extra else 0,
         "extra_char": "char_limited_qa_5_0", "extra_enabled": extra, "coin": "coin_qa",
-        "weights": {"char_limited_qa_5_2": 500}, "free_start": 100, "free_end": 1000, "free_quota": quota}
+        "weights": {"char_limited_qa_5_2": 500}, "free_start": 100, "free_end": 1000, "free_quota": quota,
+        "coin_start": 100, "coin_end": 1100, "conversion_ratio": 6}
 
 
 @pytest.mark.parametrize("damage", ["version", "version-one-disabled", "extra-count", "extra-bool", "unknown-key",
@@ -146,16 +149,42 @@ def test_loaded_compilation_has_no_file_or_download_checks_and_owns_its_input(mo
     assert rules.pools[POOL].detail["detailInfo"]["limitedChar"] == ["char_limited_qa_5_0"]
 
 
-def test_catalog_preparation_does_not_enable_an_unfinished_payment_path():
+def test_bound_pool_still_requires_its_concrete_opening_window():
     data, _, _, _, detail = fixture_data()
     rule = compile_rule(data, detail)
     data.headhunting = SimpleNamespace(pools={POOL: rule}, normal={POOL: {}}, newcomer={}, default_newcomer=None)
     ctx = SimpleNamespace(data=data, now=500, rows=lambda entity: [])
-    with pytest.raises(NotImplementedFeature):
+    assert standard_headhunting.require_pool(ctx, POOL) == rule
+    ctx.now = 1001
+    with pytest.raises(DomainError, match="结束"):
         standard_headhunting.require_pool(ctx, POOL)
-    data.headhunting.normal = {POOL: {"maximum": 10, "available": True}}
-    view = headhunting.snapshot(ctx)
-    assert POOL not in view["double"] and view["limit"] == {}
+
+
+@pytest.mark.parametrize("damage",["missing","duplicate","wrong-coin","wrong-pool","short-end","late-start",
+    "bool-time","ratio","model"])
+def test_contract_schedule_and_model_are_bound_before_any_draw(damage):
+    data,_,_,items,detail=fixture_data()
+    row=data.shop["ls"][0]
+    if damage=="missing":
+        data.shop["ls"]=[]
+    elif damage=="duplicate":
+        data.shop["ls"].append(dict(row))
+    elif damage=="wrong-coin":
+        row["LMTGSId"]="other"
+    elif damage=="wrong-pool":
+        row["gachaPoolId"]="other"
+    elif damage=="short-end":
+        row["endTime"]=999
+    elif damage=="late-start":
+        row["startTime"]=101
+    elif damage=="bool-time":
+        row["endTime"]=True
+    elif damage=="ratio":
+        data.constants["LMTGSToEPGSRatio"]=True
+    else:
+        items["EPGS_COIN"]["itemType"]="MATERIAL"
+    with pytest.raises(ValueError):
+        compile_rule(data,detail)
 
 
 def test_existing_standard_pool_is_not_rebound_to_limited_pity():

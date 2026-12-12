@@ -51,6 +51,24 @@ def bind(data, definition, info, characters, up):
             or not 0 <= definition["openTime"] <= window["openTime"] <= window["endTime"]
             <= definition["endTime"] <= MAX_TIMESTAMP or window["freeCount"] not in {0, 1}):
         raise ValueError("限定寻访免费窗口、明确次数或开放时间非法")
+    schedules = data.table("shop_client_table").get("ls")
+    if type(schedules) is not list or any(type(row) is not dict for row in schedules):
+        raise ValueError("限定契约缺少具体兑换期")
+    matches = [row for row in schedules if row.get("gachaPoolId") == pool_id or row.get("LMTGSId") == coin]
+    if len(matches) != 1:
+        raise ValueError("限定契约需要唯一的本池兑换期")
+    exchange = matches[0]
+    if (exchange.get("gachaPoolId") != pool_id or exchange.get("LMTGSId") != coin
+            or any(type(exchange.get(key)) is not int for key in ("startTime", "endTime"))
+            or not 0 <= exchange["startTime"] <= definition["openTime"] <= definition["endTime"]
+            <= exchange["endTime"] <= MAX_TIMESTAMP):
+        raise ValueError("限定契约兑换期与本池不匹配")
+    if data.item("EPGS_COIN")["itemType"] != "EPGS_COIN":
+        raise ValueError("寻访参数模型定义不匹配")
+    ratio = data.constants.get("LMTGSToEPGSRatio")
+    if type(ratio) is not int or ratio != 6:
+        raise ValueError("限定契约缺少匹配的参数模型转换比例")
     return {"version": param["version"], "extra_count": param["freeCount"], "extra_char": target,
             "extra_enabled": param["hasFreeChar"], "coin": coin, "weights": weights,
-            "free_start": window["openTime"], "free_end": window["endTime"], "free_quota": window["freeCount"]}
+            "free_start": window["openTime"], "free_end": window["endTime"], "free_quota": window["freeCount"],
+            "coin_start": exchange["startTime"], "coin_end": exchange["endTime"], "conversion_ratio": ratio}

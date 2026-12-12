@@ -83,7 +83,7 @@ def pool_detail(ctx, pool_id: str, group_type: int) -> dict:
     }, "gachaObjGroupType": group_type, "hasRateUp": False}
 
 
-def snapshot(ctx) -> dict:
+def snapshot(ctx, *, at=None) -> dict:
     config = ctx.data.headhunting
     states = {row.group_id: row for row in ctx.rows(m.GachaPity)}
     begun = [key for key in states if key.startswith("BOOT_")]
@@ -141,10 +141,12 @@ def snapshot(ctx) -> dict:
             pending = 1 if hits == 0 and count >= 150 else (2 if hits == 1 and count >= 300 else 0)
             double[key] = {"showCnt": min(count, 300), "hitCharState": pending,
                            "hitCharId": banner.first_target if banner and pending == 2 else ""}
+    from terralocal.server.domain.limited_headhunting import snapshot as limited_snapshot
+
     # PlayerGacha.doubleGacha uses JsonProperty(PropertyName="double") in the
     # frozen client. Its C# member name is ignored on the wire, including deltas.
     return {"newbee": {"openFlag": remaining > 0, "cnt": remaining, "poolId": pool_id or ""},
-            "normal": normal, "limit": {}, "linkage": {}, "attain": {}, "single": single,
+            "normal": normal, "limit": limited_snapshot(ctx, at=at), "linkage": {}, "attain": {}, "single": single,
             "double": double, "fesClassic": {}, "special": special, "backflow": {}}
 
 

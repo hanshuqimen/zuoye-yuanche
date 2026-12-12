@@ -60,6 +60,11 @@ class Context:
 
     def change_item(self, item_id: str, amount: int) -> None:
         definition = self.data.item(item_id)
+        if definition["itemType"] == "LMTGS_COIN":
+            from terralocal.server.domain.limited_contracts import change
+
+            change(self, item_id, amount)
+            return
         if definition["itemType"] == "CHAR_SKIN":
             from terralocal.server.domain.skins import grant
 

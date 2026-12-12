@@ -1,5 +1,15 @@
 # 全部项目记录索引
 
+## 2026-12-12 限定实际交易阶段
+
+[限定报告末节](../headhunting-limited-2026-12-12.md#限定抽取交易消耗品与独立领取)保存0047/每日免费/独立300领取、消耗品消费者与ls属性、4006目标撤回、44目录/28交易分阶段证据及所有失败；实际两档Runtime验收与原版/专用券/兑换所/发行缺口分开记录。
+
+本阶段后续累计44目录/30交易/2关联=76不同当前例，八份XML汇总.cache/gacha-20261212/limited-check-summary-v1.json（cad4b6/0）；两实档各43ASGI及96表恢复.cache/gacha-20261212/limited-runtime-v1/verification.json（f1aa5b/0）。旧28和在途文字是此前阶段，不覆盖此终态；未为记录重复检查。
+
+## 2026-12-12 当前全部功能汇总
+
+[功能概况](FEATURES.md)区分源码已接范围、原版代表与未完成系统，已更新 eebdb56 / 上传回执 812dad1、119 期已接抽取规则与另 26 期限定目录、模组和旧 EXE 边界。实际寻访仍受具体池开放时间约束。本次仅据实际文件/Git及既有报告更新，没有重复游玩、下载验证或新增文件 SHA。
+
 ## 2026-12-12 暗探附加任务
 
 [三项暗探任务](../mainline-record-missions-2026-12-12.md)记录匹配关卡/模式/版本、REA派生出口证据、会话绑定/0045/任务投影、88检查与双实档32ASGI、92表恢复及未完成范围。
@@ -1360,3 +1370,6 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-12 限定寻访目录与交易研究
 
 [限定寻访阶段报告](../headhunting-limited-2026-12-12.md)。单UP漏报更正、12方法/8900字节旧REA变换候选、useTkt3/独立300领取、30新检查、双实档145/119保持及尚未开抽范围；证据.cache/gacha-20261212/limited-catalogs-v1/verification.json。下一交易持久化/免费来源/额外领取，不重复旧89检查。
+
+
+限定目录上传回执 .cache/gacha-20261212/public-checkpoint-limited-catalog-v1/publication-result.json，新索引.cache/github-checkpoints/upload-latest.json；仅上传非下载恢复证明。[交易设计与LMTGS投影缺口](../headhunting-limited-2026-12-12.md#上传完成与后续交易设计)。

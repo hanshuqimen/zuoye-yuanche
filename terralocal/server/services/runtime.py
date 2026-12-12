@@ -171,6 +171,9 @@ class StartupInputs:
         from terralocal.server.domain.mainline_cache import preflight as mainline_cache_preflight
 
         mainline_cache_preflight(self.data, database_path)
+        from terralocal.server.domain.limited_headhunting import preflight as limited_preflight
+
+        limited_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)
@@ -292,6 +295,9 @@ class Runtime(StartupInputs):
             ctx.sanity()
             initialize_campaign(ctx)
             advance(ctx)
+            from terralocal.server.domain.limited_contracts import reconcile as reconcile_contracts
+
+            reconcile_contracts(ctx)
             result = action(ctx)
             from terralocal.server.domain.character_templates import reconcile as reconcile_templates
 
@@ -304,7 +310,13 @@ class Runtime(StartupInputs):
             ctx.profile.revision += 1
             session.flush()
             after = SyncDataAssembler(ctx).assemble()
-            envelope = {"result": 0, **result, "playerDataDelta": diff(before, after),
+            delta = diff(before, after)
+            if after.get("gacha", {}).get("limit"):
+                # Daily free state may have rolled over since either the last
+                # calendar acknowledgement or a newer full sync. Reassert the
+                # complete bounded view so both client baselines converge.
+                delta["modified"].setdefault("gacha", {})["limit"] = after["gacha"]["limit"]
+            envelope = {"result": 0, **result, "playerDataDelta": delta,
                         "ts": response_ts, "revision": ctx.profile.revision}
             session.add(m.Receipt(account_id=account.id, key=namespaced_key, request_hash=hashed,
                                   result=envelope, created_at=ctx.now))
@@ -335,6 +347,10 @@ class Runtime(StartupInputs):
             if reconcile_stage_missions(ctx):
                 ctx.profile.revision += 1
             if reconcile_templates(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.limited_contracts import reconcile as reconcile_contracts
+
+            if reconcile_contracts(ctx):
                 ctx.profile.revision += 1
             if advance(ctx):
                 ctx.profile.revision += 1

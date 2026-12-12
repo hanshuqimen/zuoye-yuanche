@@ -36,6 +36,10 @@ class ChooseRequest(Command):
     chooseChar: dict[str, list[Identifier]] = Field(max_length=2)
 
 
+class ExtraRequest(Command):
+    poolId: Identifier
+
+
 def router(runtime):
     api = APIRouter()
 
@@ -68,6 +72,15 @@ def router(runtime):
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
         return runtime.mutate(*credentials(request), key, "headhunting-select", payload.model_dump(),
                               lambda ctx: standard_headhunting.choose(ctx, payload.poolId, payload.chooseChar))
+
+    @api.post("/gacha/getFreeChar")
+    def extra(payload: ExtraRequest, request: Request):
+        from terralocal.server.domain.limited_headhunting import claim_extra
+        from terralocal.server.main import credentials
+
+        key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
+        return runtime.mutate(*credentials(request), key, "headhunting-limited-extra", payload.model_dump(),
+                              lambda ctx: claim_extra(ctx, payload.poolId), account_scoped=True)
 
     @api.post("/gacha/getPoolDetail")
     def detail(payload: DetailRequest, request: Request):

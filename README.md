@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `eebdb56`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `820db5d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -700,3 +700,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/headhunting-limited-2026-12-12.md) · [验证摘要](validation/limited-headhunting-catalog-20261212.json)。
 
 [源码历史增量](history/source-updates-eebdb56.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 限定寻访交易阶段
+
+实现限定普通/每日免费交易、独立保底、每抽契约、300次独立额外领取，0047三表/只读准入。LMTGS消耗品lot、具体兑换期和实际6倍EPGS转换，防重复/回拨、溢出/收据失败原子回滚。44目录+30交易+2关联=76不同当前例分阶段有通过证据，不是单批76；全部真实失败保留。两实际21/23表各43ASGI/四具体配置、cold及各96表完整新目录Runtime恢复过，原119规则保持。既有REA变换静态消费者，未新完整逆向；0原版/Android/用户保存/EXE。专用券/兑换所/原版与新版发行及完整游戏目标未完成。仅及时上传回执，不做文件SHA/下载校验/下载恢复；旧历史/备份/发行保持。
+
+[阶段范围](docs/headhunting-limited-2026-12-12.md) · [验证摘要](validation/limited-headhunting-transactions-20261212.json)。
+
+[源码历史增量](history/source-updates-820db5d.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
