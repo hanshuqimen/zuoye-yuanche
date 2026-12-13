@@ -39,10 +39,11 @@ def validate_claim(ctx, row):
     return definition
 
 
-def validate(ctx, *, include_checkin=True):
+def validate(ctx, *, include_checkin=True, include_cosmetics=True):
     from terralocal.server.domain.activity_rewards import validate as validate_rewards
 
-    return {row.activity_id: row for row in validate_rewards(ctx, include_checkin=include_checkin).values()
+    return {row.activity_id: row for row in validate_rewards(ctx, include_checkin=include_checkin,
+            include_cosmetics=include_cosmetics).values()
             if row.activity_type == "LOGIN_ONLY"}
 
 
@@ -119,6 +120,9 @@ def preflight(data, path):
         from terralocal.server.domain.activity_checkin import TABLES as checkin_tables
 
         include_checkin = checkin_tables <= tables
+        from terralocal.server.domain.activity_cosmetics import TABLES as cosmetic_tables
+
+        include_cosmetics = cosmetic_tables <= tables
         for name in TABLES:
             if db.execute(f"PRAGMA foreign_key_check({name})").fetchone():
                 raise ValueError("登录活动奖励来源引用不完整")
@@ -128,7 +132,7 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for account_id in session.scalars(select(m.Account.id)):
-                validate(Context(session, data, account_id), include_checkin=include_checkin)
+                validate(Context(session, data, account_id), include_checkin=include_checkin, include_cosmetics=include_cosmetics)
     except (DomainError, ValueError, KeyError, TypeError) as error:
         raise ValueError("登录活动奖励存档不兼容，请保留原存档") from error
     finally:

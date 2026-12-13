@@ -152,6 +152,7 @@ class SyncDataAssembler:
                 **({"recruit": recruit_snapshot(ctx)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
                 **({"gacha": headhunting_snapshot(ctx, at=self.period_at)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
                 **initial_display(ctx),
+                **self.namecard(),
                 **({"building": {"furniture": {row.item_id: {"count": row.count, "inUse": 0}
                                                for row in furniture}}} if furniture else {}),
                 "troop": {"chars": {str(o.id): self.operator(o, skills, equipment.get(o.id)) for o in operators}, "squads": squads,
@@ -184,3 +185,8 @@ class SyncDataAssembler:
 
         lots = {**snapshot(self.ctx), **voucher_snapshot(self.ctx), **supply_snapshot(self.ctx)}
         return {"consumable": lots} if lots else {}
+
+    def namecard(self):
+        from terralocal.server.domain.activity_cosmetics import namecard_snapshot
+
+        return namecard_snapshot(self.ctx)

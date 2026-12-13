@@ -1,6 +1,6 @@
 """Shared immutable activity reward provenance; ownership is never an item count."""
 
-from terralocal.server.domain.errors import DomainError, NotImplementedFeature
+from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.timed_gacha_vouchers import KINDS
 from terralocal.server.persistence import models as m
 
@@ -9,8 +9,14 @@ def invalid():
     raise DomainError("ACTIVITY_REWARD_STATE", "活动奖励及其独立拥有或物品来源不一致，请保留存档", 503)
 
 
-def validate(ctx, *, include_checkin=True):
-    from terralocal.server.domain import activity_checkin, activity_login, activity_supplies
+def validate(ctx, *, include_checkin=True, include_cosmetics=True):
+    from terralocal.server.domain import (
+        activity_checkin,
+        activity_cosmetics,
+        activity_login,
+        activity_supplies,
+    )
+    from terralocal.server.gamedata.activity_cosmetics import KINDS as COSMETIC_KINDS
 
     states = activity_checkin.validate_states(ctx) if include_checkin else {}
     claims = {(r.activity_id, r.claim_key): r for r in ctx.rows(m.ActivityRewardClaim)}
@@ -23,6 +29,8 @@ def validate(ctx, *, include_checkin=True):
         else:
             invalid()
         for item in row.rewards:
+            if item["type"] in COSMETIC_KINDS and not include_cosmetics:
+                invalid()
             if item["type"] == "PLAYER_AVATAR":
                 if item["id"] not in owned or row.claimed_at < definition["avatar_starts"][item["id"]]:
                     invalid()
@@ -43,18 +51,23 @@ def validate(ctx, *, include_checkin=True):
             invalid()
     if include_checkin:
         activity_supplies.validate(ctx, claims)
+    if include_cosmetics:
+        activity_cosmetics.validate(ctx, claims)
     return claims
 
 
 def grant(ctx, claim, definition):
+    from terralocal.server.domain import activity_cosmetics, activity_itempacks
     from terralocal.server.domain.activity_login import owned_avatars
     from terralocal.server.domain.activity_supplies import grant as grant_supply
 
-    if any(i["type"] in {"HOME_BACKGROUND", "NAME_CARD_SKIN"} for i in claim.rewards):
-        raise NotImplementedFeature("此签到奖励的背景或名片拥有协议尚未接入，未消耗领取资格")
     owned, items, supplies = owned_avatars(ctx), [], {}
     for item in claim.rewards:
-        if item["type"] == "PLAYER_AVATAR":
+        if item["type"] in {"HOME_BACKGROUND", "NAME_CARD_SKIN"}:
+            items.append(activity_cosmetics.grant(ctx, claim, item))
+        elif item["type"] == "ITEM_PACK" and claim.policy == activity_itempacks.POLICY:
+            items.extend(activity_itempacks.grant(ctx, claim, item))
+        elif item["type"] == "PLAYER_AVATAR":
             if ctx.now < definition["avatar_starts"][item["id"]]:
                 raise DomainError("ACTIVITY_AVATAR_NOT_OPEN", "活动头像尚未开放", 409)
             if item["id"] not in owned:

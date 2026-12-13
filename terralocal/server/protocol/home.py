@@ -15,9 +15,10 @@ def initial_display(ctx) -> dict:
     rotation = snapshot(ctx)
     selected = rotation.get("charRotation", {})
     selected = selected.get("preset", {}).get(selected.get("current"), {})
+    from terralocal.server.domain.activity_cosmetics import backgrounds
     return {
         "background": {"selected": selected.get("background", background),
-                       "bgs": {background: {"unlock": ctx.profile.registered_at}}},
+                       "bgs": backgrounds(ctx)},
         "homeTheme": {"selected": selected.get("homeTheme", theme),
                       "themes": {theme: {"unlock": ctx.profile.registered_at}}},
         **rotation,

@@ -195,6 +195,9 @@ class StartupInputs:
         from terralocal.server.domain.activity_checkin import preflight as activity_checkin_preflight
 
         activity_checkin_preflight(self.data, database_path)
+        from terralocal.server.domain.activity_cosmetics import preflight as cosmetic_preflight
+
+        cosmetic_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)

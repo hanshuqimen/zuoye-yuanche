@@ -95,13 +95,27 @@ def selection(definition, activity_id, index, option, claims, *, at):
 
 
 def validate_claim(ctx, row, claims, states):
+    from terralocal.server.domain import activity_itempacks
+
     definition, state = rules(ctx.data).get(row.activity_id), states.get(row.activity_id)
-    if (definition is None or state is None or row.policy != POLICY or row.gamedata_hash != ctx.data.manifest["hash"]
-            or row.rules_hash != definition["hash"] or type(row.claimed_at) is not int
+    if (definition is None or state is None or row.policy not in {POLICY, activity_itempacks.POLICY}
+            or row.gamedata_hash != ctx.data.manifest["hash"] or type(row.claimed_at) is not int
             or not definition["start"] <= row.claimed_at < definition["end"]
-            or type(row.definition) is not dict or set(row.definition) != {"catalog", "option"}
-            or not same_json_value(row.definition["catalog"], definition["binding"])):
+            or type(row.definition) is not dict
+            or not same_json_value(row.definition.get("catalog"), definition["binding"])):
         invalid()
+    if row.policy == POLICY:
+        if set(row.definition) != {"catalog", "option"} or row.rules_hash != definition["hash"]:
+            invalid()
+    else:
+        try:
+            packs = activity_itempacks.bindings(ctx.data, row.rewards)
+        except (DomainError, KeyError, TypeError):
+            invalid()
+        if (not packs or set(row.definition) != {"catalog", "option", "packs"}
+                or not same_json_value(row.definition["packs"], packs)
+                or row.rules_hash != activity_itempacks.claim_hash(definition, packs)):
+            invalid()
     parts = row.claim_key.split(":")
     if len(parts) != 2 or parts[0] not in {"day", "extra"} or not parts[1].isascii() or not parts[1].isdecimal():
         invalid()
@@ -151,6 +165,7 @@ def snapshot(ctx):
 
 
 def claim(ctx, activity_id, index, option=None):
+    from terralocal.server.domain import activity_itempacks
     from terralocal.server.domain.activity_rewards import grant, validate
 
     if type(index) is not int or not 0 <= index < 64 or option is not None and (type(option) is not str or len(option) > 96):
@@ -182,14 +197,17 @@ def claim(ctx, activity_id, index, option=None):
         if index >= len(state.attendance) or ctx.now < state.attendance[index]:
             raise DomainError("CHECKIN_DAY_NOT_EARNED", "尚未获得这一天的累计签到资格", 409)
         rewards, option = selection(definition, activity_id, index, option, claims, at=ctx.now)
+    packs = activity_itempacks.bindings(ctx.data, rewards)
+    policy = activity_itempacks.POLICY if packs else POLICY
+    saved_definition = {"catalog": definition["binding"], "option": option, **({"packs": packs} if packs else {})}
     row = m.ActivityRewardClaim(account_id=ctx.account_id, activity_id=activity_id, claim_key=key,
-        activity_type="CHECKIN_ONLY", gamedata_hash=ctx.data.manifest["hash"], policy=POLICY,
-        rules_hash=definition["hash"], definition={"catalog": definition["binding"], "option": option},
+        activity_type="CHECKIN_ONLY", gamedata_hash=ctx.data.manifest["hash"], policy=policy,
+        rules_hash=activity_itempacks.claim_hash(definition, packs) if packs else definition["hash"], definition=saved_definition,
         rewards=rewards, claimed_at=ctx.now)
     ctx.session.add(row)
     ctx.session.flush()
     items = grant(ctx, row, definition)
-    ctx.emit("ActivityCheckinRewardClaimed", activity_id=activity_id, claim_key=key, option=option, policy=POLICY)
+    ctx.emit("ActivityCheckinRewardClaimed", activity_id=activity_id, claim_key=key, option=option, policy=policy)
     return {"items": items}
 
 
@@ -215,6 +233,9 @@ def preflight(data, path):
         for name in TABLES:
             if db.execute(f"PRAGMA foreign_key_check({name})").fetchone():
                 raise ValueError("累计签到存档的来源引用不完整")
+        from terralocal.server.domain.activity_cosmetics import TABLES as cosmetic_tables
+
+        include_cosmetics = cosmetic_tables <= tables
     from terralocal.server.domain.activity_rewards import validate
     from terralocal.server.domain.context import Context
 
@@ -222,7 +243,7 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for account in session.scalars(select(m.Account.id)):
-                validate(Context(session, data, account))
+                validate(Context(session, data, account), include_cosmetics=include_cosmetics)
     except (DomainError, ValueError, KeyError, TypeError) as error:
         raise ValueError("累计签到存档不兼容，请保留原存档") from error
     finally:

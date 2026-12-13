@@ -581,10 +581,12 @@ def test_native_schema_rejects_wrong_types_before_writing(checkin_runtime, body)
     assert read_rows(runtime.settings.database_path) == before
 
 
-def test_background_reward_fails_explicitly_and_preserves_claim_eligibility(tmp_path):
+def test_multiform_background_still_fails_explicitly_and_preserves_claim_eligibility(tmp_path):
     def special(tables, rules):
         checkin_tables(tables, rules)
-        tables["display_meta_table"]["homeBackgroundData"]["homeBgDataList"].append({"bgId": BG})
+        tables["display_meta_table"]["homeBackgroundData"]["homeBgDataList"].append(
+            {"bgId": BG, "bgStartTime": NOW, "bgType": "BASE", "isMultiForm": True}
+        )
         tables["activity_table"]["activity"]["CHECKIN_ONLY"][STATIC]["checkInList"]["0"]["itemList"].append(
             {"id": BG, "type": "HOME_BACKGROUND", "count": 1}
         )

@@ -195,6 +195,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
         headhunting,
         home_rotation,
         missions,
+        namecard,
         operator_build,
         push,
         recruitment,
@@ -212,6 +213,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(bootstrap.router(runtime))
     app.include_router(activity_login.router(runtime))
     app.include_router(activity_checkin.router(runtime))
+    app.include_router(namecard.router(runtime))
     app.include_router(auth.router(runtime))
     app.include_router(sdk.router(runtime))
     app.include_router(voice.router(runtime))

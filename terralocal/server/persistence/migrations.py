@@ -10,6 +10,7 @@ from terralocal.server.persistence.models import (
     ActivityCheckinState,
     ActivityRewardAvatar,
     ActivityRewardClaim,
+    ActivityRewardCosmetic,
     ActivityRewardSupply,
     AgreementConsent,
     Base,
@@ -43,6 +44,7 @@ from terralocal.server.persistence.models import (
     MainlineRecordMission,
     ModuleMissionEvent,
     ModuleMissionProgress,
+    NameCardPreference,
     OperatorAcquisition,
     OperatorTemplate,
     OwnedFurniture,
@@ -126,13 +128,15 @@ TIMED_GACHA_VOUCHER_REVISION = "0048_timed_gacha_vouchers"
 GACHA_EXCHANGE_REVISION = "0049_gacha_exchange"
 ACTIVITY_REWARD_REVISION = "0050_activity_rewards"
 ACTIVITY_CHECKIN_REVISION = "0051_activity_checkin"
-REVISION = ACTIVITY_CHECKIN_REVISION
+ACTIVITY_COSMETIC_REVISION = "0052_activity_cosmetics"
+REVISION = ACTIVITY_COSMETIC_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
                      SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION,
                      MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
-                     TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION, REVISION)
+                     TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
+                     ACTIVITY_CHECKIN_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -147,7 +151,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION, RETRO_REVISION,
                        MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION,
                        LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION,
-                       ACTIVITY_REWARD_REVISION, REVISION}
+                       ACTIVITY_REWARD_REVISION, ACTIVITY_CHECKIN_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -392,6 +396,8 @@ def upgrade(engine) -> None:
                     ActivityRewardAvatar.__table__.create(connection, checkfirst=True)
                     ActivityCheckinState.__table__.create(connection, checkfirst=True)
                     ActivityRewardSupply.__table__.create(connection, checkfirst=True)
+                    ActivityRewardCosmetic.__table__.create(connection, checkfirst=True)
+                    NameCardPreference.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -423,7 +429,8 @@ def upgrade(engine) -> None:
                                    MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION,
                                    RETRO_REVISION, MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION,
                                    MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
-                                   TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION):
+                                   TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
+                                   ACTIVITY_CHECKIN_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

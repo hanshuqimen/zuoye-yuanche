@@ -56,3 +56,6 @@ HOME_BACKGROUND和NAME_CARD_SKIN有匹配display_meta引用，但特殊拥有/�
 三背景/名片奖励槽、活动邮件赠券、原版表现和专用管理页/最新EXE仍未完成，完整模式/最终验收保持ACTIVE。本批准备及时公开65新增/25关联、实际证据与所有失败；只据上传回执，不计算文件SHA，不进行远程文件回读、下载比较或下载恢复。不为补记录重玩旧流程。
 
 提交前文档差异检查发现上次晚到上传回执的CRLF被Git按trailing whitespace报告；只统一这些新增回执行的LF，原文与历史归档保留，没有重跑业务检查。
+
+
+2026-12-13 累计签到源码498e5aae1a8b254c85672154799b78044eecdefc已上传Public MIT mainbedfb623e043f2c72607fb1d1c3464a74e221f9b，tree7b48df5c3b10ac538a370a55c108de47fdb9a905，父5b4ddd5。35上传对象/27新blob/40新Git对象扫描，1190源文件/512完整历史，3421223字节增量；单次非强制CAS成功。证据.cache/gacha-20261213/public-checkpoint-checkin-v1/publication-result.json，upload-latest保留旧raw后轮换bd9030/0。仅对象创建/分支更新回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称恢复通过。公开说明在准备时把冷启失败原因措辞改为全行断言遇到日历派生，保留原payload/prepared，未伪造丢进度或删除失败；自有源码不变。65新增/25关联、双档各79ASGI/103表本地恢复、另各3日历API及0重放续核、所有失败和三特殊槽/邮件/原版/新EXE未完边界已公开。旧最后验证点/旧包/失败/保存/发行/Git历史保持。此晚到回执下个实质点收录，不递归纯回执发布，完整目标ACTIVE。

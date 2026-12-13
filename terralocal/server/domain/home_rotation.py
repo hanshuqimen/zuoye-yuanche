@@ -150,7 +150,9 @@ def update(ctx, inst_id, flag, data):
     for bit, field, default, column in ((BACKGROUND, "background", "defaultBackgroundId", "background"),
                                         (THEME, "homeTheme", "defaultThemeId", "theme")):
         if flag & bit:
-            if data[field] != catalog[default]:
+            from terralocal.server.domain.activity_cosmetics import backgrounds
+
+            if (data[field] not in backgrounds(ctx) if bit == BACKGROUND else data[field] != catalog[default]):
                 raise DomainError("HOME_DISPLAY_NOT_OWNED", "此账号尚未获得该背景或界面主题")
             setattr(row, column, data[field])
     proposed_slots = None

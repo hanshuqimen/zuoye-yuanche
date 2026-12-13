@@ -631,3 +631,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-13 一次性领奖源码3aacb485f6e258f554b28a7ab2890ccc96c867b3已上传Public MIT main5b4ddd50b1d8ea3489e3effc630b9465d66e3553，tree60c8528d46973184d28c820180b400de96a76ac0，父3a902ce。31上传对象、23新blob/36新Git对象扫描，1180源文件/511完整历史，3204210字节增量，单次非强制CAS成功。证据.cache/gacha-20261213/public-checkpoint-login-activity-v1/publication-result.json；upload-latest保留旧raw后更新dd8614/0。首8对象工具输出曾截断，本次先核对8本地回执及内存状态，再从第9对象继续，未重复mutation。仅对象创建及分支更新回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称恢复通过。旧最后验证点/旧包/保存/失败/发行/Git历史保持。47新增检查、双档各28自然领取/31ASGI/20抽和101表完整本地恢复、全部失败及原版/签到/邮件/新EXE未完边界在源码报告。晚到回执下个实质点收录，不递归纯回执发布，完整目标ACTIVE。
+
+
+2026-12-13 累计签到源码498e5aae1a8b254c85672154799b78044eecdefc已上传Public MIT mainbedfb623e043f2c72607fb1d1c3464a74e221f9b，tree7b48df5c3b10ac538a370a55c108de47fdb9a905，父5b4ddd5。35上传对象/27新blob/40新Git对象扫描，1190源文件/512完整历史，3421223字节增量；单次非强制CAS成功。证据.cache/gacha-20261213/public-checkpoint-checkin-v1/publication-result.json，upload-latest保留旧raw后轮换bd9030/0。仅对象创建/分支更新回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称恢复通过。公开说明在准备时把冷启失败原因措辞改为全行断言遇到日历派生，保留原payload/prepared，未伪造丢进度或删除失败；自有源码不变。65新增/25关联、双档各79ASGI/103表本地恢复、另各3日历API及0重放续核、所有失败和三特殊槽/邮件/原版/新EXE未完边界已公开。旧最后验证点/旧包/失败/保存/发行/Git历史保持。此晚到回执下个实质点收录，不递归纯回执发布，完整目标ACTIVE。
