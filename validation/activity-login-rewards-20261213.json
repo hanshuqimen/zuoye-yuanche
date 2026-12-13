@@ -1,0 +1,387 @@
+{
+  "source_commit": "3aacb485f6e258f554b28a7ab2890ccc96c867b3",
+  "new_tests": 47,
+  "old_tests_repeated": 0,
+  "test_method": "22 catalog cases + 24 transaction cases + one new notebook/login avatar integration; initial setup errors preserved",
+  "ruff_files": 11,
+  "ruff_passed": true,
+  "schema": "0050_activity_rewards",
+  "new_tables": 2,
+  "profiles": [
+    {
+      "profile": 1,
+      "all_28_login_activities_claimed": true,
+      "natural_voucher_sources": 25,
+      "avatar_sources": 1,
+      "initial_99_business_tables_preserved_except_exact_version_stamp": true,
+      "new_empty_tables": 2,
+      "api_requests": 31,
+      "requests": [
+        {
+          "activity": "act9d1d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act14d0d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act16d5d1",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act18d3d1",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act6login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act7login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act8login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act9login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act10login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act11login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act12login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act13login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act14login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act15login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act16login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act17login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act18login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act19login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "kind": "same-seq-retry",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "pool": "LINKAGE_48_0_1",
+          "kind": "natural-voucher-ten",
+          "status": 200
+        },
+        {
+          "activity": "act21login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act22login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act23login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act23login",
+          "pool": "LIMITED_58_0_1",
+          "kind": "natural-voucher-ten",
+          "status": 200
+        },
+        {
+          "activity": "act24login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act25login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act26login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act27login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act28login",
+          "kind": "natural-claim",
+          "status": 200
+        }
+      ],
+      "natural_voucher_draws": 20,
+      "manually_granted_vouchers": 0,
+      "manually_granted_currency": 0,
+      "isolated_account_and_historical_clock": true,
+      "cold_and_full_101_table_runtime_recovery": true,
+      "current_dec13_open_activities": 0,
+      "native_inputs": 0,
+      "new_exe": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "profile": 2,
+      "all_28_login_activities_claimed": true,
+      "natural_voucher_sources": 25,
+      "avatar_sources": 1,
+      "initial_99_business_tables_preserved_except_exact_version_stamp": true,
+      "new_empty_tables": 2,
+      "api_requests": 31,
+      "requests": [
+        {
+          "activity": "act9d1d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act14d0d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act16d5d1",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d2",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act18d3d1",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act6login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act7login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act8login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act9login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act10login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act11login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act12login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act13login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act14login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act15login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act16login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act17login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act18login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act19login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "kind": "same-seq-retry",
+          "status": 200
+        },
+        {
+          "activity": "act20login",
+          "pool": "LINKAGE_48_0_1",
+          "kind": "natural-voucher-ten",
+          "status": 200
+        },
+        {
+          "activity": "act21login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act22login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act23login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act23login",
+          "pool": "LIMITED_58_0_1",
+          "kind": "natural-voucher-ten",
+          "status": 200
+        },
+        {
+          "activity": "act24login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act25login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act26login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act27login",
+          "kind": "natural-claim",
+          "status": 200
+        },
+        {
+          "activity": "act28login",
+          "kind": "natural-claim",
+          "status": 200
+        }
+      ],
+      "natural_voucher_draws": 20,
+      "manually_granted_vouchers": 0,
+      "manually_granted_currency": 0,
+      "isolated_account_and_historical_clock": true,
+      "cold_and_full_101_table_runtime_recovery": true,
+      "current_dec13_open_activities": 0,
+      "native_inputs": 0,
+      "new_exe": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "new_component_requests": 62,
+  "natural_voucher_draws": 40,
+  "prior_business_tables_preserved": 99,
+  "restored_tables": 101,
+  "login_activities": 28,
+  "natural_voucher_sources": 25,
+  "manually_granted_vouchers": 0,
+  "manually_granted_currency": 0,
+  "current_open_activities": 0,
+  "original_client_verified": false,
+  "checkin_and_mail_grants_implemented": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_rea_process": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "evidence_scope": "LOGIN_ONLY backend/rules/native contract/rewards/provenance/recovery; checkin, mail, original client, admin page and release incomplete"
+}

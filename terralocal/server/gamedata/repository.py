@@ -496,6 +496,12 @@ class GameData:
                                      self.table("stage_table").get("overrideDropInfo"))
 
     @cached_property
+    def login_activities(self):
+        from terralocal.server.gamedata.activity_login import catalog
+
+        return catalog(self)
+
+    @cached_property
     def recruitment(self):
         from terralocal.server.gamedata.recruitment import RecruitCatalog
 

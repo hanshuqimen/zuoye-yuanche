@@ -189,6 +189,9 @@ class StartupInputs:
         from terralocal.server.domain.timed_gacha_vouchers import preflight as voucher_preflight
 
         voucher_preflight(self.data, database_path)
+        from terralocal.server.domain.activity_login import preflight as activity_login_preflight
+
+        activity_login_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)

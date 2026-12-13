@@ -141,8 +141,9 @@ class SyncDataAssembler:
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
                   "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
-                **({"mainline": mainline_record_snapshot(ctx), "avatar": mainline_avatar_snapshot(ctx)}
+                **({"mainline": mainline_record_snapshot(ctx)}
                    if mainline_records_available(ctx.data) else {}),
+                **self.activities(),
                 **({"retro": retro_snapshot(ctx, at=self.period_at)} if retro_available(ctx.data) else {}),
                 # PlayerDataModel.campaign has JsonProperty("campaignsV2").
                 **({"campaignsV2": campaign} if campaign is not None else {}),
@@ -162,6 +163,15 @@ class SyncDataAssembler:
                          "skinTs": {r.skin_id: r.obtained_at for r in skins}, "skinSp": {}},
                 "pushFlags": push_flags(ctx), "storyreview": {"groups": {}, "tags": {}},
                 "mission": mission_snapshot(ctx, at=self.period_at)}
+
+    def activities(self):
+        from terralocal.server.domain import activity_login
+
+        ctx = self.ctx
+        if ctx.data.login_activities:
+            return {"activity": {"LOGIN_ONLY": activity_login.snapshot(ctx)},
+                    "avatar": activity_login.avatar_snapshot(ctx)}
+        return {"avatar": mainline_avatar_snapshot(ctx)} if mainline_records_available(ctx.data) else {}
 
     def consumables(self):
         from terralocal.server.domain.limited_contracts import snapshot

@@ -55,3 +55,7 @@ v2 只读分叉首档失败现场，21表档按实际未导入危机数据处理
 本阶段源码准备及时公开，只按实际上传回执登记。仍缺自然事件/登录赠券、原版动态提示和画面、新 Windows 发行及全部其他模式/最终稳定性验收；REA未完整逆向全部游戏函数。
 
 已准备本地独立目录 `data/prepared-headhunting/20261213-linkage154/{1,2}/headhunting_rules.json`，保留旧145目录与现用配置。目录含本地名单，不进Git；上传只含自有实现、合成测试、研究结论与完整自有源码历史。
+
+## 公开检查点回执
+
+源码876b88c8284960b4cf92b29476ac8afd17b16bee已上传[Public MIT main3a902cec373e5b2553f0a9ac77efb6b8a2286d2a](https://github.com/hanshuqimen/zuoye-yuanche/commit/3a902cec373e5b2553f0a9ac77efb6b8a2286d2a)，tree95a9b0c4f13fee546798448a5c82aae0a989c8c5/父68d05f4。29上传对象、21新blob/32新Git对象扫描，1172源文件/510完整历史，增量history/source-updates-876b88c.bundle为3176426字节，单次非强制CAS。证据.cache/gacha-20261213/public-checkpoint-linkage-v1/publication-result.json；upload-latest旧raw保留后更新，02b0f6/0。只有实际对象创建与分支更新回执，无远程文件回读/文件SHA/下载校验/下载恢复，不宣称远程恢复已验证。旧最后验证指针、旧包/保存/失败/发行/Git历史保持；这段晚到回执随下一实质检查点收录，不递归发布纯回执。

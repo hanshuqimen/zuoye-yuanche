@@ -122,6 +122,33 @@ class StoryCompletion(Base):
     completed_at: Mapped[int] = mapped_column(Integer)
 
 
+class ActivityRewardClaim(Base):
+    __tablename__ = "activity_reward_claims"
+    __table_args__ = (CheckConstraint("claimed_at >= 0"),)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    activity_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    claim_key: Mapped[str] = mapped_column(String(96), primary_key=True)
+    activity_type: Mapped[str] = mapped_column(String(48))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    rewards: Mapped[list[dict[str, Any]]] = mapped_column(JSON)
+    claimed_at: Mapped[int] = mapped_column(Integer)
+
+
+class ActivityRewardAvatar(Base):
+    __tablename__ = "activity_reward_avatars"
+    __table_args__ = (ForeignKeyConstraint(["account_id", "source_activity_id", "source_claim_key"],
+        ["activity_reward_claims.account_id", "activity_reward_claims.activity_id", "activity_reward_claims.claim_key"],
+        ondelete="CASCADE"), CheckConstraint("obtained_at >= 0"))
+    account_id: Mapped[int] = mapped_column(primary_key=True)
+    avatar_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    source_activity_id: Mapped[str] = mapped_column(String(96))
+    source_claim_key: Mapped[str] = mapped_column(String(96))
+    obtained_at: Mapped[int] = mapped_column(Integer)
+
+
 class MainlineRecordClaim(Base):
     __tablename__ = "mainline_record_claims"
     __table_args__ = (CheckConstraint("claimed_at >= 0"),)
