@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "81b823556f3b56d449bddc3eec16c2b5c935f74c",
+  "source_commit": "75af655263bc57ea27339cdd5e14b49e6485e72a",
   "baseline_source_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
   "license": "MIT",
   "files": [
@@ -36,8 +36,8 @@
     {
       "source_path": "CHANGELOG.md",
       "published_path": "history/CHANGELOG.md",
-      "original_git_blob": "78362d122301db8d55776e03343735243dc46103",
-      "public_bytes": 311966,
+      "original_git_blob": "821c140de9936a934ceb1c891486b6b9603efc5d",
+      "public_bytes": 312439,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -59,23 +59,23 @@
       "source_path": "README.md",
       "published_path": "README.md",
       "original_git_blob": "422d305ac0154f467439d54fb772c4cb366d5b72",
-      "public_bytes": 82209,
+      "public_bytes": 83373,
       "modified_for_publication": true,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "ROADMAP.md",
       "published_path": "history/ROADMAP.md",
-      "original_git_blob": "e4389d5c2ceb52c87cef65b99cc58ed4d958e5b8",
-      "public_bytes": 272562,
+      "original_git_blob": "37c706c6b8e885d0883dd6d6de621156161fb3be",
+      "public_bytes": 272967,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "STATUS.md",
       "published_path": "history/STATUS.md",
-      "original_git_blob": "56ad12d53a75a5579f4751ca165402049c9defbf",
-      "public_bytes": 308591,
+      "original_git_blob": "30b49d67a43b6185150450e741f041c24c90ac29",
+      "public_bytes": 309105,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -622,8 +622,8 @@
     {
       "source_path": "docs/gacha-exchange-2026-12-13.md",
       "published_path": "docs/gacha-exchange-2026-12-13.md",
-      "original_git_blob": "0bae3113bc151de8e227c3fc8636426f8a1dcbaa",
-      "public_bytes": 9268,
+      "original_git_blob": "32870639b2f434bd1cfd43a867e4b67d3a43f54f",
+      "public_bytes": 9995,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -732,6 +732,14 @@
       "published_path": "docs/headhunting-vouchers-2026-12-13.md",
       "original_git_blob": "9010fe34d0361df5fe20bdf7b238e25746097170",
       "public_bytes": 6573,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
+      "source_path": "docs/historical-gacha-exchange-2026-12-13.md",
+      "published_path": "docs/historical-gacha-exchange-2026-12-13.md",
+      "original_git_blob": "6e471a33ed6b711cd1504557ed31dfd488780f73",
+      "public_bytes": 5312,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -1045,8 +1053,8 @@
     {
       "source_path": "docs/project-ledger/CHECKPOINTS.md",
       "published_path": "history/docs/project-ledger/CHECKPOINTS.md",
-      "original_git_blob": "b71f1cdeac5be7edc4d2cae7eeb7191dd78ecc31",
-      "public_bytes": 211397,
+      "original_git_blob": "6a3c64759c4c607f386674a21669b9e0ec11ca3e",
+      "public_bytes": 212124,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -1061,24 +1069,24 @@
     {
       "source_path": "docs/project-ledger/FEATURES.md",
       "published_path": "history/docs/project-ledger/FEATURES.md",
-      "original_git_blob": "7d595f427cf7d2e205f54ab7ea70caf9bd2d3105",
-      "public_bytes": 6724,
+      "original_git_blob": "6403c2edf38681c0c30e6180d5c0a1a8cb284f4b",
+      "public_bytes": 6829,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/HISTORY.md",
       "published_path": "history/docs/project-ledger/HISTORY.md",
-      "original_git_blob": "099b060374a372596524c1e10b54fda1201d210f",
-      "public_bytes": 584061,
+      "original_git_blob": "07248acade627146831a29aa244901f6e0188fae",
+      "public_bytes": 585691,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/INDEX.md",
       "published_path": "history/docs/project-ledger/INDEX.md",
-      "original_git_blob": "d1716c9be65f39ba2be4bc5afe76931430a2bfe6",
-      "public_bytes": 278403,
+      "original_git_blob": "186fee13acbbfc00a85dd30e5fb739a9e3057ad3",
+      "public_bytes": 278894,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -1115,8 +1123,8 @@
     {
       "source_path": "docs/project-ledger/STATE.md",
       "published_path": "history/docs/project-ledger/STATE.md",
-      "original_git_blob": "c9b9a496fd02560d23042de98d448bd4d54647cf",
-      "public_bytes": 2512,
+      "original_git_blob": "26188ad1d6ed262852946fa41fe63133eca6353b",
+      "public_bytes": 2499,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -2562,6 +2570,14 @@
       "modified_for_publication": true
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-exchange-upload-20261213.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-exchange-upload-20261213.md",
+      "original_git_blob": "c9b9a496fd02560d23042de98d448bd4d54647cf",
+      "public_bytes": 2512,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-before-expired-permit-public-receipt-20261212.md",
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-expired-permit-public-receipt-20261212.md",
       "original_git_blob": "2126fcfdfaa0065d439cae6bb2ffd05c83487e0a",
@@ -2613,6 +2629,14 @@
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-gold-effects-2026-10-31.md",
       "public_sha256": "8067ea73e55fa5b4e80aa44085c1dd4c51e56b684b6354ec4596e1d2ee965b45",
       "modified_for_publication": true
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-historical-exchange-20261213.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-historical-exchange-20261213.md",
+      "original_git_blob": "d123930b6b3b97b3dc2d14ba4d3d812e3a1e9eec",
+      "public_bytes": 3032,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/state-archive/STATE-before-limited-catalog-stage-20261212.md",
@@ -5018,6 +5042,14 @@
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
+      "source_path": "terralocal/server/gamedata/historical_gacha_exchange.py",
+      "published_path": "terralocal/server/gamedata/historical_gacha_exchange.py",
+      "original_git_blob": "76b670798f3b3f56962e920e97cb936d4cb42fd7",
+      "public_bytes": 5815,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "terralocal/server/gamedata/identifiers.py",
       "original_git_blob": "a33d2de03ebe6be6aea0a7631598690a4ac708cc",
       "published_path": "terralocal/server/gamedata/identifiers.py",
@@ -6600,6 +6632,14 @@
       "published_path": "tests/test_headhunting_native.py",
       "public_sha256": "5a6330e3eafec238a7bb55b8dcc3f348ae7b493a82f3a1a6199a8a07323a55b5",
       "modified_for_publication": false
+    },
+    {
+      "source_path": "tests/test_historical_gacha_exchange.py",
+      "published_path": "tests/test_historical_gacha_exchange.py",
+      "original_git_blob": "72e04cdb49411f99e5acf43f0aab348a5f62c8cd",
+      "public_bytes": 5858,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "tests/test_home_display.py",
@@ -8229,12 +8269,12 @@
     }
   ],
   "latest_history_bundle": {
-    "path": "history/source-updates-81b8235.bundle",
-    "bytes": 3149865,
-    "source_commit": "81b823556f3b56d449bddc3eec16c2b5c935f74c",
+    "path": "history/source-updates-75af655.bundle",
+    "bytes": 3141275,
+    "source_commit": "75af655263bc57ea27339cdd5e14b49e6485e72a",
     "branch": "codex/development",
-    "source_files": 1159,
-    "source_history_commits": 508,
+    "source_files": 1164,
+    "source_history_commits": 509,
     "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
     "base_bundle": "history/source-history-d40aee9.bundle",
     "verification_method": "Prepared source-history bundle; upload receipts only, no download verification or restoration"

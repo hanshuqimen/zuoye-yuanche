@@ -622,3 +622,5 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-12 限定目录（仅上传）
 
 源码eebdb5623160c0c257493d02c2d67c66bd554e6b → [Public MIT main812dad186ebb35a68034adbf215fc4d5e23e43c0](https://github.com/hanshuqimen/zuoye-yuanche/commit/812dad186ebb35a68034adbf215fc4d5e23e43c0)，树6010a5b00bd9d058ed336f39b5384b69fdec5d00、父a2762cb。32上传对象、35新blob/58对象扫描；源1137文件/505提交，增量history/source-updates-eebdb56.bundle为3057857字节。单次非强制CAS成功，03c05b/0。按用户新规无下载/远程文件回读/下载恢复/文件SHA；仅上传回执，不能记恢复验证完成。新upload-latest与publication-result.json保存当前点，旧heartbeat/local latest保持为旧已验点。35目录检查、双档145/119保持及限定交易仍未接均在源码包；晚到回执下次实质点保存，完整目标ACTIVE。
+
+2026-12-13 兑换所源码81b823556f3b56d449bddc3eec16c2b5c935f74c已上传Public MIT main a329c0f103cefd56a63a2585f46a42f7af2a0a00，tree75e0c6d/父b23f9f0。32上传对象/24新blob/37新Git对象扫描，1159源文件/508提交，增量3149865字节，单次非强制CAS完成。证据.cache/gacha-20261213/public-checkpoint-gacha-exchange-v1/publication-result.json，索引upload-latest已保留旧raw后更新，d815a5/0。没有文件SHA、远程文件回读、下载校验或下载恢复；旧最后已验证指针/包/发行/保存保持。仅确认实际上传回执，不宣称恢复通过。此晚到回执下个实质检查点收录，完整目标ACTIVE，下一剩余16期具体清单及未完成游戏功能。

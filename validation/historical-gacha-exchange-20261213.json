@@ -1,0 +1,221 @@
+{
+  "source_commit": "75af655263bc57ea27339cdd5e14b49e6485e72a",
+  "new_tests": 18,
+  "old_tests_repeated": 0,
+  "ruff_files": 2,
+  "ruff_passed": true,
+  "schema": "0049_gacha_exchange unchanged",
+  "profiles": [
+    {
+      "profile": 1,
+      "new_period_lists": [
+        {
+          "period": "LIMITED_9_0_3",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_14_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_16_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_16_0_4",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_18_0_3",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_21_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_23_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_25_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_27_0_3",
+          "offers": 6,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_30_0_1",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_33_0_1",
+          "offers": 7,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_35_0_1",
+          "offers": 6,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_38_0_1",
+          "offers": 8,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_41_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_44_0_1",
+          "offers": 9,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_47_0_1",
+          "offers": 7,
+          "status": 200
+        }
+      ],
+      "new_purchase_requests": 1,
+      "old_purchases_repeated": 0,
+      "prior_99_tables_preserved_except_exact_16_new_catalog_rows": true,
+      "all_limited_cycles": 26,
+      "all_limited_goods": 180,
+      "model_goods": 54,
+      "cold_and_full_99_table_runtime_restore": true,
+      "historical_supply_basis": "rule-derived, not historical server-response capture",
+      "new_native_inputs": 0,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "profile": 2,
+      "new_period_lists": [
+        {
+          "period": "LIMITED_9_0_3",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_14_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_16_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_16_0_4",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_18_0_3",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_21_0_1",
+          "offers": 3,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_23_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_25_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_27_0_3",
+          "offers": 6,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_30_0_1",
+          "offers": 4,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_33_0_1",
+          "offers": 7,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_35_0_1",
+          "offers": 6,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_38_0_1",
+          "offers": 8,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_41_0_1",
+          "offers": 5,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_44_0_1",
+          "offers": 9,
+          "status": 200
+        },
+        {
+          "period": "LIMITED_47_0_1",
+          "offers": 7,
+          "status": 200
+        }
+      ],
+      "new_purchase_requests": 1,
+      "old_purchases_repeated": 0,
+      "prior_99_tables_preserved_except_exact_16_new_catalog_rows": true,
+      "all_limited_cycles": 26,
+      "all_limited_goods": 180,
+      "model_goods": 54,
+      "cold_and_full_99_table_runtime_restore": true,
+      "historical_supply_basis": "rule-derived, not historical server-response capture",
+      "new_native_inputs": 0,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "new_component_requests": 34,
+  "old_purchase_requests_repeated": 0,
+  "restored_tables": 99,
+  "derived_historical_cycles": 16,
+  "new_historical_offers": 82,
+  "total_limited_cycles": 26,
+  "total_limited_offers": 180,
+  "model_offers": 54,
+  "prior_11_bindings_preserved": true,
+  "historical_server_responses_obtained": false,
+  "supply_method": "bounded dated policy + complete family/release facts + imported UP",
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_rea_process": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "evidence_scope": "New historical derived catalogs/backend; natural grants, current unlock gate, original client, admin page and release incomplete"
+}
