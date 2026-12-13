@@ -187,6 +187,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
         campaign_battles,
         campaign_claims,
         cash_shop,
+        gacha_exchange,
         gacha_history,
         gift_packs,
         headhunting,
@@ -215,6 +216,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(home_rotation.router(runtime))
     app.include_router(skin_shop.router(runtime))
     app.include_router(voucher_shop.router(runtime))
+    app.include_router(gacha_exchange.router(runtime))
     app.include_router(cash_shop.router(runtime))
     app.include_router(gift_packs.router(runtime))
     app.include_router(status.router(runtime))

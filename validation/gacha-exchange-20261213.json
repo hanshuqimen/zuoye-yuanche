@@ -1,0 +1,171 @@
+{
+  "source_commit": "81b823556f3b56d449bddc3eec16c2b5c935f74c",
+  "new_exchange_tests": 40,
+  "affected_prior_tests": 3,
+  "unique_current_checks": 43,
+  "one_batch_all_green": false,
+  "ruff_files": 13,
+  "ruff_passed": true,
+  "schema": "0049_gacha_exchange",
+  "profiles": [
+    {
+      "profile": 1,
+      "gamedata_identity_read_only": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "catalog_cycles": 11,
+      "contract_offers": 98,
+      "model_offers": 54,
+      "requests": [
+        {
+          "route": "/shop/getLMTGSGoodList",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 409
+        },
+        {
+          "route": "/shop/getEPGSGoodList",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyEPGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyEPGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/getLMTGSGoodList",
+          "status": 503
+        }
+      ],
+      "prior_v2_passed_requests_not_repeated": 6,
+      "price_cases": [
+        {
+          "price": 300,
+          "character": "char_1041_angel2",
+          "goodId": "tl_LIMITED_61_0_1_char_1041_angel2"
+        },
+        {
+          "price": 200,
+          "character": "char_1012_skadi2",
+          "goodId": "tl_LIMITED_61_0_1_char_1012_skadi2"
+        },
+        {
+          "price": 75,
+          "character": "char_4187_graceb",
+          "goodId": "tl_LIMITED_61_0_1_char_4187_graceb"
+        }
+      ],
+      "restored_tables": 99,
+      "cold_and_fresh_runtime_sql_restore": true,
+      "qa_funding": "1000 contract, no game draws fabricated",
+      "original_client_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "profile": 2,
+      "gamedata_identity_read_only": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "catalog_cycles": 11,
+      "contract_offers": 98,
+      "model_offers": 54,
+      "requests": [
+        {
+          "route": "/shop/getLMTGSGoodList",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 409
+        },
+        {
+          "route": "/shop/getLMTGSGoodList",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyLMTGSGood",
+          "status": 409
+        },
+        {
+          "route": "/shop/getEPGSGoodList",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyEPGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/buyEPGSGood",
+          "status": 200
+        },
+        {
+          "route": "/shop/getLMTGSGoodList",
+          "status": 503
+        }
+      ],
+      "prior_v2_passed_requests_not_repeated": 0,
+      "price_cases": [
+        {
+          "price": 300,
+          "character": "char_1041_angel2",
+          "goodId": "tl_LIMITED_61_0_1_char_1041_angel2"
+        },
+        {
+          "price": 200,
+          "character": "char_1012_skadi2",
+          "goodId": "tl_LIMITED_61_0_1_char_1012_skadi2"
+        },
+        {
+          "price": 75,
+          "character": "char_4187_graceb",
+          "goodId": "tl_LIMITED_61_0_1_char_4187_graceb"
+        }
+      ],
+      "restored_tables": 99,
+      "cold_and_fresh_runtime_sql_restore": true,
+      "qa_funding": "1000 contract, no game draws fabricated",
+      "original_client_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "cumulative_component_requests": 24,
+  "v3_new_requests": 18,
+  "v2_successful_requests_not_repeated": 6,
+  "restored_tables": 99,
+  "limited_exchange_cycles": 10,
+  "limited_goods": 98,
+  "model_goods": 54,
+  "remaining_limited_cycles": 16,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "new_rea_process": false,
+  "reverse_basis": "Eleven selected static candidate methods via existing REA transform, native DTOs/aliases/literals",
+  "official_lmtgs_sku_ids_obtained": false,
+  "local_opaque_lmtgs_sku_policy": true,
+  "full_goal_complete": false,
+  "evidence_scope": "Isolated actual-data backend and local SQL restore; original client, remaining catalogs, admin page and release incomplete"
+}

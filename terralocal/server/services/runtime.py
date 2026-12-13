@@ -86,6 +86,15 @@ class StartupInputs:
         preflight_saved_catalog(self.voucher_shop_catalog, database_path)
         if self.data:
             self.data.voucher_shop_catalog = self.voucher_shop_catalog
+        from terralocal.server.domain.gacha_exchange import preflight as exchange_preflight
+        from terralocal.server.gamedata.gacha_exchange import read_catalog as read_exchange_catalog
+
+        path = settings.data_dir / "gacha_exchange.json"
+        self.gacha_exchange_catalog = (read_exchange_catalog(path, self.require_data(), self.protocol_profile)
+                                       if path.exists() or path.is_symlink() else None)
+        exchange_preflight(self.gacha_exchange_catalog, database_path)
+        if self.data:
+            self.data.gacha_exchange_catalog = self.gacha_exchange_catalog
         self.cash_shop_catalog = None
         path = settings.data_dir / "cash_shop.json"
         if path.exists():
@@ -193,6 +202,9 @@ class StartupInputs:
         database.initialize()
         admit_catalog(self.voucher_shop_catalog, database)
         admit_packs(self.gift_pack_catalog, database)
+        from terralocal.server.domain.gacha_exchange import admit as admit_exchange
+
+        admit_exchange(self.gacha_exchange_catalog, database)
         self.initialize_home(database)
         self.initialize_campaign(database)
         self.initialize_rogue_topics(database)

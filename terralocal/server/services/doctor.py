@@ -123,7 +123,7 @@ def diagnose(data_dir: Path | None) -> tuple[dict, int]:
     report = {
         "version": __version__, "data_dir": data_dir, "client_profile": None,
         "ports": {}, "database": "not_checked", "database_revision": None, "gamedata": None,
-        "skin_shop": None, "voucher_shop": None, "cash_shop": None, "gift_packs": None,
+        "skin_shop": None, "voucher_shop": None, "gacha_exchange": None, "cash_shop": None, "gift_packs": None,
         "tls": "not_checked", "issues": [], "startup_ready": False, "client_verified": False, "ready_for_play": False,
     }
     try:
@@ -190,6 +190,7 @@ def diagnose(data_dir: Path | None) -> tuple[dict, int]:
     else:
         report["gamedata"] = inputs.data.manifest
     for name, catalog in (("skin_shop", inputs.skin_shop_catalog), ("voucher_shop", inputs.voucher_shop_catalog),
+                          ("gacha_exchange", inputs.gacha_exchange_catalog),
                           ("cash_shop", inputs.cash_shop_catalog), ("gift_packs", inputs.gift_pack_catalog)):
         if catalog is not None:
             report[name] = catalog.summary()

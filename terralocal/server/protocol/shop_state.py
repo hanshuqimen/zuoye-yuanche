@@ -40,4 +40,8 @@ def purchase_counters(ctx, *, at: int | None = None) -> dict:
     from terralocal.server.domain.gift_packs import project as gift_progress
 
     result["GP"] = gift_progress(ctx, at=period_at)
+    from terralocal.server.domain.gacha_exchange import project as exchange_progress
+
+    for shop in ("LMTGS", "EPGS"):
+        result[shop] = exchange_progress(ctx, shop)
     return result

@@ -96,6 +96,15 @@ def main() -> int:
     voucher_import.add_argument("file", type=Path)
     voucher_import.add_argument("--dry-run", action="store_true", help="只校验，不修改目录或存档")
     voucher_commands.add_parser("show", help="显示当前目录的商店、周期、模式和指纹")
+    exchange = commands.add_parser("exchange", help="导入和查看限定契约、参数模型交换所")
+    exchange_commands = exchange.add_subparsers(dest="exchange_command", required=True)
+    exchange_import = exchange_commands.add_parser("import", help="核对具体销售期并保留旧目录；重启后生效")
+    exchange_import.add_argument("file", type=Path)
+    exchange_import.add_argument("--dry-run", action="store_true", help="只核对，不激活目录或改变存档")
+    exchange_show = exchange_commands.add_parser("show", help="显示当前交换所来源、周期和商品数")
+    for command in (exchange_import, exchange_show):
+        command.add_argument("--accepted-reference", type=Path,
+                             help="使用独立已接纳的 GameData 副本，不重新计算文件散列")
     cash = commands.add_parser("cashshop", help="导入和查看本地虚拟源石目录")
     cash_commands = cash.add_subparsers(dest="cash_command", required=True)
     cash_import = cash_commands.add_parser("import", help="核对 SDK 商品并保存目录；重启后生效")
@@ -240,6 +249,35 @@ def main() -> int:
                 from terralocal.launcher.window import launch
 
                 launch(settings)
+            return 0
+        if args.command == "exchange":
+            from terralocal.server.compatibility.profile import native_profile
+            from terralocal.server.domain.gacha_exchange import preflight
+            from terralocal.server.gamedata import GameData
+            from terralocal.server.gamedata.accepted_data import AcceptedDataSnapshot
+            from terralocal.server.gamedata.gacha_exchange import read_catalog, write_catalog
+
+            if not settings.gamedata_hash:
+                raise ValueError("请先导入并选择匹配的 GameData")
+            directory = settings.data_dir / "cache" / settings.gamedata_hash
+            accepted = (AcceptedDataSnapshot(directory, args.accepted_reference, expected_hash=settings.gamedata_hash)
+                        if args.accepted_reference is not None else None)
+            data = GameData(directory, expected_hash=settings.gamedata_hash, accepted_snapshot=accepted)
+            data.verify()
+            head = settings.data_dir / "headhunting_rules.json"
+            if head.exists():
+                from terralocal.server.gamedata.headhunting import HeadHuntingCatalog
+                from terralocal.server.gamedata.headhunting_rules import read_rules
+
+                data.headhunting = HeadHuntingCatalog(data, read_rules(head, data))
+            path = args.file if args.exchange_command == "import" else settings.data_dir / "gacha_exchange.json"
+            catalog = read_catalog(path, data, native_profile(settings.client_profile))
+            preflight(catalog, settings.database_path)
+            result = catalog.summary()
+            if args.exchange_command == "import":
+                saved = None if args.dry_run else write_catalog(catalog, settings.data_dir)
+                result.update(dry_run=args.dry_run, snapshot=saved, restart_required=not args.dry_run)
+            output(result)
             return 0
         if args.command in {"skinshop", "shop", "cashshop", "giftpacks"}:
             from terralocal.server.compatibility.profile import native_profile

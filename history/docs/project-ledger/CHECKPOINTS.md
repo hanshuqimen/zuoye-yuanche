@@ -1,5 +1,7 @@
 # 既有检查点记录索引
 
+2026-12-13 限时券源码432a2ae → [Public MIT mainb23f9f0](https://github.com/hanshuqimen/zuoye-yuanche/commit/b23f9f08295834762e3111f6b4375d32ff4cdabb)，树beba0eb/父0abf626，32对象/1151源文件/507提交、增量3113194字节配d40基包。37相关检查及两实档/97表精确日历派生恢复、全部失败与未完成范围已上传，a1f62d/0；仅上传回执，readback_verified=false，无下载/文件回读/下载恢复或文件SHA。新upload-latest旧raw保留后更新，旧最后验证点和旧发行保持；此回执晚于包。[阶段](../headhunting-vouchers-2026-12-13.md)
+
 2026-12-12 限定交易源码820db5d → [Public MIT main0abf626](https://github.com/hanshuqimen/zuoye-yuanche/commit/0abf626d2672e133e68a078f34808e0080185203)，树2165d7d、父812dad1，33对象/1144源文件/506源提交，增量3275463字节配原d40基包。单次非强制CAS与逐对象上传回执成功，69f512/0；索引.cache/github-checkpoints/upload-latest.json。本次按用户要求不做下载/文件回读/下载恢复，readback_verified=false，无新文件SHA；旧最后已验证heartbeat/local指针与所有旧包/发行保持。76分阶段检查、两档86ASGI/96表恢复及全部失败和未完成范围已上传；本晚到回执下个实质点收录。[阶段](../headhunting-limited-2026-12-12.md)
 
 ## 2026-12-12 核对公开回滚点 fb931c2

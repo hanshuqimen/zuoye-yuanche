@@ -1277,6 +1277,33 @@ class CrisisV2Battle(Base):
     start_hash: Mapped[str] = mapped_column(String(64))
 
 
+class GachaExchangeCatalog(Base):
+    __tablename__ = "gacha_exchange_catalogs"
+    shop_id: Mapped[str] = mapped_column(String(8), primary_key=True)
+    period: Mapped[str] = mapped_column(String(96), primary_key=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (CheckConstraint("shop_id IN ('LMTGS','EPGS')", name="gacha_exchange_shop"),)
+
+
+class GachaExchangePurchase(Base):
+    __tablename__ = "gacha_exchange_purchases"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    shop_id: Mapped[str] = mapped_column(String(8))
+    period: Mapped[str] = mapped_column(String(96))
+    good_id: Mapped[str] = mapped_column(String(96))
+    count: Mapped[int] = mapped_column(Integer)
+    unit_price: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[int] = mapped_column(Integer)
+    __table_args__ = (
+        ForeignKeyConstraint(["shop_id", "period"],
+                             ["gacha_exchange_catalogs.shop_id", "gacha_exchange_catalogs.period"]),
+        CheckConstraint("shop_id IN ('LMTGS','EPGS') AND count > 0 AND count <= 2000000000 "
+                        "AND unit_price > 0 AND unit_price <= 2000000000 "
+                        "AND created_at >= 0 AND created_at <= 253402271999", name="gacha_exchange_purchase_values"),
+    )
+
+
 class ServerClockState(Base):
     __tablename__ = "server_clock"
     id: Mapped[int] = mapped_column(primary_key=True, default=1)
