@@ -28,36 +28,22 @@ def owned_avatars(ctx):
     return old | {r.avatar_id for r in ctx.rows(m.ActivityRewardAvatar)}
 
 
-def validate(ctx):
-    catalog = rules(ctx.data)
-    claims = {}
-    credited = {}
-    owned = owned_avatars(ctx)
-    for row in ctx.rows(m.ActivityRewardClaim):
-        definition = catalog.get(row.activity_id)
-        if (definition is None or row.activity_type != "LOGIN_ONLY" or row.claim_key != CLAIM_KEY
-                or row.gamedata_hash != ctx.data.manifest["hash"] or row.policy != POLICY
-                or row.rules_hash != definition["hash"] or not same_json_value(row.definition, definition["binding"])
-                or type(row.claimed_at) is not int or not definition["start"] <= row.claimed_at < definition["end"]
-                or not same_json_value(row.rewards, definition["rewards"])):
-            invalid()
-        claims[row.activity_id] = row
-        for item in row.rewards:
-            if item["type"] == "PLAYER_AVATAR":
-                if item["id"] not in owned or row.claimed_at < definition["avatar_starts"][item["id"]]:
-                    invalid()
-            elif item["id"] in ctx.data.timed_gacha_vouchers:
-                credited[item["id"]] = credited.get(item["id"], 0) + item["count"]
-    for item, count in credited.items():
-        source = ctx.session.get(m.TimedGachaVoucher, (ctx.account_id, item))
-        if source is None or type(source.credited) is not int or source.credited < count:
-            invalid()
-    for row in ctx.rows(m.ActivityRewardAvatar):
-        claim = claims.get(row.source_activity_id)
-        if (claim is None or row.source_claim_key != CLAIM_KEY or row.obtained_at != claim.claimed_at
-                or {"id": row.avatar_id, "type": "PLAYER_AVATAR", "count": 1} not in claim.rewards):
-            invalid()
-    return claims
+def validate_claim(ctx, row):
+    definition = rules(ctx.data).get(row.activity_id)
+    if (definition is None or row.claim_key != CLAIM_KEY
+            or row.gamedata_hash != ctx.data.manifest["hash"] or row.policy != POLICY
+            or row.rules_hash != definition["hash"] or not same_json_value(row.definition, definition["binding"])
+            or type(row.claimed_at) is not int or not definition["start"] <= row.claimed_at < definition["end"]
+            or not same_json_value(row.rewards, definition["rewards"])):
+        invalid()
+    return definition
+
+
+def validate(ctx, *, include_checkin=True):
+    from terralocal.server.domain.activity_rewards import validate as validate_rewards
+
+    return {row.activity_id: row for row in validate_rewards(ctx, include_checkin=include_checkin).values()
+            if row.activity_type == "LOGIN_ONLY"}
 
 
 def snapshot(ctx, *, at=None):
@@ -125,10 +111,14 @@ def preflight(data, path):
             if saved or version and revision_at_least(version[0], ACTIVITY_REWARD_REVISION):
                 raise ValueError("登录活动奖励存档缺少来源表，不能补空")
             return
-        if not catalog and saved:
+        if not catalog and saved and db.execute(
+                "SELECT 1 FROM activity_reward_claims WHERE activity_type='LOGIN_ONLY' LIMIT 1").fetchone():
             raise ValueError("登录活动奖励存档缺少匹配的数据")
         if not saved:
             return
+        from terralocal.server.domain.activity_checkin import TABLES as checkin_tables
+
+        include_checkin = checkin_tables <= tables
         for name in TABLES:
             if db.execute(f"PRAGMA foreign_key_check({name})").fetchone():
                 raise ValueError("登录活动奖励来源引用不完整")
@@ -138,7 +128,7 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for account_id in session.scalars(select(m.Account.id)):
-                validate(Context(session, data, account_id))
+                validate(Context(session, data, account_id), include_checkin=include_checkin)
     except (DomainError, ValueError, KeyError, TypeError) as error:
         raise ValueError("登录活动奖励存档不兼容，请保留原存档") from error
     finally:

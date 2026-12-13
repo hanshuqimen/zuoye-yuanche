@@ -41,3 +41,6 @@ schema0050新增activity_reward_claims和activity_reward_avatars两表。前者�
 ## 剩余范围
 
 28个LOGIN_ONLY后台领奖及上述范围已接，原版显示/推送和专用管理界面、新EXE仍未验。63个CHECKIN_ONLY中的累计天数、动态选择/额外奖励，以及活动邮件中的每日联动单抽券等自然来源尚未实现。其他模式、完整断网Golden、两小时稳定性、性能和HarmonyOS交付继续未完成。下一及时公开本批，仅登记实际上传回执，不计算文件SHA、不做下载校验或下载恢复；不以HTTP200或检查数量宣称全部游戏无缺陷。
+
+
+2026-12-13 一次性领奖源码3aacb485f6e258f554b28a7ab2890ccc96c867b3已上传Public MIT main5b4ddd50b1d8ea3489e3effc630b9465d66e3553，tree60c8528d46973184d28c820180b400de96a76ac0，父3a902ce。31上传对象、23新blob/36新Git对象扫描，1180源文件/511完整历史，3204210字节增量，单次非强制CAS成功。证据.cache/gacha-20261213/public-checkpoint-login-activity-v1/publication-result.json；upload-latest保留旧raw后更新dd8614/0。首8对象工具输出曾截断，本次先核对8本地回执及内存状态，再从第9对象继续，未重复mutation。仅对象创建及分支更新回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称恢复通过。旧最后验证点/旧包/保存/失败/发行/Git历史保持。47新增检查、双档各28自然领取/31ASGI/20抽和101表完整本地恢复、全部失败及原版/签到/邮件/新EXE未完边界在源码报告。晚到回执下个实质点收录，不递归纯回执发布，完整目标ACTIVE。

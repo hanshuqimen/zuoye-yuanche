@@ -1399,3 +1399,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-13 一次性登录领奖
 
 [28个LOGIN_ONLY/25自然发券来源、Lua/字段别名、0050事务及失败恢复](../activity-login-rewards-2026-12-13.md)。47新例、两实际档各31ASGI/28自然领取/20自然券抽取，旧99表业务行保持/仅改版本并加两空表、101表cold/新Runtime完整恢复。当前全关闭、历史QA时钟/无手工补券币；原版/累计签到/邮件/管理页/新EXE未完，准备公开。
+
+
+2026-12-13 LOGIN_ONLY上传回执：source3aacb48→public5b4ddd5，31对象/1180源文件/511历史；.cache/gacha-20261213/public-checkpoint-login-activity-v1/publication-result.json及dd8614/0。仅上传，无文件SHA/远程文件回读/下载验证/下载恢复。详activity-login-rewards报告末节及CHECKPOINTS。用户本次要求全部功能汇总，已按当前FEATURES/Git/实际回执区分源码、后台、原版与旧EXE；未为汇总重跑检查。
+
+
+2026-12-13 上目标轮完成3aacb48→public5b4ddd5上传，为progress。本轮继续累计签到63/555目录、5动态/1extra及9券来源，0051两空来源表、登录天数与领取独立、原版ex和items、限时AP实例/useItem/守恒/回拨、3207跨日已接。65新增/25关联去重90通过（101执行/3夹具失败定向纠正），Ruff15及晚到四文件过；act45重复源石反例撤回错误禁令、字面间接槽位及JUnit前缀工具错误均保留。双实档各79 ASGI/72领取/10AP源/20自然券抽取，旧101表业务保持及103表cold/新Runtime完整恢复过47007/e031a1/0。另双档各3日历/严格秒点接口，第一档cold过，第二档旧五账号危机日历派生造成全行断言失败c3ef36/1；独立按catalog核十字段及revision，保留原件0HTTP/0重放续核103表全行与完整只读视图cold过68665/0872f7/0。共164新ASGI（156正常/6明确501/2边界409），未手工补券币或原版/现用保存/发行变更。三特殊外观槽、邮件/原版/管理专页/新EXE及完整模式仍未完成。详细activity-checkin报告和.cache/gacha-20261213/checkin-{runtime-v1,home-calendar-v1,calendar-cold-followup-v2,checks-summary-v3.json}登记；准备及时公开，仅回执，无文件SHA/下载校验，完整目标ACTIVE。

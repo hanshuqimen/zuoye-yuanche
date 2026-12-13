@@ -165,17 +165,22 @@ class SyncDataAssembler:
                 "mission": mission_snapshot(ctx, at=self.period_at)}
 
     def activities(self):
-        from terralocal.server.domain import activity_login
+        from terralocal.server.domain import activity_checkin, activity_login
 
         ctx = self.ctx
+        activity = {}
         if ctx.data.login_activities:
-            return {"activity": {"LOGIN_ONLY": activity_login.snapshot(ctx)},
-                    "avatar": activity_login.avatar_snapshot(ctx)}
+            activity["LOGIN_ONLY"] = activity_login.snapshot(ctx)
+        if ctx.data.checkin_activities:
+            activity["CHECKIN_ONLY"] = activity_checkin.snapshot(ctx)
+        if activity:
+            return {"activity": activity, "avatar": activity_login.avatar_snapshot(ctx)}
         return {"avatar": mainline_avatar_snapshot(ctx)} if mainline_records_available(ctx.data) else {}
 
     def consumables(self):
+        from terralocal.server.domain.activity_supplies import snapshot as supply_snapshot
         from terralocal.server.domain.limited_contracts import snapshot
         from terralocal.server.domain.timed_gacha_vouchers import snapshot as voucher_snapshot
 
-        lots = {**snapshot(self.ctx), **voucher_snapshot(self.ctx)}
+        lots = {**snapshot(self.ctx), **voucher_snapshot(self.ctx), **supply_snapshot(self.ctx)}
         return {"consumable": lots} if lots else {}

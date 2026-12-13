@@ -7,8 +7,10 @@ from alembic.operations import Operations
 from sqlalchemy import JSON, Column, Integer, MetaData, String, Table, and_, exists, func, select
 
 from terralocal.server.persistence.models import (
+    ActivityCheckinState,
     ActivityRewardAvatar,
     ActivityRewardClaim,
+    ActivityRewardSupply,
     AgreementConsent,
     Base,
     CampaignAccount,
@@ -123,13 +125,14 @@ LIMITED_HEADHUNTING_REVISION = "0047_limited_headhunting"
 TIMED_GACHA_VOUCHER_REVISION = "0048_timed_gacha_vouchers"
 GACHA_EXCHANGE_REVISION = "0049_gacha_exchange"
 ACTIVITY_REWARD_REVISION = "0050_activity_rewards"
-REVISION = ACTIVITY_REWARD_REVISION
+ACTIVITY_CHECKIN_REVISION = "0051_activity_checkin"
+REVISION = ACTIVITY_CHECKIN_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
                      SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION,
                      MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
-                     TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, REVISION)
+                     TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -143,7 +146,8 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        CRISIS_V2_REVISION, CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION,
                        CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION, RETRO_REVISION,
                        MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION,
-                       LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, REVISION}
+                       LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION,
+                       ACTIVITY_REWARD_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -386,6 +390,8 @@ def upgrade(engine) -> None:
                     GachaExchangePurchase.__table__.create(connection, checkfirst=True)
                     ActivityRewardClaim.__table__.create(connection, checkfirst=True)
                     ActivityRewardAvatar.__table__.create(connection, checkfirst=True)
+                    ActivityCheckinState.__table__.create(connection, checkfirst=True)
+                    ActivityRewardSupply.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -417,7 +423,7 @@ def upgrade(engine) -> None:
                                    MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION, SQUAD_TEMPLATE_REVISION,
                                    RETRO_REVISION, MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION,
                                    MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
-                                   TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION):
+                                   TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

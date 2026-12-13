@@ -59,6 +59,10 @@ def router(runtime) -> APIRouter:
             before = SyncDataAssembler(ctx, period_at=period_at).assemble()
             ctx.sanity()
             complete_refresh(ctx, payload.modules)
+            if is_calendar_refresh(payload.modules) or payload.modules & (Module.SYNC_ACTIVITY | Module.SYNC_ACTIVITY_FIXED_INTERVAL):
+                from terralocal.server.domain.activity_checkin import attend
+
+                attend(ctx)
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
             if is_calendar_refresh(payload.modules) and "retro" in after:

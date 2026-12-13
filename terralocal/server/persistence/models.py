@@ -149,6 +149,34 @@ class ActivityRewardAvatar(Base):
     obtained_at: Mapped[int] = mapped_column(Integer)
 
 
+class ActivityCheckinState(Base):
+    __tablename__ = "activity_checkin_states"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    activity_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    attendance: Mapped[list[int]] = mapped_column(JSON)
+
+
+class ActivityRewardSupply(Base):
+    __tablename__ = "activity_reward_supplies"
+    __table_args__ = (ForeignKeyConstraint(["account_id", "activity_id", "claim_key"],
+        ["activity_reward_claims.account_id", "activity_reward_claims.activity_id", "activity_reward_claims.claim_key"],
+        ondelete="CASCADE"), CheckConstraint("credited > 0 AND spent >= 0 AND expired >= 0"),
+        CheckConstraint("spent + expired <= credited"))
+    account_id: Mapped[int] = mapped_column(primary_key=True)
+    activity_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    claim_key: Mapped[str] = mapped_column(String(96), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    consumable_id: Mapped[int] = mapped_column(ForeignKey("consumables.id"), unique=True)
+    credited: Mapped[int] = mapped_column(Integer)
+    spent: Mapped[int] = mapped_column(default=0)
+    expired: Mapped[int] = mapped_column(default=0)
+    expired_at: Mapped[int | None] = mapped_column(Integer)
+
+
 class MainlineRecordClaim(Base):
     __tablename__ = "mainline_record_claims"
     __table_args__ = (CheckConstraint("claimed_at >= 0"),)

@@ -1,0 +1,1245 @@
+{
+  "source_commit": "498e5aae1a8b254c85672154799b78044eecdefc",
+  "new_tests": 65,
+  "affected_existing_tests": 25,
+  "total_current_distinct_tests": 90,
+  "test_method": "Four targeted stages, 101 executions including three historical fixture failures; never claimed one green 90-test batch",
+  "check_stages": [
+    {
+      "file": "checkin-v1.xml",
+      "executions": 47,
+      "historical_failed": 3
+    },
+    {
+      "file": "checkin-fixed-edges-v2.xml",
+      "executions": 23,
+      "historical_failed": 0
+    },
+    {
+      "file": "checkin-login-regression-v3.xml",
+      "executions": 27,
+      "historical_failed": 0
+    },
+    {
+      "file": "checkin-boundaries-v4.xml",
+      "executions": 4,
+      "historical_failed": 0
+    }
+  ],
+  "ruff_files": 15,
+  "ruff_passed": true,
+  "schema": "0051_activity_checkin",
+  "new_tables": 2,
+  "profiles": [
+    {
+      "profile": 1,
+      "catalog_activities": 63,
+      "catalog_day_slots": 555,
+      "selected_representatives": [
+        "act17d0d1",
+        "act33sign",
+        "act38sign",
+        "act39sign",
+        "act45sign",
+        "act54sign",
+        "act59sign",
+        "act62sign"
+      ],
+      "requests": [
+        {
+          "activity": "act17d0d1",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "kind": "same-seq-retry",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "kind": "natural-ap-use",
+          "status": 200,
+          "ap": 100
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "pool": "LINKAGE_17_0_1",
+          "kind": "natural-LINKAGE-draw",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 0,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 1,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 2,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 10,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 11,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 12,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 13,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 14,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 3,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "pool": "LIMITED_50_0_1",
+          "kind": "natural-LIMITED-draw",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act39sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act45sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act54sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        }
+      ],
+      "api_requests": 79,
+      "checkin_claims": 72,
+      "ap_sources": 10,
+      "avatar_sources": 1,
+      "natural_draws": 20,
+      "manual_currency_or_ticket_grants": false,
+      "expected_unsupported_cosmetic_slots": 3,
+      "old_101_business_tables_preserved_except_version_stamp": true,
+      "cold_and_fresh_runtime_103_tables_equal": true,
+      "complete_user_view_equal": true,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "native_verified": false
+    },
+    {
+      "profile": 2,
+      "catalog_activities": 63,
+      "catalog_day_slots": 555,
+      "selected_representatives": [
+        "act17d0d1",
+        "act33sign",
+        "act38sign",
+        "act39sign",
+        "act45sign",
+        "act54sign",
+        "act59sign",
+        "act62sign"
+      ],
+      "requests": [
+        {
+          "activity": "act17d0d1",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "kind": "same-seq-retry",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "kind": "natural-ap-use",
+          "status": 200,
+          "ap": 100
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act17d0d1",
+          "pool": "LINKAGE_17_0_1",
+          "kind": "natural-LINKAGE-draw",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 0,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 1,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 2,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 10,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 11,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 12,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 13,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 14,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act33sign",
+          "index": 3,
+          "kind": "extra",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act38sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "pool": "LIMITED_50_0_1",
+          "kind": "natural-LIMITED-draw",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act39sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act39sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act45sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act45sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 501
+        },
+        {
+          "activity": "act54sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act54sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 5,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 6,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 7,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 8,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act59sign",
+          "index": 9,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 0,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 1,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 2,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 3,
+          "kind": "daily",
+          "status": 200
+        },
+        {
+          "activity": "act62sign",
+          "index": 4,
+          "kind": "daily",
+          "status": 200
+        }
+      ],
+      "api_requests": 79,
+      "checkin_claims": 72,
+      "ap_sources": 10,
+      "avatar_sources": 1,
+      "natural_draws": 20,
+      "manual_currency_or_ticket_grants": false,
+      "expected_unsupported_cosmetic_slots": 3,
+      "old_101_business_tables_preserved_except_version_stamp": true,
+      "cold_and_fresh_runtime_103_tables_equal": true,
+      "complete_user_view_equal": true,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "native_verified": false
+    }
+  ],
+  "new_component_requests": 164,
+  "natural_draws": 40,
+  "restored_tables": 103,
+  "calendar_profile1": {
+    "profile": 1,
+    "requests": [
+      {
+        "kind": "extra-at-exact-absolute-second",
+        "status": 409
+      },
+      {
+        "kind": "extra-after-absolute-second",
+        "status": 200
+      },
+      {
+        "kind": "native-3207-home-calendar",
+        "status": 200
+      }
+    ],
+    "source_103_tables_preserved_before_QA": true,
+    "complete_delta_and_cold_equal": true,
+    "native_verified": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "calendar_profile2_followup": {
+    "passed": true,
+    "profile": 2,
+    "successful_calendar_requests_repeated": 0,
+    "new_http_requests": 0,
+    "old_account_changes_exactly_derived": [
+      {
+        "table": "server_clock",
+        "key": [
+          1
+        ],
+        "changes": [
+          {
+            "column": "fixed_at",
+            "before": 1797091200,
+            "after": 1674417601
+          }
+        ]
+      },
+      {
+        "table": "player_profiles",
+        "key": [
+          1
+        ],
+        "changes": [
+          {
+            "column": "revision",
+            "before": 10,
+            "after": 11
+          }
+        ]
+      },
+      {
+        "table": "player_profiles",
+        "key": [
+          2
+        ],
+        "changes": [
+          {
+            "column": "revision",
+            "before": 6,
+            "after": 7
+          }
+        ]
+      },
+      {
+        "table": "player_profiles",
+        "key": [
+          3
+        ],
+        "changes": [
+          {
+            "column": "revision",
+            "before": 15,
+            "after": 16
+          }
+        ]
+      },
+      {
+        "table": "player_profiles",
+        "key": [
+          4
+        ],
+        "changes": [
+          {
+            "column": "revision",
+            "before": 91,
+            "after": 92
+          }
+        ]
+      },
+      {
+        "table": "player_profiles",
+        "key": [
+          5
+        ],
+        "changes": [
+          {
+            "column": "revision",
+            "before": 234,
+            "after": 235
+          }
+        ]
+      },
+      {
+        "table": "crisis_v2_accounts",
+        "key": [
+          1
+        ],
+        "changes": [
+          {
+            "column": "next_refresh_ts",
+            "before": 0,
+            "after": 1700553600
+          }
+        ]
+      },
+      {
+        "table": "crisis_v2_accounts",
+        "key": [
+          2
+        ],
+        "changes": [
+          {
+            "column": "next_refresh_ts",
+            "before": 0,
+            "after": 1700553600
+          }
+        ]
+      },
+      {
+        "table": "crisis_v2_accounts",
+        "key": [
+          3
+        ],
+        "changes": [
+          {
+            "column": "next_refresh_ts",
+            "before": 0,
+            "after": 1700553600
+          }
+        ]
+      },
+      {
+        "table": "crisis_v2_accounts",
+        "key": [
+          4
+        ],
+        "changes": [
+          {
+            "column": "next_refresh_ts",
+            "before": 0,
+            "after": 1700553600
+          }
+        ]
+      },
+      {
+        "table": "crisis_v2_accounts",
+        "key": [
+          5
+        ],
+        "changes": [
+          {
+            "column": "next_refresh_ts",
+            "before": 0,
+            "after": 1700553600
+          }
+        ]
+      }
+    ],
+    "derivation": "crisis_v2.initialize catalog.current/next_refresh + StartupInputs.initialize_crisis_v2 revision increment",
+    "subsequent_cold_103_tables_columns_all_rows_equal": true,
+    "complete_readonly_user_view_equal": true,
+    "original_failed_copy_preserved": true,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "native_verified": false
+  },
+  "calendar_original_v1_exit": 1,
+  "calendar_successful_requests_before_failure": 6,
+  "failed_original_copy_preserved": true,
+  "successful_requests_repeated_after_failure": 0,
+  "prior_business_tables_preserved_before_QA": 101,
+  "catalog_activities": 63,
+  "catalog_day_slots": 555,
+  "dynamic_activities": 5,
+  "extra_activities": 1,
+  "new_timed_ticket_sources": 9,
+  "explicit_unsupported_cosmetic_slots": 3,
+  "all_63_rewards_claimed": false,
+  "original_client_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_rea_process": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Cumulative login activity rules, attendance, choice/extra claims and AP use/sync/recovery; three cosmetics, mail, voucher use, original client and final release incomplete"
+}
