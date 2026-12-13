@@ -2238,3 +2238,5 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 目录来源错误增补 .cache/gacha-20261212/pytest-limited-source-errors-v1.log，048cb5/0，五新用例/30未重跑；ruff-limited-source-errors-v1.log同命令退出0。当前35不同目录检查通过，交易仍未启用。
+
+2026-12-13 联动：.cache/gacha-20261213/linkage-{rules-v1,transactions-v1,first-ten-and-shared-v1,shared-single-v1}.xml分别846772/0、8009最终4adce8/0、adce45/0、7391d6/0，共52新增不同例及2关联（4目录因收紧定向重验不重复计数）。最终8Ruff d8e822/0，新增单UP后事务文件Ruff7391d6/0。linkage-catalogs-v1/verification.json两档154/9、旧145逐对象保持，38e22c/0；linkage-runtime-v1首档16请求后35b473/1因工具误读未导入危机表，v2首档0重放恢复及第二档16新请求通过74621终态e3bd58/0，linkage-runtime-v2/verification.json含完整99表/精确日历变化。linkage-sources-v2/acquisition.json九官方页；linkage-research-v1/decoded-keys.json与helpers/count/legacy/loop代码页。无新原版/文件SHA/下载校验/新EXE；详联动报告。

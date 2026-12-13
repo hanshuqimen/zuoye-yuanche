@@ -33,3 +33,5 @@
 ## 剩余工作
 
 冻结26期已具目录，但自然赠券/旧历史补偿、联动抽取、原版门槛/画面、专用管理页及新Windows发行仍未完成。完整游戏模式、断网Golden、连续稳定性、性能和HarmonyOS等目标仍ACTIVE。下一及时公开本批源码，再推进未完成寻访链路，不重复旧流程。
+
+2026-12-13 历史兑换源码75af655263bc57ea27339cdd5e14b49e6485e72a已上传Public MIT main68d05f461b58793018212cf1d4a1d6e1753996e0，tree2d8d26f/父a329c0f。21上传对象/13新blob/22新Git对象扫描，1164源文件/509提交、增量3141275字节，单次非强制CAS。证据.cache/gacha-20261213/public-checkpoint-historical-exchange-v1/publication-result.json，upload-latest旧raw保留后更新，ddee24/0；只有实际上传回执，无文件SHA/远程文件回读/下载校验/下载恢复。旧最后验证点/旧包/保存/失败/发行保持，不冒称下载恢复通过。此晚到回执在下一实质检查点收录；完整目标ACTIVE，下一自然赠券/联动与当前版门槛等未完寻访链路。

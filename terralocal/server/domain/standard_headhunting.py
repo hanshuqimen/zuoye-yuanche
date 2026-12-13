@@ -69,6 +69,12 @@ def validate_banner(ctx, pool_id, pool, banner):
         if banner.selected_up is not None or banner.double_guarantees or banner.first_target is not None:
             raise DomainError("INVALID_HEADHUNTING_STATE", "限定卡池不能含有普通卡池的选调记录", 503)
         return None
+    if pool["rule_type"] == "LINKAGE":
+        from terralocal.server.domain.linkage_headhunting import invalid, restore
+
+        if banner.selected_up is not None or banner.double_guarantees or banner.first_target is not None:
+            invalid()
+        return restore(pool, history)
     if pool["rule_type"] == "SINGLE":
         if banner.selected_up is not None or banner.double_guarantees or banner.first_target is not None:
             raise DomainError("INVALID_HEADHUNTING_STATE", "定向选调存档含有其他卡池的选择", 503)
@@ -181,7 +187,11 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
     pool = require_pool(ctx, pool_id)
     if count not in {1, 10}:
         raise DomainError("INVALID_GACHA_COUNT", "寻访次数必须为一次或十次")
-    banner, single = banner_state(ctx, pool_id, pool)
+    banner, progress = banner_state(ctx, pool_id, pool)
+    linkage = pool["rule_type"] == "LINKAGE"
+    single = progress if pool["rule_type"] == "SINGLE" else None
+    if linkage and progress.last_at is not None and ctx.now < progress.last_at:
+        raise DomainError("LINKAGE_CLOCK_REWIND", "时间早于本池最近寻访，不能倒序追加历史", 409)
     if pool["rule_type"] == "SPECIAL" and banner.selected_up is None:
         raise DomainError("GACHA_SELECTION_REQUIRED", "请先锁定概率提升的干员", 409)
     state = group_state(ctx, pool)
@@ -200,7 +210,8 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
     results = []
     for _ in range(count):
         rng = random.Random(f"{POLICY}:{state.gamedata_hash}:{pool['group']}:{state.seed}:{state.rng_counter}")
-        rarity = roll_rarity(rng, state.pulls_without_six)
+        target_due = linkage and progress.force_target
+        rarity = 5 if target_due else roll_rarity(rng, state.pulls_without_six)
         if banner.total_pulls + 1 == pool["first_guarantee"] and not banner.guarantee_used and rarity < 4:
             rarity = 4
         if pool["rule_type"] == "SPECIAL" and rarity in {4, 5}:
@@ -211,7 +222,11 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
         forced = (rarity == 5 and pool["rule_type"] in {"DOUBLE", "CLASSIC_DOUBLE"}
                   and (banner.double_guarantees == 0 and banner.total_pulls >= 150
                        or banner.double_guarantees == 1 and banner.total_pulls >= 300))
-        if single is not None and single.pending and rarity == 5:
+        if target_due:
+            char_id = progress.rule["target"]
+        elif linkage and rarity == 4 and progress.next_five:
+            char_id = rng.choice(progress.next_five)
+        elif single is not None and single.pending and rarity == 5:
             char_id = single.target
         elif forced:
             available = [c for c in up if c != banner.first_target]
@@ -226,6 +241,8 @@ def draw(ctx, pool_id: str, mode: int, count: int, item_id=None, items=None) -> 
                 char_id = rng.choice(available)
         if single is not None:
             single.record(rarity, char_id)
+        if linkage:
+            progress.record(rarity, char_id)
         if pool["group"] == "CLASSIC":
             from terralocal.server.domain.acquisitions import acquire_classic
 

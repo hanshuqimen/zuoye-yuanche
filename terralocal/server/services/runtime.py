@@ -183,6 +183,9 @@ class StartupInputs:
         from terralocal.server.domain.limited_headhunting import preflight as limited_preflight
 
         limited_preflight(self.data, database_path)
+        from terralocal.server.domain.linkage_headhunting import preflight as linkage_preflight
+
+        linkage_preflight(self.data, database_path)
         from terralocal.server.domain.timed_gacha_vouchers import preflight as voucher_preflight
 
         voucher_preflight(self.data, database_path)

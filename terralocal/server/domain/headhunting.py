@@ -108,7 +108,12 @@ def snapshot(ctx, *, at=None) -> dict:
         used = banner.total_pulls if banner else (state.total_pulls if state else 0)
         if type(used) is not int or used < 0:
             raise DomainError("INVALID_HEADHUNTING_STATE", "寻访计数非法", 503)
-        normal[key] = {"cnt": min(used, definition["maximum"]), "maxCnt": definition["maximum"],
+        linkage = key in config.pools and config.pools[key]["rule_type"] == "LINKAGE"
+        # GetPlayerGachaCount reads cnt directly. Legacy linkage consumers
+        # subtract that total from 120; clipping it to the first-ten limit
+        # would leave their remaining-count display stuck at 110.
+        normal[key] = {"cnt": used if linkage else min(used, definition["maximum"]),
+                       "maxCnt": definition["maximum"],
                        "avail": definition["available"] and not bool(
                            banner.guarantee_used if banner else state and state.guarantee_used)}
     from terralocal.server.domain.standard_headhunting import SingleGuarantee
@@ -133,8 +138,8 @@ def snapshot(ctx, *, at=None) -> dict:
             progress = single_progress[key]
             single[key] = {**normal[key], "singleEnsureCnt": -1 if progress.pending else progress.misses,
                            "singleEnsureUse": progress.used, "singleEnsureChar": progress.target}
-        elif pool["rule_type"] == "LIMITED":
-            continue  # The explicit LIMITED consumer is added with its transaction ledger.
+        elif pool["rule_type"] in {"LIMITED", "LINKAGE"}:
+            continue  # These rules have their own projection, not double-UP selection.
         else:
             count = banner.total_pulls if banner else 0
             hits = banner.double_guarantees if banner else 0
@@ -142,11 +147,13 @@ def snapshot(ctx, *, at=None) -> dict:
             double[key] = {"showCnt": min(count, 300), "hitCharState": pending,
                            "hitCharId": banner.first_target if banner and pending == 2 else ""}
     from terralocal.server.domain.limited_headhunting import snapshot as limited_snapshot
+    from terralocal.server.domain.linkage_headhunting import snapshot as linkage_snapshot
 
     # PlayerGacha.doubleGacha uses JsonProperty(PropertyName="double") in the
     # frozen client. Its C# member name is ignored on the wire, including deltas.
     return {"newbee": {"openFlag": remaining > 0, "cnt": remaining, "poolId": pool_id or ""},
-            "normal": normal, "limit": limited_snapshot(ctx, at=at), "linkage": {}, "attain": {}, "single": single,
+            "normal": normal, "limit": limited_snapshot(ctx, at=at), "linkage": linkage_snapshot(ctx),
+            "attain": {}, "single": single,
             "double": double, "fesClassic": {}, "special": special, "backflow": {}}
 
 

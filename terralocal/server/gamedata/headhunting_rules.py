@@ -22,7 +22,7 @@ from terralocal.server.gamedata.repository import fingerprint
 
 
 class PoolRule(Command):
-    rule_type: Literal["SINGLE", "DOUBLE", "CLASSIC_DOUBLE", "SPECIAL", "LIMITED"]
+    rule_type: Literal["SINGLE", "DOUBLE", "CLASSIC_DOUBLE", "SPECIAL", "LIMITED", "LINKAGE"]
     detail: dict
 
 
@@ -103,14 +103,17 @@ class HeadHuntingRules(Command):
                     or not limited and (info.get("limitedChar") or info.get("weightUpCharInfoList"))):
                 raise ValueError("当前规则不支持此稀有度或限定权重")
             single = row.rule_type == "SINGLE"
-            featured_counts = {3: 1, 4: 1, 5: 2} if limited else {3: 1, 4: 2, 5: 1} if single else {4: 3, 5: 2}
+            linkage = row.rule_type == "LINKAGE"
+            featured_counts = ({4: (1, 2), 5: (1,)} if linkage else
+                {r: (n,) for r, n in ({3: 1, 4: 1, 5: 2} if limited else
+                                      {3: 1, 4: 2, 5: 1} if single else {4: 3, 5: 2}).items()})
             up, up_rates = {}, {}
             for entry in info["upCharInfo"]["perCharList"]:
                 rarity, ids = entry["rarityRank"], entry["charIdList"]
                 percent = entry["percent"]
                 if (type(rarity) is not int or rarity not in featured_counts or rarity in up or not isinstance(ids, list)
                         or any(not isinstance(v, str) for v in ids)
-                        or len(ids) != featured_counts[rarity]
+                        or len(ids) not in featured_counts[rarity]
                         or type(entry["count"]) is not int or entry["count"] != len(ids)
                         or len(set(ids)) != len(ids) or not set(ids) < set(characters[rarity])
                         or type(percent) not in {int, float} or not math.isfinite(percent)
@@ -142,9 +145,15 @@ class HeadHuntingRules(Command):
                 from terralocal.server.gamedata.limited_headhunting import bind
 
                 limited_rule = bind(data, definition, info, characters, up)
+            linkage_rule = None
+            if linkage:
+                from terralocal.server.gamedata.linkage_headhunting import bind as bind_linkage
+
+                linkage_rule = bind_linkage(definition, info, up)
             result[pool_id] = {"characters": characters, "weights": weights, "up": up, "price": price,
                                "rule_type": row.rule_type, "up_rates": up_rates,
                                "group": "LIMITED_" + pool_id if limited else
+                                        "LINKAGE_" + pool_id if linkage else
                                         "CLASSIC" if row.rule_type == "CLASSIC_DOUBLE" else "STANDARD",
                                "start": opens, "end": closes, "first_guarantee": guarantee,
                                "definition": deepcopy(definition), "detail": deepcopy(detail),
@@ -153,6 +162,10 @@ class HeadHuntingRules(Command):
                 result[pool_id]["limited"] = limited_rule
                 result[pool_id]["hash"] = fingerprint({"rule": row.model_dump(), "definition": definition,
                                                        "limited": limited_rule})
+            if linkage:
+                result[pool_id]["linkage"] = linkage_rule
+                result[pool_id]["hash"] = fingerprint({"rule": row.model_dump(), "definition": definition,
+                                                       "linkage": linkage_rule})
         return result
 
 

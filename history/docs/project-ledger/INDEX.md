@@ -1391,3 +1391,7 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 限定目录上传回执 .cache/gacha-20261212/public-checkpoint-limited-catalog-v1/publication-result.json，新索引.cache/github-checkpoints/upload-latest.json；仅上传非下载恢复证明。[交易设计与LMTGS投影缺口](../headhunting-limited-2026-12-12.md#上传完成与后续交易设计)。
+
+## 2026-12-13 联动寻访
+
+[三种规则、原版消费者、交易、失败和恢复](../headhunting-linkage-2026-12-13.md)：冻结9期，总154且旧145绑定保持；首次/循环120、双五星一次、新版50次、完整cnt及pool→rule嵌套、联动券、坏档准入。52新增/2关联检查和两实际档各16ASGI/51抽/完整99表cold与新Runtime恢复；首档误读未导入危机表的失败及0重放续验保留。源码准备上传，原版/自然赠券/新EXE未完。

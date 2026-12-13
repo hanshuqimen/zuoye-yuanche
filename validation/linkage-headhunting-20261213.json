@@ -1,0 +1,154 @@
+{
+  "source_commit": "876b88c8284960b4cf92b29476ac8afd17b16bee",
+  "new_tests": 52,
+  "affected_existing_tests": 2,
+  "total_current_distinct_tests": 54,
+  "test_method": "28 linkage rule cases + 23 linkage transactions + one shared single-UP + two existing LIMITED; four affected catalog cases repeated only after stricter binding",
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "schema": "0049_gacha_exchange unchanged",
+  "profiles": [
+    {
+      "profile": 1,
+      "previous_99_table_rows_preserved_on_catalog_admission": true,
+      "catalog_pools": 154,
+      "previous_145_rules_unchanged": true,
+      "linkage_pools": 9,
+      "api_requests": 16,
+      "distinct_new_draws": 51,
+      "unique_draw_receipts": 6,
+      "explicit_qa_voucher_grants": true,
+      "cold_and_full_99_table_runtime_recovery": true,
+      "no_tables_or_columns_excluded_from_recovery": true,
+      "crisis_server_table_imported": false,
+      "uses_successful_requests_before_v1_recovery_helper_failure": true,
+      "new_api_requests_this_recovery": 0,
+      "new_native_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "new_exe": false
+    },
+    {
+      "profile": 2,
+      "previous_99_table_rows_preserved_on_catalog_admission": true,
+      "catalog_pools": 154,
+      "previous_145_rules_unchanged": true,
+      "linkage_pools": 9,
+      "api_requests": 16,
+      "requests": [
+        {
+          "pool": "LINKAGE_17_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_17_0_1",
+          "kind": "paid-ten",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_36_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_36_0_1",
+          "kind": "paid-ten",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_48_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_48_0_3",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_54_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_65_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_74_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_74_0_1",
+          "kind": "paid-ten",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_74_0_3",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_77_0_1",
+          "kind": "detail",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_77_0_1",
+          "kind": "paid-ten",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_77_0_1",
+          "kind": "special-1",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_77_0_1",
+          "kind": "special-10",
+          "status": 200
+        },
+        {
+          "pool": "LINKAGE_77_0_1",
+          "kind": "special-ten-retry",
+          "status": 200
+        }
+      ],
+      "distinct_new_draws": 51,
+      "unique_draw_receipts": 6,
+      "explicit_qa_voucher_grants": true,
+      "cold_and_full_99_table_runtime_recovery": true,
+      "exact_old_crisis_calendar_refresh_owners": [
+        1,
+        2
+      ],
+      "no_tables_or_columns_excluded_from_recovery": true,
+      "new_native_inputs": 0,
+      "user_save_touched": false,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "new_exe": false
+    }
+  ],
+  "new_component_requests": 32,
+  "first_profile_successful_requests_repeated": false,
+  "restored_tables": 99,
+  "total_pools": 154,
+  "new_linkage_pools": 9,
+  "prior_145_bindings_preserved": true,
+  "supply_method": "Nine concrete official announcements, imported rule IDs/parameters and previously REA-recovered client consumers",
+  "original_client_verified": false,
+  "natural_voucher_grants_implemented": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "new_rea_process": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "evidence_scope": "Collaboration backend/rules/sync/payment/recovery; natural grants, original-client view and new release incomplete"
+}
