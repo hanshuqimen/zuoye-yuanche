@@ -514,6 +514,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def mail_supply_sources(self):
+        from terralocal.server.gamedata.mail_supply_sources import catalog
+
+        return catalog(self)
+
+    @cached_property
     def instant_ap_items(self):
         from terralocal.server.gamedata.instant_ap import catalog
 

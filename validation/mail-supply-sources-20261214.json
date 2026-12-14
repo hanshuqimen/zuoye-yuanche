@@ -1,0 +1,210 @@
+{
+  "new_distinct_passed": 35,
+  "affected_existing_distinct_passed": 6,
+  "all_distinct_passed": 41,
+  "executions": 42,
+  "successful_executions": 41,
+  "historical_failed_executions": 1,
+  "historical_failures": [
+    {
+      "test": "tests.test_activity_supply_clock::test_supply_use_before_its_recorded_receipt_rolls_back_all_tables",
+      "run": "mail-supply-source-checks-v1",
+      "message": "KeyError: 'code'"
+    }
+  ],
+  "checks": {
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2025_1]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2025_2]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2025_3]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2025_4]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2025_5]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2026_2]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2026_3]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2026_4]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2026_5]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_specific_sources_bind_archive_item_sender_and_separate_deadlines[mail_newyear_2026_6]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[name]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[type]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[ap]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[hasTs]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[display-time]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[boolean-count]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[wrong-reward]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[extra-archive-field]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[sender]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[missing-feature]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_source_reference_corruption_is_rejected[date-kind]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[extra]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[time-bool]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[mail-lifetime]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[cohort]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[supply-expiry]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[identity]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_invalid_source_facts_are_not_silently_enabled[duplicate]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_same_item_can_have_two_explicit_sources_and_different_deadlines": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_missing_optional_source_family_produces_no_delivery_rules[data]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_missing_optional_source_family_produces_no_delivery_rules[table]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_missing_optional_source_family_produces_no_delivery_rules[family]": "mail-supply-source-checks-v1",
+    "tests.test_mail_supply_sources::test_missing_optional_source_family_produces_no_delivery_rules[entries]": "mail-supply-source-checks-v1",
+    "tests.test_activity_supply_clock::test_supply_use_preserves_future_regeneration_anchor_and_retry_is_not_another_dose": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_natural_timed_ticket_draw_and_independent_supply_use": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_expiry_spending_and_rewind_cannot_revive_supply_or_day": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_other_account_cannot_consume_instance_or_inherit_earned_days": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_distinct_concurrent_uses_cannot_overspend_instance": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_supply_last_second_is_usable_then_expires_at_next_second": "mail-supply-source-checks-v1",
+    "tests.test_activity_checkin_transactions::test_inventory_and_sanity_overflow_roll_back_entire_transactions": "mail-supply-source-checks-v1",
+    "tests.test_activity_supply_clock::test_supply_use_before_its_recorded_receipt_rolls_back_all_tables": "mail-supply-source-checks-v2"
+  },
+  "profiles": [
+    {
+      "number": 1,
+      "data_identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "compiled_specific_sources": 10,
+      "prior_collection_capability_43_preserved": true,
+      "prior_campaign_catalog_4_preserved": true,
+      "source_only_does_not_enable_mail_claims": true,
+      "activity": "act50sign",
+      "item": "ap_supply_lt_120",
+      "ap": 120,
+      "prior_code_probes": [
+        {
+          "mode": "before-receipt",
+          "old_code_accepted": true,
+          "old_anchor": 1754107200,
+          "old_code_anchor_after": 1754107199,
+          "committed": false
+        },
+        {
+          "mode": "future-anchor",
+          "old_code_accepted": true,
+          "old_anchor": 1754107800,
+          "old_code_anchor_after": 1754107260,
+          "committed": false
+        }
+      ],
+      "successful_receipt_not_repeated_by_relogin": true,
+      "new_use_preserves_future_anchor": true,
+      "before_receipt_all_tables_rollback": true,
+      "calls": [
+        {
+          "route": "/activity/getActivityCheckInReward",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501
+        }
+      ],
+      "tables": 110,
+      "all_old_rows_preserved": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 1,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "native_client_verified": false,
+      "new_exe_verified": false
+    },
+    {
+      "number": 2,
+      "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "compiled_specific_sources": 10,
+      "prior_collection_capability_43_preserved": true,
+      "prior_campaign_catalog_4_preserved": true,
+      "source_only_does_not_enable_mail_claims": true,
+      "activity": "act50sign",
+      "item": "ap_supply_lt_120",
+      "ap": 120,
+      "prior_code_probes": [
+        {
+          "mode": "before-receipt",
+          "old_code_accepted": true,
+          "old_anchor": 1754107200,
+          "old_code_anchor_after": 1754107199,
+          "committed": false
+        },
+        {
+          "mode": "future-anchor",
+          "old_code_accepted": true,
+          "old_anchor": 1754107800,
+          "old_code_anchor_after": 1754107260,
+          "committed": false
+        }
+      ],
+      "successful_receipt_not_repeated_by_relogin": true,
+      "new_use_preserves_future_anchor": true,
+      "before_receipt_all_tables_rollback": true,
+      "calls": [
+        {
+          "route": "/activity/getActivityCheckInReward",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501
+        }
+      ],
+      "tables": 110,
+      "all_old_rows_preserved": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 1,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "native_client_verified": false,
+      "new_exe_verified": false
+    }
+  ],
+  "schema": "0056_mail_collection unchanged",
+  "compiled_specific_sources": 10,
+  "mail_supply_claim_enabled": false,
+  "natural_newyear_delivery_enabled": false,
+  "native_client_verified": false,
+  "new_exe_verified": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "source_commit": "1feb13d67409a76f76b67c525559b98155bc28f8",
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "reverse_basis": "Previously REA-recovered transform, seven selected consumers 4184 bytes; item-specific stock path >= does not equal generic IsValid >; no new live capture",
+  "expiry_basis": "Ten individually checked community expiry minutes joined to exact imported archive and AP definitions; end-of-minute seconds are local policy",
+  "schedule_basis": "Imported display dates match the official announced window; exact per-mail schedule is not an original server capture",
+  "old_successful_receipts_preserved": true,
+  "source_catalog_does_not_deliver_or_claim_mail": true,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

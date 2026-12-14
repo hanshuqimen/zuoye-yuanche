@@ -87,6 +87,9 @@ def use(ctx, item_id, instance_id, count):
     lot = ctx.session.get(m.Consumable, instance_id)
     if source.expired_at is not None or ctx.now > lot.expires_at:
         raise DomainError("ACTIVITY_SUPPLY_EXPIRED", "此理智药已经过期", 409)
+    claim = ctx.session.get(m.ActivityRewardClaim, (ctx.account_id, source.activity_id, source.claim_key))
+    if ctx.now < claim.claimed_at:
+        raise DomainError("ACTIVITY_SUPPLY_BEFORE_RECEIPT", "当前时间早于这份理智药的领取时间", 409)
     if type(count) is not int or not 1 <= count <= lot.count:
         raise DomainError("INSUFFICIENT_ITEM", "活动理智药数量不足")
     definition = ctx.data.checkin_activities[source.activity_id]
@@ -97,6 +100,6 @@ def use(ctx, item_id, instance_id, count):
     source.spent += count
     lot.count -= count
     sanity.current += amount
-    sanity.last_recovery_at = ctx.now
+    sanity.last_recovery_at = max(sanity.last_recovery_at, ctx.now)
     ctx.emit("ActivitySupplyUsed", item_id=item_id, inst_id=instance_id, count=count, ap=amount)
     return {"items": []}
