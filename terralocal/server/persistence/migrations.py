@@ -38,6 +38,8 @@ from terralocal.server.persistence.models import (
     LocalPackClaim,
     LocalPackOrder,
     LowShopProgress,
+    Mail,
+    MailAttachmentGrant,
     MailCampaignDelivery,
     MainlineCacheGrant,
     MainlineRecordAvatar,
@@ -133,14 +135,16 @@ ACTIVITY_CHECKIN_REVISION = "0051_activity_checkin"
 ACTIVITY_COSMETIC_REVISION = "0052_activity_cosmetics"
 MAIL_REVISION = "0053_mail_lifecycle"
 MAIL_CAMPAIGN_REVISION = "0054_mail_campaigns"
-REVISION = MAIL_CAMPAIGN_REVISION
+MAIL_ATTACHMENT_REVISION = "0055_mail_attachments"
+REVISION = MAIL_ATTACHMENT_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
                      SQUAD_TEMPLATE_REVISION, RETRO_REVISION, MAINLINE_RECORD_REVISION,
                      MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
                      TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
-                     ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION, REVISION)
+                     ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
+                     MAIL_CAMPAIGN_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -156,7 +160,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION,
                        LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION,
                        ACTIVITY_REWARD_REVISION, ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION,
-                       MAIL_REVISION, REVISION}
+                       MAIL_REVISION, MAIL_CAMPAIGN_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -365,6 +369,21 @@ def _legacy_cash_claims(connection):
     connection.execute(claim.insert().from_select(["account_id", "order_id", "acknowledged_at"], rows))
 
 
+def _mail_attachment_schema(connection):
+    from terralocal.server.domain.mail_attachments import LEGACY, legacy_definition
+    from terralocal.server.gamedata.repository import fingerprint
+
+    MailAttachmentGrant.__table__.create(connection, checkfirst=True)
+    claimed = select(Mail.__table__).where(Mail.claimed.is_(True), ~exists(
+        select(MailAttachmentGrant.mail_id).where(MailAttachmentGrant.mail_id == Mail.id)))
+    for row in connection.execute(claimed).mappings():
+        binding = legacy_definition(row)
+        connection.execute(MailAttachmentGrant.__table__.insert().values(mail_id=row["id"],
+            account_id=row["account_id"], policy=LEGACY, legacy=True, gamedata_hash=None,
+            rules_hash=fingerprint(binding), definition=binding, granted_at=None,
+            ap_amount=0, ap_before=None, ap_after=None))
+
+
 def upgrade(engine) -> None:
     with engine.connect() as connection:
         driver = connection.connection.driver_connection
@@ -405,6 +424,7 @@ def upgrade(engine) -> None:
                     NameCardPreference.__table__.create(connection, checkfirst=True)
                     NativeMailState.__table__.create(connection, checkfirst=True)
                     MailCampaignDelivery.__table__.create(connection, checkfirst=True)
+                    _mail_attachment_schema(connection)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -437,7 +457,8 @@ def upgrade(engine) -> None:
                                    RETRO_REVISION, MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION,
                                    MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
                                    TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
-                                   ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION):
+                                   ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
+                                   MAIL_CAMPAIGN_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

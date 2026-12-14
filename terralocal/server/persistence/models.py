@@ -775,6 +775,23 @@ class NativeMailState(Base):
     expired_at: Mapped[int | None] = mapped_column(Integer)
 
 
+class MailAttachmentGrant(Base):
+    __tablename__ = "mail_attachment_grants"
+    __table_args__ = (CheckConstraint("ap_amount >= 0 AND ap_amount <= 2000000000"),
+        CheckConstraint("granted_at IS NULL OR granted_at >= 0"))
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mails.id", ondelete="CASCADE"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    policy: Mapped[str] = mapped_column(String(64))
+    legacy: Mapped[bool] = mapped_column(Boolean, default=False)
+    gamedata_hash: Mapped[str | None] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    granted_at: Mapped[int | None] = mapped_column(Integer)
+    ap_amount: Mapped[int] = mapped_column(Integer, default=0)
+    ap_before: Mapped[int | None] = mapped_column(Integer)
+    ap_after: Mapped[int | None] = mapped_column(Integer)
+
+
 class MailCampaignDelivery(Base):
     __tablename__ = "mail_campaign_deliveries"
     __table_args__ = (UniqueConstraint("mail_id"), CheckConstraint("slot >= 1 AND slot <= 366"),

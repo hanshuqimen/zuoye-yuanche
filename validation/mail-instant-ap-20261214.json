@@ -1,0 +1,556 @@
+{
+  "new_distinct_passed": 42,
+  "affected_existing_distinct_passed": 83,
+  "current_total_distinct_passed": 125,
+  "executions": 126,
+  "successful_executions": 126,
+  "historical_failed_executions": 0,
+  "stages": [
+    {
+      "stage": "mail-ap-checks-v1",
+      "executed": 123,
+      "passed": 123,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "stage": "mail-ap-source-guard-v1",
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "new_native_inputs": 0,
+  "full_goal_complete": false,
+  "source_commit": "7ce80dee639b635457f288611ae8b8faccd4d0fc",
+  "profiles": [
+    {
+      "number": 1,
+      "data_identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 108,
+      "old_107_tables_preserved_except_version": true,
+      "old_account_rows_preserved": true,
+      "legacy_claims_marked_unknown": 15,
+      "no_old_sanity_or_inventory_repair": true,
+      "cases": [
+        {
+          "item": "ap_item_CaH_200",
+          "amount": 200,
+          "name": "双人汉堡餐",
+          "owner": 13,
+          "mail_id": 32,
+          "before_ap": 82,
+          "after_ap": 282,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": true
+        },
+        {
+          "item": "ap_item_SEC_60",
+          "amount": 60,
+          "name": "咸蛋黄味巧克力",
+          "owner": 14,
+          "mail_id": 34,
+          "before_ap": 82,
+          "after_ap": 142,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_amiya",
+          "amount": 100,
+          "name": "阿米娅的烧烤味饼干",
+          "owner": 15,
+          "mail_id": 36,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_blackd",
+          "amount": 100,
+          "name": "讯使的烧烤味饼干",
+          "owner": 16,
+          "mail_id": 38,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_closure",
+          "amount": 100,
+          "name": "可露希尔的烧烤味饼干",
+          "owner": 17,
+          "mail_id": 40,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_doberm",
+          "amount": 100,
+          "name": "杜宾的烧烤味饼干",
+          "owner": 18,
+          "mail_id": 42,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_jesica",
+          "amount": 100,
+          "name": "杰西卡的烧烤味饼干",
+          "owner": 19,
+          "mail_id": 44,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_slchan",
+          "amount": 100,
+          "name": "崖心的烧烤味饼干",
+          "owner": 20,
+          "mail_id": 46,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_texas",
+          "amount": 100,
+          "name": "德克萨斯的烧烤味饼干",
+          "owner": 21,
+          "mail_id": 48,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        }
+      ],
+      "calls": [
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "origin": "v1 before harness NameError"
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200,
+          "origin": "v1 before harness NameError"
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/local/v1/mail/claim",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404
+        }
+      ],
+      "new_calls_in_v2": 25,
+      "inherited_v1_calls": 2,
+      "reserved_items_explicitly_unsupported": [
+        "ap_item_cast3",
+        "ap_item_catap",
+        "ap_item_chen"
+      ],
+      "expected_rejections_rollback_all_tables": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "full_user_views_equal": 9,
+      "messages_are_local_qa_not_natural_sources": true,
+      "native_inputs": 0,
+      "new_exe": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "number": 2,
+      "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 108,
+      "old_107_tables_preserved_except_version": true,
+      "old_account_rows_preserved": true,
+      "legacy_claims_marked_unknown": 15,
+      "no_old_sanity_or_inventory_repair": true,
+      "cases": [
+        {
+          "item": "ap_item_CaH_200",
+          "amount": 200,
+          "name": "双人汉堡餐",
+          "owner": 13,
+          "mail_id": 32,
+          "before_ap": 82,
+          "after_ap": 282,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_SEC_60",
+          "amount": 60,
+          "name": "咸蛋黄味巧克力",
+          "owner": 14,
+          "mail_id": 34,
+          "before_ap": 82,
+          "after_ap": 142,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_amiya",
+          "amount": 100,
+          "name": "阿米娅的烧烤味饼干",
+          "owner": 15,
+          "mail_id": 36,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_blackd",
+          "amount": 100,
+          "name": "讯使的烧烤味饼干",
+          "owner": 16,
+          "mail_id": 38,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_closure",
+          "amount": 100,
+          "name": "可露希尔的烧烤味饼干",
+          "owner": 17,
+          "mail_id": 40,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_doberm",
+          "amount": 100,
+          "name": "杜宾的烧烤味饼干",
+          "owner": 18,
+          "mail_id": 42,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_jesica",
+          "amount": 100,
+          "name": "杰西卡的烧烤味饼干",
+          "owner": 19,
+          "mail_id": 44,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_slchan",
+          "amount": 100,
+          "name": "崖心的烧烤味饼干",
+          "owner": 20,
+          "mail_id": 46,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        },
+        {
+          "item": "ap_item_texas",
+          "amount": 100,
+          "name": "德克萨斯的烧烤味饼干",
+          "owner": 21,
+          "mail_id": 48,
+          "before_ap": 82,
+          "after_ap": 182,
+          "inventory_or_consumable_created": false,
+          "source_amount_basis": "community-reference",
+          "inherited_v1_success": false
+        }
+      ],
+      "calls": [
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/local/v1/mail/claim",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404
+        }
+      ],
+      "new_calls_in_v2": 27,
+      "inherited_v1_calls": 0,
+      "reserved_items_explicitly_unsupported": [
+        "ap_item_cast3",
+        "ap_item_catap",
+        "ap_item_chen"
+      ],
+      "expected_rejections_rollback_all_tables": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "full_user_views_equal": 9,
+      "messages_are_local_qa_not_natural_sources": true,
+      "native_inputs": 0,
+      "new_exe": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "schema": "0055_mail_attachments",
+  "original_client_verified": false,
+  "new_exe": false,
+  "reverse_basis": "Previously REA-recovered mailbox consumers and three selected AP purchase/recovery consumers, 700 bytes; no new live capture or full reverse engineering",
+  "amount_basis": "Individually checked community entries joined to exact imported names, item types and immediate-use descriptions; not an official amount table",
+  "supported_released_instant_ap_items": 9,
+  "unreleased_items_not_opened": 3,
+  "messages_are_local_qa_not_official_natural_delivery": true,
+  "legacy_claim_recovery_and_inventory_left_unchanged": true,
+  "non_mail_generic_instant_ap_gain_supported": false,
+  "generic_actual_checks": {
+    "passed": true,
+    "profiles": [
+      {
+        "number": 1,
+        "transactions": 2,
+        "http_calls": 0,
+        "all_108_tables_unchanged": true,
+        "source_required_501": true,
+        "native_inputs": 0,
+        "file_sha_computed": false
+      },
+      {
+        "number": 2,
+        "transactions": 2,
+        "http_calls": 0,
+        "all_108_tables_unchanged": true,
+        "source_required_501": true,
+        "native_inputs": 0,
+        "file_sha_computed": false
+      }
+    ]
+  },
+  "official_high_sanity_mail_limit_unproven": true,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

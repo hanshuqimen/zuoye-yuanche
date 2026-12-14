@@ -20,7 +20,7 @@ POLICY = "local-mail-lifecycle-v1"
 TABLE = "mail_lifecycle_states"
 # Local sender text never establishes official delivery or a system category.
 PERSON, SYSTEM, SURVEY = 0, 1, 2
-UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "AP_SUPPLY", "AP_ITEM", "ITEM_PACK"}
+UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "AP_SUPPLY", "ITEM_PACK"}
 EVENTS = {"MailReceived": "received_at", "MailRemoved": "removed_at", "MailExpired": "expired_at"}
 
 
@@ -59,7 +59,7 @@ def definition(ctx, row, kind):
             "createdAt": row.created_at, "expiresAt": row.expires_at, "rewards": rewards(ctx, row)}
 
 
-def validate(ctx, *, include_campaigns=True):
+def validate(ctx, *, include_campaigns=True, include_attachments=True):
     entries = {r.id: r for r in ctx.rows(m.Mail)}
     states = {r.mail_id: r for r in ctx.rows(m.NativeMailState)}
     events = list(ctx.session.scalars(select(m.DomainEvent).where(
@@ -116,6 +116,10 @@ def validate(ctx, *, include_campaigns=True):
         from terralocal.server.domain.mail_campaigns import validate as validate_campaigns
 
         validate_campaigns(ctx, entries, states)
+    if include_attachments:
+        from terralocal.server.domain.mail_attachments import validate as validate_attachments
+
+        validate_attachments(ctx, entries, states)
     return entries, states
 
 
@@ -170,11 +174,15 @@ def list_mail(ctx: Context) -> list[dict]:
 
 def inspect_mail(ctx):
     entries, states = validate(ctx)
+    attachments = {r.mail_id: r for r in ctx.rows(m.MailAttachmentGrant)}
     return [{"id": row.id, "title": row.title, "rewards": row.rewards, "claimed": row.claimed,
              "createdAt": row.created_at, "expiresAt": row.expires_at,
              "receivedAt": states[row.id].received_at if row.id in states else None,
              "removedAt": states[row.id].removed_at if row.id in states else None,
-             "expiredAt": states[row.id].expired_at if row.id in states else None}
+             "expiredAt": states[row.id].expired_at if row.id in states else None,
+             "attachmentPolicy": attachments[row.id].policy if row.id in attachments else None,
+             "legacyAttachmentResultUnknown": bool(row.id in attachments and attachments[row.id].legacy),
+             "restoredAp": attachments[row.id].ap_amount if row.id in attachments and not attachments[row.id].legacy else None}
             for row in entries.values()]
 
 
@@ -235,7 +243,11 @@ def receive(ctx, groups):
         if any(i["type"] in UNSUPPORTED for i in grants):
             raise NotImplementedFeature("此邮件奖励需要独立拥有或有期限物品来源")
         state = record(ctx, row)
-        items.extend(ctx.rewards(grants))
+        from terralocal.server.domain.mail_attachments import grant as grant_attachments
+
+        grant_attachments(ctx, row, state)
+        for item in grants:
+            items.extend([item] if item["type"] == "AP_ITEM" else ctx.rewards([item]))
         row.read, row.claimed = True, True
         state.received_at = ctx.now
         claimed.append(row.id)
@@ -297,7 +309,8 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
-                validate(Context(session, data, owner), include_campaigns="mail_campaign_deliveries" in tables)
+                validate(Context(session, data, owner), include_campaigns="mail_campaign_deliveries" in tables,
+                         include_attachments="mail_attachment_grants" in tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件存档不兼容，请保留原存档") from error
     finally:

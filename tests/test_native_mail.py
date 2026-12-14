@@ -394,13 +394,15 @@ def test_0052_upgrade_keeps_old_claimed_mail_without_inventing_receive_time(mail
     ident = seed(runtime, claimed=True)
     runtime.database.close()
     with sqlite3.connect(runtime.settings.database_path) as db:
+        db.execute("DROP TABLE mail_attachment_grants")
         db.execute("DROP TABLE mail_lifecycle_states")
         db.execute("UPDATE alembic_version SET version_num=?", (ACTIVITY_COSMETIC_REVISION,))
     before = read_rows(runtime.settings.database_path)
     upgraded = Runtime(runtime.settings, accepted_snapshot=runtime.qa_accepted)
     try:
         after = read_rows(runtime.settings.database_path)
-        assert set(after) - set(before) == {mail.TABLE} and after[mail.TABLE] == []
+        assert set(after) - set(before) == {mail.TABLE, "mail_attachment_grants"} and after[mail.TABLE] == []
+        assert len(after["mail_attachment_grants"]) == 1
         assert all(after[k] == v for k, v in before.items() if k != "alembic_version")
         assert after["alembic_version"] == [(REVISION,)]
         token = login(upgraded)

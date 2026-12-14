@@ -261,13 +261,15 @@ def test_0053_upgrade_only_adds_empty_delivery_table(campaign_runtime):
     runtime = campaign_runtime
     runtime.database.close()
     with sqlite3.connect(runtime.settings.database_path) as db:
+        db.execute("DROP TABLE mail_attachment_grants")
         db.execute(f"DROP TABLE {TABLE}")
         db.execute("UPDATE alembic_version SET version_num=?", (MAIL_REVISION,))
     before = read_rows(runtime.settings.database_path)
     upgraded = Runtime(runtime.settings, accepted_snapshot=runtime.qa_accepted)
     try:
         after = read_rows(upgraded.settings.database_path)
-        assert set(after)-set(before) == {TABLE} and not after[TABLE]
+        assert set(after)-set(before) == {TABLE, "mail_attachment_grants"} and not after[TABLE]
+        assert not after["mail_attachment_grants"]
         assert after["alembic_version"] == [(REVISION,)]
         assert all(after[key] == value for key, value in before.items() if key != "alembic_version")
     finally:

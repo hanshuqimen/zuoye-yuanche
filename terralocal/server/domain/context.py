@@ -66,6 +66,8 @@ class Context:
 
     def change_item(self, item_id: str, amount: int) -> None:
         definition = self.data.item(item_id)
+        if definition["itemType"] == "AP_ITEM":
+            raise DomainError("IMMEDIATE_AP_SOURCE_REQUIRED", "即时理智道具需要通过已实现的明确来源发放", 501)
         from terralocal.server.gamedata.timed_gacha_vouchers import KINDS
 
         if definition["itemType"] in KINDS:
