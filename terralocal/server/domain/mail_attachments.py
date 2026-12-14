@@ -152,7 +152,8 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
-                validate_mail(Context(session, data, owner))
+                validate_mail(Context(session, data, owner),
+                              include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件附件存档不兼容，请保留原存档") from error
     finally:

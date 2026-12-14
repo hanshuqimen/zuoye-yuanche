@@ -59,7 +59,7 @@ def definition(ctx, row, kind):
             "createdAt": row.created_at, "expiresAt": row.expires_at, "rewards": rewards(ctx, row)}
 
 
-def validate(ctx, *, include_campaigns=True, include_attachments=True):
+def validate(ctx, *, include_campaigns=True, include_attachments=True, include_collections=True):
     entries = {r.id: r for r in ctx.rows(m.Mail)}
     states = {r.mail_id: r for r in ctx.rows(m.NativeMailState)}
     events = list(ctx.session.scalars(select(m.DomainEvent).where(
@@ -120,6 +120,10 @@ def validate(ctx, *, include_campaigns=True, include_attachments=True):
         from terralocal.server.domain.mail_attachments import validate as validate_attachments
 
         validate_attachments(ctx, entries, states)
+    if include_collections:
+        from terralocal.server.domain.mail_collection import validate as validate_collections
+
+        validate_collections(ctx, entries, states)
     return entries, states
 
 
@@ -146,6 +150,11 @@ def reconcile(ctx):
 
     changed = deliver(ctx)
     if changed:
+        entries, states = validate(ctx)
+    from terralocal.server.domain.mail_collection import reconcile as reconcile_collections
+
+    if reconcile_collections(ctx):
+        changed = True
         entries, states = validate(ctx)
     for key, row in entries.items():
         state = states.get(key)
@@ -216,6 +225,7 @@ def selected(ctx, groups):
 
 def mailbox(ctx, groups):
     result = []
+    collections = {r.mail_id: r.collection_id for r in ctx.rows(m.MailCollectionLink)}
     for row, state in selected(ctx, groups):
         if not visible(ctx, row, state):
             raise DomainError("MAIL_UNAVAILABLE", "邮件尚未投递、已经过期或已经删除", 409)
@@ -224,7 +234,7 @@ def mailbox(ctx, groups):
             "items": rewards(ctx, row), "from": row.sender, "subject": row.title, "content": row.body,
             "createAt": row.created_at, "expireAt": row.expires_at if row.expires_at is not None else MAX_TIMESTAMP,
             "receiveAt": state.received_at if state and state.received_at is not None else 0,
-            "state": int(row.claimed), "style": {"route": 0, "banner": ""}, "collectionId": ""})
+            "state": int(row.claimed), "style": {"route": 0, "banner": ""}, "collectionId": collections.get(row.id, "")})
     return {"mailList": result, "surveyMailList": []}
 
 
@@ -252,6 +262,9 @@ def receive(ctx, groups):
         state.received_at = ctx.now
         claimed.append(row.id)
         ctx.emit("MailReceived", mail_id=row.id, policy=POLICY)
+        from terralocal.server.domain.mail_collection import on_received
+
+        on_received(ctx, row)
     ctx.session.flush()
     return {"items": items, "claimed": claimed}
 
@@ -310,7 +323,8 @@ def preflight(data, path):
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
                 validate(Context(session, data, owner), include_campaigns="mail_campaign_deliveries" in tables,
-                         include_attachments="mail_attachment_grants" in tables)
+                         include_attachments="mail_attachment_grants" in tables,
+                         include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件存档不兼容，请保留原存档") from error
     finally:

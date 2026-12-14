@@ -15,7 +15,7 @@ from pydantic import Field, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
-from terralocal.server.domain import accounts, mail
+from terralocal.server.domain import accounts, mail, mail_collection
 from terralocal.server.domain.clock import ServerClock
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -36,7 +36,7 @@ class GM(s.Command):
     @model_validator(mode="after")
     def required_identifier(self):
         if self.action in {"grant-item", "set-item", "grant-operator", "set-acquisition-count", "unlock-stage",
-                           "queue-mainline-cache"}:
+                           "queue-mainline-cache", "send-collection-mail"}:
             if self.id is None:
                 raise ValueError("该 GM 操作需要标识")
         return self
@@ -174,6 +174,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             ctx = Context(session, runtime.require_data(), account_id)
             return {"accountId": account_id, "user": SyncDataAssembler(ctx).assemble(),
                     "mails": mail.inspect_mail(ctx),
+                    "mailCollection": mail_collection.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
@@ -196,6 +197,15 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                 results.append({"id": identifier, "name": name, "code": code,
                                 "type": entry.get("itemType", entry.get("stageType", entry.get("profession")))})
         return {"total": len(results), "entries": results[:min(max(limit, 1), 500)]}
+
+    @app.get("/api/mail-collections", dependencies=[Depends(authorize)])
+    def collection_catalog():
+        from terralocal.server.domain.mail_collection import rules
+
+        catalog = rules(runtime.require_data())
+        return {"available": catalog is not None, "opensAt": catalog["opens"] if catalog else None,
+            "entries": [{"id": key, "title": r["data"]["title"], "kind": r["data"]["type"],
+                         "claimable": r["claimable"]} for key, r in catalog["entries"].items()] if catalog else []}
 
     @app.post("/api/gm", dependencies=[Depends(authorize)])
     def gm(payload: GM):
@@ -231,6 +241,10 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     raise DomainError("MAIL_TITLE_REQUIRED", "请填写邮件标题")
                 session.add(m.Mail(account_id=ctx.account_id, title=payload.title, body=payload.text or "",
                                    rewards=rewards, created_at=ctx.now))
+            elif payload.action == "send-collection-mail":
+                from terralocal.server.domain.mail_collection import send_static
+
+                outcome = send_static(ctx, payload.id, payload.value)
             elif payload.action == "queue-mainline-cache":
                 from terralocal.server.domain.mainline_cache import queue
 
@@ -241,6 +255,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             audit(session, payload.action, ctx.account_id, id=payload.id, value=payload.value,
                   title=payload.title, rewards=[r.model_dump() for r in payload.rewards], outcome=outcome)
             extra = ({"cache": outcome} if payload.action == "queue-mainline-cache" else
+                     {"collectionMail": outcome} if payload.action == "send-collection-mail" else
                      {"roster": outcome} if payload.action == "complete-roster" else
                      {"acquisition": outcome}) if outcome else {}
             return {"ok": True, "revision": ctx.profile.revision, **extra}

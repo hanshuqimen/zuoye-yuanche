@@ -775,6 +775,34 @@ class NativeMailState(Base):
     expired_at: Mapped[int | None] = mapped_column(Integer)
 
 
+class MailCollectionLink(Base):
+    __tablename__ = "mail_collection_links"
+    __table_args__ = (UniqueConstraint("account_id", "collection_id"),
+        CheckConstraint("origin IN ('GM_STATIC','CAMPAIGN')"), CheckConstraint("linked_at >= 0"))
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mails.id", ondelete="CASCADE"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    collection_id: Mapped[str] = mapped_column(String(96))
+    origin: Mapped[str] = mapped_column(String(16))
+    source_id: Mapped[str | None] = mapped_column(String(96))
+    slot: Mapped[int | None] = mapped_column(Integer)
+    policy: Mapped[str] = mapped_column(String(64))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    linked_at: Mapped[int] = mapped_column(Integer)
+
+
+class MailCollectionUnlock(Base):
+    __tablename__ = "mail_collection_unlocks"
+    __table_args__ = (UniqueConstraint("mail_id"), CheckConstraint("unlocked_at >= 0"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    collection_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mail_collection_links.mail_id", ondelete="CASCADE"))
+    policy: Mapped[str] = mapped_column(String(64))
+    link_hash: Mapped[str] = mapped_column(String(64))
+    unlocked_at: Mapped[int] = mapped_column(Integer)
+
+
 class MailAttachmentGrant(Base):
     __tablename__ = "mail_attachment_grants"
     __table_args__ = (CheckConstraint("ap_amount >= 0 AND ap_amount <= 2000000000"),

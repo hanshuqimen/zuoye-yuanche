@@ -1,0 +1,614 @@
+{
+  "new_distinct_passed": 42,
+  "affected_existing_distinct_passed": 125,
+  "all_distinct_passed": 167,
+  "successful_executions": 167,
+  "executions": 195,
+  "historical_failed_executions": 28,
+  "historical_failures": [
+    {
+      "test": "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_food-200]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_gold-0]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_welcome-100]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_deleted_expired_mail_keeps_collection_and_rewind_does_not_repay",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[unknown-404]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[blocked-501]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[zero-400]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[long-400]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[closed-409]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[missing-id-422]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_account_isolation_and_atomic_failed_batch_keep_unlock_and_ap_unchanged",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_concurrent_gm_prepare_is_once_only",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[links-table]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlocks-table]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-hash]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-hash]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[definition]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[data]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[origin]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[owner]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-time]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-time]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-event]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-event]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[duplicate-event]",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    },
+    {
+      "test": "tests.test_mail_collection::test_cold_and_fresh_runtime_restore_keep_collection_independent_of_mail_removal",
+      "run": "mail-collection-checks-v1",
+      "message": "KeyError: 'csrf'"
+    }
+  ],
+  "failure_cause": "Default TestClient testserver Host rejected by existing local-origin protection; fixed test base URL only",
+  "checks": {
+    "tests.test_mail_campaign_delivery::test_0053_upgrade_only_adds_empty_delivery_table": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_account_created_exactly_at_broadcast_is_not_in_before_send_cohort": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_clock_before_recorded_offline_delivery_refuses_claim_atomically[local]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_clock_before_recorded_offline_delivery_refuses_claim_atomically[native]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[count]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[expiry]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[interval]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[name]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[pool]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[sender]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[type]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_compiler_rejects_mismatched_fact_or_reference[voucher]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_concurrent_observation_claim_and_natural_coupon_payment_are_once_only": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[cohort]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[data]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[definition]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[delivery]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[duplicate_event]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[envelope]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[event]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[hash]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[native]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[slot]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[source]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[table]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_damaged_delivery_refuses_startup_without_repairing_or_crediting[time]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_deleted_or_observed_expired_mail_is_not_redelivered_after_rewind": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_delivery_claim_and_pending_slots_survive_cold_and_fresh_runtime_restore": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_delivery_is_not_triggered_by_startup_or_management_context": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_due_delivery_uses_real_game_observer_and_does_not_credit_before_receipt[meta]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_due_delivery_uses_real_game_observer_and_does_not_credit_before_receipt[push]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_due_delivery_uses_real_game_observer_and_does_not_credit_before_receipt[status]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_due_delivery_uses_real_game_observer_and_does_not_credit_before_receipt[sync]": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_first_login_after_deadline_does_not_create_expired_campaign_mail": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_newsletter_reward_credits_only_on_receive_and_keeps_exact_amount": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_offline_catchup_new_account_eligibility_and_account_isolation": "mail-collection-checks-v1",
+    "tests.test_mail_campaign_delivery::test_unsupported_instant_ap_does_not_credit_inventory_or_commit_due_delivery": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_0055_upgrade_adds_empty_tables_then_backfills_only_proven_received_campaign": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_account_isolation_and_atomic_failed_batch_keep_unlock_and_ap_unchanged": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_admin_collection_requires_local_host_session_and_csrf": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[count]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[date]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[identity]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[kind]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[reference]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[sender]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_archive_catalog_requires_matching_fields_and_references[shape]": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_cold_and_fresh_runtime_restore_keep_collection_independent_of_mail_removal": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_collection_auth_body_and_feature_time_are_not_client_controlled": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_concurrent_gm_prepare_is_once_only": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[data]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[definition]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[duplicate-event]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-event]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-hash]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link-time]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[link]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[links-table]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[origin]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[owner]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-event]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-hash]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock-time]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlock]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_corrupt_collection_source_refuses_startup_without_repair[unlocks-table]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_deleted_expired_mail_keeps_collection_and_rewind_does_not_repay": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_empty_source_table_with_wrong_columns_is_not_accepted_as_unused": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_food-200]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_gold-0]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_gm_static_source_only_unlocks_when_received_and_exposes_stamp[qa_archive_welcome-100]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_imported_empty_owned_set_is_two_lists_and_readonly": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[blocked-501]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[closed-409]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[long-400]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[missing-id-422]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[unknown-404]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_invalid_gm_source_does_not_write_mail_or_audit[zero-400]": "mail-collection-checks-v2",
+    "tests.test_mail_collection::test_natural_campaign_stamp_uses_list_extra_data_and_no_second_reward": "mail-collection-checks-v1",
+    "tests.test_mail_collection::test_same_body_and_reward_without_explicit_source_does_not_unlock": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_0054_upgrade_marks_old_claim_unknown_without_recovery_or_inventory_repair": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_bad_batch_rolls_back_ap_currency_native_state_source_and_receipt[foreign]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_bad_batch_rolls_back_ap_currency_native_state_source_and_receipt[huge-count]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_bad_batch_rolls_back_ap_currency_native_state_source_and_receipt[overflow]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_bad_batch_rolls_back_ap_currency_native_state_source_and_receipt[reserved]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_bad_batch_rolls_back_ap_currency_native_state_source_and_receipt[unknown]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_clock_rewind_preserves_future_sanity_recovery_anchor": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_cold_and_full_local_sql_restore_keep_instant_recovery_and_receipt": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_compiler_requires_exact_item_and_immediate_use_semantics[name]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_compiler_requires_exact_item_and_immediate_use_semantics[type]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_compiler_requires_exact_item_and_immediate_use_semantics[usage]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_concurrent_receive_and_same_receipt_relogin_do_not_restore_twice": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[after]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[amount]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[before]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[data]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[definition]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[duplicate-event]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[event-time]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[event]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[hash]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[legacy]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[owner]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[policy]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[source]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[table]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_corrupt_attachment_source_refuses_startup_before_any_write[time]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_deleting_legacy_marker_cannot_reclassify_old_mail_again": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_CaH_200-\\u53cc\\u4eba\\u6c49\\u5821\\u9910-200]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_SEC_60-\\u54b8\\u86cb\\u9ec4\\u5473\\u5de7\\u514b\\u529b-60]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_amiya-\\u963f\\u7c73\\u5a05\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_blackd-\\u8baf\\u4f7f\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_closure-\\u53ef\\u9732\\u5e0c\\u5c14\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_doberm-\\u675c\\u5bbe\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_jesica-\\u6770\\u897f\\u5361\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_slchan-\\u5d16\\u5fc3\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_each_matched_food_restores_immediately_without_inventory_or_consumable[ap_item_texas-\\u5fb7\\u514b\\u8428\\u65af\\u7684\\u70e7\\u70e4\\u5473\\u997c\\u5e72-100]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_generic_gain_requires_declared_source_instead_of_creating_ap_inventory[change]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_generic_gain_requires_declared_source_instead_of_creating_ap_inventory[rewards]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_mixed_duplicate_food_entries_use_one_conserved_grant_and_cross_route_retry[local]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_mixed_duplicate_food_entries_use_one_conserved_grant_and_cross_route_retry[native]": "mail-collection-checks-v1",
+    "tests.test_mail_instant_ap::test_unreleased_and_unknown_rows_do_not_become_supported_from_type_alone": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_0052_upgrade_keeps_old_claimed_mail_without_inventing_receive_time": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[getMetaInfoList-body0-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[getMetaInfoList-body1-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[listMailBox-body8-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[listMailBox-body9-501]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveAllMail-body7-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body2-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body3-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body4-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body5-422]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body6-501]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[removeAllReceivedMail-body10-501]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_bulk_character_furniture_and_local_native_routes_share_one_claim": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_cold_and_fresh_directory_restore_keep_mail_claim_and_tombstone": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_concurrent_receive_relogin_retry_and_new_mail_reusing_sequence": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[listMailBox]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[receiveAllMail]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[removeAllReceivedMail]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_existing_poll_and_status_mail_contracts_with_accepted_fixture": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_foreign_or_wrong_category_and_mixed_unsupported_rewards_are_atomic": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[meta]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[push]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[status]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[boolean-count]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[negative]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[overflow]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[unknown]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[wrong-type]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_local_mail_api_keeps_expired_error_and_can_receive_owned_system_category": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_and_activity_voucher_sources_cannot_share_one_credit": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_claim_failure_rolls_back_source_wallet_and_receipt": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_collection_is_explicitly_unsupported_without_invented_empty_ownership": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[claimed]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[definition]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[event]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[expired]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[hash]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[owner]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[removed]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[source]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[table]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[time]": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_meta_result_is_list_and_current_from_does_not_hide_existing_mail": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_permanent_local_mail_uses_documented_finite_client_bound": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_unreceived_cannot_be_removed_and_tombstone_survives_rewind": "mail-collection-checks-v1",
+    "tests.test_native_mail::test_v002_system_category_is_bound_to_the_owned_mail_record": "mail-collection-checks-v1"
+  },
+  "component_requests": 36,
+  "inherited_v1_successful_requests": 18,
+  "new_v2_requests": 18,
+  "actual_harness_failure_retained": "v1 incorrectly required old retro last_login fields to remain identical after a fresh login",
+  "file_sha_computed": false,
+  "download_verification": false,
+  "native_client_verified": false,
+  "new_exe_verified": false,
+  "full_goal_complete": false,
+  "source_commit": "8fe4acfefb1ef81c9ef5be2ecfcb38ca812aa039",
+  "profiles": [
+    {
+      "number": 1,
+      "data_identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 110,
+      "old_108_upgrade_rows_columns_preserved_except_version": true,
+      "catalog_entries": 92,
+      "claimable_definitions": 43,
+      "proven_old_received_campaigns_archived": 10,
+      "old_claimed_deleted_mail_archived_without_rewards": true,
+      "new_static_gm_qa_mails": [
+        "mail_5002_amiya_1",
+        "mail_callback_2021_CB"
+      ],
+      "new_ap_granted": 200,
+      "normal_wallet_rewards_checked": true,
+      "deleted_mail_collection_retained": true,
+      "empty_account_does_not_own_catalog": true,
+      "admin_inspection": true,
+      "rejections_all_tables_unchanged": true,
+      "calls": [
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/mail-collections",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/gm",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/gm",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/accounts/22",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/api/gm",
+          "status": 501,
+          "expected": 501,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404,
+          "expected": 404,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 422,
+          "expected": 422,
+          "origin": "v1 completed before harness assertion"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 completed before harness assertion"
+        }
+      ],
+      "inherited_v1_calls": 18,
+      "new_calls_in_v2": 0,
+      "old_campaign_login_binding_only_changed": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 3,
+      "native_client_verified": false,
+      "new_exe_verified": false,
+      "dynamic_presentation_policy": "local-ids-and-owned-short-copy",
+      "new_gacha_or_battle": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "number": 2,
+      "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 110,
+      "old_108_upgrade_rows_columns_preserved_except_version": true,
+      "catalog_entries": 92,
+      "claimable_definitions": 43,
+      "proven_old_received_campaigns_archived": 10,
+      "old_claimed_deleted_mail_archived_without_rewards": true,
+      "new_static_gm_qa_mails": [
+        "mail_5002_amiya_1",
+        "mail_callback_2021_CB"
+      ],
+      "new_ap_granted": 200,
+      "normal_wallet_rewards_checked": true,
+      "deleted_mail_collection_retained": true,
+      "empty_account_does_not_own_catalog": true,
+      "admin_inspection": true,
+      "rejections_all_tables_unchanged": true,
+      "calls": [
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/mail-collections",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/accounts/22",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/api/gm",
+          "status": 501,
+          "expected": 501
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404,
+          "expected": 404
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 422,
+          "expected": 422
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "inherited_v1_calls": 0,
+      "new_calls_in_v2": 18,
+      "old_campaign_login_binding_only_changed": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 3,
+      "native_client_verified": false,
+      "new_exe_verified": false,
+      "dynamic_presentation_policy": "local-ids-and-owned-short-copy",
+      "new_gacha_or_battle": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "schema": "0056_mail_collection",
+  "original_client_verified": false,
+  "new_exe": false,
+  "ruff_files": 12,
+  "ruff_passed": true,
+  "reverse_basis": "Existing REA-recovered transform, seven selected archive consumers 4724 bytes and original enum defaults; no new live capture or full reverse engineering",
+  "static_entries": 92,
+  "current_attachment_capability_references": 43,
+  "natural_stamped_sources": [
+    "persona3-2026-daily"
+  ],
+  "dynamic_ids_and_copy_are_local_policy": true,
+  "gm_static_mails_are_explicit_local_qa": true,
+  "complete_archive_history_supported": false,
+  "old_received_campaigns_receive_collection_only_no_second_reward": true,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

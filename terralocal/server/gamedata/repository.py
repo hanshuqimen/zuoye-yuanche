@@ -508,6 +508,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def mail_collections(self):
+        from terralocal.server.gamedata.mail_collection import catalog
+
+        return catalog(self)
+
+    @cached_property
     def instant_ap_items(self):
         from terralocal.server.gamedata.instant_ap import catalog
 

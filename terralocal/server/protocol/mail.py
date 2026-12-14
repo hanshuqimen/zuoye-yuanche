@@ -106,8 +106,9 @@ def router(runtime):
 
     @api.post("/mailCollection/getList")
     def collection(_payload: Command, request: Request):
-        # Collection ownership and unlock sources are separate from received
-        # local mail. An empty response would hide the missing implementation.
-        raise NotImplementedFeature("收藏邮件的独立解锁与来源")
+        from terralocal.server.domain.mail_collection import snapshot
+
+        # This DTO directly inherits object; extraData is a list, no result/ts.
+        return read(request, snapshot)
 
     return api
