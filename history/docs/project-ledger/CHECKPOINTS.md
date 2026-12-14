@@ -637,3 +637,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-14 活动外观源码5df7660ef0494658f534b720b821c44e993cebfd已上传Public MIT mainf54191f6ff22d5eddb72d3df7acf279a1422e7e6，tree6358837b3dfb3bb684e725f9304c90d01633e570，父bedfb62。38对象/30新blob/43新Git对象扫描、1199源文件/513完整提交、3605489字节增量，单次非强制CAS成功。原始blob批次、tree/commit/ref回执及publication-result.json位于.cache/gacha-20261214/public-checkpoint-cosmetics-v1；upload-latest旧raw保留后轮换。44新/28关联72不同检查、双档30ASGI/105表cold与新Runtime恢复、首32夹具父目录错误、会话级名片编辑修正及原版/新EXE/完整目标缺口均已公开。仅实际上传回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称远程恢复通过；旧最后验证指针/旧备份/失败/存档/发行/Git历史保持。此晚到回执下个实质检查点收录，不递归纯回执发布，完整目标ACTIVE。
+
+
+2026-12-14 原版基础邮件源码8167dea87cba9439ca74b208d269f4f0c46976fc已上传Public MIT main095953d90f46b15c79e60b9e172b2d4d6990cd14，tree9ed8620e8cfc7b714bb8007c27a02fc0c8fea48c，父f54191f。33对象/25新blob/39新Git对象扫描，1205源码/514完整历史、3631501字节增量，单次非强制CAS成功。原始批次与tree/commit/ref及publication-result.json在.cache/gacha-20261214/public-checkpoint-mail-v1；upload-latest保留旧raw后轮换。46新/27关联73不同通过、88成功/1历史UID夹具失败、聚合器v1失败识别修正且原v1保留、双档26ASGI/106表完整本地恢复、QA非官方投递及药/特殊拥有/包/问卷/收藏/原版/新EXE/完整目标缺口均已公开。只有实际上传回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称远程恢复通过；旧最后验证指针/旧包/保存/失败/发行/Git历史保持。此晚到回执下个实质检查点收录，不递归纯回执发布；完整目标ACTIVE。

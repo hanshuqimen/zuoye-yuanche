@@ -1,0 +1,750 @@
+{
+  "new_distinct_passed": 37,
+  "affected_existing_distinct_passed": 46,
+  "current_total_distinct_passed": 83,
+  "stages": [
+    {
+      "stage": "mail-campaign-checks-v1",
+      "executed": 35,
+      "passed": 34,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "stage": "mail-campaign-checks-v2",
+      "executed": 47,
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "stage": "mail-campaign-clock-checks-v1",
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "executions": 86,
+  "successful_executions": 85,
+  "historical_failed_executions": 1,
+  "native_client_inputs": 0,
+  "source_commit": "090431a79d9697381d5efd89d42586a744136c03",
+  "profiles": [
+    {
+      "number": 1,
+      "identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "upgraded_tables": 107,
+      "empty_new_table_at_upgrade": true,
+      "old_106_tables_preserved_except_version": true,
+      "existing_account_rows_preserved": true,
+      "calls": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        }
+      ],
+      "sources": [
+        {
+          "source": "newsletter-49-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "31083",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1736586000,
+          "expires": 1737190800,
+          "draws": 0
+        },
+        {
+          "source": "newsletter-52-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "30023",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1745053200,
+          "expires": 1745658000,
+          "draws": 0
+        },
+        {
+          "source": "newsletter-55-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "30063",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1752915600,
+          "expires": 1753520400,
+          "draws": 0
+        },
+        {
+          "source": "persona3-2026-daily",
+          "deliveries": 10,
+          "rewards": [
+            {
+              "id": "LINKAGE_TKT_GACHA_7701",
+              "type": "LINKAGE_TKT_GACHA",
+              "count": 1
+            }
+          ],
+          "first_at": 1788494400,
+          "expires": 1789660800,
+          "draws": 10
+        }
+      ],
+      "accounts": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "full_user_views_equal": 4,
+      "manual_wallet_or_coupon_grants": 0,
+      "native_client_inputs": 0,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "number": 2,
+      "identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "upgraded_tables": 107,
+      "empty_new_table_at_upgrade": true,
+      "old_106_tables_preserved_except_version": true,
+      "existing_account_rows_preserved": true,
+      "calls": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/advancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        }
+      ],
+      "sources": [
+        {
+          "source": "newsletter-49-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "31083",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1736586000,
+          "expires": 1737190800,
+          "draws": 0
+        },
+        {
+          "source": "newsletter-52-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "30023",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1745053200,
+          "expires": 1745658000,
+          "draws": 0
+        },
+        {
+          "source": "newsletter-55-2025",
+          "deliveries": 1,
+          "rewards": [
+            {
+              "id": "4003",
+              "type": "DIAMOND_SHD",
+              "count": 200
+            },
+            {
+              "id": "30063",
+              "type": "MATERIAL",
+              "count": 5
+            }
+          ],
+          "first_at": 1752915600,
+          "expires": 1753520400,
+          "draws": 0
+        },
+        {
+          "source": "persona3-2026-daily",
+          "deliveries": 10,
+          "rewards": [
+            {
+              "id": "LINKAGE_TKT_GACHA_7701",
+              "type": "LINKAGE_TKT_GACHA",
+              "count": 1
+            }
+          ],
+          "first_at": 1788494400,
+          "expires": 1789660800,
+          "draws": 10
+        }
+      ],
+      "accounts": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "full_user_views_equal": 4,
+      "manual_wallet_or_coupon_grants": 0,
+      "native_client_inputs": 0,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "reverse_basis": "Previously verified REA mailbox consumers; explicit announcement facts plus selected actual sender/item/pool/voucher data; not full reverse engineering",
+  "original_client_verified": false,
+  "local_policy": "Before-each-send eligibility for linkage; offline catchup; owned presentation; minute-end converted to half-open next minute",
+  "announcement_campaign_sources": 4,
+  "announcement_campaign_slots": 13,
+  "current_calendar_all_campaigns_closed": true,
+  "additional_actual_clock_checks": {
+    "profiles": [
+      {
+        "number": 1,
+        "offline_deliveries": 10,
+        "new_asgi_calls": 3,
+        "expected_409_before_delivery": true,
+        "expected_501_ap_item": "ap_item_CaH_200",
+        "all_107_tables_unchanged_after_each_rejection": true,
+        "cold_readonly_admission": true,
+        "draws": 0,
+        "manual_wallet_grants": 0,
+        "native_client_inputs": 0
+      },
+      {
+        "number": 2,
+        "offline_deliveries": 10,
+        "new_asgi_calls": 3,
+        "expected_409_before_delivery": true,
+        "expected_501_ap_item": "ap_item_CaH_200",
+        "all_107_tables_unchanged_after_each_rejection": true,
+        "cold_readonly_admission": true,
+        "draws": 0,
+        "manual_wallet_grants": 0,
+        "native_client_inputs": 0
+      }
+    ],
+    "full_goal_complete": false
+  },
+  "unsupported_mail_reward_sources": [
+    "AP_SUPPLY",
+    "AP_ITEM",
+    "PLAYER_AVATAR",
+    "HOME_BACKGROUND",
+    "NAME_CARD_SKIN",
+    "ITEM_PACK"
+  ],
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

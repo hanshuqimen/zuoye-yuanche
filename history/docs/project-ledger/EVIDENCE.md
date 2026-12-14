@@ -1,5 +1,13 @@
 # 验证证据登记
 
+## 2026-12-14 公告邮件来源与投递
+
+.cache/gacha-20261214/mail-sources-research-v1/matched-facts.json双实档引用a7dca9/0。mail-campaign-checks-summary-v2.json汇总三XML：35新首34过1败（64107/6e708b/1）、修正1加46关联47过（34213/f48db4/0）、晚加时钟2及2关联4过（8fae56/0），当前37新46关联83不同已有过、86执行85成功1历史失败。聚合v1因classname含tests前缀分类断言拒绝，v2正确分类，b16afe/0，未重跑。mail-campaign-runtime-v1/verification.json双档各60ASGI/13邮件/10自然券单抽及107表完整本地恢复，3079/65a850/0；mail-campaign-clock-actual-v1/verification.json各3ASGI/10离线邮件/409+501后全部表不变、cold准入，14337/34f65d/0。9Python首Ruff ba999e/0修一排序；晚改2文件Ruff与diff-check过，a3735a/0，但同壳前一聚合器实际断言失败单独保留，不以末命令0掩盖。旧保存/发行保持，无文件SHA/下载校验或原版输入。
+
+## 2026-12-14 全部功能汇总的只读核对
+
+实际HEAD8167dea；protocol/mail.py五条基础邮件路由及收藏501、domain/mail.py不支持集合已读。现存旧EXE路径为dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe，14407533字节，未运行或计算文件散列。公开进度仅据.cache/gacha-20261214/public-checkpoint-mail-v1/publication-result.json实际上传回执（source8167dea/public095953d、uploaded=true、非强制更新）；73个不同邮件检查的历史范围据native-mail-checks-summary-v2.json，不重跑、不新增原版/下载/恢复验收。[功能清单](FEATURES.md)记录本次总结和尚未完整交付的范围。
+
 ## 2026-12-12 暗探附加任务
 
 证据.cache/crisis-20261212/pytest-record-missions-v5.log最终38通过，5559ed/0；pytest-record-mission-affected-v1.log 50通过，3cfd5d/0；ruff-record-missions-v3.log十文件通过，1c3805/0。mainline-mission-runtime-v1/verification.json双档各3新任务/73领取/16ASGI/92表恢复，efa532/0；mainline-mission-final-admission-v1/verification.json最终无新请求再准入两档完整92表不变，030fe5/0。各包装0，文件/整表SHA拦截保持。
@@ -2263,3 +2271,6 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-14 上轮外观5df7660→f54191f上传与邮件静态研究为progress。本轮补V002及网络日期注册，接原版五条基础邮件路由/0053来源与事件双向准入、过期/删除墓碑、按具体集合账号收据、管理时间字段；旧邮件未知领取时间及本地过期400保留。46新增/27关联73不同通过（89执行/88成功，1 UID夹具失败定向修），11Python Ruff/Node过。双实档26 ASGI（20正常/2预期404/2药501/2过期409）、各邮件券支十连10次/106表cold与新Runtime全列行恢复，51415/2153c0/0。明确本地QA非官方自然投递；药/特殊拥有/包/问卷/收藏501，原版/新EXE及全部目标未完。补丁多操作同路径验证拒绝且未落盘、错误路径/排序/UID失败均保留。详mail-native-contract-research报告及.cache/gacha-20261214/native-mail-checks-summary-v2.json。本批待提交及时上传，0文件SHA/下载校验/原版/现用保存，完整目标ACTIVE。
+
+
+2026-12-14 原版基础邮件公开上传：8167dea→095953d，33对象/1205源码/514历史；.cache/gacha-20261214/public-checkpoint-mail-v1/publication-result.json。仅上传，无文件SHA/远程文件回读/下载校验/下载恢复；完整模式/原版/新EXE未完成。

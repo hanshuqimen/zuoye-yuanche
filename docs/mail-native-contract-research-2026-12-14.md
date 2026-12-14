@@ -64,3 +64,6 @@ PlayerDataRequestHandler.get_serializeSettings29583及静态初始化29593已经
 
 
 邮件聚合器v1因ElementTree的Element真假判断把无子节点failure当False，导致阶段列表把首批误写30过0败；声明的88成功/1 UID失败及实际XML不变。现v2明确检查failure/error是否存在，独立重读全部XML证明首批29过1败、总88成功/1败和当前46用例均已有通过，原v1摘要保留，未重跑测试。权威聚合native-mail-checks-summary-v2.json。
+
+
+2026-12-14 原版基础邮件源码8167dea87cba9439ca74b208d269f4f0c46976fc已上传Public MIT main095953d90f46b15c79e60b9e172b2d4d6990cd14，tree9ed8620e8cfc7b714bb8007c27a02fc0c8fea48c，父f54191f。33对象/25新blob/39新Git对象扫描，1205源码/514完整历史、3631501字节增量，单次非强制CAS成功。原始批次与tree/commit/ref及publication-result.json在.cache/gacha-20261214/public-checkpoint-mail-v1；upload-latest保留旧raw后轮换。46新/27关联73不同通过、88成功/1历史UID夹具失败、聚合器v1失败识别修正且原v1保留、双档26ASGI/106表完整本地恢复、QA非官方投递及药/特殊拥有/包/问卷/收藏/原版/新EXE/完整目标缺口均已公开。只有实际上传回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称远程恢复通过；旧最后验证指针/旧包/保存/失败/发行/Git历史保持。此晚到回执下个实质检查点收录，不递归纯回执发布；完整目标ACTIVE。

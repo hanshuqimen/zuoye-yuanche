@@ -22,8 +22,8 @@ def router(runtime):
         from terralocal.server.main import credentials
 
         with runtime.maintenance, runtime.database.transaction() as session:
-            account, _ = authenticate_session(session, *credentials(request))
-            ctx = Context(session, runtime.require_data(), account.id)
+            account, local_session = authenticate_session(session, *credentials(request))
+            ctx = Context(session, runtime.require_data(), account.id, local_session=local_session)
             before = SyncDataAssembler(ctx).assemble()
             from terralocal.server.domain.mail import reconcile
 

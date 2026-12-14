@@ -20,7 +20,7 @@ POLICY = "local-mail-lifecycle-v1"
 TABLE = "mail_lifecycle_states"
 # Local sender text never establishes official delivery or a system category.
 PERSON, SYSTEM, SURVEY = 0, 1, 2
-UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "AP_SUPPLY", "ITEM_PACK"}
+UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "AP_SUPPLY", "AP_ITEM", "ITEM_PACK"}
 EVENTS = {"MailReceived": "received_at", "MailRemoved": "removed_at", "MailExpired": "expired_at"}
 
 
@@ -59,7 +59,7 @@ def definition(ctx, row, kind):
             "createdAt": row.created_at, "expiresAt": row.expires_at, "rewards": rewards(ctx, row)}
 
 
-def validate(ctx):
+def validate(ctx, *, include_campaigns=True):
     entries = {r.id: r for r in ctx.rows(m.Mail)}
     states = {r.mail_id: r for r in ctx.rows(m.NativeMailState)}
     events = list(ctx.session.scalars(select(m.DomainEvent).where(
@@ -112,6 +112,10 @@ def validate(ctx):
             source = ctx.session.get(m.TimedGachaVoucher, (ctx.account_id, item))
             if source is None or type(source.credited) is not int or source.credited < count:
                 invalid()
+    if include_campaigns:
+        from terralocal.server.domain.mail_campaigns import validate as validate_campaigns
+
+        validate_campaigns(ctx, entries, states)
     return entries, states
 
 
@@ -134,7 +138,11 @@ def visible(ctx, row, state=None):
 
 def reconcile(ctx):
     entries, states = validate(ctx)
-    changed = False
+    from terralocal.server.domain.mail_campaigns import deliver
+
+    changed = deliver(ctx)
+    if changed:
+        entries, states = validate(ctx)
     for key, row in entries.items():
         state = states.get(key)
         if (row.expires_at is not None and row.expires_at <= ctx.now
@@ -214,11 +222,15 @@ def mailbox(ctx, groups):
 
 def receive(ctx, groups):
     claimed, items = [], []
-    for row, state in selected(ctx, groups):
+    chosen = selected(ctx, groups)
+    deliveries = {r.mail_id: r.delivered_at for r in ctx.rows(m.MailCampaignDelivery)}
+    for row, state in chosen:
         if not visible(ctx, row, state):
             raise DomainError("MAIL_UNAVAILABLE", "邮件尚未投递、已经过期或已经删除", 409)
         if row.claimed:
             continue
+        if ctx.now < deliveries.get(row.id, row.created_at):
+            raise DomainError("MAIL_CLOCK_BEFORE_DELIVERY", "当前时间早于已记录的邮件投递时间", 409)
         grants = rewards(ctx, row)
         if any(i["type"] in UNSUPPORTED for i in grants):
             raise NotImplementedFeature("此邮件奖励需要独立拥有或有期限物品来源")
@@ -285,7 +297,7 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
-                validate(Context(session, data, owner))
+                validate(Context(session, data, owner), include_campaigns="mail_campaign_deliveries" in tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件存档不兼容，请保留原存档") from error
     finally:

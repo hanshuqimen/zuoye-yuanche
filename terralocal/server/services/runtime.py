@@ -201,6 +201,9 @@ class StartupInputs:
         from terralocal.server.domain.mail import preflight as mail_preflight
 
         mail_preflight(self.data, database_path)
+        from terralocal.server.domain.mail_campaigns import preflight as mail_campaign_preflight
+
+        mail_campaign_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)

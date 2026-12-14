@@ -508,6 +508,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def mail_campaigns(self):
+        from terralocal.server.gamedata.mail_campaigns import catalog
+
+        return catalog(self)
+
+    @cached_property
     def login_activities(self):
         from terralocal.server.gamedata.activity_login import catalog
 

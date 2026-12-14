@@ -775,6 +775,22 @@ class NativeMailState(Base):
     expired_at: Mapped[int | None] = mapped_column(Integer)
 
 
+class MailCampaignDelivery(Base):
+    __tablename__ = "mail_campaign_deliveries"
+    __table_args__ = (UniqueConstraint("mail_id"), CheckConstraint("slot >= 1 AND slot <= 366"),
+        CheckConstraint("account_created_at >= 0 AND delivered_at >= account_created_at"))
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    slot: Mapped[int] = mapped_column(primary_key=True)
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mails.id", ondelete="CASCADE"))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    account_created_at: Mapped[int] = mapped_column(Integer)
+    delivered_at: Mapped[int] = mapped_column(Integer)
+
+
 class Friend(Base):
     __tablename__ = "friends"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
