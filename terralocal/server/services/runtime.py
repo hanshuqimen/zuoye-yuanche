@@ -46,6 +46,11 @@ class StartupInputs:
                              accepted_snapshot=accepted_snapshot) if settings.gamedata_hash else None
         if self.data:
             self.data.verify()
+        crisis_source_path = settings.data_dir / "crisis_v2_sources.json"
+        if crisis_source_path.exists() or crisis_source_path.is_symlink():
+            from terralocal.server.gamedata.crisis_v2_supplements import read_catalog
+
+            self.require_data().crisis_v2 = read_catalog(crisis_source_path, self.require_data())
         self.rogue_content_source = None
         content_path = settings.data_dir / "rogue_content.json"
         if content_path.exists():
@@ -210,6 +215,9 @@ class StartupInputs:
         from terralocal.server.domain.mail_collection import preflight as mail_collection_preflight
 
         mail_collection_preflight(self.data, database_path)
+        from terralocal.server.domain.mail_supplies import preflight as mail_supply_preflight
+
+        mail_supply_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)
@@ -340,7 +348,7 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.timed_gacha_vouchers import reconcile as reconcile_vouchers
 
             reconcile_vouchers(ctx)
-            from terralocal.server.domain.activity_supplies import reconcile as reconcile_supplies
+            from terralocal.server.domain.ap_supplies import reconcile as reconcile_supplies
 
             reconcile_supplies(ctx)
             from terralocal.server.domain.mail import reconcile as reconcile_mail
@@ -405,7 +413,7 @@ class Runtime(StartupInputs):
             if reconcile_vouchers(ctx):
                 ctx.profile.revision += 1
             from terralocal.server.domain.activity_checkin import attend as activity_signin
-            from terralocal.server.domain.activity_supplies import reconcile as reconcile_supplies
+            from terralocal.server.domain.ap_supplies import reconcile as reconcile_supplies
 
             if reconcile_supplies(ctx):
                 ctx.profile.revision += 1

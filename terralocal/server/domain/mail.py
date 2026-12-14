@@ -20,7 +20,7 @@ POLICY = "local-mail-lifecycle-v1"
 TABLE = "mail_lifecycle_states"
 # Local sender text never establishes official delivery or a system category.
 PERSON, SYSTEM, SURVEY = 0, 1, 2
-UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "AP_SUPPLY", "ITEM_PACK"}
+UNSUPPORTED = {"PLAYER_AVATAR", "HOME_BACKGROUND", "NAME_CARD_SKIN", "ITEM_PACK"}
 EVENTS = {"MailReceived": "received_at", "MailRemoved": "removed_at", "MailExpired": "expired_at"}
 
 
@@ -59,7 +59,7 @@ def definition(ctx, row, kind):
             "createdAt": row.created_at, "expiresAt": row.expires_at, "rewards": rewards(ctx, row)}
 
 
-def validate(ctx, *, include_campaigns=True, include_attachments=True, include_collections=True):
+def validate(ctx, *, include_campaigns=True, include_attachments=True, include_collections=True, include_supplies=True):
     entries = {r.id: r for r in ctx.rows(m.Mail)}
     states = {r.mail_id: r for r in ctx.rows(m.NativeMailState)}
     events = list(ctx.session.scalars(select(m.DomainEvent).where(
@@ -124,6 +124,10 @@ def validate(ctx, *, include_campaigns=True, include_attachments=True, include_c
         from terralocal.server.domain.mail_collection import validate as validate_collections
 
         validate_collections(ctx, entries, states)
+    if include_supplies:
+        from terralocal.server.domain.mail_supplies import validate as validate_supplies
+
+        validate_supplies(ctx, entries, states)
     return entries, states
 
 
@@ -256,8 +260,11 @@ def receive(ctx, groups):
         from terralocal.server.domain.mail_attachments import grant as grant_attachments
 
         grant_attachments(ctx, row, state)
+        from terralocal.server.domain.mail_supplies import grant as grant_supplies
+
+        grant_supplies(ctx, row)
         for item in grants:
-            items.extend([item] if item["type"] == "AP_ITEM" else ctx.rewards([item]))
+            items.extend([item] if item["type"] in {"AP_ITEM", "AP_SUPPLY"} else ctx.rewards([item]))
         row.read, row.claimed = True, True
         state.received_at = ctx.now
         claimed.append(row.id)
@@ -324,7 +331,8 @@ def preflight(data, path):
             for owner in session.scalars(select(m.Account.id)):
                 validate(Context(session, data, owner), include_campaigns="mail_campaign_deliveries" in tables,
                          include_attachments="mail_attachment_grants" in tables,
-                         include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables)
+                         include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables,
+                         include_supplies="mail_supply_grants" in tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件存档不兼容，请保留原存档") from error
     finally:

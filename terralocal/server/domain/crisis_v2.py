@@ -67,8 +67,14 @@ def preflight(data, path, *, require_existing_binding=False):
             return
         rows = connection.execute("SELECT gamedata_hash,catalog_hash,policy_version FROM crisis_v2_accounts").fetchall()
         for digest, binding, policy in rows:
-            if (catalog is None or digest != data.manifest["hash"] or binding != catalog.fingerprint or policy != POLICY):
+            if (catalog is None or digest != data.manifest["hash"]
+                    or not catalog.accepts_binding(binding) or policy != POLICY):
                 raise ValueError("危机合约保存绑定了其他数据或信息源；请保留原配置和存档")
+        for account_id, binding in connection.execute("SELECT account_id,catalog_hash FROM crisis_v2_accounts"):
+            for season_id, in connection.execute("SELECT season_id FROM crisis_v2_seasons WHERE account_id=?",
+                                                  (account_id,)):
+                if not catalog.accepts_binding(binding, season_id):
+                    raise ValueError("危机合约保存赛季不属于其已绑定的信息来源")
         if has_battles:
             from terralocal.server.domain.crisis_v2_battles import preflight as preflight_battles
 
@@ -79,7 +85,7 @@ def _account(ctx):
     row = ctx.session.get(m.CrisisV2Account, ctx.account_id)
     catalog = ctx.data.crisis_v2
     if (row is None or row.gamedata_hash != ctx.data.manifest["hash"]
-            or row.catalog_hash != catalog.fingerprint or row.policy_version != POLICY):
+            or not catalog.accepts_binding(row.catalog_hash) or row.policy_version != POLICY):
         raise DomainError("CRISIS_V2_STATE_INCOMPATIBLE", "危机合约存档未初始化或版本不匹配", 503)
     return row
 
@@ -100,6 +106,11 @@ def initialize(ctx):
         ctx.session.add(account)
         ctx.session.flush()
     _account(ctx)
+    if current and not catalog.accepts_binding(account.catalog_hash, current):
+        # Promote only when this account actually enters an appended season.
+        # Existing progress, battle bindings and claim receipts stay untouched.
+        account.catalog_hash = catalog.fingerprint
+        changed = True
     if current and ctx.session.get(m.CrisisV2Season, (ctx.account_id, current)) is None:
         ctx.session.add(m.CrisisV2Season(account_id=ctx.account_id, season_id=current))
         ctx.session.flush()
@@ -149,7 +160,8 @@ def snapshot(ctx):
     seasons = {}
     try:
         for row in ctx.read_rows(m.CrisisV2Season):
-            if row.season_id not in catalog.permanent:
+            if (row.season_id not in catalog.permanent
+                    or not catalog.accepts_binding(account.catalog_hash, row.season_id)):
                 raise DomainError("CRISIS_V2_STATE_INCOMPATIBLE", "危机合约赛季信息源缺失", 503)
             expected = {catalog.permanent[row.season_id], *catalog.temporary[row.season_id]}
             actual = {key for season, key in maps if season == row.season_id}

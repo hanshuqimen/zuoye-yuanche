@@ -42,12 +42,12 @@ def _version(request):
     return COIN_VERSION if any(mission.type != 2 for mission in request.missions) else VERSION
 
 
-def binding(data, request):
+def binding(data, request, *, catalog_hash=None):
     return fingerprint(
         {
             "version": _version(request),
             "game_data_hash": data.manifest["hash"],
-            "catalog_hash": data.crisis_v2.fingerprint,
+            "catalog_hash": data.crisis_v2.fingerprint if catalog_hash is None else catalog_hash,
             "request": request.canonical().model_dump(),
         }
     )
@@ -98,7 +98,7 @@ def validate(data, account_id, record, current):
         expected = _plan(data, receipt.season_id, request, receipt.source_map, receipt.created_at)
     except DomainError as exc:
         raise ValueError("任务回执的首次领取资格或奖励不再匹配") from exc
-    digest = binding(data, request)
+    digest = binding(data, request, catalog_hash=receipt.catalog_hash)
     if (
         receipt.version != _version(request)
         or record["account_id"] != account_id
@@ -107,7 +107,7 @@ def validate(data, account_id, record, current):
         or record["request_hash"] != digest
         or record["created_at"] != receipt.created_at
         or receipt.game_data_hash != data.manifest["hash"]
-        or receipt.catalog_hash != data.crisis_v2.fingerprint
+        or not data.crisis_v2.accepts_binding(receipt.catalog_hash, receipt.season_id)
         or request != request.canonical()
         or receipt.response != expected
         or receipt.hash != fingerprint(receipt.model_dump(exclude={"hash"}))
@@ -175,7 +175,12 @@ def claim(ctx, request, *, shop=None):
         raise DomainError("CRISIS_V2_NOT_CONFIGURED", "尚未导入匹配的危机合约信息源", 503)
     account = crisis_v2._account(ctx)
     digest = binding(ctx.data, request)
-    old = ctx.session.get(m.Receipt, (ctx.account_id, PREFIX + digest))
+    prior_keys = [PREFIX + binding(ctx.data, request, catalog_hash=prior) for prior in ctx.data.crisis_v2.bindings]
+    predecessors = ctx.session.scalars(select(m.Receipt).where(
+        m.Receipt.account_id == ctx.account_id, m.Receipt.key.in_(prior_keys))).all()
+    if len(predecessors) > 1:
+        raise DomainError("CRISIS_V2_STATE_INCOMPATIBLE", "同一任务存在多个来源回执", 503)
+    old = predecessors[0] if predecessors else None
     try:
         if old is not None:
             saved = ClaimReceipt.model_validate(old.result)

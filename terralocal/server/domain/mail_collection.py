@@ -10,7 +10,13 @@ from sqlalchemy.orm import Session
 
 from terralocal.server.domain.clock import MAX_TIMESTAMP
 from terralocal.server.domain.errors import DomainError, NotImplementedFeature
-from terralocal.server.gamedata.mail_collection import POLICY, STAMPED_CAMPAIGNS, campaign_definition, wire
+from terralocal.server.gamedata.mail_collection import (
+    POLICY,
+    STAMPED_CAMPAIGNS,
+    campaign_definition,
+    static_campaign_archive,
+    wire,
+)
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.json_values import same_json_value
 from terralocal.server.persistence import models as m
@@ -50,10 +56,11 @@ def entry_for_link(ctx, link):
             invalid()
         definition = catalog["entries"].get(link.collection_id)
     elif link.origin == "CAMPAIGN":
-        if type(link.slot) is not int or link.source_id not in STAMPED_CAMPAIGNS:
+        rule = ctx.data.mail_campaigns.get(link.source_id)
+        if (type(link.slot) is not int or link.source_id not in STAMPED_CAMPAIGNS
+                and static_campaign_archive(ctx.data, rule) is None):
             invalid()
         delivery = ctx.session.get(m.MailCampaignDelivery, (ctx.account_id, link.source_id, link.slot))
-        rule = ctx.data.mail_campaigns.get(link.source_id)
         if (delivery is None or rule is None or delivery.mail_id != link.mail_id
                 or not 1 <= link.slot <= len(rule["slots"]) or link.linked_at < delivery.delivered_at):
             invalid()
@@ -159,7 +166,9 @@ def reconcile(ctx):
         invalid()
     changed = False
     for delivery in ctx.rows(m.MailCampaignDelivery):
-        if delivery.source_id not in STAMPED_CAMPAIGNS or delivery.delivered_at > ctx.now:
+        rule = ctx.data.mail_campaigns.get(delivery.source_id)
+        if (delivery.source_id not in STAMPED_CAMPAIGNS and static_campaign_archive(ctx.data, rule) is None
+                or delivery.delivered_at > ctx.now):
             continue
         row = ctx.session.get(m.Mail, delivery.mail_id)
         state = ctx.session.get(m.NativeMailState, row.id)
@@ -186,12 +195,16 @@ def send_static(ctx, collection_id, lifetime):
         raise DomainError("INVALID_MAIL_LIFETIME", "本地重发邮件有效期应为1秒至31天")
     if not definition["claimable"]:
         raise NotImplementedFeature("此收藏邮件附件尚缺已实现的明确来源")
+    supply = ctx.data.mail_supply_sources.get(collection_id)
+    if supply is not None and not supply["scheduled_at"] <= ctx.now <= supply["supply_expires_at"]:
+        raise DomainError("COLLECTION_SUPPLY_UNAVAILABLE", "这项理智药尚未发放或已经过期", 409)
     if any(r.collection_id == collection_id for r in ctx.rows(m.MailCollectionLink)):
         raise DomainError("COLLECTION_MAIL_ALREADY_SENT", "本账号已经准备过这项盖戳邮件", 409)
     archive = definition["data"]
+    expires = min(ctx.now+lifetime, supply["supply_expires_at"]+1) if supply is not None else ctx.now+lifetime
     message = m.Mail(account_id=ctx.account_id, title=archive["title"], body=archive["content"],
         sender=archive["senderId"], rewards=deepcopy(archive["rewardList"]), created_at=ctx.now,
-        expires_at=ctx.now+lifetime)
+        expires_at=expires)
     ctx.session.add(message)
     ctx.session.flush()
     add_link(ctx, message, definition, "GM_STATIC")
@@ -206,7 +219,8 @@ def snapshot(ctx):
     links, owned = validate(ctx, entries, states)
     selected = sorted((links[r.mail_id] for r in owned.values()), key=lambda r: r.collection_id)
     return {"unlockIdList": [r.collection_id for r in selected],
-            "extraData": [wire(entry_for_link(ctx, r)["data"]) for r in selected if r.origin == "CAMPAIGN"]}
+            "extraData": [wire(entry_for_link(ctx, r)["data"]) for r in selected
+                          if r.origin == "CAMPAIGN" and r.collection_id not in rules(ctx.data)["entries"]]}
 
 
 def inspect(ctx):
@@ -253,7 +267,7 @@ def preflight(data, path):
     try:
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
-                validate_mail(Context(session, data, owner))
+                validate_mail(Context(session, data, owner), include_supplies="mail_supply_grants" in tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("邮件收藏存档不兼容，请保留原存档") from error
     finally:

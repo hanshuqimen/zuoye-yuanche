@@ -106,7 +106,7 @@ def validate_record(data, parent, saved):
     catalog = data.crisis_v2
     if (saved["battle_id"] != parent["id"] or saved["account_id"] != parent["account_id"]
             or saved["policy_version"] != POLICY or saved["gamedata_hash"] != data.manifest["hash"]
-            or saved["catalog_hash"] != catalog.fingerprint):
+            or not catalog.accepts_binding(saved["catalog_hash"], saved["season_id"])):
         raise ValueError("危机合约战斗的账号或版本绑定不匹配")
     key = (saved["season_id"], saved["map_id"])
     if key not in catalog.rules:

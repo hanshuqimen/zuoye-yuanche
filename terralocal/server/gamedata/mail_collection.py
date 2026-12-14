@@ -74,19 +74,36 @@ def _catalog(data):
                     or not 1 <= item["count"] <= 2_000_000_000 or item["id"] in refs):
                 raise ValueError("收藏邮件附件非法")
             refs[item["id"]] = deepcopy(reference(data, item["id"], item["type"]))
-            claimable &= item["type"] not in BLOCKED and (item["type"] != "AP_ITEM" or item["id"] in data.instant_ap_items)
+            if item["type"] == "AP_SUPPLY":
+                matched = data.mail_supply_sources.get(key)
+                claimable &= matched is not None and matched["item_id"] == item["id"]
+            else:
+                claimable &= item["type"] not in BLOCKED and (item["type"] != "AP_ITEM" or item["id"] in data.instant_ap_items)
         binding = {"policy": POLICY, "opens": const["funcOpenTs"], "data": deepcopy(row),
                    "sender_reference": deepcopy(sender), "reward_references": refs}
         result[key] = {"data": deepcopy(row), "binding": binding, "hash": fingerprint(binding), "claimable": bool(claimable)}
     return {"opens": const["funcOpenTs"], "entries": result}
 
 
+def static_campaign_archive(data, rule):
+    if rule is None or "archive_id" not in rule:
+        return None
+    archive_id = rule["archive_id"]
+    source = data.mail_supply_sources.get(archive_id)
+    return archive_id if (source is not None and rule["source"] == "archive-"+archive_id
+        and rule.get("supply_source_hash") == source["hash"]) else None
+
+
 def campaign_definition(data, rule, slot):
-    if rule["source"] not in STAMPED_CAMPAIGNS or not 1 <= slot <= len(rule["slots"]):
+    archive_id = static_campaign_archive(data, rule)
+    if (rule["source"] not in STAMPED_CAMPAIGNS and archive_id is None
+            or not 1 <= slot <= len(rule["slots"])):
         raise ValueError("此公告没有已核盖戳来源")
     catalog = data.mail_collections
     if catalog is None:
         raise ValueError("此数据未导入收藏目录")
+    if archive_id is not None:
+        return catalog["entries"][archive_id]
     message = envelope(rule, slot)
     ident = f"tl_{rule['source']}_d{slot:03}"
     if len(ident) > 96 or ident in catalog["entries"]:

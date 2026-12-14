@@ -1,0 +1,707 @@
+{
+  "new_distinct_passed": 30,
+  "executions": 35,
+  "successful_executions": 33,
+  "historical_fixture_failures": 2,
+  "current_failed": 0,
+  "prior_mail_distinct_passed": 212,
+  "mail_and_supplements_distinct_passed": 242,
+  "mail_and_supplements_executions": 247,
+  "historical_actual_failure_preserved": [
+    "mail-supply-grants-v1 missing S3 full sync",
+    "mail-supply-grants-v2 missing S3 useItem"
+  ],
+  "actual_calls": 91,
+  "inherited_calls": 58,
+  "new_calls_in_v3": 33,
+  "actual_final_statuses": {
+    "200": 75,
+    "409": 12,
+    "501": 4
+  },
+  "tables_per_profile": 111,
+  "actual_local_recovery_passed": true,
+  "supplemented_seasons": [
+    "S2",
+    "S3",
+    "S5"
+  ],
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "native_inputs": 0,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "ruff_files": 24,
+  "ruff_passed": true,
+  "diff_whitespace_passed": true,
+  "new_rea_process": false,
+  "source_commit": "b414224755e77b7898d6dd6855edf8a92a6b1d80",
+  "profiles": [
+    {
+      "number": 1,
+      "data_identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 111,
+      "cases": [
+        {
+          "year": 2025,
+          "source_ids": [
+            "mail_newyear_2025_1",
+            "mail_newyear_2025_2",
+            "mail_newyear_2025_3",
+            "mail_newyear_2025_4",
+            "mail_newyear_2025_5"
+          ],
+          "natural_mails": 5,
+          "late_eligible_account_created_at": 1738079999,
+          "fixed_cohort_cutoff": 1738080000,
+          "exact_cutoff_excluded": true,
+          "receipt_ap_change": 0,
+          "used_ap": 200,
+          "credited": 5,
+          "spent": 2,
+          "expired": 3,
+          "instances_left": 0,
+          "native_static_ids_no_extra_data": true,
+          "deleted_collection_retained": true,
+          "future_anchor_preserved": true,
+          "receipts_replayed_without_second_grant_or_dose": true,
+          "unbound_same_item_rejected": true,
+          "inclusive_expiry_checked": true
+        },
+        {
+          "year": 2026,
+          "source_ids": [
+            "mail_newyear_2026_2",
+            "mail_newyear_2026_3",
+            "mail_newyear_2026_4",
+            "mail_newyear_2026_5",
+            "mail_newyear_2026_6"
+          ],
+          "natural_mails": 5,
+          "late_eligible_account_created_at": 1771257599,
+          "fixed_cohort_cutoff": 1771257600,
+          "exact_cutoff_excluded": true,
+          "receipt_ap_change": 0,
+          "used_ap": 200,
+          "credited": 5,
+          "spent": 2,
+          "expired": 3,
+          "instances_left": 0,
+          "native_static_ids_no_extra_data": true,
+          "deleted_collection_retained": true,
+          "future_anchor_preserved": true,
+          "receipts_replayed_without_second_grant_or_dose": true,
+          "unbound_same_item_rejected": true,
+          "inclusive_expiry_checked": true
+        }
+      ],
+      "calls": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/accounts/25",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/accounts/27",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "old_110_upgrade_rows_and_columns_preserved_except_revision": true,
+      "old_account_rows_preserved": true,
+      "old_four_campaign_definitions_preserved": true,
+      "old_92_archive_bindings_preserved": true,
+      "current_claimable_capability": 53,
+      "natural_sources": 14,
+      "all_sources_closed_at_final_clock": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 4,
+      "native_client_verified": false,
+      "new_exe_verified": false,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "schedule_and_minute_precision_policies_retained": true,
+      "unknown_legacy_claims_not_refilled": true,
+      "inherited_v1_calls": 42,
+      "new_calls_in_v2": 0,
+      "evidence_directory": ".cache/gacha-20261214/mail-supply-grants-runtime-v1/1",
+      "historical_full_sync_gap": null
+    },
+    {
+      "number": 2,
+      "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 111,
+      "cases": [
+        {
+          "year": 2025,
+          "source_ids": [
+            "mail_newyear_2025_1",
+            "mail_newyear_2025_2",
+            "mail_newyear_2025_3",
+            "mail_newyear_2025_4",
+            "mail_newyear_2025_5"
+          ],
+          "natural_mails": 5,
+          "late_eligible_account_created_at": 1738079999,
+          "fixed_cohort_cutoff": 1738080000,
+          "exact_cutoff_excluded": true,
+          "receipt_ap_change": 0,
+          "used_ap": 200,
+          "credited": 5,
+          "spent": 2,
+          "expired": 3,
+          "instances_left": 0,
+          "native_static_ids_no_extra_data": true,
+          "deleted_collection_retained": true,
+          "future_anchor_preserved": true,
+          "receipts_replayed_without_second_grant_or_dose": true,
+          "unbound_same_item_rejected": true,
+          "inclusive_expiry_checked": true,
+          "full_sync_unavailable_at_expiry": false,
+          "affected_boundary_delta_scope": "full user delta"
+        },
+        {
+          "year": 2026,
+          "source_ids": [
+            "mail_newyear_2026_2",
+            "mail_newyear_2026_3",
+            "mail_newyear_2026_4",
+            "mail_newyear_2026_5",
+            "mail_newyear_2026_6"
+          ],
+          "natural_mails": 5,
+          "late_eligible_account_created_at": 1771257599,
+          "fixed_cohort_cutoff": 1771257600,
+          "exact_cutoff_excluded": true,
+          "receipt_ap_change": 0,
+          "used_ap": 200,
+          "credited": 5,
+          "spent": 2,
+          "expired": 3,
+          "instances_left": 0,
+          "native_static_ids_no_extra_data": true,
+          "deleted_collection_retained": true,
+          "future_anchor_preserved": true,
+          "receipts_replayed_without_second_grant_or_dose": true,
+          "unbound_same_item_rejected": true,
+          "inclusive_expiry_checked": true,
+          "full_sync_unavailable_at_expiry": false,
+          "affected_boundary_delta_scope": "full user delta"
+        }
+      ],
+      "calls": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/api/accounts/25",
+          "status": 200,
+          "expected": 200,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501,
+          "origin": "v1 success before missing S3 info"
+        },
+        {
+          "route": "/account/syncData",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/crisisV2/getInfo",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/session",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/accounts/27",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/api/gm",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501,
+          "expected": 501
+        },
+        {
+          "route": "/account/syncData",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/user/useItem",
+          "status": 409,
+          "expected": 409
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/mailCollection/getList",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/account/syncData",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/crisisV2/getInfo",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/account/syncData",
+          "status": 200,
+          "expected": 200
+        },
+        {
+          "route": "/crisisV2/getInfo",
+          "status": 200,
+          "expected": 200
+        }
+      ],
+      "old_110_upgrade_rows_and_columns_preserved_except_revision": true,
+      "old_account_rows_preserved": true,
+      "old_four_campaign_definitions_preserved": true,
+      "old_92_archive_bindings_preserved": true,
+      "current_claimable_capability": 53,
+      "natural_sources": 14,
+      "all_sources_closed_at_final_clock": true,
+      "complete_local_sql_cold_and_fresh_runtime": true,
+      "complete_user_views_checked": 4,
+      "inherited_v1_calls": 16,
+      "new_calls_in_v3": 33,
+      "additional_source_windows": [
+        {
+          "season": "crisis_v2_season_2_1",
+          "at": 1711612800,
+          "info_matches_imported_source": true,
+          "maps": 5,
+          "fresh_progress_zero": true
+        },
+        {
+          "season": "crisis_v2_season_5_1",
+          "at": 1782460800,
+          "info_matches_imported_source": true,
+          "maps": 5,
+          "fresh_progress_zero": true
+        }
+      ],
+      "historical_full_sync_gap": {
+        "season": "crisis_v2_season_3_1",
+        "at": 1739131199,
+        "prior_code": "CRISIS_V2_INFO_MISSING",
+        "still_unresolved": false,
+        "native_sync_and_use_now_200": true,
+        "resume_clock_for_new_copy_startup": 1797177600,
+        "no_fabricated_info_or_global_guard_change": true
+      },
+      "native_client_verified": false,
+      "new_exe_verified": false,
+      "file_sha_computed": false,
+      "download_verification": false,
+      "schedule_and_minute_precision_policies_retained": true,
+      "unknown_legacy_claims_not_refilled": true
+    }
+  ],
+  "schema": "0057_mail_supplies",
+  "reverse_basis": "Existing REA-recovered Crisis info/current/nst and AP instance consumers; no new REA process or native capture",
+  "source_basis": "Pinned third-party S2/S3/S5 info, validated against shared seasons and client consumers; not an official response capture",
+  "prior_data_and_receipt_bindings_preserved": true,
+  "source_files_not_published": true,
+  "old_exe_schema": "0042_module_missions",
+  "new_file_sha_calculation": false,
+  "download_restore_performed": false
+}

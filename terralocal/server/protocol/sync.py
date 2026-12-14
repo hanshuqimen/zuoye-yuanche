@@ -181,9 +181,16 @@ class SyncDataAssembler:
     def consumables(self):
         from terralocal.server.domain.activity_supplies import snapshot as supply_snapshot
         from terralocal.server.domain.limited_contracts import snapshot
+        from terralocal.server.domain.mail_supplies import snapshot as mail_supply_snapshot
         from terralocal.server.domain.timed_gacha_vouchers import snapshot as voucher_snapshot
 
-        lots = {**snapshot(self.ctx), **voucher_snapshot(self.ctx), **supply_snapshot(self.ctx)}
+        lots = {}
+        for group in (snapshot(self.ctx), voucher_snapshot(self.ctx), supply_snapshot(self.ctx), mail_supply_snapshot(self.ctx)):
+            for item, instances in group.items():
+                target = lots.setdefault(item, {})
+                if target.keys() & instances.keys():
+                    raise DomainError("CONSUMABLE_SOURCE_CONFLICT", "同一物品实例出现重复来源", 503)
+                target.update(instances)
         return {"consumable": lots} if lots else {}
 
     def namecard(self):

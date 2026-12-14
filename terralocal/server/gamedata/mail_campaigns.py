@@ -91,6 +91,24 @@ def catalog(data, *, sources=None):
             "sender": SENDER, "sender_data": deepcopy(sender), "rewards": rewards,
             "item_references": references, "pool": deepcopy(pool), "voucher": deepcopy(voucher)}
         result[source["id"]] = {**binding, "binding": binding, "hash": fingerprint(binding)}
+    if sources is None:
+        from terralocal.server.gamedata.mail_supply_sources import catalog as supply_catalog
+
+        supply_rules = getattr(data, "mail_supply_sources", None)
+        for archive_id, source in (supply_catalog(data) if supply_rules is None else supply_rules).items():
+            archive = source["binding"]["archive"]
+            ident = "archive-"+archive_id
+            if ident in result or len(ident) > 96:
+                raise ValueError("具体邮件来源与公告目录冲突")
+            binding = {"policy": POLICY, "source": ident, "url": source["announcement"],
+                "slots": [source["scheduled_at"]], "expires": source["mail_expires_at"],
+                "cohort": "announced-fixed-cutoff", "cohort_before": source["cohort_before"],
+                "title": archive["title"], "body": archive["content"], "sender": archive["senderId"],
+                "sender_data": deepcopy(source["binding"]["sender_reference"]),
+                "rewards": deepcopy(archive["rewardList"]),
+                "item_references": {source["item_id"]: {"name": source["name"], "type": "AP_SUPPLY"}},
+                "pool": None, "voucher": None, "archive_id": archive_id, "supply_source_hash": source["hash"]}
+            result[ident] = {**binding, "binding": binding, "hash": fingerprint(binding)}
     return result
 
 

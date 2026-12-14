@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_commit": "1feb13d67409a76f76b67c525559b98155bc28f8",
+  "source_commit": "b414224755e77b7898d6dd6855edf8a92a6b1d80",
   "baseline_source_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
   "license": "MIT",
   "files": [
@@ -36,8 +36,8 @@
     {
       "source_path": "CHANGELOG.md",
       "published_path": "history/CHANGELOG.md",
-      "original_git_blob": "354d608669fab36bc81aad8182b633f02303dd51",
-      "public_bytes": 324516,
+      "original_git_blob": "cdfe6ff3558bd17d7398fb84e206b454356838e7",
+      "public_bytes": 326938,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -59,23 +59,23 @@
       "source_path": "README.md",
       "published_path": "README.md",
       "original_git_blob": "422d305ac0154f467439d54fb772c4cb366d5b72",
-      "public_bytes": 97420,
+      "public_bytes": 98902,
       "modified_for_publication": true,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "ROADMAP.md",
       "published_path": "history/ROADMAP.md",
-      "original_git_blob": "26809418197d668fac51a561949f1faa5fc09111",
-      "public_bytes": 284705,
+      "original_git_blob": "e87143ad8df18819e2ea6f92e7d71736d8d86daa",
+      "public_bytes": 287138,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "STATUS.md",
       "published_path": "history/STATUS.md",
-      "original_git_blob": "d1cdbd691150d138e07dede05ed684ffb60555d5",
-      "public_bytes": 321229,
+      "original_git_blob": "6dec8e1a267db99ef60380ede255a7c838f72b14",
+      "public_bytes": 323824,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -425,6 +425,14 @@
       "published_path": "history/docs/compatibility.md",
       "public_sha256": "ba67d3cbcbb1e7a6a50f5a95826b04088d0589f74b96e4449b4d0ee6d41c8ceb",
       "modified_for_publication": false
+    },
+    {
+      "source_path": "docs/crisis-additive-information-2026-12-14.md",
+      "published_path": "docs/crisis-additive-information-2026-12-14.md",
+      "original_git_blob": "24a2eb0482d4f85983304cda186c5948018c35ee",
+      "public_bytes": 5240,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/crisis-atomic-clears-2026-11-21.md",
@@ -844,10 +852,18 @@
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
+      "source_path": "docs/mail-supply-grants-2026-12-14.md",
+      "published_path": "docs/mail-supply-grants-2026-12-14.md",
+      "original_git_blob": "28eb9f518615eac083101b0c95340da95da7fa99",
+      "public_bytes": 6401,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "docs/mail-supply-sources-and-clock-2026-12-14.md",
       "published_path": "docs/mail-supply-sources-and-clock-2026-12-14.md",
-      "original_git_blob": "3b6dc1d0e2e8fa8f3b2b82e93d8725faac6e2350",
-      "public_bytes": 7462,
+      "original_git_blob": "62b3c6de204475847469b486b1912d77b60bdf91",
+      "public_bytes": 8822,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -1125,40 +1141,40 @@
     {
       "source_path": "docs/project-ledger/CHECKPOINTS.md",
       "published_path": "history/docs/project-ledger/CHECKPOINTS.md",
-      "original_git_blob": "9eecdc6e3c5fe16fcd6e66a7fd7a61c849dceed5",
-      "public_bytes": 220622,
+      "original_git_blob": "2539c50f8cd03449d1115fdc3227c11894b4cf85",
+      "public_bytes": 221569,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/EVIDENCE.md",
       "published_path": "history/docs/project-ledger/EVIDENCE.md",
-      "original_git_blob": "a89a2991a3c5820a669608f2e2b1c07171508640",
-      "public_bytes": 522964,
+      "original_git_blob": "e437dec1bf0a4df8990468ea2e80a69b2825102f",
+      "public_bytes": 525781,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/FEATURES.md",
       "published_path": "history/docs/project-ledger/FEATURES.md",
-      "original_git_blob": "ac3fe6075117350c25335ecb749be1070d6543bb",
-      "public_bytes": 20559,
+      "original_git_blob": "a5ca0dcc70f4e8f73440a7549249e80015209456",
+      "public_bytes": 21983,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/HISTORY.md",
       "published_path": "history/docs/project-ledger/HISTORY.md",
-      "original_git_blob": "bd4689b344bf0ad66d965f0f2b7c0571e980d367",
-      "public_bytes": 610211,
+      "original_git_blob": "371b31064dc4679700398fe873c1a8ff3d65b57d",
+      "public_bytes": 613153,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "docs/project-ledger/INDEX.md",
       "published_path": "history/docs/project-ledger/INDEX.md",
-      "original_git_blob": "cad7270a19f9fbc3ca299da601f3e7862929032c",
-      "public_bytes": 294073,
+      "original_git_blob": "d374e31a0818b112839aeb686957aa3e3c514949",
+      "public_bytes": 295830,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -1195,8 +1211,8 @@
     {
       "source_path": "docs/project-ledger/STATE.md",
       "published_path": "history/docs/project-ledger/STATE.md",
-      "original_git_blob": "b6b492b6875188387b58156c51e69217867b0c1b",
-      "public_bytes": 2762,
+      "original_git_blob": "a4d930d54d87316b338282f9952f1ca01d01716e",
+      "public_bytes": 2512,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -2668,6 +2684,14 @@
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-crisis-supplements-complete-20261214.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-crisis-supplements-complete-20261214.md",
+      "original_git_blob": "f6910186db4d88e6405bafaa1bc7bde78e7d5f47",
+      "public_bytes": 2326,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-before-dance-trades-2026-11-07.md",
       "original_git_blob": "ced9886158ef9eb50f99fb9cce2852beb198292f",
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-dance-trades-2026-11-07.md",
@@ -2726,6 +2750,14 @@
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-feature-summary-current-20261212.md",
       "original_git_blob": "5d1681a05e33c921dd28b29e5b8885ea7b267b14",
       "public_bytes": 4976,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-feature-summary-mail-supplies-20261214.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-feature-summary-mail-supplies-20261214.md",
+      "original_git_blob": "7d759aa5dc4934ce2c05c2c82bb884cad9830b4b",
+      "public_bytes": 3180,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -2935,10 +2967,26 @@
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-mail-supply-grants-start-20261214.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-mail-supply-grants-start-20261214.md",
+      "original_git_blob": "e9d19d9dc07dff801cca0dc69cf6f1c8ddd5d534",
+      "public_bytes": 2876,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "docs/project-ledger/state-archive/STATE-before-mail-supply-sources-20261214.md",
       "published_path": "history/docs/project-ledger/state-archive/STATE-before-mail-supply-sources-20261214.md",
       "original_git_blob": "a70096509857bceba079fc03acca102558464f13",
       "public_bytes": 2785,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
+      "source_path": "docs/project-ledger/state-archive/STATE-before-mail-supply-sources-upload-20261214.md",
+      "published_path": "history/docs/project-ledger/state-archive/STATE-before-mail-supply-sources-upload-20261214.md",
+      "original_git_blob": "b6b492b6875188387b58156c51e69217867b0c1b",
+      "public_bytes": 2762,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -4159,8 +4207,8 @@
     {
       "source_path": "terralocal/admin/app.py",
       "published_path": "terralocal/admin/app.py",
-      "original_git_blob": "51a09ac38a344778b43bbffc47e545119a9ddf73",
-      "public_bytes": 15816,
+      "original_git_blob": "1139e25878b26045e171b9883e9358a878de2d45",
+      "public_bytes": 16416,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -4174,8 +4222,8 @@
     {
       "source_path": "terralocal/admin/static/app.js",
       "published_path": "terralocal/admin/static/app.js",
-      "original_git_blob": "47cd9f0b943b4b2bd28f442fb673baf9b4baa768",
-      "public_bytes": 14845,
+      "original_git_blob": "a20a295e995e8882baf86497de77e753517bfebd",
+      "public_bytes": 15179,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -4362,6 +4410,14 @@
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
+      "source_path": "terralocal/server/domain/ap_supplies.py",
+      "published_path": "terralocal/server/domain/ap_supplies.py",
+      "original_git_blob": "eee43aba3715b606dbe3c1bf7ea39d8bb493b5e7",
+      "public_bytes": 755,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "terralocal/server/domain/appearance.py",
       "original_git_blob": "9a5ff51ba74b1455f0b7900795f4b6e1d8d91c5e",
       "published_path": "terralocal/server/domain/appearance.py",
@@ -4477,24 +4533,26 @@
     {
       "source_path": "terralocal/server/domain/context.py",
       "published_path": "terralocal/server/domain/context.py",
-      "original_git_blob": "289b9392db81c37cd969af43f5e4d8d8d7ac9a66",
-      "public_bytes": 12126,
+      "original_git_blob": "82b2e7d5a9a9ab2a7044723d7a6c6a8418759b40",
+      "public_bytes": 12312,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/crisis_v2.py",
-      "original_git_blob": "71957f154836bb06e57e99b65d56265243a6c29b",
       "published_path": "terralocal/server/domain/crisis_v2.py",
-      "public_sha256": "8c9c859bbe4b32c9c60350b54885d2a7eb4cd86f22c51457e5ec3446c74dc87e",
-      "modified_for_publication": false
+      "original_git_blob": "b65aab5daca82d6a2da40af336def575da6079cc",
+      "public_bytes": 10365,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/crisis_v2_battles.py",
-      "original_git_blob": "4444ec131e61f260516838efae1bf772f7d4512f",
       "published_path": "terralocal/server/domain/crisis_v2_battles.py",
-      "public_sha256": "0247574769923f7025ec3c5aa88d5a4c2371dfc75c068c718dadc90c57d9eca0",
-      "modified_for_publication": false
+      "original_git_blob": "23018d0d4c9508ac493ac64552c58d650d18432e",
+      "public_bytes": 20301,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/crisis_v2_claims.py",
@@ -4547,10 +4605,11 @@
     },
     {
       "source_path": "terralocal/server/domain/crisis_v2_missions.py",
-      "original_git_blob": "e787e9608cbf604f6125ee8276ff3d281d24e185",
       "published_path": "terralocal/server/domain/crisis_v2_missions.py",
-      "public_sha256": "390567dd0468e7ce6c28d3d0eb5ca7c567ee5dd9ec58b529112ced9910dec753",
-      "modified_for_publication": false
+      "original_git_blob": "881e3619cd7a06ebbfc055b52521c9d3279db1f8",
+      "public_bytes": 13744,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/crisis_v2_native.py",
@@ -4681,32 +4740,40 @@
     {
       "source_path": "terralocal/server/domain/mail.py",
       "published_path": "terralocal/server/domain/mail.py",
-      "original_git_blob": "51b6ebfdf71d1b3a66913889bbac986e6dd277b8",
-      "public_bytes": 16187,
+      "original_git_blob": "8e392bea83dcd0fd79d94481447ceee0b5189d1b",
+      "public_bytes": 16566,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/mail_attachments.py",
       "published_path": "terralocal/server/domain/mail_attachments.py",
-      "original_git_blob": "3ae631eeaebede16951e0de961dc4b6c8cf48e64",
-      "public_bytes": 7703,
+      "original_git_blob": "66c9a1c2163300699b7ec1ca611d9e335c2476f6",
+      "public_bytes": 7782,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/mail_campaigns.py",
       "published_path": "terralocal/server/domain/mail_campaigns.py",
-      "original_git_blob": "fc65492913e26246aa8d2c8d791bd4fd34895cc4",
-      "public_bytes": 6644,
+      "original_git_blob": "14b01bab0f5f16964e748cbaad103641a4022d9e",
+      "public_bytes": 7346,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/domain/mail_collection.py",
       "published_path": "terralocal/server/domain/mail_collection.py",
-      "original_git_blob": "3c469e7580babe66d163eb64a7b5a7f77e0b0bbe",
-      "public_bytes": 12415,
+      "original_git_blob": "396ec422e0866cb0d83395f906c18c3f843383cb",
+      "public_bytes": 13170,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
+      "source_path": "terralocal/server/domain/mail_supplies.py",
+      "published_path": "terralocal/server/domain/mail_supplies.py",
+      "original_git_blob": "e9b5ac11be059b5f68f660fc7742fb29c0538928",
+      "public_bytes": 13186,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -5312,10 +5379,10 @@
     {
       "source_path": "terralocal/server/gamedata/crisis_v2_catalog.py",
       "published_path": "terralocal/server/gamedata/crisis_v2_catalog.py",
-      "original_git_blob": "6ca4dd0bd71bbb2848ef740bbe93363d09bfce71",
-      "public_bytes": 10507,
+      "original_git_blob": "a3bd22e8025a8db6db768989613a8ede5e797837",
+      "public_bytes": 11905,
       "modified_for_publication": false,
-      "verification_method": "Direct byte comparison; no public file SHA recalculated"
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/gamedata/crisis_v2_challenges.py",
@@ -5344,6 +5411,14 @@
       "published_path": "terralocal/server/gamedata/crisis_v2_shop.py",
       "public_sha256": "639a222ae96780467c1b584d3b06b6fedbafdac2dad01a2a604a23412fdb812f",
       "modified_for_publication": false
+    },
+    {
+      "source_path": "terralocal/server/gamedata/crisis_v2_supplements.py",
+      "published_path": "terralocal/server/gamedata/crisis_v2_supplements.py",
+      "original_git_blob": "d6d84aeafd60b058ee7025edc21a65a020f7ed96",
+      "public_bytes": 3268,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/gamedata/difficulty_groups.py",
@@ -5446,16 +5521,16 @@
     {
       "source_path": "terralocal/server/gamedata/mail_campaigns.py",
       "published_path": "terralocal/server/gamedata/mail_campaigns.py",
-      "original_git_blob": "f91810c401c3ab975a0213207f3350d2fafcd868",
-      "public_bytes": 6132,
+      "original_git_blob": "cc263f24a98ba2a421416c407eb865a8bf883759",
+      "public_bytes": 7462,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/gamedata/mail_collection.py",
       "published_path": "terralocal/server/gamedata/mail_collection.py",
-      "original_git_blob": "f230f51d2beb88ca657f435faa9faa3da2c7002b",
-      "public_bytes": 5796,
+      "original_git_blob": "7e168f52d27f75d908c01fcaaddb9952dc589429",
+      "public_bytes": 6538,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -5968,16 +6043,16 @@
     {
       "source_path": "terralocal/server/persistence/migrations.py",
       "published_path": "terralocal/server/persistence/migrations.py",
-      "original_git_blob": "642bc79886e81c95ea1b22fe058dba1b5518929c",
-      "public_bytes": 36346,
+      "original_git_blob": "c182a792bc94cb93850ba96fd3c730599f3e03cd",
+      "public_bytes": 36567,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
     {
       "source_path": "terralocal/server/persistence/models.py",
       "published_path": "terralocal/server/persistence/models.py",
-      "original_git_blob": "2adb5cce2b1c5ef3ca9bb310928741c926310c0f",
-      "public_bytes": 78159,
+      "original_git_blob": "72793db6c2d18d9b113971614c16e3d2d701004b",
+      "public_bytes": 79301,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -5991,8 +6066,8 @@
     {
       "source_path": "terralocal/server/protocol/activity_checkin.py",
       "published_path": "terralocal/server/protocol/activity_checkin.py",
-      "original_git_blob": "77389c054aef86d07c20d60a0bd3fab41e10bc54",
-      "public_bytes": 1713,
+      "original_git_blob": "a7e03fdda037ef8e63496fb4eec6fc35a3f9f0ea",
+      "public_bytes": 1805,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -6361,8 +6436,8 @@
     {
       "source_path": "terralocal/server/protocol/sync.py",
       "published_path": "terralocal/server/protocol/sync.py",
-      "original_git_blob": "7c97b11db6ed96e00b254d48884f3257d8c8e098",
-      "public_bytes": 13123,
+      "original_git_blob": "f0ec9c190df0b497673a2ddbc5815aabb816a45a",
+      "public_bytes": 13574,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -6397,8 +6472,8 @@
     {
       "source_path": "terralocal/server/services/backups.py",
       "published_path": "terralocal/server/services/backups.py",
-      "original_git_blob": "2baec981960eae14abed9db4707efba00d1e408a",
-      "public_bytes": 24627,
+      "original_git_blob": "173127739443c17f846827631a3bc6fc2e29dbc6",
+      "public_bytes": 25010,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -6434,8 +6509,8 @@
     {
       "source_path": "terralocal/server/services/runtime.py",
       "published_path": "terralocal/server/services/runtime.py",
-      "original_git_blob": "c6860b3e280efffce5f36bcf9e92e08ec57c72de",
-      "public_bytes": 22462,
+      "original_git_blob": "c2e5ec22add370d1a64342bc936a8c7a43166fdc",
+      "public_bytes": 22935,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -6993,6 +7068,14 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "tests/test_crisis_v2_supplements.py",
+      "published_path": "tests/test_crisis_v2_supplements.py",
+      "original_git_blob": "f9d30a15a1ff96771197ff430faef713b5e4b4c6",
+      "public_bytes": 15782,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "tests/test_crisis_v2_unlocks.py",
       "original_git_blob": "7ac1bfc8ce0167aca5b55eb6fafc270e606be567",
       "published_path": "tests/test_crisis_v2_unlocks.py",
@@ -7222,6 +7305,14 @@
       "published_path": "tests/test_mail_instant_ap.py",
       "original_git_blob": "be4fb69342a88939b7828407518c5a8257860051",
       "public_bytes": 14748,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
+      "source_path": "tests/test_mail_supplies.py",
+      "published_path": "tests/test_mail_supplies.py",
+      "original_git_blob": "314b966fb1a7e7413970e1dd608d079bebcbefd6",
+      "public_bytes": 21141,
       "modified_for_publication": false,
       "verification_method": "Committed owned-source object for publication; no download verification"
     },
@@ -8747,6 +8838,14 @@
       "modified_for_publication": false
     },
     {
+      "source_path": "tools/research/prepare_crisis_v2_supplements.py",
+      "published_path": "tools/research/prepare_crisis_v2_supplements.py",
+      "original_git_blob": "0be02fca2b26a7601b693a20228a30e8cb16cf44",
+      "public_bytes": 3116,
+      "modified_for_publication": false,
+      "verification_method": "Committed owned-source object for publication; no download verification"
+    },
+    {
       "source_path": "tools/research/read_client_code.py",
       "original_git_blob": "562653e9bceb06e66e8f74b082975977bf2199db",
       "published_path": "history/source-reference/tools/research/read_client_code.py",
@@ -8811,12 +8910,12 @@
     }
   ],
   "latest_history_bundle": {
-    "path": "history/source-updates-1feb13d.bundle",
-    "bytes": 3654268,
-    "source_commit": "1feb13d67409a76f76b67c525559b98155bc28f8",
+    "path": "history/source-updates-b414224.bundle",
+    "bytes": 3821328,
+    "source_commit": "b414224755e77b7898d6dd6855edf8a92a6b1d80",
     "branch": "codex/development",
-    "source_files": 1231,
-    "source_history_commits": 518,
+    "source_files": 1243,
+    "source_history_commits": 519,
     "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
     "base_bundle": "history/source-history-d40aee9.bundle",
     "verification_method": "Prepared source-history bundle; upload receipts only, no download verification or restoration"

@@ -15,7 +15,7 @@ from pydantic import Field, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
-from terralocal.server.domain import accounts, mail, mail_collection
+from terralocal.server.domain import accounts, mail, mail_collection, mail_supplies
 from terralocal.server.domain.clock import ServerClock
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -175,6 +175,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             return {"accountId": account_id, "user": SyncDataAssembler(ctx).assemble(),
                     "mails": mail.inspect_mail(ctx),
                     "mailCollection": mail_collection.inspect(ctx),
+                    "mailSupplies": mail_supplies.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
@@ -203,9 +204,15 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
         from terralocal.server.domain.mail_collection import rules
 
         catalog = rules(runtime.require_data())
+        with runtime.database.transaction(write=False) as session:
+            now = ServerClock(session.get(m.ServerClockState, 1)).now()
+        sources = runtime.require_data().mail_supply_sources
         return {"available": catalog is not None, "opensAt": catalog["opens"] if catalog else None,
             "entries": [{"id": key, "title": r["data"]["title"], "kind": r["data"]["type"],
-                         "claimable": r["claimable"]} for key, r in catalog["entries"].items()] if catalog else []}
+                         "claimable": r["claimable"], "attachmentExpiresAt": sources[key]["supply_expires_at"] if key in sources else None,
+                         "availableNow": r["claimable"] and now >= catalog["opens"]
+                         and (key not in sources or sources[key]["scheduled_at"] <= now <= sources[key]["supply_expires_at"])}
+                        for key, r in catalog["entries"].items()] if catalog else []}
 
     @app.post("/api/gm", dependencies=[Depends(authorize)])
     def gm(payload: GM):

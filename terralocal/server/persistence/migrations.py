@@ -43,6 +43,7 @@ from terralocal.server.persistence.models import (
     MailCampaignDelivery,
     MailCollectionLink,
     MailCollectionUnlock,
+    MailSupplyGrant,
     MainlineCacheGrant,
     MainlineRecordAvatar,
     MainlineRecordClaim,
@@ -139,7 +140,8 @@ MAIL_REVISION = "0053_mail_lifecycle"
 MAIL_CAMPAIGN_REVISION = "0054_mail_campaigns"
 MAIL_ATTACHMENT_REVISION = "0055_mail_attachments"
 MAIL_COLLECTION_REVISION = "0056_mail_collection"
-REVISION = MAIL_COLLECTION_REVISION
+MAIL_SUPPLY_REVISION = "0057_mail_supplies"
+REVISION = MAIL_SUPPLY_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -147,7 +149,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
                      TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
                      ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
-                     MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, REVISION)
+                     MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -163,7 +165,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        MAINLINE_RECORD_REVISION, MAINLINE_MISSION_REVISION, MAINLINE_CACHE_REVISION,
                        LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION,
                        ACTIVITY_REWARD_REVISION, ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION,
-                       MAIL_REVISION, MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, REVISION}
+                       MAIL_REVISION, MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -430,6 +432,7 @@ def upgrade(engine) -> None:
                     _mail_attachment_schema(connection)
                     MailCollectionLink.__table__.create(connection, checkfirst=True)
                     MailCollectionUnlock.__table__.create(connection, checkfirst=True)
+                    MailSupplyGrant.__table__.create(connection, checkfirst=True)
                     connection.execute(version.update().values(version_num=REVISION))
 
                 def stamp():
@@ -463,7 +466,7 @@ def upgrade(engine) -> None:
                                    MAINLINE_CACHE_REVISION, LIMITED_HEADHUNTING_REVISION,
                                    TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
                                    ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
-                                   MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION):
+                                   MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

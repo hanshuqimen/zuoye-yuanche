@@ -40,8 +40,8 @@ class SeasonInfo:
 
 
 class CrisisV2Catalog:
-    def __init__(self, data):
-        source = data.table(SERVER_TABLE)
+    def __init__(self, data, *, source=None, predecessor=None):
+        source = data.table(SERVER_TABLE) if source is None else source
         if (type(source) is not dict or set(source) != {
                 "schema", "data_version", "client_elf_sha256", "calendar_policy", "seasons"}
                 or type(source["schema"]) is not int or source["schema"] != 1
@@ -133,6 +133,25 @@ class CrisisV2Catalog:
         self.data_hash = data.manifest["hash"]
         self.fingerprint = fingerprint({"policy": POLICY, "data_hash": self.data_hash,
                                         "source": source, "shared": shared})
+        self._entries = MappingProxyType({key: json.dumps(value, sort_keys=True, ensure_ascii=False,
+            allow_nan=False, separators=(",", ":")) for key, value in infos.items()})
+        self._shared = json.dumps(shared, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                                  separators=(",", ":"))
+        bindings = {}
+        if predecessor is not None:
+            if (type(predecessor) is not CrisisV2Catalog or predecessor.data_hash != self.data_hash
+                    or predecessor._shared != self._shared or predecessor.seasons != self.seasons
+                    or predecessor.system_start != self.system_start
+                    or predecessor.shop_coin_id != self.shop_coin_id
+                    or any(self._entries.get(key) != value for key, value in predecessor._entries.items())):
+                raise ValueError("危机合约补充来源只能追加赛季，不能更改已有信息或版本")
+            bindings.update(predecessor.bindings)
+        bindings[self.fingerprint] = frozenset(payloads)
+        self.bindings = MappingProxyType(bindings)
+
+    def accepts_binding(self, binding, season_id=None):
+        seasons = self.bindings.get(binding) if type(binding) is str else None
+        return seasons is not None and (season_id is None or season_id in seasons)
 
     def current(self, at: int) -> str:
         _time(at)

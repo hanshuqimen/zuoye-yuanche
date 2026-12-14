@@ -171,6 +171,8 @@ def _configuration_hashes(inputs: StartupInputs) -> dict[str, str | None]:
     source = inputs.rogue_content_source
     return {
         "gamedata_hash": inputs.settings.gamedata_hash,
+        "crisis_v2_catalog_hash": (inputs.data.crisis_v2.fingerprint if inputs.data is not None
+                                   and "crisis_v2_server_table" in inputs.data.manifest["tables"] else None),
         "rogue_content_hash": fingerprint(json.loads(source)) if source is not None else None,
         **{name: fingerprint(catalog.model_dump()) if catalog else None for name, catalog in catalogs.items()},
     }
@@ -182,6 +184,9 @@ def _check_compatibility(inputs: StartupInputs, info: dict) -> None:
         # Older indexes might not record every optional catalog. Candidate
         # validation still checks the saved data before activating a restore.
         if field in info and info[field] != expected:
+            if (field == "crisis_v2_catalog_hash" and expected is not None
+                    and inputs.data.crisis_v2.accepts_binding(info[field])):
+                continue
             if field == "gamedata_hash":
                 raise ValueError("备份使用不同的 GameData，请先选择对应兼容配置")
             raise ValueError(f"备份使用不同的{names.get(field, '商店目录')}，请先导入对应快照并重启服务")

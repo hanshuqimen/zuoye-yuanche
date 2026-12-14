@@ -30,6 +30,13 @@ def witness(source, slot, mail_id):
     return {"value": 1, "policy": POLICY, "source": source, "slot": slot, "mail_id": mail_id}
 
 
+def creation_cutoff(rule, slot):
+    cutoff = rule.get("cohort_before", rule["slots"][slot-1])
+    if type(cutoff) is not int or not 0 <= cutoff <= MAX_TIMESTAMP:
+        invalid()
+    return cutoff
+
+
 def validate(ctx, entries, states):
     catalog = rules(ctx.data)
     deliveries = {(row.source_id, row.slot): row for row in ctx.rows(m.MailCampaignDelivery)}
@@ -40,7 +47,7 @@ def validate(ctx, entries, states):
                 or row.gamedata_hash != ctx.data.manifest["hash"] or row.policy != POLICY
                 or row.rules_hash != rule["hash"] or not same_json_value(row.definition, rule["binding"])
                 or type(row.account_created_at) is not int or row.account_created_at != account.created_at
-                or not 0 <= row.account_created_at < rule["slots"][row.slot-1]
+                or not 0 <= row.account_created_at < creation_cutoff(rule, row.slot)
                 or type(row.delivered_at) is not int
                 or not rule["slots"][row.slot-1] <= row.delivered_at < rule["expires"]):
             invalid()
@@ -85,8 +92,14 @@ def deliver(ctx):
         if not rule["slots"][0] <= ctx.now < rule["expires"]:
             continue
         for slot, at in enumerate(rule["slots"], 1):
-            if (source_id, slot) in existing or not account.created_at < at <= ctx.now:
+            if (source_id, slot) in existing or at > ctx.now or account.created_at >= creation_cutoff(rule, slot):
                 continue
+            if rule.get("archive_id"):
+                prepared = next((r for r in ctx.rows(m.MailCollectionLink) if r.collection_id == rule["archive_id"]), None)
+                if prepared is not None:
+                    if prepared.origin != "GM_STATIC":
+                        invalid()
+                    continue  # Explicit GM preparation must not create a second paid envelope.
             message = m.Mail(account_id=ctx.account_id, **envelope(rule, slot))
             ctx.session.add(message)
             ctx.session.flush()
@@ -130,7 +143,8 @@ def preflight(data, path):
         with Session(engine, autoflush=False) as session:
             for owner in session.scalars(select(m.Account.id)):
                 validate_mail(Context(session, data, owner), include_attachments="mail_attachment_grants" in tables,
-                              include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables)
+                              include_collections={"mail_collection_links", "mail_collection_unlocks"} <= tables,
+                              include_supplies="mail_supply_grants" in tables)
     except (DomainError, KeyError, TypeError, ValueError, SQLAlchemyError) as error:
         raise ValueError("活动邮件存档不兼容，请保留原存档") from error
     finally:

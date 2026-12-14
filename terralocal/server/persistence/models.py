@@ -803,6 +803,26 @@ class MailCollectionUnlock(Base):
     unlocked_at: Mapped[int] = mapped_column(Integer)
 
 
+class MailSupplyGrant(Base):
+    __tablename__ = "mail_supply_grants"
+    __table_args__ = (UniqueConstraint("consumable_id"),
+        CheckConstraint("credited > 0 AND spent >= 0 AND expired >= 0"),
+        CheckConstraint("spent + expired <= credited"), CheckConstraint("granted_at >= 0"))
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mails.id", ondelete="CASCADE"), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    consumable_id: Mapped[int] = mapped_column(ForeignKey("consumables.id"))
+    policy: Mapped[str] = mapped_column(String(64))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    granted_at: Mapped[int] = mapped_column(Integer)
+    credited: Mapped[int] = mapped_column(Integer)
+    spent: Mapped[int] = mapped_column(default=0)
+    expired: Mapped[int] = mapped_column(default=0)
+    expired_at: Mapped[int | None] = mapped_column(Integer)
+
+
 class MailAttachmentGrant(Base):
     __tablename__ = "mail_attachment_grants"
     __table_args__ = (CheckConstraint("ap_amount >= 0 AND ap_amount <= 2000000000"),

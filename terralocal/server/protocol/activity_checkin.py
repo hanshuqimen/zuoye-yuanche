@@ -5,7 +5,7 @@ from pydantic import Field
 
 from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain.activity_checkin import claim
-from terralocal.server.domain.activity_supplies import use
+from terralocal.server.domain.ap_supplies import use
 
 
 class CheckinReward(Command):
@@ -16,7 +16,7 @@ class CheckinReward(Command):
 
 class UseSupply(Command):
     itemId: Identifier
-    instId: int = Field(ge=1)
+    instId: int = Field(ge=1, le=2**31-1)
     cnt: int = Field(ge=1, le=2_000_000_000)
 
 
@@ -38,6 +38,7 @@ def router(runtime):
         from terralocal.server.main import credentials
 
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
+        # Preserve the existing receipt namespace across the new instance dispatcher.
         return runtime.mutate(*credentials(request), key, "use-activity-ap-supply", payload.model_dump(),
             lambda ctx: use(ctx, payload.itemId, payload.instId, payload.cnt), account_scoped=True)
 
