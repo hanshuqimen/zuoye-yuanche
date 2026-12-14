@@ -701,7 +701,8 @@
   "source_basis": "Pinned third-party S2/S3/S5 info, validated against shared seasons and client consumers; not an official response capture",
   "prior_data_and_receipt_bindings_preserved": true,
   "source_files_not_published": true,
-  "old_exe_schema": "0042_module_missions",
+  "old_exe_schema": "0042_squad_templates",
   "new_file_sha_calculation": false,
-  "download_restore_performed": false
+  "download_restore_performed": false,
+  "metadata_correction": "Corrected guessed migration suffix against persistence/migrations.py; schema number 0042 and product/source unchanged."
 }
