@@ -209,11 +209,15 @@ def create_game_app(runtime: Runtime) -> FastAPI:
         voice,
         voucher_shop,
     )
+    from terralocal.server.protocol import (
+        mail as native_mail,
+    )
 
     app.include_router(bootstrap.router(runtime))
     app.include_router(activity_login.router(runtime))
     app.include_router(activity_checkin.router(runtime))
     app.include_router(namecard.router(runtime))
+    app.include_router(native_mail.router(runtime))
     app.include_router(auth.router(runtime))
     app.include_router(sdk.router(runtime))
     app.include_router(voice.router(runtime))

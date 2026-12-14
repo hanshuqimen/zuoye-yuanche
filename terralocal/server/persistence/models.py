@@ -756,6 +756,25 @@ class Mail(Base):
     claimed: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class NativeMailState(Base):
+    __tablename__ = "mail_lifecycle_states"
+    __table_args__ = (CheckConstraint("from_type IN (0, 1)"),
+        CheckConstraint("received_at IS NULL OR received_at >= 0"),
+        CheckConstraint("removed_at IS NULL OR removed_at >= 0"),
+        CheckConstraint("expired_at IS NULL OR expired_at >= 0"))
+    mail_id: Mapped[int] = mapped_column(ForeignKey("mails.id", ondelete="CASCADE"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    policy: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    from_type: Mapped[int] = mapped_column(default=0)
+    legacy_claimed: Mapped[bool] = mapped_column(Boolean, default=False)
+    received_at: Mapped[int | None] = mapped_column(Integer)
+    removed_at: Mapped[int | None] = mapped_column(Integer)
+    expired_at: Mapped[int | None] = mapped_column(Integer)
+
+
 class Friend(Base):
     __tablename__ = "friends"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

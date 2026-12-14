@@ -136,8 +136,9 @@ def prepare(ctx, modules: int, goods: dict[str, list[str]] | None = None) -> dic
 
 def push_flags(ctx) -> dict:
     from terralocal.server.domain.gift_packs import has_free_level_pack
+    from terralocal.server.domain.mail import has_unread
 
-    unread = any(not row.read and (row.expires_at is None or row.expires_at > ctx.now) for row in ctx.rows(m.Mail))
+    unread = has_unread(ctx)
     building = ctx.session.get(m.Building, ctx.account_id)
     return {"status": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at),
             "hasGifts": unread, "hasClues": bool(building and building.clues),

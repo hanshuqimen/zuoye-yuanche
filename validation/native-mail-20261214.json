@@ -1,0 +1,298 @@
+{
+  "new_distinct_passed": 46,
+  "affected_existing_distinct_passed": 27,
+  "current_total_distinct_passed": 73,
+  "stages": [
+    {
+      "stage": "mail-checks-v1",
+      "executed": 30,
+      "passed": 29,
+      "failed": 1
+    },
+    {
+      "stage": "mail-checks-v2",
+      "executed": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "stage": "mail-source-checks-v1",
+      "executed": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "stage": "mail-extra-checks-v1",
+      "executed": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "stage": "mail-local-compat-v1",
+      "executed": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "stage": "mail-related-v1",
+      "executed": 28,
+      "passed": 28,
+      "failed": 0
+    }
+  ],
+  "successful_executions": 88,
+  "historical_failed_executions": 1,
+  "historical_failure_cause": "Fixture incorrectly expected UID 1; real local UID is generated. Fixed against syncData status.uid",
+  "superseded_passed_case": "Single expiry observation expanded to meta/status/push cases; old unsuffixed ID is not counted as a current case",
+  "new_case_ids": [
+    "tests.test_native_mail::test_0052_upgrade_keeps_old_claimed_mail_without_inventing_receive_time",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[getMetaInfoList-body0-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[getMetaInfoList-body1-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[listMailBox-body8-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[listMailBox-body9-501]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveAllMail-body7-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body2-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body3-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body4-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body5-422]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[receiveMail-body6-501]",
+    "tests.test_native_mail::test_bad_or_unsupported_requests_do_not_modify_any_table[removeAllReceivedMail-body10-501]",
+    "tests.test_native_mail::test_bulk_character_furniture_and_local_native_routes_share_one_claim",
+    "tests.test_native_mail::test_cold_and_fresh_directory_restore_keep_mail_claim_and_tombstone",
+    "tests.test_native_mail::test_concurrent_receive_relogin_retry_and_new_mail_reusing_sequence",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[listMailBox]",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[receiveAllMail]",
+    "tests.test_native_mail::test_empty_explicit_mail_selection_is_not_a_command_to_process_all[removeAllReceivedMail]",
+    "tests.test_native_mail::test_existing_poll_and_status_mail_contracts_with_accepted_fixture",
+    "tests.test_native_mail::test_foreign_or_wrong_category_and_mixed_unsupported_rewards_are_atomic",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[meta]",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[push]",
+    "tests.test_native_mail::test_future_mail_flags_and_observed_expiry_are_server_time_authoritative[status]",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[boolean-count]",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[negative]",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[overflow]",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[unknown]",
+    "tests.test_native_mail::test_invalid_or_overflowing_mail_rewards_do_not_partially_credit[wrong-type]",
+    "tests.test_native_mail::test_local_mail_api_keeps_expired_error_and_can_receive_owned_system_category",
+    "tests.test_native_mail::test_mail_and_activity_voucher_sources_cannot_share_one_credit",
+    "tests.test_native_mail::test_mail_claim_failure_rolls_back_source_wallet_and_receipt",
+    "tests.test_native_mail::test_mail_collection_is_explicitly_unsupported_without_invented_empty_ownership",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[claimed]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[definition]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[event]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[expired]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[hash]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[owner]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[removed]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[source]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[table]",
+    "tests.test_native_mail::test_mail_source_corruption_rejects_startup_before_writing[time]",
+    "tests.test_native_mail::test_meta_result_is_list_and_current_from_does_not_hide_existing_mail",
+    "tests.test_native_mail::test_permanent_local_mail_uses_documented_finite_client_bound",
+    "tests.test_native_mail::test_unreceived_cannot_be_removed_and_tombstone_survives_rewind",
+    "tests.test_native_mail::test_v002_system_category_is_bound_to_the_owned_mail_record"
+  ],
+  "affected_existing_case_ids": [
+    "tests.test_activity_cosmetics::test_0051_raw_pack_claim_remains_unchanged_and_new_claim_expands",
+    "tests.test_activity_cosmetics::test_cold_and_new_directory_restore_keep_owned_display_and_edits",
+    "tests.test_activity_login_transactions::test_additive_0049_migration_preserves_old_rows_and_does_not_auto_grant",
+    "tests.test_activity_login_transactions::test_bundle_preserves_native_avatar_and_furniture_ownership",
+    "tests.test_activity_login_transactions::test_cold_and_complete_sql_runtime_restore_keep_claims_and_avatars",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[avatar]",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[binding]",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[definition]",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[reward]",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[table]",
+    "tests.test_activity_login_transactions::test_corrupt_claim_or_avatar_is_rejected_read_only[timestamp]",
+    "tests.test_activity_login_transactions::test_expired_voucher_and_rewound_time_do_not_restore_claim_eligibility",
+    "tests.test_activity_login_transactions::test_late_inventory_overflow_rolls_back_the_whole_bundle",
+    "tests.test_activity_login_transactions::test_login_and_notebook_avatars_keep_both_independent_sources",
+    "tests.test_activity_login_transactions::test_native_concurrent_claim_and_relogin_retry_grant_exactly_one_ticket",
+    "tests.test_activity_login_transactions::test_natural_claimed_voucher_reaches_real_draw_transaction[qa_login_limited-LIMITED_QA-qa_login_limited_ticket]",
+    "tests.test_activity_login_transactions::test_natural_claimed_voucher_reaches_real_draw_transaction[qa_login_link-LINKAGE_QA_PAIR-qa_linkage_ten]",
+    "tests.test_activity_login_transactions::test_natural_voucher_credit_requires_its_independent_source",
+    "tests.test_activity_login_transactions::test_open_window_matches_frozen_consumer_including_excluded_end[1799999999-409]",
+    "tests.test_activity_login_transactions::test_open_window_matches_frozen_consumer_including_excluded_end[1800000000-200]",
+    "tests.test_activity_login_transactions::test_open_window_matches_frozen_consumer_including_excluded_end[1800086399-200]",
+    "tests.test_activity_login_transactions::test_open_window_matches_frozen_consumer_including_excluded_end[1800086400-409]",
+    "tests.test_activity_login_transactions::test_receipt_failure_rolls_back_claim_avatar_items_and_event",
+    "tests.test_activity_login_transactions::test_request_contract_and_authentication_are_strict",
+    "tests.test_activity_login_transactions::test_two_accounts_have_independent_eligibility",
+    "tests.test_activity_login_transactions::test_unknown_or_different_family_is_not_a_universal_success[qa_checkin-501]",
+    "tests.test_activity_login_transactions::test_unknown_or_different_family_is_not_a_universal_success[unknown_activity-404]"
+  ],
+  "unresolved_current": [],
+  "wrapped_old_notification_contracts": 2,
+  "wrapped_old_contracts_counted_separately": false,
+  "ruff_python_files": 11,
+  "ruff_passed": true,
+  "node_syntax_check_passed": true,
+  "schema": "0053_mail_lifecycle",
+  "new_tables": 1,
+  "restored_tables": 106,
+  "actual_profiles": [
+    {
+      "profile": 1,
+      "requests": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/tenAdvancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/local/v1/mail/claim",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/account/syncStatus",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 409
+        }
+      ],
+      "api_requests": 13,
+      "mail_funded_draws": 10,
+      "message_source": "Explicit isolated local QA messages, not official natural campaign deliveries",
+      "old_105_tables_columns_rows_preserved_before_QA_except_stamp": true,
+      "cold_and_fresh_runtime_106_tables_all_rows_columns_equal": true,
+      "complete_user_views_equal": true,
+      "mail_received_removed_and_expired_admin_fields_verified": true,
+      "expired_or_removed_mail_not_revived_by_rewind": true,
+      "unsupported_supply_explicit_501_no_claim": true,
+      "manual_wallet_credit": false,
+      "native_verified": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "profile": 2,
+      "requests": [
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/listMailBox",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveAllMail",
+          "status": 200
+        },
+        {
+          "route": "/gacha/tenAdvancedGacha",
+          "status": 200
+        },
+        {
+          "route": "/local/v1/mail/claim",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 404
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 501
+        },
+        {
+          "route": "/mail/removeAllReceivedMail",
+          "status": 200
+        },
+        {
+          "route": "/account/syncStatus",
+          "status": 200
+        },
+        {
+          "route": "/mail/getMetaInfoList",
+          "status": 200
+        },
+        {
+          "route": "/mail/receiveMail",
+          "status": 409
+        }
+      ],
+      "api_requests": 13,
+      "mail_funded_draws": 10,
+      "message_source": "Explicit isolated local QA messages, not official natural campaign deliveries",
+      "old_105_tables_columns_rows_preserved_before_QA_except_stamp": true,
+      "cold_and_fresh_runtime_106_tables_all_rows_columns_equal": true,
+      "complete_user_views_equal": true,
+      "mail_received_removed_and_expired_admin_fields_verified": true,
+      "expired_or_removed_mail_not_revived_by_rewind": true,
+      "unsupported_supply_explicit_501_no_claim": true,
+      "manual_wallet_credit": false,
+      "native_verified": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "new_component_requests": 26,
+  "actual_message_source": "Explicit local QA fixtures, not official event deliveries",
+  "native_client_verified": false,
+  "new_exe": false,
+  "new_rea_process": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "aggregation_correction": "v1 incorrectly used Element truthiness; v2 checks failure/error existence explicitly. Original v1 retained; no tests repeated.",
+  "source_commit": "8167dea87cba9439ca74b208d269f4f0c46976fc",
+  "reverse_basis": "Previously REA-recovered cached transform; selected mailbox DTOs/consumers, V002 literal and PlayerDataRequestHandler serializer registration; not full reverse engineering",
+  "original_client_verified": false,
+  "local_policy": "Legacy non-expiring local mail rendered at existing client time upper bound; legacy unknown receive time stays zero; from is client hint, not lower-bound filter",
+  "official_natural_campaign_delivery_implemented": false,
+  "unsupported_mail_reward_sources": [
+    "AP_SUPPLY",
+    "PLAYER_AVATAR",
+    "HOME_BACKGROUND",
+    "NAME_CARD_SKIN",
+    "ITEM_PACK"
+  ],
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

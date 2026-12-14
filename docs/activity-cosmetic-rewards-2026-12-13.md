@@ -38,3 +38,6 @@ EditNameCardRequest的flag/content及content.skinId/component/misc/skinTmpl没�
 晚加拥有背景准入后，另从上述两档复制只读续核，0HTTP、0重领，105表所有列/行保持且真实拥有背景与名片准入通过84055终态11cd07/0（cosmetics-ownership-actual-v1）。编辑会话范围另各4 ASGI：200重登复用序号、200同会话重试、409冲突全表不变、200再重登新编辑；没有重领旧奖励。两档再各105表cold/新目录恢复与完整视图一致，44938终态374fc0/0（cosmetics-edit-scope-actual-v1）。本阶段合计30 ASGI，28预期200/2预期409。
 
 当前日历上述活动均关闭，检查使用明确历史QA时钟且获取资格来自原实际签到记录；不是当前官方活动开放或原版画面验收。0原版/Android/管理输入、0重打关卡、0现用保存/旧发行修改、0新REA进程。官方客户端/资源/表/存档/凭据均未进入Git；不计算文件SHA，不做远程文件回读、下载校验或下载恢复。完整邮件赠券/特殊券使用/专用管理页/新EXE、全部高级玩法、基建社交、断网Golden/两小时/性能/HarmonyOS仍未完成；REA并未覆盖全部函数。下一及时公开本批，再继续未完成自然奖励来源。
+
+
+2026-12-14 活动外观源码5df7660ef0494658f534b720b821c44e993cebfd已上传Public MIT mainf54191f6ff22d5eddb72d3df7acf279a1422e7e6，tree6358837b3dfb3bb684e725f9304c90d01633e570，父bedfb62。38对象/30新blob/43新Git对象扫描、1199源文件/513完整提交、3605489字节增量，单次非强制CAS成功。原始blob批次、tree/commit/ref回执及publication-result.json位于.cache/gacha-20261214/public-checkpoint-cosmetics-v1；upload-latest旧raw保留后轮换。44新/28关联72不同检查、双档30ASGI/105表cold与新Runtime恢复、首32夹具父目录错误、会话级名片编辑修正及原版/新EXE/完整目标缺口均已公开。仅实际上传回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称远程恢复通过；旧最后验证指针/旧备份/失败/存档/发行/Git历史保持。此晚到回执下个实质检查点收录，不递归纯回执发布，完整目标ACTIVE。

@@ -25,11 +25,14 @@ def router(runtime):
             account, _ = authenticate_session(session, *credentials(request))
             ctx = Context(session, runtime.require_data(), account.id)
             before = SyncDataAssembler(ctx).assemble()
+            from terralocal.server.domain.mail import reconcile
+
+            mail_changed = reconcile(ctx)
             ctx.sanity()
             ctx.profile.last_online_at = max(ctx.profile.last_online_at, ctx.now)
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
-            if delta["modified"] or delta["deleted"]:
+            if mail_changed or delta["modified"] or delta["deleted"]:
                 ctx.profile.revision += 1
             # Mail may have arrived through GM since the preceding full sync.
             # Reassert only the small, verified flag contract, not entire state.

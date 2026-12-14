@@ -57,6 +57,11 @@ def router(runtime) -> APIRouter:
             # at rollover. Repeating this delta after a full snapshot is safe.
             period_at = last_refreshed_at(ctx) if is_calendar_refresh(payload.modules) else ctx.now
             before = SyncDataAssembler(ctx, period_at=period_at).assemble()
+            mail_changed = False
+            if payload.modules & Module.UNREAD_MAILS:
+                from terralocal.server.domain.mail import reconcile
+
+                mail_changed = reconcile(ctx)
             ctx.sanity()
             complete_refresh(ctx, payload.modules)
             if is_calendar_refresh(payload.modules) or payload.modules & (Module.SYNC_ACTIVITY | Module.SYNC_ACTIVITY_FIXED_INTERVAL):
@@ -69,7 +74,7 @@ def router(runtime) -> APIRouter:
                 # Reassert the requested week opportunity even when the client
                 # crossed a boundary while holding a prior full snapshot.
                 delta["modified"]["retro"] = after["retro"]
-            if delta["modified"] or delta["deleted"]:
+            if mail_changed or delta["modified"] or delta["deleted"]:
                 ctx.profile.revision += 1
             if ctx.rows(m.ShopState):
                 if payload.modules & SHOP_MODULE:

@@ -198,6 +198,9 @@ class StartupInputs:
         from terralocal.server.domain.activity_cosmetics import preflight as cosmetic_preflight
 
         cosmetic_preflight(self.data, database_path)
+        from terralocal.server.domain.mail import preflight as mail_preflight
+
+        mail_preflight(self.data, database_path)
         from terralocal.server.domain.battle_rules import preflight as battle_rules_preflight
 
         battle_rules_preflight(self.data, database_path)
@@ -331,6 +334,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.activity_supplies import reconcile as reconcile_supplies
 
             reconcile_supplies(ctx)
+            from terralocal.server.domain.mail import reconcile as reconcile_mail
+
+            reconcile_mail(ctx)
             result = action(ctx)
             from terralocal.server.domain.character_templates import reconcile as reconcile_templates
 
@@ -393,6 +399,10 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.activity_supplies import reconcile as reconcile_supplies
 
             if reconcile_supplies(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.mail import reconcile as reconcile_mail
+
+            if reconcile_mail(ctx):
                 ctx.profile.revision += 1
             if activity_signin(ctx):
                 ctx.profile.revision += 1
