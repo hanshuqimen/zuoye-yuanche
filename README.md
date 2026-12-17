@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `7f3e9d8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `bfd274a`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -820,3 +820,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/crisis-added-season-rules-2026-12-14.md) · [验证摘要](validation/crisis-added-season-rules-20261217.json)。
 
 [源码历史增量](history/source-updates-7f3e9d8.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 第三季危机事件与封存计数
+
+第三季危机合约事件：沿原APK BSON8443效果模板与既有REA Execute/Logger，核lrmm最大半径达标触发、lrboom风暴特定击杀、lrchld终局位移达标三项累计日志。新增counter codec v4，只接实际条件组合，严格SIMPLE/实体/整数；旧v1/v2/v3解释和回执保持。44新/87受影响共131不同检查全部过，5Python Ruff/差异检查过。新S3实际后台代表仅1战斗/8ASGI、三评语/完整delta/重试、3拒绝全111表回滚、cold与新本地SQL Runtime恢复。新增三季15图规则准入14到15，不等于15图原版游玩；构造日志、零符文、0新原版输入。首次取得逻辑包只是本地研究资料，不上传官方资源；格式误判/404及旧失败均保留。源码schema0057不变，旧EXE0042_squad_templates尚未包含本批；完整商店/原版与全部成熟目标仍未完成。只记录上传回执，无文件SHA/远程文件回读/下载验证或下载恢复；完整目标ACTIVE。
+
+[阶段范围](docs/crisis-third-season-events-2026-12-17.md) · [验证摘要](validation/crisis-third-season-events-20261217.json)。
+
+[源码历史增量](history/source-updates-bfd274a.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

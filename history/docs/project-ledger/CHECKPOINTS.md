@@ -655,3 +655,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-14 邮件药品/危机追加信息源码b414224已上传Public MIT main5455c65，tree6692576/父f228b5b；初源码发布f228b5b/tree6d205d1/父00250df，48对象/1243自有源码/519完整历史、3821328字节增量，57新Git对象/40新blob与路径/凭据样式扫描过。随后一份验证元数据更正：旧EXE迁移后缀误写0042_module_missions，据实际migrations.py改为0042_squad_templates，产品/源码/检查结果未改；1对象更正形成最终5455c65。两个分支更新各一次非强制CAS，无拒绝重试，原48blob及更正blob/tree/commit/ref实际回执都保存于.cache/crisis-20261214/public-checkpoint-mail-supplies-v1，publication-result.json与upload-latest已据实更新并保留旧raw；旧heartbeat验证指针及全部发行保持。242不同组件检查、247执行245成功/2历史夹具失败，原两次真实缺S3失败、v3同刻同步/info/用药修复，91含58继承/33新请求及两111表本地恢复范围均收录。原版/新EXE/完整危机与其他模式/稳定性交付未完，完整目标ACTIVE。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执，不冒称远程恢复通过；晚到回执下个实质点自然收录，不递归发布纯回执。
+
+
+2026-12-17 新赛季规则源码7f3e9d8已上传Public MIT main688d60e，treef941498/父5455c65，26对象/1247自有源码/520完整历史、3839601字节增量；28新Git对象/18新blob与路径/凭据样式扫描过。blob/tree/commit/ref各批实际回执在.cache/crisis-20261217/public-checkpoint-added-season-rules-v1，单次非强制CAS成功，upload-latest保留旧raw后更新，旧heartbeat和全部发行保持。51新/46相关97不同检查、5Python Ruff、18请求含5继承/13新、三个构造通关QA会话、111表本地恢复/4视图范围已上传，旧工具revision比较失败和S3拒绝/缺快照回滚证据保持；完整原版/新EXE/S3事件/商店及全部目标仍未完成。首次本地分片把运行句柄误当失败，随后逐个收取实际八会话；三片回收，丢失初段输出的已结束片仅作本地重读，后续按实际句柄续收，没有重试远程mutation或游戏流程。过宽本地文件枚举会话61169已主动停止a477e8/1，无输出不当作文件不存在证据。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执；晚到回执下个实质点自然收录，不循环发布纯回执，完整目标ACTIVE。

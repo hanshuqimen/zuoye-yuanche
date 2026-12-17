@@ -24,6 +24,8 @@ from terralocal.server.protocol.crisis_v2_counters import (
     SEASON_EVENT_CODEC,
     SEASON_EVENTS,
     SIMPLE_EVENTS,
+    STORM_EVENT_CODEC,
+    STORM_EVENTS,
 )
 
 CONTRACT = "cn-2.7.71-crisis-v2-comments-v1"
@@ -81,9 +83,10 @@ class CrisisV2CommentRules:
                 if not 1 <= natural(params[-1]) <= 12:
                     raise ValueError("危机合约职业编队条件无效")
             elif (kind == "PassWithEventLess" and len(params) == 2
-                    and params[0] in EVENTS | {"cbrush_kill_character"} | SEASON_EVENTS
+                    and params[0] in EVENTS | {"cbrush_kill_character", "lrboom_slain"} | SEASON_EVENTS
                     or kind == "PassWithEventMore" and len(params) == 2
-                    and params[0] in {"gravity_change", "ristar_kill_enemy"} | SEASON_EVENTS):
+                    and params[0] in {"gravity_change", "ristar_kill_enemy", "lrmm_max_radius",
+                                     "lrchld_push"} | SEASON_EVENTS):
                 keys = (params[0],)
                 natural(params[-1])
             elif kind in {"PassWithAttrExistMore", "PassWithAttrAllLess"} and len(params) == 2:
@@ -105,10 +108,13 @@ class CrisisV2CommentRules:
         needs_events = any(rule.keys and rule.keys[0] in SIMPLE_EVENTS for rule in conditions.values())
         native_simple = any(rule.keys and rule.keys[0] in ENTITY_SIMPLE_EVENTS for rule in conditions.values())
         season_events = any(rule.keys and rule.keys[0] in SEASON_EVENTS for rule in conditions.values())
-        self.counter_codec = SEASON_EVENT_CODEC if season_events else EVENT_CODEC if native_simple else CODEC
+        storm_events = any(rule.keys and rule.keys[0] in STORM_EVENTS for rule in conditions.values())
+        self.counter_codec = (STORM_EVENT_CODEC if storm_events else SEASON_EVENT_CODEC if season_events
+                              else EVENT_CODEC if native_simple else CODEC)
         # Previously sealed first-season receipts retain their original facts
         # and arithmetic. New clears use the native entity-bearing SIMPLE pool.
-        self.counter_codecs = (frozenset({CODEC, EVENT_CODEC}) if native_simple and not needs_events and not season_events
+        self.counter_codecs = (frozenset({CODEC, EVENT_CODEC})
+                              if native_simple and not needs_events and not season_events and not storm_events
                               else frozenset({self.counter_codec}))
         self.map_fingerprint = map_rules.fingerprint
         self.fingerprint = fingerprint({"contract": CONTRACT, "map_rules": self.map_fingerprint})

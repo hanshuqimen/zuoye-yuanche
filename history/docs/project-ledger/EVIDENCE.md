@@ -1,5 +1,9 @@
 # 验证证据登记
 
+## 2026-12-17 全部功能总结的只读核对
+
+当前git log/status为HEAD7f3e9d8，工作区为晚到上传回执和本次汇总文档。只读upload-latest.json为source7f3e9d8/public688d60e、uploaded=true/readback_verified=false；没有再次访问远程文件。旧EXE dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe仍在、14407533字节。读取实际terralocal/server/protocol/headhunting.py、mail.py、crisis_v2_counters.py及standard_headhunting.py，既有added-season-validation-summary-v1.json为97检查/0失败、18后台请求、synthetic_finish_logs=true/native_gameplay_verified=false；没有重跑。S3敌人prefab inspection.json与末行日志为2009对象/0命中，CIM只筛该Python命令无在途进程，检查源码未改变产品。个别初始读取误用src/terralocal/protocol/server/db等不存在路径，随后按真实目录定位，不将路径错误当功能缺失。结果汇入FEATURES/STATE，无文件SHA、下载校验或新原版输入。
+
 ## 2026-12-14 即时理智邮件公开检查点
 
 2026-12-14 即时理智邮件源码7ce80de已上传Public MIT main1b41d85，tree746b572/父5db04a3，34对象/1218自有源码/516完整历史、3655663字节增量，单次非强制CAS成功。原始blob批次/tree/commit/ref及publication-result.json在.cache/gacha-20261214/public-checkpoint-mail-ap-v1，upload-latest先保留旧raw后轮换。42新/83关联125不同检查、126成功执行，双实际54HTTP/9食物各档/108表完整本地恢复，2继承成功请求/52新HTTP续验及验收脚本失败，4通用拒绝事务/0HTTP和所有未知范围均已上传。用户本轮再次确认目标ACTIVE，完整目标不变。只据上传回执，无文件SHA/远程文件回读/下载校验/下载恢复，不冒称远程恢复通过；旧最后验证指针/旧保存/失败/备份/发行/Git历史保持。本次晚到回执随下个实质点收录，不递归发布纯回执。
@@ -2309,3 +2313,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-14 新赛季规则：修S2临时图符文集合顺序误拒；沿既有REA四方法2832字节/明确字面量核S2累计与S5最终覆盖计数，新增v3保留v1/v2，S5缺快照拒绝。15图完整规则11→14，S3主图仍503。51新/46相关97不同一次全过；实际18请求含首图5继承/13新（16正常200、400/503各1），三个已结算QA会话、111表cold/新本地SQL恢复及4视图过，58153/93047d/0。v1仅误比较revision的工具失败/保存保持，不重开已过首图。自有构造日志/零符文/非原版自然通关，S3/商店/其他完整目标未完成。源码准备提交上传，无文件SHA/下载验收。报告docs/crisis-added-season-rules-2026-12-14.md；证据.cache/crisis-20261214/added-season-validation-summary-v1.json与added-season-transactions-v2/verification.json。
+
+
+2026-12-17 新赛季规则源码7f3e9d8已上传Public MIT main688d60e，treef941498/父5455c65，26对象/1247自有源码/520完整历史、3839601字节增量；28新Git对象/18新blob与路径/凭据样式扫描过。blob/tree/commit/ref各批实际回执在.cache/crisis-20261217/public-checkpoint-added-season-rules-v1，单次非强制CAS成功，upload-latest保留旧raw后更新，旧heartbeat和全部发行保持。51新/46相关97不同检查、5Python Ruff、18请求含5继承/13新、三个构造通关QA会话、111表本地恢复/4视图范围已上传，旧工具revision比较失败和S3拒绝/缺快照回滚证据保持；完整原版/新EXE/S3事件/商店及全部目标仍未完成。首次本地分片把运行句柄误当失败，随后逐个收取实际八会话；三片回收，丢失初段输出的已结束片仅作本地重读，后续按实际句柄续收，没有重试远程mutation或游戏流程。过宽本地文件枚举会话61169已主动停止a477e8/1，无输出不当作文件不存在证据。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执；晚到回执下个实质点自然收录，不循环发布纯回执，完整目标ACTIVE。
+
+
+2026-12-17 第三季事件来源已定位并接selected-counters-v4：原APK BSON8443模板中的三处动作与既有完整REA M94598/66406相接，静态字面量核黑板key缺省和SIMPLE实体格式。lrmm是最大半径达标触发次数，lrboom是风暴特定击杀，lrchld是终局位移至少3格后的达标次数，不以半径/通用HP_ZERO/位移数替代。仅接实际EventMore两项/EventLess一项，严格实体/池/非负整数及总量，旧v1/v2/v3保持。44新/87相关共131不同检查全部通过，5Python Ruff/空白检查过；初次E731仅测试helper等价改def。实际隔离档1新S3会话/8ASGI（5正常、2预期400、1预期409）、三评语/完整delta/同新seq重试、3拒绝全111表回滚、全部旧行/回执保持和cold/新本地SQL Runtime恢复通过，94712/a3b700/0。三季规则准入14到15/15，不等于原版15图游玩。首次取得36逻辑包，第16定位目标，原始资源/数据仅本地；BSON/AES误判、buff_table两格式失败和GitHub路径404均保留，未据阴性猜规则。0新原版/Android/管理输入、新REA进程、EXE、文件SHA或下载校验。当前保存/旧失败/发行/Git历史保持，源码0057不变，完整原版/精确商店/其他模式与成熟交付未完成，完整目标ACTIVE。本批准备提交及时上传。

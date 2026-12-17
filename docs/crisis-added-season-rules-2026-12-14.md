@@ -33,3 +33,7 @@ v2追加S2/S5永久图各一次新开战/构造通关日志、完整delta与同s
 证据.cache/crisis-20261214/added-season-validation-summary-v1.json、added-season-transactions-v1/v2、added-season-rules-research-v1（inspection、native-writers、literal-bindings和失败xref）、两份JUnit。无新EXE/原版界面输入、文件SHA、下载完整性或下载恢复验收。商店和S3事件仍未完成；下一继续S3实际写入源及精确商店供给，完整目标ACTIVE。本阶段源码准备提交及时上传。
 
 最终5个本批变更Python文件Ruff及git diff --check通过，d4864a/0。
+
+## 2026-12-17公开检查点
+
+2026-12-17 新赛季规则源码7f3e9d8已上传Public MIT main688d60e，treef941498/父5455c65，26对象/1247自有源码/520完整历史、3839601字节增量；28新Git对象/18新blob与路径/凭据样式扫描过。blob/tree/commit/ref各批实际回执在.cache/crisis-20261217/public-checkpoint-added-season-rules-v1，单次非强制CAS成功，upload-latest保留旧raw后更新，旧heartbeat和全部发行保持。51新/46相关97不同检查、5Python Ruff、18请求含5继承/13新、三个构造通关QA会话、111表本地恢复/4视图范围已上传，旧工具revision比较失败和S3拒绝/缺快照回滚证据保持；完整原版/新EXE/S3事件/商店及全部目标仍未完成。首次本地分片把运行句柄误当失败，随后逐个收取实际八会话；三片回收，丢失初段输出的已结束片仅作本地重读，后续按实际句柄续收，没有重试远程mutation或游戏流程。过宽本地文件枚举会话61169已主动停止a477e8/1，无输出不当作文件不存在证据。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执；晚到回执下个实质点自然收录，不循环发布纯回执，完整目标ACTIVE。

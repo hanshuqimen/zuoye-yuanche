@@ -1,0 +1,206 @@
+{
+  "source_baseline": "7f3e9d86b12461e7a684097c0281537970146ae6",
+  "distinct_passed": 131,
+  "new_distinct_passed": 44,
+  "affected_existing_distinct_passed": 87,
+  "executions": 131,
+  "pytest_failed": 0,
+  "check_batches": [
+    {
+      "path": ".cache\\crisis-20261217\\storm-counter-checks-v1\\results.xml",
+      "tests": 127,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": ".cache\\crisis-20261217\\storm-transaction-checks-v1\\results.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "diff_whitespace_passed": true,
+  "initial_ruff_failure": "E731 in a test helper; changed equivalent lambda to def, no product change",
+  "actual_requests": 8,
+  "status_counts": {
+    "200": 5,
+    "400": 2,
+    "409": 1
+  },
+  "new_battles": 1,
+  "compiled_new_season_maps": 15,
+  "unimplemented_new_season_rule_maps": [],
+  "tables": 111,
+  "old_rows_and_receipts_preserved": true,
+  "local_sql_cold_and_fresh_recovery": true,
+  "new_codec": "cn-2.7.71-crisis-v2-selected-counters-v4",
+  "previous_codecs_preserved": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "native_gameplay_verified": false,
+  "owned_synthetic_finish_logs": true,
+  "new_exe": false,
+  "new_rea_process": false,
+  "reused_rea_execute_method": 94598,
+  "existing_apk_bson_templates": 8443,
+  "first_acquired_enemy_logic_bundles": 36,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "bfd274a701006bc1038ebfeaed7cc1ad6d24c61b",
+  "schema": "0057_mail_supplies unchanged",
+  "component": {
+    "passed": true,
+    "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "season": "crisis_v2_season_3_1",
+    "map": "crisis_v2_03-01",
+    "at": 1738742401,
+    "compiled_maps": [
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_02-01",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v3"
+      },
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_02-02",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_02-03",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_01-02_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_01-04_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_3_1",
+        "map": "crisis_v2_03-01",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v4"
+      },
+      {
+        "season": "crisis_v2_season_3_1",
+        "map": "crisis_v2_03-03",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_3_1",
+        "map": "crisis_v2_01-07_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_3_1",
+        "map": "crisis_v2_03-02",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_3_1",
+        "map": "crisis_v2_01-05_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_05-01",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v3"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_03-03_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_05-03",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_02-02_b",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_05-05",
+        "codec": "cn-2.7.71-crisis-v2-selected-counters-v1"
+      }
+    ],
+    "calls": [
+      {
+        "route": "/account/syncData",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 409,
+        "expected": 409
+      }
+    ],
+    "battle": "0b6c90d1-0df2-4687-a936-2bae8b200ea5",
+    "new_battles": 1,
+    "new_counter_codec": "cn-2.7.71-crisis-v2-selected-counters-v4",
+    "three_event_comments": true,
+    "full_user_delta_equal": true,
+    "same_and_new_seq_retries": true,
+    "rejected_requests_all_table_rollback": 3,
+    "tables": 111,
+    "old_rows_and_receipts_preserved": true,
+    "cold_and_fresh_local_sql_runtime_recovery": true,
+    "owned_synthetic_finish_logs": true,
+    "native_gameplay_verified": false,
+    "new_android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "reverse_basis": "Existing APK BSON templates, enemy prefab bindings, previous complete REA M94598/66406 and bounded exact literals; no new REA process or native capture",
+  "old_exe_schema": "0042_squad_templates",
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

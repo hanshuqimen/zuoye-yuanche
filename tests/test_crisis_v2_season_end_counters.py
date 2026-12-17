@@ -117,6 +117,6 @@ def test_saved_new_counter_cannot_be_downgraded_to_old_interpretation():
         restore_counters(saved)
 
 
-def test_unverified_third_season_events_remain_rejected():
+def test_unknown_season_events_remain_rejected():
     with pytest.raises(ValueError, match="尚未适配"):
-        compile_comment("lrmm_max_radius", 1)
+        compile_comment("lrmm_max_radius_unverified", 1)

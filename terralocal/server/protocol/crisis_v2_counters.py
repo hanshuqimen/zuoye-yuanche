@@ -21,7 +21,9 @@ from terralocal.server.protocol.rogue_battle_codec import (
 CODEC = "cn-2.7.71-crisis-v2-selected-counters-v1"
 EVENT_CODEC = "cn-2.7.71-crisis-v2-selected-counters-v2"
 SEASON_EVENT_CODEC = "cn-2.7.71-crisis-v2-selected-counters-v3"
-NATIVE_SIMPLE_CODECS = frozenset({EVENT_CODEC, SEASON_EVENT_CODEC})
+STORM_EVENT_CODEC = "cn-2.7.71-crisis-v2-selected-counters-v4"
+SEASON_SIMPLE_CODECS = frozenset({SEASON_EVENT_CODEC, STORM_EVENT_CODEC})
+NATIVE_SIMPLE_CODECS = frozenset({EVENT_CODEC, *SEASON_SIMPLE_CODECS})
 CODECS = frozenset({CODEC, *NATIVE_SIMPLE_CODECS})
 ENEMY_KINDS = frozenset({"HP_ZERO", "FALLDOWN", "REACH_EXIT", "ENCOUNTER", "DEADLIKE_REACH_EXIT"})
 EVENTS = frozenset({"COST", "not_build_at_reed"})
@@ -31,6 +33,10 @@ END_SNAPSHOT_EVENTS = frozenset({"act49side_end_cnt_highland", "act49side_end_cn
                                  "act49side_end_cnt_fortune"})
 SEASON_ENTITY_EVENTS = frozenset({"character_on_creep_tile"})
 SEASON_EVENTS = END_SNAPSHOT_EVENTS | SEASON_ENTITY_EVENTS | {"creep_tile"}
+# Existing APK buff templates use the ordinary SIMPLE action on BUFF_OWNER.
+# These are event occurrences, including max-radius observations, not radii,
+# generic enemy deaths or displacement distances. V1/V2/V3 stay sealed.
+STORM_EVENTS = frozenset({"lrmm_max_radius", "lrboom_slain", "lrchld_push"})
 ATTRIBUTES = frozenset({"COST", "HP_RATIO"})
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,128}")
 INTEGER = re.compile(r"-?(?:0|[1-9][0-9]*)")
@@ -130,8 +136,10 @@ def _extra(stats, codec):
     if len(source) > MAX_COUNTER_ROWS:
         raise invalid()
     events = EVENTS | SIMPLE_EVENTS if codec in NATIVE_SIMPLE_CODECS else EVENTS
-    if codec == SEASON_EVENT_CODEC:
+    if codec in SEASON_SIMPLE_CODECS:
         events |= SEASON_EVENTS
+    if codec == STORM_EVENT_CODEC:
+        events |= STORM_EVENTS
     rows, seen, occurrences = [], set(), 0
     for key, count in source:
         if (type(key) is not str or not 1 <= len(key) <= 512 or "\0" in key
@@ -150,8 +158,10 @@ def _extra(stats, codec):
         # COST uses a separate empty-entity format. V1 receipts stay unchanged.
         if codec in NATIVE_SIMPLE_CODECS and name in ENTITY_SIMPLE_EVENTS and kind != "SIMPLE":
             raise invalid()
-        if (codec == SEASON_EVENT_CODEC and name in SEASON_EVENTS
+        if (codec in SEASON_SIMPLE_CODECS and name in SEASON_EVENTS
                 and (kind != "SIMPLE" or bool(entity) != (name in SEASON_ENTITY_EVENTS))):
+            raise invalid()
+        if codec == STORM_EVENT_CODEC and name in STORM_EVENTS and (kind != "SIMPLE" or not entity):
             raise invalid()
         if kind == "ATTRIBUTE":
             if len(parts) != 4 or name not in ATTRIBUTES or not 0 <= count <= MAX_COUNTER_TOTAL:
@@ -171,7 +181,8 @@ def _extra(stats, codec):
                     raise invalid()
         elif (len(parts) != 3 or name not in events or kind == "SIMPLE" and entity
                 and not (codec in NATIVE_SIMPLE_CODECS and name in ENTITY_SIMPLE_EVENTS
-                         or codec == SEASON_EVENT_CODEC and name in SEASON_ENTITY_EVENTS)):
+                         or codec in SEASON_SIMPLE_CODECS and name in SEASON_ENTITY_EVENTS
+                         or codec == STORM_EVENT_CODEC and name in STORM_EVENTS)):
             raise invalid()
         elif name != "COST" and not 0 <= count <= MAX_COUNTER_TOTAL:
             raise invalid()
