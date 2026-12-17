@@ -195,6 +195,11 @@ def buy(ctx, catalog, request, *, local_shop=None):
     good = next((good for good in active if good.goodId == request.goodId), None)
     if good is None:
         raise DomainError("CRISIS_V2_NATIVE_SHOP_UNKNOWN_GOOD", "商品不属于当前可用目录", 404)
+    # The native long-term wrapper marks positive future itemSupplyTime as
+    # time-limited before the first purchase. Enforce the date server-side;
+    # transport retries still replay their original receipt before this action.
+    if request.perm == 1 and not good.progressGoodId and 0 < good.itemSupplyTime > ctx.now:
+        raise DomainError("CRISIS_V2_NATIVE_SHOP_NOT_SUPPLIED", "该常设商品尚未到达供给时间", 409)
     old_count = purchases.get(good.goodId, 0)
     if good.progressGoodId:
         tiers = catalog.progress[good.progressGoodId]

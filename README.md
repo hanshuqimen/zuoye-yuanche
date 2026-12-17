@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `bfd274a`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `b5e1cd0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -828,3 +828,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/crisis-third-season-events-2026-12-17.md) · [验证摘要](validation/crisis-third-season-events-20261217.json)。
 
 [源码历史增量](history/source-updates-bfd274a.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 危机商店供给时间修复
+
+修复普通永久商品供给前可被直接请求提前扣币发货：原版七默认方法5972字节中，RefreshPlayerData使用正数未来itemSupplyTime设置首购限时标记，现服务端增加409拒绝。精确供给秒、-1/0既有值、赛季窗口和旧成功收据保持；时间回拨拒新意图为明示本地策略。单项旧行为200扣2币/发2材料的真实失败保留，修复后7新/2相关9不同检查和2Python Ruff/差异检查通过。PRTS S2/S3/S5三个固定修订各22商品、66项引用匹配实际93031版本；只是研究事实，运行目录/goodId/rarity/常设时序尚未完成。参考OpenBachelor商店实际空，旧EX目录只有S4，不复制或重命名冒充其他季。未重跑上一131检查或原版游玩；0新原版/Android/管理输入、REA进程、EXE、文件SHA或下载校验。源码schema0057不变，旧EXE0042未含本批；完整商店、原版及全部成熟目标仍未完成。仅实际上传回执，无远程文件回读/下载验证/下载恢复，完整目标ACTIVE。
+
+[阶段范围](docs/crisis-shop-supply-sources-2026-12-17.md) · [验证摘要](validation/crisis-shop-supply-time-20261217.json)。
+
+[源码历史增量](history/source-updates-b5e1cd0.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
