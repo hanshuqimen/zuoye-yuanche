@@ -59,7 +59,8 @@ class CrisisV2ChallengeRules:
                 condition = Challenge(dimensions, frozenset(), minimum)
             elif kind == "PassWithRunes":
                 declared = params[0].split(";") if params[0] else []
-                if (declared != slots or count != minimum or minimum > len(slots)
+                if (len(declared) != len(slots) or set(declared) != set(slots)
+                        or count != minimum or minimum > len(slots)
                         or any(v not in map_rules.nodes or map_rules.nodes[v].kind != "NORMAL" for v in slots)):
                     raise ValueError("危机合约符文条件与槽位引用不一致")
                 condition = Challenge((), frozenset(slots), minimum)

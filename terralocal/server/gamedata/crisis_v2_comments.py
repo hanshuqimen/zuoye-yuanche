@@ -16,9 +16,13 @@ from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.protocol.crisis_v2_counters import (
     ATTRIBUTES,
     CODEC,
+    END_SNAPSHOT_EVENTS,
     ENTITY_SIMPLE_EVENTS,
     EVENT_CODEC,
     EVENTS,
+    NATIVE_SIMPLE_CODECS,
+    SEASON_EVENT_CODEC,
+    SEASON_EVENTS,
     SIMPLE_EVENTS,
 )
 
@@ -77,9 +81,9 @@ class CrisisV2CommentRules:
                 if not 1 <= natural(params[-1]) <= 12:
                     raise ValueError("危机合约职业编队条件无效")
             elif (kind == "PassWithEventLess" and len(params) == 2
-                    and params[0] in EVENTS | {"cbrush_kill_character"}
+                    and params[0] in EVENTS | {"cbrush_kill_character"} | SEASON_EVENTS
                     or kind == "PassWithEventMore" and len(params) == 2
-                    and params[0] in {"gravity_change", "ristar_kill_enemy"}):
+                    and params[0] in {"gravity_change", "ristar_kill_enemy"} | SEASON_EVENTS):
                 keys = (params[0],)
                 natural(params[-1])
             elif kind in {"PassWithAttrExistMore", "PassWithAttrAllLess"} and len(params) == 2:
@@ -100,10 +104,11 @@ class CrisisV2CommentRules:
         self.conditions = MappingProxyType(conditions)
         needs_events = any(rule.keys and rule.keys[0] in SIMPLE_EVENTS for rule in conditions.values())
         native_simple = any(rule.keys and rule.keys[0] in ENTITY_SIMPLE_EVENTS for rule in conditions.values())
-        self.counter_codec = EVENT_CODEC if native_simple else CODEC
+        season_events = any(rule.keys and rule.keys[0] in SEASON_EVENTS for rule in conditions.values())
+        self.counter_codec = SEASON_EVENT_CODEC if season_events else EVENT_CODEC if native_simple else CODEC
         # Previously sealed first-season receipts retain their original facts
         # and arithmetic. New clears use the native entity-bearing SIMPLE pool.
-        self.counter_codecs = (frozenset({CODEC, EVENT_CODEC}) if native_simple and not needs_events
+        self.counter_codecs = (frozenset({CODEC, EVENT_CODEC}) if native_simple and not needs_events and not season_events
                               else frozenset({self.counter_codec}))
         self.map_fingerprint = map_rules.fingerprint
         self.fingerprint = fingerprint({"contract": CONTRACT, "map_rules": self.map_fingerprint})
@@ -153,8 +158,11 @@ class CrisisV2CommentRules:
             if keys[0] == "COST":
                 value = next(r.value for r in counters.extra if r.kind == "SIMPLE" and not r.entity and r.name == "COST")
                 return value <= threshold
-            kinds = {"SIMPLE"} if counters.codec == EVENT_CODEC else {"SIMPLE", "DETAILED"}
-            value = sum(r.value for r in counters.extra if r.kind in kinds and r.name == keys[0])
+            kinds = {"SIMPLE"} if counters.codec in NATIVE_SIMPLE_CODECS else {"SIMPLE", "DETAILED"}
+            selected = [r for r in counters.extra if r.kind in kinds and r.name == keys[0]]
+            if keys[0] in END_SNAPSHOT_EVENTS and not selected:
+                return None  # The snapshot writer explicitly emits zero; absence is not zero.
+            value = sum(r.value for r in selected)
             return value <= threshold if kind.endswith("Less") else value >= threshold
         rows = [r for r in counters.extra if r.kind == "ATTRIBUTE" and r.name == keys[0] and r.value > 0]
         scale = 1000 if keys[0] == "HP_RATIO" else 1

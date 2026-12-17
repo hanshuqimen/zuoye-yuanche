@@ -1,5 +1,7 @@
 """Authored graphs: per-battle thresholds, alternatives and clear gating."""
 
+from itertools import permutations
+
 import pytest
 from test_crisis_v2_rules import load, player, source
 
@@ -36,6 +38,24 @@ def test_required_slot_count_cannot_be_inflated_by_repeated_request_ids():
     both = rules.evaluate(["end", "low"], player(), permanent=True)
     assert challenges.satisfied(repeated, cleared=True) == frozenset()
     assert challenges.satisfied(both, cleared=True) == {"bridge"}
+
+
+@pytest.mark.parametrize("slots", list(permutations(("low", "end", "branch"))))
+def test_display_slot_order_does_not_change_the_required_rune_set(slots):
+    rules, challenges = compile_challenge("PassWithRunes", ["low;end;branch", "3"], slots, 3)
+    incomplete = rules.evaluate(["low", "end"], player(), permanent=True)
+    complete = rules.evaluate(["branch", "end", "low"], player(), permanent=True)
+    assert challenges.satisfied(incomplete, cleared=True) == frozenset()
+    assert challenges.satisfied(complete, cleared=True) == {"bridge"}
+
+
+@pytest.mark.parametrize(("declared", "slots"), [
+    ("low;low", ["low"]), ("low;end", ["low", "branch"]),
+    ("low;end", ["low", "low"]), ("low;;end", ["low", "end"]),
+])
+def test_unordered_comparison_still_rejects_duplicate_or_different_references(declared, slots):
+    with pytest.raises(ValueError):
+        compile_challenge("PassWithRunes", [declared, str(len(slots))], slots, len(slots))
 
 
 def test_defeat_never_completes_even_a_zero_threshold():

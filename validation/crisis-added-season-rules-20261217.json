@@ -1,0 +1,217 @@
+{
+  "source_baseline": "b414224755e77b7898d6dd6855edf8a92a6b1d80",
+  "new_distinct_passed": 51,
+  "affected_existing_distinct_passed": 46,
+  "distinct_passed": 97,
+  "executions": 97,
+  "pytest_failed": 0,
+  "by_file": {
+    "test_crisis_v2_challenges": 12,
+    "test_crisis_v2_season_end_counters": 41,
+    "test_crisis_v2_counters": 29,
+    "test_crisis_v2_comments": 15
+  },
+  "actual_requests": 18,
+  "inherited_v1_requests": 5,
+  "new_v2_requests": 13,
+  "status_counts": {
+    "200": 16,
+    "400": 1,
+    "503": 1
+  },
+  "actual_maps": 3,
+  "synthetic_finish_logs": true,
+  "native_gameplay_verified": false,
+  "old_rows_preserved": true,
+  "local_sql_cold_and_fresh_recovery": true,
+  "tables": 111,
+  "full_user_views": 4,
+  "codecs_v1_v2_preserved": true,
+  "new_codec": "cn-2.7.71-crisis-v2-selected-counters-v3",
+  "maps_initially_compilable": 11,
+  "maps_now_compilable": 14,
+  "imported_new_season_maps": 15,
+  "unimplemented_maps": [
+    "crisis_v2_03-01"
+  ],
+  "new_rea_process": false,
+  "reused_rea_transform_methods": 4,
+  "method_bytes": 2832,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "diff_whitespace_passed": true,
+  "source_commit": "7f3e9d86b12461e7a684097c0281537970146ae6",
+  "schema": "0057_mail_supplies unchanged",
+  "component": {
+    "passed": true,
+    "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "cases": [
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_02-02",
+        "at": 1711612801,
+        "owner": 29,
+        "battle": "3268f67a-3880-4da4-812f-d954f8f697f9",
+        "native_api_start_and_clear": true,
+        "owned_synthetic_finish_log": true,
+        "runes_selected": 0,
+        "new_event_comments": [],
+        "receipt_replayed_without_second_settlement": true,
+        "full_user_delta_equal": true,
+        "counter_codec": "cn-2.7.71-crisis-v2-selected-counters-v1",
+        "inherited_v1_successful_calls": 5,
+        "revision_is_transport_metadata": true
+      },
+      {
+        "season": "crisis_v2_season_2_1",
+        "map": "crisis_v2_02-01",
+        "at": 1711612801,
+        "owner": 30,
+        "battle": "4cc1cde4-9fa3-4d02-937d-b909cbc92c1e",
+        "native_api_start_and_clear": true,
+        "owned_synthetic_finish_log": true,
+        "runes_selected": 0,
+        "new_event_comments": [
+          "comments_0_2",
+          "comments_0_22"
+        ],
+        "receipt_replayed_without_second_settlement": true,
+        "full_user_delta_equal": true,
+        "counter_codec": "cn-2.7.71-crisis-v2-selected-counters-v3"
+      },
+      {
+        "season": "crisis_v2_season_5_1",
+        "map": "crisis_v2_05-01",
+        "at": 1782460801,
+        "owner": 31,
+        "battle": "e917c4ef-0a26-4b4c-9151-55de955a4ecb",
+        "native_api_start_and_clear": true,
+        "owned_synthetic_finish_log": true,
+        "runes_selected": 0,
+        "new_event_comments": [
+          "comments_0_1",
+          "comments_0_2",
+          "comments_0_22"
+        ],
+        "receipt_replayed_without_second_settlement": true,
+        "full_user_delta_equal": true,
+        "counter_codec": "cn-2.7.71-crisis-v2-selected-counters-v3"
+      }
+    ],
+    "calls": [
+      {
+        "route": "/account/syncData",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/account/syncData",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/account/syncData",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/account/syncData",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "status": 503,
+        "expected": 503
+      }
+    ],
+    "tables": 111,
+    "old_raw_rows_preserved": true,
+    "cold_and_fresh_local_sql_runtime_recovery": true,
+    "full_user_views": 4,
+    "inherited_v1_calls": 5,
+    "new_calls_in_v2": 13,
+    "S3_unverified_still_rejected": true,
+    "new_native_inputs": 0,
+    "owned_synthetic_log_not_native_play": true,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "reverse_basis": "Previously REA-recovered transform; four bounded default methods 2832 bytes and exact metadata literals; no new REA process, Hotfix or native capture",
+  "initial_failed_verifier": "Successful first five API requests, then accidental revision comparison; retained and resumed without replay",
+  "old_exe_schema": "0042_squad_templates",
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

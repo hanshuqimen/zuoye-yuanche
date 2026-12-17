@@ -25,3 +25,10 @@
 证据.cache/crisis-20261214/supplement-validation-summary-v1.json、supplement-checks-v1至v5、mail-supply-grants-runtime-v3/verification.json；先前v1/v2失败及现场保持。当前这些源码仍待提交上传，原已上传1feb13d/public00250df保持。没有新原版/Android/管理浏览器输入、EXE、文件SHA、下载验证或下载恢复。完整危机自然战斗/新赛季奖励商店、其他全部模式、离线与长稳交付仍未完成；下一从新赛季实际地图/任务供给缺口继续，不能把info可读当赛季全可玩。
 
 最终全部24个变更Python文件Ruff与git diff --check通过，616a01/0；没有重跑未受影响的原版流程或原212组件检查。
+
+
+## 公开检查点
+
+2026-12-14 邮件药品/危机追加信息源码b414224已上传Public MIT main5455c65，tree6692576/父f228b5b；初源码发布f228b5b/tree6d205d1/父00250df，48对象/1243自有源码/519完整历史、3821328字节增量，57新Git对象/40新blob与路径/凭据样式扫描过。随后一份验证元数据更正：旧EXE迁移后缀误写0042_module_missions，据实际migrations.py改为0042_squad_templates，产品/源码/检查结果未改；1对象更正形成最终5455c65。两个分支更新各一次非强制CAS，无拒绝重试，原48blob及更正blob/tree/commit/ref实际回执都保存于.cache/crisis-20261214/public-checkpoint-mail-supplies-v1，publication-result.json与upload-latest已据实更新并保留旧raw；旧heartbeat验证指针及全部发行保持。242不同组件检查、247执行245成功/2历史夹具失败，原两次真实缺S3失败、v3同刻同步/info/用药修复，91含58继承/33新请求及两111表本地恢复范围均收录。原版/新EXE/完整危机与其他模式/稳定性交付未完，完整目标ACTIVE。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执，不冒称远程恢复通过；晚到回执下个实质点自然收录，不递归发布纯回执。
+
+准备8e43c6/0，最终回执与指针de9a1e/0。只创建和更新Git对象，没有下载或远程文件内容读取；元数据更正是实质错误修正，不是循环发布晚到回执。

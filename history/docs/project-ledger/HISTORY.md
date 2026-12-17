@@ -2194,3 +2194,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-14 邮件0057及危机追加信息本批后台验证完成，完整目标ACTIVE。14公告来源/23槽、十封新春独立AP实例及收藏53可领能力；旧212组件检查保持，新追加来源30不同过，242不同/247执行245成功2历史夹具失败。原缺S3同步/用药503反例保留，严格追加S2/S3/S5后v3在同一时刻均200/完整delta通过。首档42继承、第二档16继承+33新共49，总91请求；两111表本地恢复/第二档4视图及旧110表业务行保持，66155/fcae8a/0。无需重领已成功邮件或重玩旧关。旧绑定保留、缺改已用来源写库前拒绝；来源是第三方固定信息，非官方捕获/原版。当前准备提交上传，旧EXE0042及全部模式/原版/新发行/长稳缺口保持。报告docs/crisis-additive-information-2026-12-14.md、docs/mail-supply-grants-2026-12-14.md，证据.cache/crisis-20261214/supplement-validation-summary-v1.json与mail-supply-grants-runtime-v3/verification.json。无文件SHA/下载校验。
+
+
+2026-12-14 邮件药品/危机追加信息源码b414224已上传Public MIT main5455c65，tree6692576/父f228b5b；初源码发布f228b5b/tree6d205d1/父00250df，48对象/1243自有源码/519完整历史、3821328字节增量，57新Git对象/40新blob与路径/凭据样式扫描过。随后一份验证元数据更正：旧EXE迁移后缀误写0042_module_missions，据实际migrations.py改为0042_squad_templates，产品/源码/检查结果未改；1对象更正形成最终5455c65。两个分支更新各一次非强制CAS，无拒绝重试，原48blob及更正blob/tree/commit/ref实际回执都保存于.cache/crisis-20261214/public-checkpoint-mail-supplies-v1，publication-result.json与upload-latest已据实更新并保留旧raw；旧heartbeat验证指针及全部发行保持。242不同组件检查、247执行245成功/2历史夹具失败，原两次真实缺S3失败、v3同刻同步/info/用药修复，91含58继承/33新请求及两111表本地恢复范围均收录。原版/新EXE/完整危机与其他模式/稳定性交付未完，完整目标ACTIVE。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执，不冒称远程恢复通过；晚到回执下个实质点自然收录，不递归发布纯回执。
+
+
+2026-12-14 新赛季规则：修S2临时图符文集合顺序误拒；沿既有REA四方法2832字节/明确字面量核S2累计与S5最终覆盖计数，新增v3保留v1/v2，S5缺快照拒绝。15图完整规则11→14，S3主图仍503。51新/46相关97不同一次全过；实际18请求含首图5继承/13新（16正常200、400/503各1），三个已结算QA会话、111表cold/新本地SQL恢复及4视图过，58153/93047d/0。v1仅误比较revision的工具失败/保存保持，不重开已过首图。自有构造日志/零符文/非原版自然通关，S3/商店/其他完整目标未完成。源码准备提交上传，无文件SHA/下载验收。报告docs/crisis-added-season-rules-2026-12-14.md；证据.cache/crisis-20261214/added-season-validation-summary-v1.json与added-season-transactions-v2/verification.json。

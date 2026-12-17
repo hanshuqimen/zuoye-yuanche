@@ -20,11 +20,17 @@ from terralocal.server.protocol.rogue_battle_codec import (
 
 CODEC = "cn-2.7.71-crisis-v2-selected-counters-v1"
 EVENT_CODEC = "cn-2.7.71-crisis-v2-selected-counters-v2"
-CODECS = frozenset({CODEC, EVENT_CODEC})
+SEASON_EVENT_CODEC = "cn-2.7.71-crisis-v2-selected-counters-v3"
+NATIVE_SIMPLE_CODECS = frozenset({EVENT_CODEC, SEASON_EVENT_CODEC})
+CODECS = frozenset({CODEC, *NATIVE_SIMPLE_CODECS})
 ENEMY_KINDS = frozenset({"HP_ZERO", "FALLDOWN", "REACH_EXIT", "ENCOUNTER", "DEADLIKE_REACH_EXIT"})
 EVENTS = frozenset({"COST", "not_build_at_reed"})
 SIMPLE_EVENTS = frozenset({"gravity_change", "ristar_kill_enemy", "cbrush_kill_character"})
 ENTITY_SIMPLE_EVENTS = SIMPLE_EVENTS | {"not_build_at_reed"}
+END_SNAPSHOT_EVENTS = frozenset({"act49side_end_cnt_highland", "act49side_end_cnt_camp",
+                                 "act49side_end_cnt_fortune"})
+SEASON_ENTITY_EVENTS = frozenset({"character_on_creep_tile"})
+SEASON_EVENTS = END_SNAPSHOT_EVENTS | SEASON_ENTITY_EVENTS | {"creep_tile"}
 ATTRIBUTES = frozenset({"COST", "HP_RATIO"})
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,128}")
 INTEGER = re.compile(r"-?(?:0|[1-9][0-9]*)")
@@ -123,7 +129,9 @@ def _extra(stats, codec):
         raise invalid()
     if len(source) > MAX_COUNTER_ROWS:
         raise invalid()
-    events = EVENTS | SIMPLE_EVENTS if codec == EVENT_CODEC else EVENTS
+    events = EVENTS | SIMPLE_EVENTS if codec in NATIVE_SIMPLE_CODECS else EVENTS
+    if codec == SEASON_EVENT_CODEC:
+        events |= SEASON_EVENTS
     rows, seen, occurrences = [], set(), 0
     for key, count in source:
         if (type(key) is not str or not 1 <= len(key) <= 512 or "\0" in key
@@ -140,7 +148,10 @@ def _extra(stats, codec):
         sample = None
         # The native SIMPLE action and gravity writer include Entity.id. End
         # COST uses a separate empty-entity format. V1 receipts stay unchanged.
-        if codec == EVENT_CODEC and name in ENTITY_SIMPLE_EVENTS and kind != "SIMPLE":
+        if codec in NATIVE_SIMPLE_CODECS and name in ENTITY_SIMPLE_EVENTS and kind != "SIMPLE":
+            raise invalid()
+        if (codec == SEASON_EVENT_CODEC and name in SEASON_EVENTS
+                and (kind != "SIMPLE" or bool(entity) != (name in SEASON_ENTITY_EVENTS))):
             raise invalid()
         if kind == "ATTRIBUTE":
             if len(parts) != 4 or name not in ATTRIBUTES or not 0 <= count <= MAX_COUNTER_TOTAL:
@@ -159,7 +170,8 @@ def _extra(stats, codec):
                 if sample > 1000:
                     raise invalid()
         elif (len(parts) != 3 or name not in events or kind == "SIMPLE" and entity
-                and not (codec == EVENT_CODEC and name in ENTITY_SIMPLE_EVENTS)):
+                and not (codec in NATIVE_SIMPLE_CODECS and name in ENTITY_SIMPLE_EVENTS
+                         or codec == SEASON_EVENT_CODEC and name in SEASON_ENTITY_EVENTS)):
             raise invalid()
         elif name != "COST" and not 0 <= count <= MAX_COUNTER_TOTAL:
             raise invalid()

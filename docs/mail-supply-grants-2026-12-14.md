@@ -37,3 +37,8 @@
 上述v1/v2缺S3反例保持。随后新增严格的crisis_v2_sources.json追加链：保留核心GameData身份与原始保存，只加载版本/客户端/共享赛季匹配的完整S2/S3/S5信息；旧战斗和任务收据按已证明的历史绑定验证，不修改其内容、不重复发奖。新赛季实际进入才提升账号绑定，删除/改动已使用信息在写库前拒绝。详[追加来源报告](crisis-additive-information-2026-12-14.md)。
 
 实际v3第二档49请求含继承16/新33，66155/fcae8a/0；首档42完整继承，合计91请求。原S3时刻/account/syncData、/crisisV2/getInfo和/user/useItem均200，完整用户delta通过，两个年度各信用5=已用2+过期3；补核S2/S5五图零进度，最终第二档111表cold/新本地Runtime恢复及4视图通过。根verification.passed=true对应已说明组件范围，不是完整游戏验收。没有重领2025已成功五封，也没有重跑原212检查；旧两个失败现场保留。邮件实例、自然投递和收藏0057候选完成本批限定后台验证，尚未原版或新EXE验收；全部未知期限/生日/其他来源仍未完成。本批包含30不同新增追加来源检查，35执行33成功/2夹具历史失败；汇总见.cache/crisis-20261214/supplement-validation-summary-v1.json。准备提交及时上传，不做文件SHA/任何下载验收。
+
+
+## 公开检查点
+
+2026-12-14 邮件药品/危机追加信息源码b414224已上传Public MIT main5455c65，tree6692576/父f228b5b；初源码发布f228b5b/tree6d205d1/父00250df，48对象/1243自有源码/519完整历史、3821328字节增量，57新Git对象/40新blob与路径/凭据样式扫描过。随后一份验证元数据更正：旧EXE迁移后缀误写0042_module_missions，据实际migrations.py改为0042_squad_templates，产品/源码/检查结果未改；1对象更正形成最终5455c65。两个分支更新各一次非强制CAS，无拒绝重试，原48blob及更正blob/tree/commit/ref实际回执都保存于.cache/crisis-20261214/public-checkpoint-mail-supplies-v1，publication-result.json与upload-latest已据实更新并保留旧raw；旧heartbeat验证指针及全部发行保持。242不同组件检查、247执行245成功/2历史夹具失败，原两次真实缺S3失败、v3同刻同步/info/用药修复，91含58继承/33新请求及两111表本地恢复范围均收录。原版/新EXE/完整危机与其他模式/稳定性交付未完，完整目标ACTIVE。无文件SHA/远程文件回读/下载验证或下载恢复，只据上传回执，不冒称远程恢复通过；晚到回执下个实质点自然收录，不递归发布纯回执。
