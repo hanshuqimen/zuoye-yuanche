@@ -1,11 +1,11 @@
 # 当前状态与按需入口
 
-2026-12-18 商店追加来源与旧购买兼容已实现，准备提交及时上传。严格保留旧商品/价格/库存/日期/分档与原绑定，仅成功新购买升级账本；新商品逐项引入时刻及备份元数据前序兼容已接。离线工具只写项目内新文件，不激活/改存档/联网。53新/3相关56不同检查已有通过（45既有结果恢复，7准备器、1旧分档追加、3相关新检查），9Python Ruff过。实际93031独立候选49常设/四季各22特设，S5材料/服装/家具3新购买，18ASGI含2继承/16新、13正常200/5预期拒绝，111表旧行/回执、完整delta和cold/新目录本地SQL恢复通过fd6293/0；S4/S5各2400币由实际任务发放，资格为QA种子。旧会话token未保管，旧传输回执只核原行保留，不冒称原会话重放；3新购买冷重放过。S2/S3和S4最初23828秒早于已知基线，不回填为完整历史目录，两旧季409全回滚。准备后报告漏S4、v1错用无限金选择器、v2新QA日历派生断言三处工具失败保持，成功请求继承未重发奖。SKU/排序/颜色映射及S5展示时刻为明示本地策略，未称官方SKU捕获。原版/新EXE/全部成熟目标未完，ACTIVE；0新Android/管理输入、文件SHA或任何下载校验，旧保存/失败/发行/Git保持。
+2026-12-18 历史商店已接独立来源、严格完整引入时刻和首季22特设，准备提交及时上传。原valid_from1755182228不改，历史从1700553600开放，已知时段之后规则/旧商品/价格/库存/分档/绑定不变。首次取得五个当时主页面285793/285847/300992/334018/360154与官方11-24转入公告，逐项匹配12/39/42/44/47常设；候选五季各22特设、49常设/4分档，SKU/顺序/颜色/赛季显示仍为明示本地策略。28新/3相关31不同检查均有通过，32执行31成功/1夹具系统时间误认失败；只补失败1及6新事务/3相关，8Python Ruff过。实际V077独立副本26ASGI（23正常200、2预期404、1预期409）/6新购买、S1/S2各2400币实际任务入账，资格是QA种子；完整delta/3拒绝全111表回滚、6新回执冷重放/历史首次账本及111表cold/新目录本地SQL恢复过539e5f/0，原S5账本、全部旧行/回执保持，未重复S5购买或原版关卡。资料准备v1小计混价/v2误六列/v3空行失败保持，v4按实际语法过128b9f/0；较晚网页酮凝集组漏字由早期资料核实并明记。原版/新EXE/完整危机及全部成熟目标未完，ACTIVE；0新Android/管理输入、文件SHA或任何下载校验。
 
-报告：[商店追加供给](../crisis-shop-additive-supply-2026-12-18.md)；汇总证据`.cache/crisis-20261218/shop-additive-validation-summary-v1.json`，实档`shop-transactions-v3/verification.json`，准备`shop-runtime-inputs-v1/preparation-result.json`。上一状态原文见state-archive/STATE-before-shop-additive-checkpoint-20261218.md。
+报告：[历史商店供给](../crisis-historical-shop-supply-2026-12-18.md)；证据`.cache/crisis-20261218/historical-shop-validation-summary-v1.json`，来源historical-shop-research-v1/revisions-v1，候选historical-shop-prepared-v4，实际historical-shop-transactions-v1。上一状态完整归档STATE-before-historical-shop-checkpoint-20261218.md。
 
-实际HEAD仍b5e1cd0，已上传Public MIT main13feeba；本批尚未提交/上传，45检查不补造原命令退出码，7/4检查及9Python Ruff有终态0。上一S3 counter v4/三季15图规则及旧131检查保持未重跑。
+实际HEAD仍903ca21，已上传Public MIT main07c6fb9；本批尚未提交/上传。上一商店56检查、S5实档18请求和所有失败保持未重跑。原S2/S3缺历史409只是旧阶段，本批后台已补；仍无原版历史商店验收。
 
-下一补有据的历史常设基线和供给，再继续未完玩法。原版危机自然闭环、肉鸽/剿灭、卫戍/生息/保全、基建社交、Golden断网/两小时/性能/HarmonyOS和当前源码Windows发行未完成；REA未完整逆向。源码0057、旧EXE仍12-06/0042。原版Esc停止未归还，无在途命令，现用保存与配置未修改。
+下一继续危机任务/币字段和入口资源，随后推进所有未完玩法与发行；肉鸽/剿灭、卫戍/生息/保全、基建社交、Golden断网/两小时/性能/HarmonyOS和当前源码Windows发行未完成。REA未完整逆向；源码0057，旧EXE仍12-06/0042。原版Esc停止未归还，无在途命令，现用保存与配置/旧失败/发行/Git保持。
 
-当前已上传索引`.cache/crisis-20261217/public-checkpoint-shop-supply-time-v1/publication-result.json`和upload-latest，只据实际上传回执，无下载/下载恢复验收。
+已上传索引`.cache/crisis-20261218/public-checkpoint-shop-additive-v1/publication-result.json`及upload-latest，仅真实上传回执，无文件回读/下载校验/下载恢复。本批完成后及时上传，不循环发布纯回执。

@@ -1487,3 +1487,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 2026-12-17 商店供给时间源码b5e1cd0已上传Public MIT main13feeba，tree0bddf4d/父857767b，22上传对象/1256自有源码文件/522完整开发历史、3876718字节历史包；23新Git对象/14新blob路径与凭据样式扫描通过。原始blob批次/tree/commit/ref与publication-result.json位于.cache/crisis-20261217/public-checkpoint-shop-supply-time-v1，单次非强制CAS成功；upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git历史保持。本批7新/2相关9不同通过、提前购买200扣币发货的旧缺陷失败、2Python Ruff、PRTS三修订66项实际物品引用及尚无运行目录的范围已上传；上一131计数检查与旧游戏没有重跑。源码0057，旧12-06 EXE0042未包含本批，真实版本商店交易/原版画面和完整目标仍未完成。本地已知CLI分164片读准备包，没有重试GitHub mutation；只保存上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。完整目标ACTIVE，晚到回执随下个实质点收录，不循环发布纯回执。
 
 2026-12-18 [危机商店追加供给、旧购买兼容及实际S5交易](../crisis-shop-additive-supply-2026-12-18.md)：离线准备/前序目录证明/可见时间、53新3相关56检查、实际18请求含2继承/3新购买/111表恢复；S2/S3历史基线仍缺，原版/EXE未验。`.cache/crisis-20261218/shop-additive-validation-summary-v1.json`为本阶段证据入口。
+
+
+2026-12-18 商店追加来源/旧购买兼容源码903ca21已上传Public MIT main07c6fb9，tree7dfd25d/父13feeba。29上传对象/1264自有源码文件/523完整开发历史、3776806字节历史包；34新Git对象/21新blob路径与凭据样式扫描过。blob批次/tree/commit/ref及publication-result.json位于.cache/crisis-20261218/public-checkpoint-shop-additive-v1，单次非强制CAS成功。53新/3相关56不同检查、9Python Ruff、实际V077 49常设/四季各22特设、S5三新商品交易/18ASGI含2继承16新、111表旧行/回执和本地SQL恢复及全部失败/剩余范围已上传。SKU/显示为明示本地策略，S2/S3历史常设基线仍缺，原版/新EXE/完整成熟目标未完，ACTIVE。仅实际上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。
+
+
+2026-12-18 [有据历史商店与首季特设](../crisis-historical-shop-supply-2026-12-18.md)：原基线不改/五旧修订+官方转入/严格历史来源，12/39/42/44/47、五季22，31不同检查/26新ASGI/6购买/111表恢复；原版/发行/全危机仍未完。证据.cache/crisis-20261218/historical-shop-validation-summary-v1.json。

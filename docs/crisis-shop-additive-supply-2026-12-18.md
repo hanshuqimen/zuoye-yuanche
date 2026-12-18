@@ -48,3 +48,7 @@ SKU、顺序和unusual/rare展示映射是明确的本地策略，复用既有RE
 - 原始来源、官方数据、保存及自有QA凭据仅在忽略的`.cache`，不上传GitHub。汇总为`.cache/crisis-20261218/shop-additive-validation-summary-v1.json`，实际存档证据为`shop-transactions-v3/verification.json`，准备回执为`shop-runtime-inputs-v1/preparation-result.json`，检查位于`shop-source-checks-v1`（12-17）、`shop-prepare-checks-v1`及`shop-ledger-related-checks-v1`（12-18）。
 
 下一补有据的历史常设基线及准确商品供给，再推进其余未完游戏功能、原版和当前源码发行；完整目标不缩减。只按实际上传回执登记公开检查点，不进行下载校验或下载恢复。
+
+## 公开检查点
+
+2026-12-18 商店追加来源/旧购买兼容源码903ca21已上传Public MIT main07c6fb9，tree7dfd25d/父13feeba。29上传对象/1264自有源码文件/523完整开发历史、3776806字节历史包；34新Git对象/21新blob路径与凭据样式扫描过。blob批次/tree/commit/ref及publication-result.json位于.cache/crisis-20261218/public-checkpoint-shop-additive-v1，单次非强制CAS成功。53新/3相关56不同检查、9Python Ruff、实际V077 49常设/四季各22特设、S5三新商品交易/18ASGI含2继承16新、111表旧行/回执和本地SQL恢复及全部失败/剩余范围已上传。SKU/显示为明示本地策略，S2/S3历史常设基线仍缺，原版/新EXE/完整成熟目标未完，ACTIVE。仅实际上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。

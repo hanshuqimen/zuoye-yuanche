@@ -100,7 +100,7 @@ def _validated(account_id, catalog, record, info, progress):
         or saved.hash != fingerprint(saved.model_dump(exclude={"hash"}))
         or saved.spent != spent
         or type(record["created_at"]) is not int
-        or record["created_at"] < bound.valid_from
+        or record["created_at"] < bound.supported_from
         or info != expected_info
         or progress != expected_progress
     ):

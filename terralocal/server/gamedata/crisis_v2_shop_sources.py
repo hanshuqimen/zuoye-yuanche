@@ -67,6 +67,8 @@ def compile_catalog(data, client_profile, base, document):
             progress=value["progress"] | {
                 key: [row.model_dump() for row in rows] for key, rows in batch.progress.items()},
             introduced_at=current.introduced_at | batch.introduced_at)
+        if current.historical is not None:
+            value["historical"]["introduced_at"].update(batch.introduced_at)
         extended = Catalog.model_validate(value)
         extended.validate_data(data, client_profile)
         extended.bind_predecessor(current)

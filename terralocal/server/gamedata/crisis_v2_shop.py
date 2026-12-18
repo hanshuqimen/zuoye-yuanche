@@ -27,6 +27,17 @@ class SeasonSupply(Command):
     goods: list[SeasonGood] = Field(max_length=4096)
 
 
+class HistoricalAvailability(Command):
+    """Explicit permanent presence strictly before the base observation.
+
+    Prices, stock and purchase identities still come from the same goods. This
+    cannot change any visible offer at or after the original valid_from.
+    """
+
+    start_ts: Timestamp
+    introduced_at: dict[Key, Timestamp] = Field(min_length=1, max_length=4096)
+
+
 class Catalog(Command):
     schema_version: Literal[1]
     gamedata_hash: Hash
@@ -41,6 +52,7 @@ class Catalog(Command):
     seasons: dict[Key, SeasonSupply] = Field(max_length=256)
     progress: dict[Key, list[ProgressGood]] = Field(max_length=4096)
     introduced_at: dict[Key, Timestamp] = Field(default_factory=dict, max_length=4096)
+    historical: HistoricalAvailability | None = None
     _predecessors: dict[str, "Catalog"] = PrivateAttr(default_factory=dict)
 
     @model_serializer(mode="wrap")
@@ -48,6 +60,8 @@ class Catalog(Command):
         value = handler(self)
         if not self.introduced_at:
             value.pop("introduced_at", None)  # Keep every pre-existing catalog fingerprint unchanged.
+        if self.historical is None:
+            value.pop("historical", None)
         return value
 
     def binding(self, ident):
@@ -76,6 +90,11 @@ class Catalog(Command):
                 or any(self.introduced_at.get(row.goodId) != previous.introduced_at.get(row.goodId)
                        for row in previous.permanent)):
             raise ValueError("原版商店追加不能更改旧商品、库存、价格、顺序或赛季窗口")
+        if previous.historical is not None and (
+                self.historical is None or self.historical.start_ts != previous.historical.start_ts
+                or any(self.historical.introduced_at.get(key) != value
+                       for key, value in previous.historical.introduced_at.items())):
+            raise ValueError("原版商店追加不能删除或更改已有历史供给")
         self._predecessors = {**previous._predecessors, previous.fingerprint: previous}
 
     def goods(self):
@@ -100,6 +119,15 @@ class Catalog(Command):
                 or any(value < max(self.valid_from, data.crisis_v2.system_start)
                        for value in self.introduced_at.values())):
             raise ValueError("原版危机合约商品显示时间缺少商品或早于已知目录")
+        if self.historical is not None:
+            history = self.historical
+            if (not data.crisis_v2.system_start <= history.start_ts < self.valid_from
+                    or history.introduced_at.keys() != {row.goodId for row in self.permanent}
+                    or any(value < history.start_ts for value in history.introduced_at.values())
+                    or any(history.introduced_at[key] != value for key, value in self.introduced_at.items())
+                    or any(value > self.valid_from and key not in self.introduced_at
+                           for key, value in history.introduced_at.items())):
+                raise ValueError("原版商店历史供给必须完整、独立于已知时段且保持未来引入时间")
         for season, supply in self.seasons.items():
             source = data.crisis_v2.seasons.get(season)
             if (
@@ -173,7 +201,7 @@ class Catalog(Command):
         return fingerprint(self.model_dump())
 
     def supply(self, data, now):
-        if now < self.valid_from or now < data.crisis_v2.system_start:
+        if now < self.supported_from or now < data.crisis_v2.system_start:
             raise DomainError("CRISIS_V2_NATIVE_SHOP_CLOSED", "商店目录尚未到达已记录的适用时间", 409)
         season = data.crisis_v2.current(now)
         if season and season not in self.seasons:
@@ -181,7 +209,15 @@ class Catalog(Command):
         return season, self.seasons[season].goods if season else []
 
     def visible_permanent(self, now):
+        if now < self.valid_from:
+            if self.historical is None or now < self.historical.start_ts:
+                return []
+            return [row for row in self.permanent if now >= self.historical.introduced_at[row.goodId]]
         return [row for row in self.permanent if now >= self.introduced_at.get(row.goodId, self.valid_from)]
+
+    @property
+    def supported_from(self):
+        return self.historical.start_ts if self.historical is not None else self.valid_from
 
 
 def read_catalog(path: Path, data, client_profile):

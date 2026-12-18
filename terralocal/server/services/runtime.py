@@ -164,6 +164,12 @@ class StartupInputs:
 
             self.crisis_v2_native_shop = read_shop_sources(
                 sources_file, self.require_data(), settings.client_profile, self.crisis_v2_native_shop)
+        history_file = settings.data_dir / "crisis_v2_shop_history.json"
+        if history_file.exists() or history_file.is_symlink():
+            from terralocal.server.gamedata.crisis_v2_shop_history import read_catalog as read_shop_history
+
+            self.crisis_v2_native_shop = read_shop_history(
+                history_file, self.require_data(), settings.client_profile, self.crisis_v2_native_shop)
         native_shop_preflight(self.crisis_v2_native_shop, database_path)
         if self.data:
             self.data.crisis_v2_native_shop = self.crisis_v2_native_shop
