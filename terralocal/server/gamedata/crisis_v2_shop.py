@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, PrivateAttr, model_serializer
 
 from terralocal.server.api.schemas import Command
 from terralocal.server.domain import crisis_v2
@@ -40,6 +40,43 @@ class Catalog(Command):
     permanent: list[PermanentGood] = Field(max_length=4096)
     seasons: dict[Key, SeasonSupply] = Field(max_length=256)
     progress: dict[Key, list[ProgressGood]] = Field(max_length=4096)
+    introduced_at: dict[Key, Timestamp] = Field(default_factory=dict, max_length=4096)
+    _predecessors: dict[str, "Catalog"] = PrivateAttr(default_factory=dict)
+
+    @model_serializer(mode="wrap")
+    def serialized(self, handler):
+        value = handler(self)
+        if not self.introduced_at:
+            value.pop("introduced_at", None)  # Keep every pre-existing catalog fingerprint unchanged.
+        return value
+
+    def binding(self, ident):
+        if type(ident) is not str:
+            return None
+        return self if ident == self.fingerprint else self._predecessors.get(ident)
+
+    def accepts_binding(self, ident):
+        return self.binding(ident) is not None
+
+    def bind_predecessor(self, previous):
+        """Prove an unchanged prefix of stock/price/date rules before aliasing it.
+
+        The aliases are reconstructed from explicit source batches at startup;
+        they are never accepted from a saved account or a caller-supplied hash.
+        Private attributes keep the original catalog's canonical bytes intact.
+        """
+        if previous is self or type(previous) is not Catalog or any(getattr(self, name) != getattr(previous, name) for name in (
+                "schema_version", "gamedata_hash", "client_profile", "valid_from", "progress_policy")):
+            raise ValueError("原版商店追加不能更改已有版本、时间或分档政策")
+        old_ids = {row.goodId for row in previous.permanent}
+        retained = [row for row in self.permanent if row.goodId in old_ids]
+        if (retained != previous.permanent
+                or any(self.seasons.get(key) != value for key, value in previous.seasons.items())
+                or any(self.progress.get(key) != value for key, value in previous.progress.items())
+                or any(self.introduced_at.get(row.goodId) != previous.introduced_at.get(row.goodId)
+                       for row in previous.permanent)):
+            raise ValueError("原版商店追加不能更改旧商品、库存、价格、顺序或赛季窗口")
+        self._predecessors = {**previous._predecessors, previous.fingerprint: previous}
 
     def goods(self):
         return [(1, row) for row in self.permanent] + [
@@ -59,6 +96,10 @@ class Catalog(Command):
             raise ValueError("原版危机合约商品标识不能跨目录重复")
         if len({(row.slotId1, row.slotId2) for row in self.permanent}) != len(self.permanent):
             raise ValueError("原版危机合约永久商品排序重复")
+        if (not self.introduced_at.keys() <= {row.goodId for row in self.permanent}
+                or any(value < max(self.valid_from, data.crisis_v2.system_start)
+                       for value in self.introduced_at.values())):
+            raise ValueError("原版危机合约商品显示时间缺少商品或早于已知目录")
         for season, supply in self.seasons.items():
             source = data.crisis_v2.seasons.get(season)
             if (
@@ -138,6 +179,9 @@ class Catalog(Command):
         if season and season not in self.seasons:
             raise DomainError("CRISIS_V2_NATIVE_SHOP_MISSING", "当前赛季尚未提供匹配的商品目录", 503)
         return season, self.seasons[season].goods if season else []
+
+    def visible_permanent(self, now):
+        return [row for row in self.permanent if now >= self.introduced_at.get(row.goodId, self.valid_from)]
 
 
 def read_catalog(path: Path, data, client_profile):

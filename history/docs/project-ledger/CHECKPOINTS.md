@@ -661,3 +661,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-17 第三季事件源码bfd274a已上传Public MIT main857767b，tree23cae2e/父688d60e。25上传对象/1252自有源码文件/521完整开发历史、3854934字节历史包；27新Git对象/17新blob的路径与凭据样式扫描通过。blob批次/tree/commit/ref实际回执在.cache/crisis-20261217/public-checkpoint-storm-events-v1，单次非强制CAS成功。131不同检查、5Python Ruff、1新S3构造日志会话/8ASGI、15/15规则准入、111表本地恢复及全部研究失败/未完范围已上传。首次大体积本地Node读取桥返回Transport closed，后续小探针仍关闭；无远程mutation发生于该桥。改用已知本地CLI分306片收取终态再组装准备内容，未重试任何GitHub mutation或游戏。upload-latest保留旧raw后轮换，旧heartbeat/资源/保存/发行/Git历史保持。仅上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过；完整原版/精确商店/新EXE与全部成熟目标仍未完成，ACTIVE。晚到回执随下个实质点收录。
+
+
+2026-12-17 商店供给时间源码b5e1cd0已上传Public MIT main13feeba，tree0bddf4d/父857767b，22上传对象/1256自有源码文件/522完整开发历史、3876718字节历史包；23新Git对象/14新blob路径与凭据样式扫描通过。原始blob批次/tree/commit/ref与publication-result.json位于.cache/crisis-20261217/public-checkpoint-shop-supply-time-v1，单次非强制CAS成功；upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git历史保持。本批7新/2相关9不同通过、提前购买200扣币发货的旧缺陷失败、2Python Ruff、PRTS三修订66项实际物品引用及尚无运行目录的范围已上传；上一131计数检查与旧游戏没有重跑。源码0057，旧12-06 EXE0042未包含本批，真实版本商店交易/原版画面和完整目标仍未完成。本地已知CLI分164片读准备包，没有重试GitHub mutation；只保存上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。完整目标ACTIVE，晚到回执随下个实质点收录，不循环发布纯回执。

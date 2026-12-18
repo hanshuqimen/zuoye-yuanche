@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "distinct_passed": 56,
+  "new_distinct_passed": 53,
+  "related_distinct_passed": 3,
+  "checks": [
+    {
+      "path": ".cache\\crisis-20261217\\shop-source-checks-v1\\results.xml",
+      "passed": 45,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "path": ".cache\\crisis-20261218\\shop-prepare-checks-v1\\results.xml",
+      "passed": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "path": ".cache\\crisis-20261218\\shop-ledger-related-checks-v1\\results.xml",
+      "passed": 4,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "python_ruff_files": 9,
+  "actual_data": {
+    "passed": true,
+    "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "catalog": "5d6851eb8d87f45c925cf9a617a09c148c9f62172127cf4253823a3d4df816c8",
+    "calls": [
+      {
+        "path": "/crisisV2/confirmMissions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/getGoodList",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/crisisV2/getGoodList",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/crisisV2/getGoodList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/confirmMissions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/getGoodList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/crisisV2/buyGood",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "s4_credits": 2400,
+    "s5_credits": 2400,
+    "new_battles": 0,
+    "permanent_goods": 49,
+    "added_seasonal_goods": 66,
+    "seasons_with_22_goods": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "s2_s3_historical_shop_unsupported_and_rejected": true,
+    "seeded_qa_mission_qualifications": true,
+    "new_good_purchases": 3,
+    "old_ledger_retained_until_new_success": true,
+    "three_new_successful_receipts_replay_after_close_and_cold_start": true,
+    "old_transport_response_rows_retained_not_replayed_after_new_login": true,
+    "inherited_successful_requests": 2,
+    "earlier_helper_failures": [
+      "8d2790/1 wrong QA selector, zero HTTP",
+      "3d44fd/1 new QA calendar projection after time jump, two successful HTTP retained"
+    ],
+    "full_user_deltas_equal": true,
+    "rejected_requests_all_table_rollback": 5,
+    "tables": 111,
+    "old_rows_and_receipts_preserved": true,
+    "cold_and_fresh_local_sql_runtime_recovery": true,
+    "native_gameplay_verified": false,
+    "new_android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "prepared_catalog": {
+    "output": ".cache\\crisis-20261218\\shop-runtime-inputs-v1\\crisis_v2_shop_sources.json",
+    "catalog": "5d6851eb8d87f45c925cf9a617a09c148c9f62172127cf4253823a3d4df816c8",
+    "base_catalog": "7a4613d1e7e434c5af4694bd7954cfdc4d64e10c220aacb8295052331bee1d0c",
+    "accepted_predecessors": 3,
+    "permanent_goods": 49,
+    "season_goods": {
+      "crisis_v2_season_4_1": 22,
+      "crisis_v2_season_2_1": 22,
+      "crisis_v2_season_3_1": 22,
+      "crisis_v2_season_5_1": 22
+    },
+    "earliest_supported_ts": 1755182228,
+    "seasons_before_known_base": [
+      "crisis_v2_season_4_1",
+      "crisis_v2_season_2_1",
+      "crisis_v2_season_3_1"
+    ],
+    "s2_s3_full_historical_shop_supported": false,
+    "s4_initial_hours_supported": false,
+    "inherited_successful_preparation": true,
+    "earlier_helper_failure": "1690aa/1: expected S2/S3 only, omitted S4 initial 23828 seconds before base observation",
+    "save_modified": false,
+    "activated": false,
+    "native_verified": false,
+    "file_sha_computed": false,
+    "download_verification_performed": false
+  },
+  "new_exe": false,
+  "native_verified": false,
+  "old_rows_and_receipts_preserved": true,
+  "full_goal_complete": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "evidence_scope": "Owned miniature checks and isolated accepted V077 ASGI S5 purchases; not native gameplay or full historical shop",
+  "source_commit": "903ca219fa179f0abb12c64b6f682b76e788e653",
+  "old_exe_schema": "0042_squad_templates"
+}

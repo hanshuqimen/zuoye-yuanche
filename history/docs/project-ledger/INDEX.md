@@ -1482,3 +1482,8 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-17 危机商店继续：PRTS固定修订430593/430566/430595各22特设商品，共66项已逐一匹配93031物品ID/类型/数量/价格/库存；只是资料及引用核对，尚未生成运行目录或完成66次交易。OpenBachelor固定源getGoodList实际空，旧EX参考最新shop修改仍2026-02-10，未冒充其他季。沿既有REA变换七默认方法5972字节，M163986明确用buyCount零、正数未来itemSupplyTime设置原版限时标记。单项ASGI复现供给前一秒200扣2币/发2材料，4d220b/1是实际产品缺陷。现对普通永久商品补409时间校验，精确供给秒可买，-1/0及季节窗口保持；旧收据不改，回拨拒新意图为明示本地策略。7新/2相关9不同全部过，26db53/0，2Python Ruff/差异过，d62f3b/0；前131未重跑。0新原版/Android/管理输入、REA进程、EXE、文件SHA或下载校验。合成后台范围，实际版本供给交易、常设时序/旧目录绑定和全目标仍未完成，详docs/crisis-shop-supply-sources-2026-12-17.md及.cache/crisis-20261217/shop-supply-validation-summary-v1.json。本批准备提交及时上传。
+
+
+2026-12-17 商店供给时间源码b5e1cd0已上传Public MIT main13feeba，tree0bddf4d/父857767b，22上传对象/1256自有源码文件/522完整开发历史、3876718字节历史包；23新Git对象/14新blob路径与凭据样式扫描通过。原始blob批次/tree/commit/ref与publication-result.json位于.cache/crisis-20261217/public-checkpoint-shop-supply-time-v1，单次非强制CAS成功；upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git历史保持。本批7新/2相关9不同通过、提前购买200扣币发货的旧缺陷失败、2Python Ruff、PRTS三修订66项实际物品引用及尚无运行目录的范围已上传；上一131计数检查与旧游戏没有重跑。源码0057，旧12-06 EXE0042未包含本批，真实版本商店交易/原版画面和完整目标仍未完成。本地已知CLI分164片读准备包，没有重试GitHub mutation；只保存上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。完整目标ACTIVE，晚到回执随下个实质点收录，不循环发布纯回执。
+
+2026-12-18 [危机商店追加供给、旧购买兼容及实际S5交易](../crisis-shop-additive-supply-2026-12-18.md)：离线准备/前序目录证明/可见时间、53新3相关56检查、实际18请求含2继承/3新购买/111表恢复；S2/S3历史基线仍缺，原版/EXE未验。`.cache/crisis-20261218/shop-additive-validation-summary-v1.json`为本阶段证据入口。

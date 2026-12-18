@@ -87,17 +87,20 @@ def _validated(account_id, catalog, record, info, progress):
     if catalog is None:
         raise ValueError("原版商店购买记录缺少原目录")
     saved = Ledger.model_validate(record["result"])
-    spent, expected_info, expected_progress = _expected(catalog, saved.purchases)
+    bound = catalog.binding(saved.catalog_hash)
+    if bound is None:
+        raise ValueError("原版商店购买记录缺少已证明的目录版本")
+    spent, expected_info, expected_progress = _expected(bound, saved.purchases)
     if (
         record["key"] != LEDGER
-        or record["request_hash"] != catalog.fingerprint
+        or record["request_hash"] != bound.fingerprint
         or saved.account_id != account_id
-        or saved.gamedata_hash != catalog.gamedata_hash
-        or saved.catalog_hash != catalog.fingerprint
+        or saved.gamedata_hash != bound.gamedata_hash
+        or saved.catalog_hash != bound.fingerprint
         or saved.hash != fingerprint(saved.model_dump(exclude={"hash"}))
         or saved.spent != spent
         or type(record["created_at"]) is not int
-        or record["created_at"] < catalog.valid_from
+        or record["created_at"] < bound.valid_from
         or info != expected_info
         or progress != expected_progress
     ):
@@ -182,7 +185,7 @@ def view(ctx, catalog, *, local_shop=None):
         return values
 
     return GoodList(
-        permanent=rows(catalog.permanent),
+        permanent=rows(catalog.visible_permanent(ctx.now)),
         season=rows(seasonal),
         progressGoodList=catalog.progress,
     ).model_dump()
@@ -191,7 +194,7 @@ def view(ctx, catalog, *, local_shop=None):
 def buy(ctx, catalog, request, *, local_shop=None):
     account, row, purchases, spent = _state(ctx, catalog, local_shop)
     _, seasonal = catalog.supply(ctx.data, ctx.now)
-    active = catalog.permanent if request.perm == 1 else seasonal
+    active = catalog.visible_permanent(ctx.now) if request.perm == 1 else seasonal
     good = next((good for good in active if good.goodId == request.goodId), None)
     if good is None:
         raise DomainError("CRISIS_V2_NATIVE_SHOP_UNKNOWN_GOOD", "商品不属于当前可用目录", 404)
@@ -254,6 +257,7 @@ def buy(ctx, catalog, request, *, local_shop=None):
             )
         )
     else:
+        row.request_hash = catalog.fingerprint
         row.result = body
     ctx.emit(
         "CrisisV2ShopPurchased", good_id=good.goodId, count=quantity, cost=cost, catalog=catalog.fingerprint

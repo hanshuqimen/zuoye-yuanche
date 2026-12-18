@@ -29,3 +29,7 @@ pfyy/OpenBachelorS固定5613a732636f8c4274730bfc7b51da29768ea026的data用于先
 新7项时间边界/全表回滚/完整增量/冷启动重试及回拨检查，加2项受影响既有普通购买检查，共9项全部通过，26db53/0；此前单项复现实际失败4d220b/1保留。没有重跑前131项计数检查、旧游戏流程或全商品购买。既有Starlette/httpx弃用提示保持。仅自有合成目录的后台验证，尚无实际版本供给交易、原版画面或新EXE。
 
 原始wikitext、API取得回执、修订元数据、解析66项事实和七方法仅保存在.cache/crisis-20261217/shop-source-research-v1，resolved-offers-v1.json明确runtime_catalog_prepared=false。正常本地SQL保存检查不等同下载恢复；本阶段无文件SHA或任何下载校验。还需完成可重复运行目录编译、常设商品时序与旧购买绑定，再做必要的新增代表；完整危机、其他玩法和成熟交付仍未完成。
+
+## 公开检查点
+
+2026-12-17 商店供给时间源码b5e1cd0已上传Public MIT main13feeba，tree0bddf4d/父857767b，22上传对象/1256自有源码文件/522完整开发历史、3876718字节历史包；23新Git对象/14新blob路径与凭据样式扫描通过。原始blob批次/tree/commit/ref与publication-result.json位于.cache/crisis-20261217/public-checkpoint-shop-supply-time-v1，单次非强制CAS成功；upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git历史保持。本批7新/2相关9不同通过、提前购买200扣币发货的旧缺陷失败、2Python Ruff、PRTS三修订66项实际物品引用及尚无运行目录的范围已上传；上一131计数检查与旧游戏没有重跑。源码0057，旧12-06 EXE0042未包含本批，真实版本商店交易/原版画面和完整目标仍未完成。本地已知CLI分164片读准备包，没有重试GitHub mutation；只保存上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。完整目标ACTIVE，晚到回执随下个实质点收录，不循环发布纯回执。
