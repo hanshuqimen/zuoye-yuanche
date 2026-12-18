@@ -41,3 +41,7 @@
 证据入口`.cache/crisis-20261218/historical-shop-validation-summary-v1.json`；来源在historical-shop-research-v1与historical-shop-revisions-v1；逐项对应及候选在historical-shop-prepared-v4；26请求、完整保存及恢复在historical-shop-transactions-v1。官方数据、保存、自有QA凭据及原文不提交。
 
 下一推进危机合约尚未接齐的任务/币字段与入口资源，再继续其他未完成游戏功能、原版验收及当前源码发行。完整模式、基建社交、离线Golden/两小时/性能/HarmonyOS等交付目标保持未完成；不因本历史商店阶段完成而缩减目标。
+
+## 公开检查点
+
+2026-12-18 有据历史商店源码71cd0bf已上传Public MIT mainded6932，tree12e8289/父07c6fb9。28上传对象/1271自有源码文件/524完整开发历史、3582201字节历史包；33新Git对象/20新blob路径与凭据样式扫描过。blob批次/tree/commit/ref及publication-result.json位于.cache/crisis-20261218/public-checkpoint-historical-shop-v1，单次非强制CAS成功。31不同检查（28新3相关）、8Python Ruff、五旧修订及官方转入公告、12/39/42/44/47常设/五季22，实际26ASGI/6新购买/111表全部旧行和S5账本保持、历史首次账本与cold/新目录本地SQL恢复已上传。夹具时间误认和三解析失败保持，未重跑旧游戏；SKU/呈现是明示本地策略，原版/新EXE/完整危机及全部成熟目标未完，ACTIVE。仅实际上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。

@@ -1493,3 +1493,12 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-18 [有据历史商店与首季特设](../crisis-historical-shop-supply-2026-12-18.md)：原基线不改/五旧修订+官方转入/严格历史来源，12/39/42/44/47、五季22，31不同检查/26新ASGI/6购买/111表恢复；原版/发行/全危机仍未完。证据.cache/crisis-20261218/historical-shop-validation-summary-v1.json。
+
+
+2026-12-18 有据历史商店源码71cd0bf已上传Public MIT mainded6932，tree12e8289/父07c6fb9。28上传对象/1271自有源码文件/524完整开发历史、3582201字节历史包；33新Git对象/20新blob路径与凭据样式扫描过。blob批次/tree/commit/ref及publication-result.json位于.cache/crisis-20261218/public-checkpoint-historical-shop-v1，单次非强制CAS成功。31不同检查（28新3相关）、8Python Ruff、五旧修订及官方转入公告、12/39/42/44/47常设/五季22，实际26ASGI/6新购买/111表全部旧行和S5账本保持、历史首次账本与cold/新目录本地SQL恢复已上传。夹具时间误认和三解析失败保持，未重跑旧游戏；SKU/呈现是明示本地策略，原版/新EXE/完整危机及全部成熟目标未完，ACTIVE。仅实际上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。
+
+
+2026-12-18 助战依赖开始：既有REA变换核定公共列表/发布路由及泛型响应、序列化别名与分支；实际V077三槽稀有度和列表上限已核。当前未改产品501，原始只XOR和前导斜杠正则三次失败保持，完整字面量v5过。危机另363方法/95656字节未证明季币语义，五常驻图集不足以补活动入口。详[好友助战合同](../friend-assist-contract-2026-12-18.md)，证据.cache/crisis-20261218/common-assist-{route-v5,set-route-v1,dtos-v1,attributes-v1,publish-consumers-v1}/。没有新原版/Android/管理输入、文件SHA、下载校验，现用保存和旧发行保持；完整目标ACTIVE。
+
+
+2026-12-18 助战发布/候选列表0058源码已接：两真实路由、拥有权/稀有度/技能/模组/形态、social全量增量、冷恢复与刷新。37新2相关39不同通过、44执行43成功1历史请求/返回夹具失败，9Python Ruff；原版整数布尔1被错误当非法的旧断言已撤回，M29593实际注册转换器后纠正。实际V07720ASGI/14正常6预期拒绝全112表回滚，三新QA用已有初始干员、原111表旧列/回执与训练/币/库存保持，112表cold/新目录本地SQL恢复及完整视图过34ce44/0。源码待提交上传，危机助战仍501；全槽开放/60秒刷新/排序为本地策略，好友申请/接待室/虚拟好友/原版/新EXE与完整目标未完。详[好友助战](../friend-assist-contract-2026-12-18.md)，.cache/crisis-20261218/assist-validation-summary-v1.json及assist-transactions-v1/verification.json；无文件SHA或下载校验，现用保存/旧失败/发行/Git保持。

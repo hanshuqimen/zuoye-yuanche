@@ -140,7 +140,11 @@ class SyncDataAssembler:
                   "classicTenGachaTicket": inventory.get("classic_gacha_10", 0),
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
                   "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
+        from terralocal.server.domain.friend_assists import snapshot as assist_snapshot
+
+        social = assist_snapshot(ctx)
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
+                **({"social": social} if social is not None else {}),
                 **({"mainline": mainline_record_snapshot(ctx)}
                    if mainline_records_available(ctx.data) else {}),
                 **self.activities(),

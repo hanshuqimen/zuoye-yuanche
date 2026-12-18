@@ -1,0 +1,206 @@
+{
+  "passed": true,
+  "distinct_passed": 39,
+  "new_distinct_passed": 37,
+  "related_distinct_passed": 2,
+  "executions": 44,
+  "success_executions": 43,
+  "historical_failures": 1,
+  "ruff_files": 9,
+  "ruff_passed": true,
+  "failure_scope": "First template assertion confused request ShouldSerialize branches with inherited PlayerFriendAssist response fields; fixed assertion passed separately.",
+  "withdrawn_negative_claim": "askRefresh=1 is valid native integer-bool input, not an illegal request; replaced that negative case with 2 after serializer evidence.",
+  "check_runs": [
+    {
+      "path": "assist-checks-v1",
+      "exit": 1,
+      "passed": 28,
+      "failed": 1,
+      "terminal": "399628"
+    },
+    {
+      "path": "assist-checks-v2",
+      "exit": 0,
+      "passed": 1,
+      "terminal": "36913f"
+    },
+    {
+      "path": "assist-checks-v3",
+      "exit": 0,
+      "passed": 8,
+      "terminal": "4c7c85"
+    },
+    {
+      "path": "assist-checks-v4",
+      "exit": 0,
+      "passed": 4,
+      "terminal": "0d9a84"
+    },
+    {
+      "path": "assist-related-checks-v1",
+      "exit": 0,
+      "passed": 2,
+      "terminal": "c524f7"
+    }
+  ],
+  "actual_data": {
+    "schema": "0058_friend_assists",
+    "source_old_tables": 111,
+    "current_tables": 112,
+    "source_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "calls": [
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-a",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-b",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-profession",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-empty",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "foreign",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "locked-skill",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "missing-module",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-refresh",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-refresh",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "cooldown",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "bad-profession",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-clear-a",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-only-b",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-republish-a",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-both-again",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-a",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-refresh",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "cold-cooldown",
+        "status": 409,
+        "expected": 409
+      }
+    ],
+    "refusals_full_rollback": [
+      "foreign",
+      "locked-skill",
+      "missing-module",
+      "cooldown",
+      "bad-profession",
+      "cold-cooldown"
+    ],
+    "all_original_rows_and_receipts_preserved": true,
+    "training_equipment_currency_inventory_unchanged": true,
+    "full_deltas_verified": true,
+    "cold_receipt_replay": true,
+    "cold_exact_tables": true,
+    "fresh_local_sql_copy_exact_tables_and_views": true,
+    "source_save_unchanged": true,
+    "native_or_android_input": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "policy": "Local published-account discovery, 60s manual cooldown, all table slots open; no battle borrowing yet"
+  },
+  "actual_terminal": "34ce44/0",
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "schema": "0058_friend_assists",
+  "source_commit": "6b36caba823bc2a1b54c83d1fb44963b954ff0d9",
+  "old_exe_schema": "0042_squad_templates",
+  "new_file_sha_calculation": false
+}

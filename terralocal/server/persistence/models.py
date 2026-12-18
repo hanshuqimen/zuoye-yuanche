@@ -870,6 +870,19 @@ class SupportUnit(Base):
     slot: Mapped[int] = mapped_column(primary_key=True)
     operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id", ondelete="CASCADE"))
     skill_index: Mapped[int] = mapped_column(default=0)
+    module_id: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    template_state: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+
+
+class AssistRefreshState(Base):
+    __tablename__ = "assist_refresh_states"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    policy: Mapped[str] = mapped_column(String(64))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    period_start: Mapped[int] = mapped_column(Integer)
+    generation: Mapped[int] = mapped_column(Integer)
+    refreshed_at: Mapped[int] = mapped_column(Integer)
+    allow_ask_at: Mapped[int] = mapped_column(Integer)
 
 
 class ShopState(Base):
