@@ -32,12 +32,15 @@ def admit(data, bound, submission):
         raise DomainError("CRISIS_V2_LOG_REQUIRED", "通关结算需要与开战编队匹配的战斗记录")
     try:
         rules = data.crisis_v2.comments(bound.crisis.season_id, bound.crisis.map_id)
-        professions = tuple(data.character(row["charId"])["profession"] for row in bound.battle.squad_snapshot)
+        from terralocal.server.domain import battle_assists
+
+        professions = battle_assists.professions(data, crisis_v2_battles._values(bound.battle))
     except (ValueError, TypeError, KeyError) as exc:
         raise DomainError("CRISIS_V2_COMMENTS_UNSUPPORTED", "危机合约评语定义或编队职业尚未完成适配", 503) from exc
     counters = decode_counters(submission.facts.battleData.stats, codec=rules.counter_codec)
     try:
-        comments = rules.evaluate(bound.evaluation, counters, professions, cleared=True)
+        comments = rules.evaluate(bound.evaluation, counters, professions, cleared=True,
+            max_members=13 if "assist_capture" in bound.battle.native_context else 12)
     except (ValueError, TypeError, KeyError) as exc:
         raise DomainError("CRISIS_V2_COMMENTS_UNSUPPORTED", "危机合约评语输入与当前地图不一致", 503) from exc
     if comments.unavailable:

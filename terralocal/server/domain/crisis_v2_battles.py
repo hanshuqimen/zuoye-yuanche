@@ -79,6 +79,7 @@ class _NativeContext(Command):
     session_binding: str = Field(pattern=r"^[0-9a-f]{64}$")
     snapshot_squad: SharedSquadCapture | None = None
     character_template_snapshot: dict | None = None
+    assist_capture: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -130,6 +131,9 @@ def validate_record(data, parent, saved):
 
     module_equipment.validate_battle(data, SimpleNamespace(**parent))
     crisis_v2_snapshots.validate_capture(data, parent)
+    from terralocal.server.domain import battle_assists
+
+    battle_assists.from_battle(data, parent)
     selection = _Selection.model_validate(saved["selection"])
     if any(not rule.nodes[key].lockable for key in selection.map_inputs.exRunes if key in rule.nodes):
         raise ValueError("危机合约战斗附加符文引用非法")
@@ -250,8 +254,11 @@ def prepare_finish(ctx, request):
 
     ident = signature_battle_id(request.battleData.isCheat)
     pending = context(ctx, ident, require_session=True)
+    from terralocal.server.domain import battle_assists
+
+    assist = battle_assists.from_battle(ctx.data, _values(pending.battle))
     submission = decode_submission(request, [pending.battle.native_context["login_time"],
-        ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)])
+        ctx.profile.flags.get("loginTime", ctx.profile.last_online_at)], allow_assist=assist is not None)
     if submission.facts.stageId != pending.battle.stage_id:
         raise DomainError("BATTLE_STAGE_CONFLICT", "危机合约结算关卡与保存会话不一致", 409)
     if submission.battle_log is not None:
@@ -259,9 +266,9 @@ def prepare_finish(ctx, request):
 
         members = submission.battle_log.squad
         expected = pending.battle.squad_snapshot
-        if len(members) != len(expected):
+        if len(members) != len(expected) + (assist is not None):
             raise DomainError("CRISIS_V2_LOG_SQUAD_CONFLICT", "危机合约日志编队与开战快照不一致", 409)
-        for member, row in zip(members, expected, strict=True):
+        for member, row in zip(members[:len(expected)], expected, strict=True):
             skills = ctx.data.character_template(row["charId"], row.get("tmplId"))["skills"]
             skill_id = skills[row["skillIndex"]]["skillId"] if skills else None
             equipment = from_snapshot(ctx.data, row)
@@ -270,6 +277,13 @@ def prepare_finish(ctx, request):
                     or member.is_assist or (member.module_id or None, member.module_level)
                     != (equipment.id, equipment.level)):
                 raise DomainError("CRISIS_V2_LOG_SQUAD_CONFLICT", "危机合约日志编队与开战快照不一致", 409)
+        if assist is not None:
+            member, borrowed = members[-1], battle_assists.log_member(assist)
+            if (member.operator_id != borrowed.operator_id or member.skill_index != borrowed.skill_index
+                    or (member.template_id or assist.selected.charId) != (borrowed.template_id or assist.selected.charId)
+                    or member.skill_id != borrowed.skill_id or not member.is_assist
+                    or (member.module_id or "", member.module_level) != (borrowed.module_id, borrowed.module_level)):
+                raise DomainError("CRISIS_V2_LOG_ASSIST_CONFLICT", "危机合约日志助战与开战授权快照不一致", 409)
     return pending, submission
 
 
@@ -281,8 +295,6 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
                          rune_slots=rune_slots, assist_friend=assist_friend)
     except ValidationError as exc:
         raise DomainError("INVALID_CRISIS_V2_START", "危机合约开战参数无效") from exc
-    if request.assist_friend is not None:
-        raise DomainError("CRISIS_V2_ASSIST_UNSUPPORTED", "危机合约助战尚未完成适配", 501)
     binding = _latest_session(ctx)
     if not crisis_v2.available(ctx.data):
         raise DomainError("CRISIS_V2_NOT_CONFIGURED", "尚未导入匹配的危机合约信息源", 503)
@@ -350,6 +362,11 @@ def start(ctx, map_id, squad_id, slots, rune_slots, *, assist_friend=None):
         native_context={"codec_version": POLICY, "formation_mode": "CRISIS_V2",
             "login_time": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at), "session_binding": binding,
             "snapshot_squad": captured})
+    if request.assist_friend is not None:
+        from terralocal.server.domain import battle_assists
+
+        parent.native_context["assist_capture"] = battle_assists.prepare(ctx, request.assist_friend,
+            slot_count=len(request.slots), owned=formation)
     saved = m.CrisisV2Battle(battle_id=parent.id, account_id=ctx.account_id, season_id=season, map_id=map_id,
         level_id=stage["levelId"], policy_version=POLICY, gamedata_hash=ctx.data.manifest["hash"],
         catalog_hash=catalog.fingerprint, map_hash=rule.fingerprint,

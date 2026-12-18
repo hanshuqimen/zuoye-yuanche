@@ -1,0 +1,167 @@
+{
+  "passed": true,
+  "new_capture_tests": 34,
+  "new_crisis_tests": 14,
+  "related_tests": 15,
+  "distinct_passed": 63,
+  "executions": 75,
+  "successful_executions": 64,
+  "historical_fixture_or_assertion_failures": 11,
+  "ruff_files": 13,
+  "ruff_passed": true,
+  "actual_data": {
+    "source_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "schema": "0059_assist_offers",
+    "tables": 113,
+    "calls": [
+      {
+        "route": "/crisisV2/getInfo",
+        "key": "assist-actual-info",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-actual-publish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "assist-actual-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "key": "assist-actual-forged-growth",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "key": "assist-actual-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleStart",
+        "key": "assist-actual-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-wrong-id",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "assist-actual-revoke",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-snapshot-fault",
+        "status": 400,
+        "expected": 503
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-snapshot-fault-v2",
+        "status": 503,
+        "expected": 503
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-clear",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-clear",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/getSnapshot",
+        "key": "assist-actual-snapshot",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/battleFinish",
+        "key": "assist-actual-cold-finish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/crisisV2/getSnapshot",
+        "key": "assist-actual-cold-snapshot",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "inherited_requests": 13,
+    "new_v3_requests": 2,
+    "normal_200": 11,
+    "expected_full_rollback_refusals": [
+      "assist-actual-forged-growth",
+      "assist-actual-wrong-id",
+      "assist-actual-snapshot-fault-v2"
+    ],
+    "historical_unexpected_400_retained": true,
+    "old_business_audit": {
+      "old_qa_profiles_calendar_revision_plus_two": 40,
+      "catalog_promotions": 24,
+      "new_empty_old_qa_seasons": 37,
+      "old_business_cells_and_receipts_preserved": true,
+      "old_all_rows_byte_exact_claimed": false,
+      "exceptions_audited_by_specific_field_and_expected_value": true
+    },
+    "season": "crisis_v2_season_5_1",
+    "map": "crisis_v2_05-01",
+    "qa_clock_restored_to": 1797177600,
+    "owned_members": 12,
+    "borrowed_members": 1,
+    "receiver_phase_level": [
+      0,
+      1
+    ],
+    "source_phase_level": [
+      2,
+      80
+    ],
+    "source_selected_mastery": 3,
+    "is_friend": false,
+    "fake_inst_id": 8454156,
+    "profession_count_with_assist": 4,
+    "source_copy_unchanged": true,
+    "full_deltas_verified_for_successes": true,
+    "provider_deleted_before_settlement": true,
+    "cold_precise_calendar_and_other_cells_exact": true,
+    "cold_native_finish_and_snapshot_match": true,
+    "new_local_sql_copy_exact_tables_and_view": true,
+    "diagnostic_runtime_boot_was_not_read_only": true,
+    "new_android_or_native_input": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "qa_scope": "Explicit QA actors/owned roster/growth and authored encrypted finish/13-member log; not native gameplay"
+  },
+  "source_schema": "0059_assist_offers",
+  "old_exe_schema": "0042_squad_templates",
+  "full_goal_complete": false,
+  "new_exe": false,
+  "battle_assist_enabled": true,
+  "official_client_gameplay_verified": false,
+  "new_file_sha_calculation": false,
+  "download_verification": false,
+  "source_commit": "226a0e1278c073461df10dbcad308951e36e15be",
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

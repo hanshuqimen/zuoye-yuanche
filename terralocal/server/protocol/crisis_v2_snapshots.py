@@ -112,14 +112,14 @@ class SimpleChar(Command):
 
 class SimpleSnapshot(SnapshotBase):
     squad: list[SimpleChar | None] = Field(min_length=12, max_length=12)
-    assistSkinId: None
+    assistSkinId: Key | None
 
 
 class DetailSnapshot(SnapshotBase):
     leftHp: Count
     scoreRecord: Scores
     squad: list[SharedCharWire | None] = Field(min_length=12, max_length=12)
-    assistFriend: None
+    assistFriend: SharedCharWire | None
 
 
 class SnapshotResponse(Command):

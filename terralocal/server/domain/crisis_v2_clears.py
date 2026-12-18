@@ -117,9 +117,11 @@ def project(data, saved, parent, evaluation, facts, counters, before, record_ts,
     before = _map_image(catalog, key, before)
     objectives = catalog.objectives(*key)
     qualified = objectives.evaluate(evaluation, cleared=True)
-    professions = tuple(data.character_template(row["charId"], row.get("tmplId"))["profession"]
-                        for row in parent["squad_snapshot"])
-    comments = catalog.comments(*key).evaluate(evaluation, counters, professions, cleared=True)
+    from terralocal.server.domain import battle_assists
+
+    professions = battle_assists.professions(data, parent)
+    comments = catalog.comments(*key).evaluate(evaluation, counters, professions, cleared=True,
+        max_members=13 if "assist_capture" in parent["native_context"] else 12)
     if comments.unavailable:
         raise ValueError("危机合约通关回执缺少必要计数")
     after = crisis_v2_objectives.project(before, objectives, qualified, cleared=True)

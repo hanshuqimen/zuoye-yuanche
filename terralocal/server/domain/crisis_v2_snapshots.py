@@ -183,11 +183,16 @@ def project(data, parent, saved, evaluation, left_hp):
     simple_squad = [None] * 12
     for row in parent["squad_snapshot"]:
         simple_squad[row["slot"]] = {"charId": row["charId"], "tmplId": row.get("tmplId")}
-    simple = SimpleSnapshot(**common, squad=simple_squad, assistSkinId=None)
+    from terralocal.server.domain import battle_assists
+
+    assist = battle_assists.from_battle(data, parent)
+    assist_char = SharedCharWire.model_validate(assist.selected.model_dump(exclude={"crisisRecord", "crisisV2Record"})) if assist else None
+    active = (assist_char.tmpl[assist_char.currentTmpl] if assist_char.currentTmpl is not None else assist_char) if assist_char else None
+    simple = SimpleSnapshot(**common, squad=simple_squad, assistSkinId=active.skinId if active else None)
     captured = validate_capture(data, parent)
     detail = (DetailSnapshot(**common, leftHp=left_hp, scoreRecord=result.axisRecordsBefore,
                             squad=[SharedCharWire(**(char.model_dump() | {"currentEquip": char.currentEquip or None})) if char else None
-                                   for char in captured.squad], assistFriend=None)
+                                   for char in captured.squad], assistFriend=assist_char)
               if captured is not None and left_hp is not None else None)
     return simple, detail
 

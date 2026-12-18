@@ -129,7 +129,7 @@ def test_start_strict_contract_modes_authentication_and_idempotency_are_enforced
     before = rows(runtime.database.path)
     assert start(client, "invalid", payload).status_code == 401
     assert start(client, token, payload, extraUnknown=1).status_code == 422
-    assert start(client, token, payload, assistFriend={"unknown": 1}).status_code == 501
+    assert start(client, token, payload, assistFriend={"unknown": 1}).status_code == 400
     assert rows(runtime.database.path) == before
     first = start(client, token, payload)
     assert start(client, token, payload).json() == first.json()

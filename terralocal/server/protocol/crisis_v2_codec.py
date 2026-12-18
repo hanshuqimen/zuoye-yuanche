@@ -32,12 +32,12 @@ class CrisisSubmission:
     battle_log: ReplayRecord | None
 
 
-def decode_submission(request: CrisisFinishRequest, login_times: list[int]) -> CrisisSubmission:
+def decode_submission(request: CrisisFinishRequest, login_times: list[int], *, allow_assist=False) -> CrisisSubmission:
     facts = decode_crisis_payload(request, login_times)
     record = None
     if request.battleLog:
         try:
-            record = decode_replay(request.battleLog, max_wire=MAX_LOG_WIRE)
+            record = decode_replay(request.battleLog, max_wire=MAX_LOG_WIRE, max_members=13 if allow_assist else 12)
         except DomainError:
             # Do not expose decoded client telemetry or an exception's input.
             raise DomainError("INVALID_CRISIS_V2_LOG", "危机合约战斗日志格式无效，尚未提交结算") from None

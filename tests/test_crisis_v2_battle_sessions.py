@@ -113,7 +113,7 @@ def test_concurrent_retry_creates_exactly_one_battle_and_receipt(ready, same_key
 @pytest.mark.parametrize("problem,code", [
     ("unknown-map", "UNKNOWN_CRISIS_V2_MAP"), ("special-slot", "CRISIS_V2_SELECTION_INVALID"),
     ("unknown-slot", "CRISIS_V2_SELECTION_INVALID"), ("wrong-squad", "SQUAD_CONFLICT"),
-    ("assist", "CRISIS_V2_ASSIST_UNSUPPORTED"), ("empty", "EMPTY_SQUAD"),
+    ("assist", "INVALID_BATTLE_ASSIST"), ("empty", "EMPTY_SQUAD"),
     ("locked-skill", "SKILL_LOCKED"), ("malformed", "INVALID_CRISIS_V2_START"),
 ])
 def test_rejected_starts_preserve_all_rows(ready, problem, code):

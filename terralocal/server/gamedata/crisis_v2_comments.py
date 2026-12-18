@@ -119,10 +119,11 @@ class CrisisV2CommentRules:
         self.map_fingerprint = map_rules.fingerprint
         self.fingerprint = fingerprint({"contract": CONTRACT, "map_rules": self.map_fingerprint})
 
-    def evaluate(self, evaluation, counters, professions, *, cleared):
+    def evaluate(self, evaluation, counters, professions, *, cleared, max_members=12):
         if type(cleared) is not bool or evaluation.rules_fingerprint != self.map_fingerprint:
             raise ValueError("危机合约评语需要绑定地图的明确结果")
-        if (type(professions) is not tuple or not 1 <= len(professions) <= 12
+        if (type(max_members) is not int or max_members not in {12, 13}
+                or type(professions) is not tuple or not 1 <= len(professions) <= max_members
                 or any(v not in PROFESSIONS for v in professions)):
             raise ValueError("危机合约评语需要有效的开战编队职业")
         if not cleared:

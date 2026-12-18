@@ -49,12 +49,14 @@ def _member(value) -> ReplayMember:
     return ReplayMember(identifier, template, skill, index, module, level, assist)
 
 
-def decode_replay(encoded: str, *, max_wire: int = MAX_WIRE) -> ReplayRecord:
+def decode_replay(encoded: str, *, max_wire: int = MAX_WIRE, max_members: int = 12) -> ReplayRecord:
     try:
         # Other native BattleLog consumers can choose a bounded admission cap
         # without enlarging the ordinary proxy route's established limit.
         if type(max_wire) is not int or not 1 <= max_wire <= 8 * 1024 * 1024:
             raise ValueError("Invalid server wire limit")
+        if type(max_members) is not int or not 1 <= max_members <= 13:
+            raise ValueError("Invalid server formation limit")
         if not isinstance(encoded, str) or not 1 <= len(encoded) <= max_wire:
             raise ValueError("Invalid wire size")
         packed = base64.b64decode(encoded, validate=True)
@@ -78,7 +80,7 @@ def decode_replay(encoded: str, *, max_wire: int = MAX_WIRE) -> ReplayRecord:
         metadata = journal.get("metadata")
         if (not isinstance(metadata, dict) or not isinstance(metadata.get("stageId"), str)
                 or not 1 <= len(metadata["stageId"]) <= 128
-                or not isinstance(journal.get("squad"), list) or not 1 <= len(journal["squad"]) <= 12
+                or not isinstance(journal.get("squad"), list) or not 1 <= len(journal["squad"]) <= max_members
                 or not isinstance(journal.get("logs"), list)
                 or type(journal.get("randomSeed")) is not int
                 or not -(2**31) <= journal["randomSeed"] < 2**31):
