@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "new_tests": 27,
+  "related_tests": 9,
+  "distinct_passed": 36,
+  "executions": 59,
+  "successful_executions": 36,
+  "historical_failures": 23,
+  "failure_correction": "Real authentication clock and adjustable game clock were mixed; corrected without changing prior fixtures",
+  "ruff_files": 6,
+  "ruff_passed": true,
+  "actual_data": {
+    "schema": "0059_assist_offers",
+    "old_tables": 112,
+    "current_tables": 113,
+    "calls": [
+      {
+        "route": "/social/setAssistCharList",
+        "key": "offer-publish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-renew",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-invalid-profession",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-grown-provider",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-after-expiry",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-reversed-clock",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-current-session",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "offer-foreign-replacement",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "offer-revoke",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-current-session",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "offer-republish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-final-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-final-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "offer-final-list",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "source_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "refusals_full_rollback": [
+      "offer-invalid-profession",
+      "offer-reversed-clock",
+      "offer-foreign-replacement"
+    ],
+    "all_original_rows_and_receipts_preserved": true,
+    "source_copy_unchanged": true,
+    "full_deltas_verified": true,
+    "cached_retry_no_renewal_or_regrant": true,
+    "source_growth_versions_immutable": true,
+    "new_session_separate": true,
+    "revocation_cross_sessions": true,
+    "game_time_expiry_and_reversal": true,
+    "cold_exact_tables_and_authority": true,
+    "fresh_local_sql_copy_exact_tables_and_views": true,
+    "qa_growth": "Only new provider manually seeded from level 1 to 2; no natural training claim",
+    "native_or_android_input": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "battle_assist_enabled": false,
+    "policy": "30 game minutes, session-bound returned slots, 1024 grants/64KiB local budgets"
+  },
+  "source_schema": "0059_assist_offers",
+  "old_exe_schema": "0042_squad_templates",
+  "full_goal_complete": false,
+  "new_exe": false,
+  "battle_assist_enabled": false,
+  "source_commit": "802d9fa3da8cf716c43cea63c5bc4d15e4390035",
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

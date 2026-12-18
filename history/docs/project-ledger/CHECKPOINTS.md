@@ -670,3 +670,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-18 有据历史商店源码71cd0bf已上传Public MIT mainded6932，tree12e8289/父07c6fb9。28上传对象/1271自有源码文件/524完整开发历史、3582201字节历史包；33新Git对象/20新blob路径与凭据样式扫描过。blob批次/tree/commit/ref及publication-result.json位于.cache/crisis-20261218/public-checkpoint-historical-shop-v1，单次非强制CAS成功。31不同检查（28新3相关）、8Python Ruff、五旧修订及官方转入公告、12/39/42/44/47常设/五季22，实际26ASGI/6新购买/111表全部旧行和S5账本保持、历史首次账本与cold/新目录本地SQL恢复已上传。夹具时间误认和三解析失败保持，未重跑旧游戏；SKU/呈现是明示本地策略，原版/新EXE/完整危机及全部成熟目标未完，ACTIVE。仅实际上传回执，无文件SHA、远程文件回读、下载校验或下载恢复，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。
+
+
+2026-12-18 助战发布/候选源码6b36cab已上传Public MIT mainc3cea1e，tree2899cf5/父ded6932。30上传对象/1279自有源码/525完整开发历史、3504632字节历史包，35新Git对象/22新blob及路径/凭据样式扫描过。blob批次/tree/commit/ref实际回执及publication-result.json位于.cache/crisis-20261218/public-checkpoint-assist-discovery-v1，单次非强制CAS成功。39不同检查（37新2相关）、44执行43成功1历史夹具断言失败和原版整数布尔阴性更正、9Python Ruff、实际V07720ASGI/14正常6全112表预期回滚、三新QA初始干员、原111表旧列/回执和训练/模组/编队/币/库存保持、完整delta/三冷收据重放/112表cold与新目录本地SQL恢复范围已上传。全槽开放/60秒刷新/排序是明示本地策略，危机助战借入仍501，好友/接待室/原版/新EXE及全部目标未完，ACTIVE。0新Android/管理输入、文件SHA或下载校验，仅实际上传回执，不冒称下载或远程恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下个实质点收录，不循环发布纯回执。

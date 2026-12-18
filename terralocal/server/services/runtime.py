@@ -182,6 +182,9 @@ class StartupInputs:
         from terralocal.server.domain.friend_assists import preflight as assist_preflight
 
         assist_preflight(self.data, database_path)
+        from terralocal.server.domain.assist_offers import preflight as offer_preflight
+
+        offer_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

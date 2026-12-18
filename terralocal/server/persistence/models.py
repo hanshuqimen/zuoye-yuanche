@@ -885,6 +885,32 @@ class AssistRefreshState(Base):
     allow_ask_at: Mapped[int] = mapped_column(Integer)
 
 
+class AssistOffer(Base):
+    """A bounded server-issued permission, separate from owned operators."""
+
+    __tablename__ = "assist_offers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("local_sessions.id", ondelete="CASCADE"))
+    session_binding: Mapped[str] = mapped_column(String(64))
+    provider_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"))
+    provider_uid: Mapped[str] = mapped_column(String(32))
+    provider_slot: Mapped[int] = mapped_column(Integer)
+    operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id", ondelete="CASCADE"))
+    policy: Mapped[str] = mapped_column(String(64))
+    gamedata_hash: Mapped[str] = mapped_column(String(64))
+    offer_hash: Mapped[str] = mapped_column(String(64))
+    shared_data: Mapped[dict] = mapped_column(JSON)
+    friend_profile: Mapped[dict] = mapped_column(JSON)
+    is_friend: Mapped[bool] = mapped_column(Boolean)
+    offered_at: Mapped[int] = mapped_column(Integer)
+    expires_at: Mapped[int] = mapped_column(Integer)
+    __table_args__ = (
+        UniqueConstraint("account_id", "session_id", "provider_uid", "provider_slot", "offer_hash"),
+        Index("ix_assist_offer_lookup", "account_id", "session_id", "provider_uid", "provider_slot"),
+    )
+
+
 class ShopState(Base):
     __tablename__ = "shop_states"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

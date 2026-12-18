@@ -98,6 +98,11 @@ def publish(ctx, slots):
             raise DomainError("INVALID_ASSIST_SELECTION", str(error), 409) from error
         checked.append(row)
     # Validate the entire submitted list before replacing any existing slot.
+    replacement = {row.slot: row.operator_id for row in checked}
+    for index, old in previous.items():
+        if replacement.get(index) != old.operator_id:
+            ctx.session.execute(delete(m.AssistOffer).where(m.AssistOffer.provider_id == ctx.account_id,
+                m.AssistOffer.provider_slot == index, m.AssistOffer.operator_id == old.operator_id))
     ctx.session.execute(delete(m.SupportUnit).where(m.SupportUnit.account_id == ctx.account_id))
     ctx.session.add_all(checked)
     ctx.session.flush()
@@ -236,8 +241,12 @@ def candidates(ctx, profession, ask_refresh, squad_id):
     if cards:
         offset = refresh.generation % len(cards)
         cards = cards[offset:] + cards[:offset]
-    return {"allowAskTs": refresh.allow_ask_at, "assistList": cards[:configured.display_limit],
-            "starFriendAssistList": [row for row in cards if row["isStarFriend"]][:configured.display_limit]}
+    result = {"allowAskTs": refresh.allow_ask_at, "assistList": cards[:configured.display_limit],
+              "starFriendAssistList": [row for row in cards if row["isStarFriend"]][:configured.display_limit]}
+    from terralocal.server.domain.assist_offers import record
+
+    record(ctx, [*result["assistList"], *result["starFriendAssistList"]])
+    return result
 
 
 def preflight(data, path):
