@@ -16,6 +16,7 @@ from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 
 POLICY = "module-stage-profession-exclusion-initial-admission-v1"
+ASSIST_POLICY = "module-stage-profession-exclusion-with-support-v2"
 KEY = "module_squad_mission_admission"
 TEMPLATE = "EquipmentSquadProEx"
 PROFESSIONS = frozenset({"SNIPER", "CASTER", "WARRIOR", "SUPPORT", "PIONEER", "SPECIAL", "MEDIC", "TANK"})
@@ -87,7 +88,7 @@ def _check_profiles(profiles, formation):
         seen.add(profile["operator_id"])
 
 
-def _eligible(entry, profiles, formation, stage, started_at):
+def _eligible(entry, profiles, formation, stage, started_at, *, borrowed=None):
     values = _values(entry["rule"])
     if (type(entry["operator_id"]) is not int or entry["operator_id"] < 1
             or entry["mission_id"] != entry["rule"]["id"] or entry["rule_hash"] != fingerprint(entry["rule"])
@@ -101,13 +102,19 @@ def _eligible(entry, profiles, formation, stage, started_at):
     scope = profile["template_id"] if profile["template_id"] not in (None, profile["character_id"]) else None
     return (profile["character_id"] == entry["rule"]["character_id"] and scope == entry["rule"]["template_id"]
             and module_cumulative._qualifies(member, entry["rule"]["basis"], started_at)
+            and (borrowed is None or borrowed["profession"] not in values["professions"])
             and not any(p["operator_id"] != entry["operator_id"] and p["profession"] in values["professions"]
                         for p in profiles))
 
 
 def _build(data, battle):
+    from terralocal.server.domain.ordinary_assists import profile as borrowed_profile
+
+    borrowed = borrowed_profile(data, battle)
     value = {"policy": POLICY, "data_hash": data.manifest["hash"],
              "formation_hash": fingerprint(battle.squad_snapshot), "members": [], "entries": []}
+    if borrowed is not None:
+        value.update(policy=ASSIST_POLICY, assist=borrowed)
     candidates = [r for r in data.module_missions.missions.values()
                   if r.template == TEMPLATE and r.values["stage"] == battle.stage_id]
     if candidates and not battle.practice and battle.native_context.get("formation_mode") in {"PLAYER_SQUAD", "AUTO_BATTLE"}:
@@ -126,7 +133,7 @@ def _build(data, battle):
             for profile in profiles:
                 entry = {"mission_id": mission.id, "rule_hash": fingerprint(rule), "rule": rule,
                          "operator_id": profile["operator_id"]}
-                if _eligible(entry, profiles, battle.squad_snapshot, battle.stage_id, battle.started_at):
+                if _eligible(entry, profiles, battle.squad_snapshot, battle.stage_id, battle.started_at, borrowed=borrowed):
                     value["entries"].append(entry)
         value["entries"].sort(key=lambda row: row["mission_id"])
     return value
@@ -156,11 +163,20 @@ def _envelope(data, source):
             or type(data_hash) is not str or SHA.fullmatch(data_hash) is None):
         raise ValueError("Invalid profession admission envelope")
     value = saved["value"]
-    if (set(value) != {"policy", "data_hash", "formation_hash", "members", "entries"}
-            or value["policy"] != POLICY or value["data_hash"] != data_hash or saved["hash"] != fingerprint(value)
+    fields = {"policy", "data_hash", "formation_hash", "members", "entries"}
+    if value.get("policy") == ASSIST_POLICY:
+        fields.add("assist")
+    if (set(value) != fields
+            or value["policy"] not in {POLICY, ASSIST_POLICY} or value["data_hash"] != data_hash or saved["hash"] != fingerprint(value)
             or value["formation_hash"] != fingerprint(source.squad_snapshot)
             or type(value["entries"]) is not list or type(value["members"]) is not list):
         raise ValueError("Invalid profession admission binding")
+    from terralocal.server.domain.ordinary_assists import profile as borrowed_profile
+
+    borrowed = borrowed_profile(data, source)
+    if ((borrowed is not None) != (value["policy"] == ASSIST_POLICY)
+            or borrowed is not None and value["assist"] != borrowed):
+        raise ValueError("Profession admission differs from its frozen support")
     if value["members"]:
         _check_profiles(value["members"], source.squad_snapshot)
         if source.practice or source.native_context["formation_mode"] not in {"PLAYER_SQUAD", "AUTO_BATTLE"}:
@@ -171,7 +187,7 @@ def _envelope(data, source):
     for entry in value["entries"]:
         if (type(entry) is not dict or set(entry) != {"mission_id", "rule_hash", "rule", "operator_id"}
                 or entry["mission_id"] in seen or not value["members"]
-                or not _eligible(entry, value["members"], source.squad_snapshot, source.stage_id, source.started_at)):
+                or not _eligible(entry, value["members"], source.squad_snapshot, source.stage_id, source.started_at, borrowed=borrowed)):
             raise ValueError("Invalid profession task entry")
         seen.add(entry["mission_id"])
         if data_hash == data.manifest["hash"]:
@@ -235,7 +251,8 @@ def has_entry(context, row):
 
 
 def _source(row):
-    return SimpleNamespace(stage_id=row["stage_id"], started_at=row["started_at"], practice=bool(row["practice"]),
+    return SimpleNamespace(id=row["id"], account_id=row["account_id"], stage_id=row["stage_id"],
+        started_at=row["started_at"], practice=bool(row["practice"]),
         native_context=json.loads(row["native_context"]), squad_snapshot=json.loads(row["squad_snapshot"]))
 
 

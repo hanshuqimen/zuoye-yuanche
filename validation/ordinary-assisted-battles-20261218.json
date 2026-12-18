@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "distinct_passed": 44,
+  "new_tests": 22,
+  "related_tests": 22,
+  "executions": 45,
+  "historical_fixture_failures": 1,
+  "failure_basis": "The v1 test called an unregistered legacy URL; fixed to the domain helper and valid native route",
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "ruff_fixed": "Three import ordering issues",
+  "source_schema": "0059_assist_offers unchanged",
+  "old_exe_schema": "0042_squad_templates",
+  "actual_data_transactions_verified": true,
+  "native_gameplay_verified": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "actual_data": {
+    "source_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "schema": "0059_assist_offers",
+    "stage": "main_01-01",
+    "tables": 113,
+    "calls": [
+      {
+        "route": "/social/setAssistCharList",
+        "key": "ordinary-actual-publish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "ordinary-actual-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleStart",
+        "key": "ordinary-actual-growth-forgery",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/quest/battleStart",
+        "key": "ordinary-actual-practice-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-practice-finish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleStart",
+        "key": "ordinary-actual-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleStart",
+        "key": "ordinary-actual-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-foreign-finish",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "ordinary-actual-revoke",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-award-fault",
+        "status": 503,
+        "expected": 503
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-clear",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-clear",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/saveBattleReplay",
+        "key": "ordinary-actual-own-only-proxy",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "ordinary-actual-cold-finish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getBattleReplay",
+        "key": "ordinary-actual-no-proxy",
+        "status": 404,
+        "expected": 404
+      }
+    ],
+    "refusals_full_rollback": [
+      "ordinary-actual-growth-forgery",
+      "ordinary-actual-foreign-finish",
+      "ordinary-actual-award-fault",
+      "ordinary-actual-own-only-proxy",
+      "ordinary-actual-no-proxy"
+    ],
+    "normal_200": 10,
+    "sessions": 2,
+    "practice_cost_zero_and_no_owned_rewards_or_clear_credit": true,
+    "practice_zero_stage_row_retained": true,
+    "inherited_requests": 5,
+    "historical_practice_raw_row_assertion_failure_retained": true,
+    "normal_ap_cost": 6,
+    "target_clear_through_interface": true,
+    "owned_members": 3,
+    "slot_extent": 12,
+    "fake_inst_id": 8454156,
+    "source_phase_level_mastery": [
+      2,
+      80,
+      3
+    ],
+    "provider_deleted_before_settlement": true,
+    "own_only_proxy_refused": true,
+    "all_old_rows_and_receipts_preserved": true,
+    "source_copy_unchanged": true,
+    "full_deltas_verified": true,
+    "cold_exact_tables_and_view": true,
+    "new_local_sql_copy_exact_tables_and_view": true,
+    "new_native_or_android_input": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "social_credit_and_periodic_missions_implemented": false,
+    "qa_scope": "New QA actors, explicit gate/previous-chapter/formation/AP/growth seeds and authored encrypted finishes; not native gameplay"
+  },
+  "stage_condition_tests": 3,
+  "stage_condition_checks_passed": true,
+  "ruff_latest_changed_two_passed": true,
+  "basis": "REA-bound TR-5/PASS, ordinary no-proxy, selected field layouts and exact stageStartConds",
+  "scope": "Ordinary player-squad support only; credit/periodic tasks/friend requests and native/exe remain incomplete",
+  "source_commit": "8df567da94f2c6a4e4bb8852480dd84b42e04331",
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

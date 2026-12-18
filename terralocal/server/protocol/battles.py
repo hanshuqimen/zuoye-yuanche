@@ -88,7 +88,7 @@ def router(runtime) -> APIRouter:
             # Enum constants are frozen metadata: Common=0, Continuous=1,
             # MULTIPLE=2. None of the additional modes is silently discarded.
             if (payload.battleType != 0
-                    or payload.assistFriend is not None or payload.multiple is not None
+                    or payload.multiple is not None
                     or payload.extra is not None):
                 raise DomainError("BATTLE_MODE_UNSUPPORTED", "此战斗模式尚未实现", 501)
             # The frozen proxy UI sends name:null and an independent squad.
@@ -97,7 +97,8 @@ def router(runtime) -> APIRouter:
                                        [slot.wire() if slot else None
                                         for slot in payload.squad.slots] if payload.squad else None,
                                        drop_rules=runtime.drop_rules, replay=payload.isReplay,
-                                       practice=payload.usePracticeTicket, retro=payload.isRetro, pry=payload.pry)
+                                       practice=payload.usePracticeTicket, retro=payload.isRetro, pry=payload.pry,
+                                       assist_friend=payload.assistFriend)
 
         return runtime.mutate(token, uid, key, "native-battle-start", command, begin)
 

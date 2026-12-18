@@ -147,8 +147,8 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
     required = requirements(ctx.data, stage_id)
     progress = ctx.session.get(m.StageProgress, (ctx.account_id, stage_id))
     if required and not (required["first_pass_only"] and progress is not None and progress.stars > 0):
-        # Native assists are rejected by the protocol adapter. Only the actual
-        # owned formation (including a saved proxy formation) can satisfy this.
+        # Required-owned-operator admission remains separate from borrowing.
+        # A support copy never substitutes for the saved owned formation.
         operators = [ctx.operator(slot.operator_id) for slot in slots]
         if any(not any(op.char_id == cid and op.evolve_phase >= phase for op in operators)
                for cid, phase in required["operators"].items()):
@@ -189,7 +189,7 @@ def start(ctx: Context, stage_id: str, squad_id: str | None, practice: bool = Fa
 
 def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[dict | None] | None,
                  *, drop_rules: dict, replay: bool = False, practice: bool = False, retro: bool = False,
-                 pry: int = 0) -> dict:
+                 pry: int = 0, assist_friend: dict | None = None) -> dict:
     modern = battle_rules.available(ctx.data)
     if practice and not modern:
         raise DomainError("BATTLE_MODE_UNSUPPORTED", "当前兼容版本尚未验证无限演习", 501)
@@ -202,6 +202,8 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         raise DomainError("BATTLE_MODE_CONFLICT", "归档标记与当前关卡定义不一致", 409)
     definition = battle_definition(ctx, stage_id, allow_retro=retro)
     predefined = bool(definition.get("isPredefined"))
+    if assist_friend is not None and (replay or predefined):
+        raise DomainError("BATTLE_ASSIST_MODE_CONFLICT", "普通借用助战不能与代理或固定阵容组合", 409)
     table = ctx.data.table("stage_table")
     archive_mode = (retro and definition.get("stageType") in {"MAIN", "SUB", "ACTIVITY"}
                     and definition.get("difficulty") == "NORMAL" and definition.get("diffGroup") == "NONE"
@@ -262,6 +264,10 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         get_session(ctx, result["battleId"]).native_context = {
             **get_session(ctx, result["battleId"]).native_context,
             "replay_source_sha256": proxy.sha256, "replay_source_battle_id": proxy.battle_id}
+    if assist_friend is not None:
+        from terralocal.server.domain.ordinary_assists import bind as bind_assist
+
+        bind_assist(ctx, get_session(ctx, result["battleId"]), assist_friend, len(slots))
     from terralocal.server.domain import (
         module_cumulative,
         module_damage,
@@ -440,7 +446,9 @@ def native_context(ctx: Context, battle_id: str) -> dict:
             or not re.fullmatch(r"[0-9a-f]{64}", context["drop_rule_hash"])):
         raise DomainError("NATIVE_CONTEXT_UNAVAILABLE", "此战斗没有经过验证的游戏端版本记录", 503)
     from terralocal.server.domain.module_equipment import require_battle
+    from terralocal.server.domain.ordinary_assists import require as require_assist
 
+    require_assist(ctx.data, battle)
     require_battle(ctx.data, battle)
     battle_rules.require(ctx, battle)
     return context
@@ -613,7 +621,9 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
     battle = get_session(ctx, battle_id)
     require_non_crisis(ctx, battle)
     from terralocal.server.domain.module_equipment import require_battle
+    from terralocal.server.domain.ordinary_assists import require as require_assist
 
+    require_assist(ctx.data, battle)
     require_battle(ctx.data, battle)
     duration = float(duration) if duration else 0.0
     request_hash = fingerprint({"stars": stars, "kills": kills, "duration": duration})
@@ -703,6 +713,9 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
 
 def save_replay(ctx: Context, battle_id: str, replay: dict) -> dict:
     battle = get_session(ctx, battle_id)
+    from terralocal.server.domain.ordinary_assists import no_proxy
+
+    no_proxy(ctx.data, battle)
     if (battle.state != "FINISHED" or battle.practice
             or not battle.settlement or battle.settlement.get("stars") != 3):
         raise DomainError("REPLAY_UNAVAILABLE", "只有非演习三星通关可以保存代理记录")

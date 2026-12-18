@@ -107,7 +107,7 @@ def test_retry_concurrency_restart_and_delta(battle_runtime):
 
 @pytest.mark.parametrize("field,value", [
     ("usePracticeTicket", 1), ("isRetro", 1), ("pry", 1),
-    ("battleType", 1), ("battleType", 2), ("assistFriend", {}), ("multiple", {}), ("extra", {}),
+    ("battleType", 1), ("battleType", 2), ("multiple", {}), ("extra", {}),
 ])
 def test_unimplemented_modes_cannot_spend_ap(battle_runtime, field, value):
     runtime = battle_runtime

@@ -77,6 +77,9 @@ def _load(ctx, stage_id: str):
     if not available(ctx, row):
         raise DomainError("INVALID_REPLAY_STATE", "代理记录版本或指纹无效，已有记录已保留", 503)
     battle = get_session(ctx, row.battle_id)
+    from terralocal.server.domain.ordinary_assists import no_proxy
+
+    no_proxy(ctx.data, battle)
     if not battle_rules.definition(ctx, battle).get("canBattleReplay", False):
         raise DomainError("REPLAY_UNAVAILABLE", "此关卡不能使用代理记录", 409)
     if (battle.stage_id != stage_id or battle.practice or battle.state != "FINISHED"
@@ -195,6 +198,9 @@ def proxy_formation(ctx, stage_id: str, squad_id: str, slots: list[dict | None])
 def save_native(ctx, battle_id: str, record: ReplayRecord) -> dict:
     battle = get_session(ctx, battle_id)
     context = native_context(ctx, battle_id)
+    from terralocal.server.domain.ordinary_assists import no_proxy
+
+    no_proxy(ctx.data, battle)
     if (battle.state != "FINISHED" or battle.practice
             or not isinstance(battle.settlement, dict) or battle.settlement.get("stars") != 3
             or not battle_rules.definition(ctx, battle).get("canBattleReplay", False)):
