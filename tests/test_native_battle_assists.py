@@ -46,6 +46,9 @@ def ordinary_support(tmp_path, request):
             tables["charword_table"]["voiceLangDict"]["char_synthetic"])
         tables["charword_table"]["charDefaultTypeDict"][borrowed] = "JP"
     tables["gamedata_const"].update(copy.deepcopy(CONSTANTS))
+    if option == "credit":
+        tables["gamedata_const"].update(useAssistSocialPt=30, useAssistSocialPtMaxCount=1,
+                                      assistBeUsedSocialPt={"1": 20}, creditLimit=300)
     for stage in tables["stage_table"]["stages"].values():
         stage.update(stageType="MAIN", difficulty="NORMAL", diffGroup="NONE",
                      apProtectTimes=0, isPredefined=False, isStagePatch=False)

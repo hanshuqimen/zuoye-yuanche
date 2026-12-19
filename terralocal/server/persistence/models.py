@@ -911,6 +911,59 @@ class AssistOffer(Base):
     )
 
 
+class SocialCreditAccount(Base):
+    __tablename__ = "social_credit_accounts"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    definition: Mapped[dict] = mapped_column(JSON)
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    initialized_at: Mapped[int] = mapped_column(Integer)
+    last_at: Mapped[int] = mapped_column(Integer)
+    last_period: Mapped[str] = mapped_column(String(10))
+    first_overflow_used: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class SocialCreditBattle(Base):
+    """Historical support evidence survives either actor's later deletion."""
+
+    __tablename__ = "social_credit_battles"
+    battle_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    receiver_id: Mapped[int] = mapped_column(Integer)
+    receiver_uid: Mapped[str] = mapped_column(String(32))
+    provider_id: Mapped[int] = mapped_column(Integer)
+    provider_uid: Mapped[str] = mapped_column(String(32))
+    source: Mapped[dict] = mapped_column(JSON)
+    source_hash: Mapped[str] = mapped_column(String(64))
+    closed_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    closed_period: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    stars: Mapped[int] = mapped_column(Integer, default=0)
+    settlement: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    __table_args__ = (
+        Index("ix_social_credit_receiver_period", "receiver_uid", "closed_period"),
+        Index("ix_social_credit_provider_period", "provider_uid", "closed_period"),
+        CheckConstraint("stars >= 0 AND stars <= 3"),
+    )
+
+
+class SocialCreditClaim(Base):
+    __tablename__ = "social_credit_claims"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    __table_args__ = (CheckConstraint("amount > 0"),)
+
+
+class SocialCreditRollover(Base):
+    __tablename__ = "social_credit_rollovers"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class ShopState(Base):
     __tablename__ = "shop_states"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

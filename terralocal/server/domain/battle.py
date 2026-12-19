@@ -268,6 +268,9 @@ def native_start(ctx: Context, stage_id: str, squad_id: str | None, slots: list[
         from terralocal.server.domain.ordinary_assists import bind as bind_assist
 
         bind_assist(ctx, get_session(ctx, result["battleId"]), assist_friend, len(slots))
+        from terralocal.server.domain.social_credit import bind as bind_credit
+
+        bind_credit(ctx, get_session(ctx, result["battleId"]))
     from terralocal.server.domain import (
         module_cumulative,
         module_damage,
@@ -708,6 +711,9 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
               "pryResult": pry_results}
     battle.state = "FINISHED" if stars else "ABORTED"
     battle.finished_at, battle.request_hash, battle.settlement = ctx.now, request_hash, result
+    from terralocal.server.domain.social_credit import settle as settle_credit
+
+    settle_credit(ctx, battle, stars)
     return result
 
 

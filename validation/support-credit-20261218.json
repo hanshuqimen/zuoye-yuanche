@@ -1,0 +1,389 @@
+{
+  "passed": true,
+  "new_tests": 31,
+  "related_tests": 4,
+  "distinct_passed": 35,
+  "executions": 52,
+  "historical_failed_executions": 17,
+  "historical_failure_scope": {
+    "source_session_binding_omission": 14,
+    "practice_fixture_not_registered_modern": 1,
+    "reverse_formation_and_missing_cold_fixture_drop_catalog": 2
+  },
+  "ruff_files": 12,
+  "ruff_passed": true,
+  "ruff_initial_import_fixture_failures_corrected": true,
+  "schema": "0060_social_credit",
+  "actual_data": {
+    "passed": true,
+    "schema": "0060_social_credit",
+    "tables": 117,
+    "stage": "main_01-03",
+    "calls": [
+      {
+        "route": "/social/setAssistCharList",
+        "key": "credit-actual-publish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/getAssistList",
+        "key": "credit-actual-list",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-before-battle",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/quest/battleStart",
+        "key": "credit-actual-start",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/setAssistCharList",
+        "key": "credit-actual-revoke",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "credit-actual-finish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/quest/battleFinish",
+        "key": "credit-actual-finish",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-same-day",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-wrong-uid",
+        "status": 401,
+        "expected": 401
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-receive",
+        "status": 503,
+        "expected": 503
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-receive",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-receive",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-provider",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-provider-new-key",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-id-reuse",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "route": "/social/receiveSocialPoint",
+        "key": "credit-actual-cold-new-key",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "refusals_full_rollback": [
+      "credit-actual-before-battle",
+      "credit-actual-same-day",
+      "credit-actual-wrong-uid",
+      "credit-actual-receive",
+      "credit-actual-id-reuse"
+    ],
+    "one_new_battle_not_native_gameplay": true,
+    "daily_use_credit": 30,
+    "daily_provided_credit": 20,
+    "no_immediate_credit": true,
+    "retries_do_not_award_again": true,
+    "provider_revoke_and_later_delete": true,
+    "numeric_id_reuse_does_not_transfer_credit": true,
+    "all_deltas_verified": true,
+    "old_113_rows_and_receipts_preserved_except_version": true,
+    "source_save_unchanged": true,
+    "cold_tables_and_views_exact": true,
+    "new_local_sql_copy_tables_and_views_exact": true,
+    "first_nonzero_and_mail_dorm_social_store_periodic_missions_complete": false,
+    "native_or_android_input": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "native_gameplay_verified": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "known_gaps": [
+    "first nonzero field",
+    "first-overflow reminder mail",
+    "dorm ambience settlement",
+    "social storefront and purchase",
+    "periodic support and receive-credit missions",
+    "exact failed/quit/other-mode eligibility",
+    "all-mode and native/exe acceptance"
+  ],
+  "explicit_local_policies": [
+    "Existing saves establish the current credit baseline without retroactive history",
+    "First overflow is retained in the balance; nonzero wire.first and reminder mail are not synthesized",
+    "Only the immediately previous CN day is offered; no invented catch-up compensation"
+  ],
+  "cases": [
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_clear_creates_no_immediate_credit_and_both_roles_claim_next_day[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_repeated_battles_and_concurrent_distinct_claims_do_not_multiply_daily_credit[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_practice_and_failed_attempt_are_separate_from_success_credit[True-3-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_practice_and_failed_attempt_are_separate_from_success_credit[False-0-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_04_boundary_missed_days_and_clock_rewind_do_not_backfill[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_provider_deletion_and_numeric_id_reuse_cannot_transfer_credit[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_independent_credit_source_survives_borrower_deletion_and_cold_open[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_reward_error_rolls_back_claim_calendar_wallet_and_receipt[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_first_overflow_is_retained_once_and_later_days_cap_without_double_spending[1-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_first_overflow_is_retained_once_and_later_days_cap_without_double_spending[3-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[source-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[marker-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[source-row-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[claim-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[grace-credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_0059_upgrade_adds_only_empty_credit_tables_and_keeps_old_rows[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_claim_auth_and_empty_native_body_cannot_select_another_account[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v2"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_one_actor_can_earn_both_independent_roles_for_fifty_credit[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v4"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_unfinished_source_cold_reopens_and_credit_error_cannot_award_stage_twice[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v4"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_credit_rule_absence_does_not_enable_from_currency_limit_alone",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_incomplete_or_unproved_credit_rules_are_not_defaulted[useAssistSocialPt-True]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_incomplete_or_unproved_credit_rules_are_not_defaulted[useAssistSocialPtMaxCount-2]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_incomplete_or_unproved_credit_rules_are_not_defaulted[assistBeUsedSocialPt-value2]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_incomplete_or_unproved_credit_rules_are_not_defaulted[creditLimit-0]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_incomplete_or_unproved_credit_rules_are_not_defaulted[creditLimit-True]",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit_rules",
+      "name": "test_missing_credit_limit_or_wrong_currency_is_refused",
+      "passed": true,
+      "result_directory": "credit-checks-v3"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_warm_corrupt_credit_source_is_explicit_503_and_no_other_state_changes[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v4"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_rollover_sources_cold_reopen_after_two_offline_boundaries[credit]",
+      "passed": true,
+      "result_directory": "credit-checks-v4"
+    },
+    {
+      "classname": "tests.test_native_battle_assists",
+      "name": "test_ordinary_assist_keeps_owned_roster_and_replays_after_provider_deletion",
+      "passed": true,
+      "result_directory": "credit-related-v1"
+    },
+    {
+      "classname": "tests.test_native_battle_assists",
+      "name": "test_assisted_clear_cannot_save_or_overwrite_an_own_only_proxy",
+      "passed": true,
+      "result_directory": "credit-related-v1"
+    },
+    {
+      "classname": "tests.test_native_battle_assists",
+      "name": "test_failed_replacement_start_does_not_recover_old_assist_or_charge_again",
+      "passed": true,
+      "result_directory": "credit-related-v1"
+    },
+    {
+      "classname": "tests.test_friend_assists",
+      "name": "test_previous_schema_migrates_without_rewriting_legacy_support",
+      "passed": true,
+      "result_directory": "credit-related-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_bad_credit_history_is_refused_before_writable_startup[closed-state-credit]",
+      "passed": true,
+      "result_directory": "credit-guards-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_first_overflow_on_maximum_supported_calendar_day_does_not_overflow_datetime[credit]",
+      "passed": true,
+      "result_directory": "credit-guards-v1"
+    },
+    {
+      "classname": "tests.test_social_credit",
+      "name": "test_domain_retry_of_corrupt_claim_is_explicit_503[credit]",
+      "passed": true,
+      "result_directory": "credit-guards-v1"
+    }
+  ],
+  "late_guards": {
+    "maximum_client_calendar_day": true,
+    "missing_credit_settlement_state": true,
+    "invalid_claim_domain_retry_explicit_503": true,
+    "terminal_result": "843df3/0"
+  },
+  "ruff_latest_two_passed": true,
+  "source_commit": "0d4075853e24078e497508bd741a7a888df93172",
+  "old_exe_schema": "0042_squad_templates",
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false
+}

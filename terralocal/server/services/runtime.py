@@ -188,6 +188,9 @@ class StartupInputs:
         from terralocal.server.domain.ordinary_assists import preflight as ordinary_assist_preflight
 
         ordinary_assist_preflight(self.data, database_path)
+        from terralocal.server.domain.social_credit import preflight as credit_preflight
+
+        credit_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -357,6 +360,9 @@ class Runtime(StartupInputs):
             # rollover. Reasserting that view's changes is safe after syncData.
             period_at = last_refreshed_at(ctx) if campaign_available(ctx.data) else ctx.now
             before = SyncDataAssembler(ctx, period_at=period_at).assemble()
+            from terralocal.server.domain.social_credit import reconcile as reconcile_credit
+
+            reconcile_credit(ctx)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
             initialize_crisis(ctx)
@@ -388,6 +394,8 @@ class Runtime(StartupInputs):
             session.flush()
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
+            if "yesterdayReward" in after.get("social", {}):
+                delta["modified"].setdefault("social", {})["yesterdayReward"] = after["social"]["yesterdayReward"]
             if after.get("gacha", {}).get("limit"):
                 # Daily free state may have rolled over since either the last
                 # calendar acknowledgement or a newer full sync. Reassert the
@@ -413,7 +421,10 @@ class Runtime(StartupInputs):
             account, local_session = authenticate_session(session, token, uid)
             ctx = Context(session, self.require_data(), account.id, local_session=local_session)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
+            from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
+            if reconcile_credit(ctx):
+                ctx.profile.revision += 1
             if initialize_crisis(ctx):
                 ctx.profile.revision += 1
             reconcile_before_sync(ctx, self.protocol_profile)

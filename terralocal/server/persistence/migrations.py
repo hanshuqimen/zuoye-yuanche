@@ -82,6 +82,10 @@ from terralocal.server.persistence.models import (
     RogueTopicRun,
     ShopCatalogCycle,
     ShopProgress,
+    SocialCreditAccount,
+    SocialCreditBattle,
+    SocialCreditClaim,
+    SocialCreditRollover,
     StoryCompletion,
     TimedGachaVoucher,
 )
@@ -145,7 +149,8 @@ MAIL_COLLECTION_REVISION = "0056_mail_collection"
 MAIL_SUPPLY_REVISION = "0057_mail_supplies"
 FRIEND_ASSIST_REVISION = "0058_friend_assists"
 ASSIST_OFFER_REVISION = "0059_assist_offers"
-REVISION = ASSIST_OFFER_REVISION
+SOCIAL_CREDIT_REVISION = "0060_social_credit"
+REVISION = SOCIAL_CREDIT_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -154,7 +159,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
                      ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
                      MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION,
-                     MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, REVISION)
+                     MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -171,7 +176,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        LIMITED_HEADHUNTING_REVISION, TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION,
                        ACTIVITY_REWARD_REVISION, ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION,
                        MAIL_REVISION, MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION,
-                       MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, REVISION}
+                       MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -427,6 +432,8 @@ def upgrade(engine) -> None:
                     _squad_template_schema(connection, operations)
                     _friend_assist_schema(connection, operations)
                     AssistOffer.__table__.create(connection, checkfirst=True)
+                    for entity in (SocialCreditAccount, SocialCreditBattle, SocialCreditClaim, SocialCreditRollover):
+                        entity.__table__.create(connection, checkfirst=True)
                     for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
                         entity.__table__.create(connection, checkfirst=True)
                     for entity in (MainlineRecordClaim, MainlineRecordAvatar):
@@ -484,7 +491,7 @@ def upgrade(engine) -> None:
                                    TIMED_GACHA_VOUCHER_REVISION, GACHA_EXCHANGE_REVISION, ACTIVITY_REWARD_REVISION,
                                    ACTIVITY_CHECKIN_REVISION, ACTIVITY_COSMETIC_REVISION, MAIL_REVISION,
                                    MAIL_CAMPAIGN_REVISION, MAIL_ATTACHMENT_REVISION, MAIL_COLLECTION_REVISION,
-                                   MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION):
+                                   MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

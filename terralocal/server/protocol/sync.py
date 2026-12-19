@@ -143,6 +143,11 @@ class SyncDataAssembler:
         from terralocal.server.domain.friend_assists import snapshot as assist_snapshot
 
         social = assist_snapshot(ctx)
+        from terralocal.server.domain.social_credit import snapshot as credit_snapshot
+
+        credit = credit_snapshot(ctx, at=self.period_at)
+        if credit is not None:
+            social = {**(social or {}), "yesterdayReward": credit}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
                 **({"social": social} if social is not None else {}),
                 **({"mainline": mainline_record_snapshot(ctx)}
