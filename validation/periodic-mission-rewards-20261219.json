@@ -1,0 +1,351 @@
+{
+  "passed": true,
+  "schema": "0063_periodic_rewards",
+  "distinct_passed": 40,
+  "new_tests": 36,
+  "related_tests": 4,
+  "successful_executions": 50,
+  "historical_failed_executions": 2,
+  "historical_failure_categories": [
+    "Two authored invalid-request tests expected 400; existing strict validator correctly returned 422. Expectations corrected; product rules unchanged"
+  ],
+  "static_historical_failures": [
+    "One import-order diagnostic corrected"
+  ],
+  "ruff_python_files": 15,
+  "ruff_passed": true,
+  "checks": [
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_point_claim_does_not_automatically_exchange_and_retries_survive_login[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_parallel_exchange_deducts_once_and_sets_only_its_own_flag[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[confirmMission-body0-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[confirmMission-body1-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[confirmMission-body2-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body3-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body4-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body5-409-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body6-400-periodic-rewards]",
+      "status": "historical-failure"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body7-400-periodic-rewards]",
+      "status": "historical-failure"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[autoConfirmMissions-body8-501-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_batch_follows_predecessors_and_keeps_cumulative_facts[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_supply_redemption_mixed_reward_use_and_exact_expiry_are_conserved[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_failure_after_material_grant_rolls_back_points_sources_and_receipt[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[point-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[reward-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[missing-claim-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[point-event-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[supply-count-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[supply-event-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[missing-table-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[all-tables-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_cold_restart_keeps_balances_instances_and_original_replies[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_daily_rollover_resets_claim_flags_and_points_but_keeps_weekly_history[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_deadline_uses_game_week_04_boundary[4-3-11]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_deadline_uses_game_week_04_boundary[4-4-18]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_deadline_uses_game_week_04_boundary[10-23-18]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_impossible_or_out_of_client_range_expiry_is_explicit[-1]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_impossible_or_out_of_client_range_expiry_is_explicit[True]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_supply_deadline::test_impossible_or_out_of_client_range_expiry_is_explicit[253402271999]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v1",
+      "id": "tests.test_periodic_mission_sources::test_normal_battle_hook_counts_clear_and_kills_but_does_not_claim_rewards[periodic]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body6-422-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[exchangeMissionRewards-body7-422-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_other_account_cannot_reuse_claims_reward_balance_or_supply_instance[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_warm_changed_claim_basis_is_rejected_without_repair[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_0062_additive_upgrade_keeps_old_rows_and_adds_empty_sources[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "checks-v2",
+      "id": "tests.test_periodic_mission_rewards::test_batch_fault_after_first_claim_rolls_back_all_points_and_receipts[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "related-checks-v1",
+      "id": "tests.test_native_mission_claim::test_concurrent_claim_retry_new_session_delta_and_restart",
+      "status": "passed"
+    },
+    {
+      "suite": "related-checks-v1",
+      "id": "tests.test_mail_supplies::test_two_mail_sources_and_activity_same_item_keep_all_instances",
+      "status": "passed"
+    },
+    {
+      "suite": "related-checks-v1",
+      "id": "tests.test_activity_supply_clock::test_supply_use_preserves_future_regeneration_anchor_and_retry_is_not_another_dose",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_parallel_exchange_deducts_once_and_sets_only_its_own_flag[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_supply_redemption_mixed_reward_use_and_exact_expiry_are_conserved[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[point-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[reward-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[missing-claim-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[point-event-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[supply-count-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_corrupted_history_is_refused_without_writable_startup[supply-event-periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_warm_changed_claim_basis_is_rejected_without_repair[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_batch_fault_after_first_claim_rolls_back_all_points_and_receipts[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "cache-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_projection_basis_cache_keeps_times_distinct_and_does_not_survive_a_read[periodic-rewards]",
+      "status": "passed"
+    },
+    {
+      "suite": "sdk-checks-v1",
+      "id": "tests.test_periodic_mission_rewards::test_sdk_session_cannot_read_game_account_scoped_claim_receipts[periodic-rewards]",
+      "status": "passed"
+    }
+  ],
+  "actual_data": {
+    "version": "V077/77.6.0",
+    "tables": 126,
+    "requests": 44,
+    "success_responses": 38,
+    "expected_refusals": 6,
+    "task_claims": 61,
+    "daily_reward_tiers": 10,
+    "weekly_reward_tiers": 13,
+    "supply_instances": 2,
+    "supply_credited": 2,
+    "supply_spent": 1,
+    "supply_expired": 1,
+    "native_reinforcement_protocol_calls": 5,
+    "other_progress": "Explicit unclaimed opening-count QA seeds, including natural sources not yet implemented",
+    "full_success_deltas": true,
+    "expected_refusals_all_126_tables_unchanged": true,
+    "cold_and_new_local_sql_copy": true,
+    "old_123_table_rows_and_receipts_retained_except_version": true,
+    "source_original_rows_unchanged": true,
+    "optimized_views_match_original_response": true
+  },
+  "projection_measurement": {
+    "before": {
+      "samples_ms": [
+        371.6494000000239,
+        329.93490000080783,
+        331.9421999985934
+      ],
+      "maximum_ms": 371.6494000000239,
+      "mean_ms": 344.5088333331417,
+      "save_unchanged": true,
+      "scope": "Runtime.sync only, existing 61-claim/23-reward QA actor; three observations, not full API P95",
+      "point_claims": 61,
+      "reward_claims": 23,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "after": {
+      "samples_ms": [
+        135.75870000204304,
+        91.28430000055232,
+        91.89609999884851
+      ],
+      "maximum_ms": 135.75870000204304,
+      "mean_ms": 106.31303333381463,
+      "save_unchanged": true,
+      "scope": "Runtime.sync only, existing 61-claim/23-reward QA actor; three observations, not full API P95",
+      "point_claims": 61,
+      "reward_claims": 23,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "scope": "Three Runtime.sync observations per version on one QA actor, not full API or global P95"
+  },
+  "claim_and_exchange_backend_enabled": true,
+  "periodic_natural_sources_complete": false,
+  "supply_boundary_policy": "cn-game-week-start-plus-fourteen-days-v1",
+  "official_monday_edge_verified": false,
+  "native_reward_view_verified": false,
+  "new_native_gameplay": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "publication_redaction": {
+    "raw_failure_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "source_commit": "790d8137caac2932f31a10096dff3922dd3eb780",
+  "old_exe_schema": "0042_squad_templates"
+}

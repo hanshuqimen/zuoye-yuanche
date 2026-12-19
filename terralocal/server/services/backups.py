@@ -454,6 +454,9 @@ class BackupService:
                 from terralocal.server.domain.periodic_missions import preflight as preflight_periodic
 
                 preflight_periodic(self.runtime.data, candidate.path)
+                from terralocal.server.domain.periodic_rewards import preflight as preflight_periodic_rewards
+
+                preflight_periodic_rewards(self.runtime.data, candidate.path)
                 candidate.initialize()
                 admit_exchange(self.runtime.gacha_exchange_catalog, candidate)
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog

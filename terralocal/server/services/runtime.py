@@ -207,6 +207,9 @@ class StartupInputs:
         if self.data:
             self.data.periodic_mission_catalog = self.periodic_mission_catalog
         periodic_preflight(self.data, database_path)
+        from terralocal.server.domain.periodic_rewards import preflight as periodic_reward_preflight
+
+        periodic_reward_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

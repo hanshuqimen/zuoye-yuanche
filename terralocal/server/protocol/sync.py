@@ -191,10 +191,12 @@ class SyncDataAssembler:
         from terralocal.server.domain.activity_supplies import snapshot as supply_snapshot
         from terralocal.server.domain.limited_contracts import snapshot
         from terralocal.server.domain.mail_supplies import snapshot as mail_supply_snapshot
+        from terralocal.server.domain.periodic_rewards import supply_snapshot as periodic_supply_snapshot
         from terralocal.server.domain.timed_gacha_vouchers import snapshot as voucher_snapshot
 
         lots = {}
-        for group in (snapshot(self.ctx), voucher_snapshot(self.ctx), supply_snapshot(self.ctx), mail_supply_snapshot(self.ctx)):
+        for group in (snapshot(self.ctx), voucher_snapshot(self.ctx), supply_snapshot(self.ctx),
+                      mail_supply_snapshot(self.ctx), periodic_supply_snapshot(self.ctx)):
             for item, instances in group.items():
                 target = lots.setdefault(item, {})
                 if target.keys() & instances.keys():

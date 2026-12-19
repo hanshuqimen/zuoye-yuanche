@@ -1,8 +1,8 @@
 """Single permanent countable missions from the frozen CN GameData.
 
-Periodic points, timed missions and separate group rewards need their own
-state machines. They are rejected here instead of silently granting a partial
-reward or marking an unsupported group complete.
+Managed periodic points dispatch to their separate source ledger. Timed
+permanent missions and separate group rewards remain explicitly unsupported
+instead of silently granting partial rewards or claiming group completion.
 """
 
 from terralocal.server.domain.context import CURRENCY_TYPES, Context
@@ -136,6 +136,10 @@ def _activate_main_successors(ctx: Context, table: dict, group: dict) -> None:
 
 def confirm(ctx: Context, mission_id: str) -> dict:
     table = ctx.data.table("mission_table")
+    if table["missions"].get(mission_id, {}).get("type") in {"DAILY", "WEEKLY"}:
+        from terralocal.server.domain.periodic_rewards import confirm as confirm_periodic
+
+        return confirm_periodic(ctx, mission_id)
     definition = _definition(table, mission_id)
     group = _group(table, definition)
     row = ctx.session.get(m.MissionProgress, (ctx.account_id, mission_id, "permanent"))

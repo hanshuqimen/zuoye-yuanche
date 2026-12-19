@@ -1,8 +1,4 @@
-"""Calendar assignment and auditable periodic counters; point claims pending.
-
-The initial reward-map zero is evidenced. Nonzero reward-map semantics are not
-established, so this module never reports successful point/reward redemption.
-"""
+"""Calendar assignment and auditable periodic counters and claim projection."""
 
 import copy
 import json
@@ -239,6 +235,9 @@ def project(ctx, *, at):
                 raise ValueError("周期事件缺少账号来源")
             _event(ctx.data, source, owner, state, row, ctx.session.get)
         result = {"missions": {}, "missionRewards": {"dailyPoint": 0, "weeklyPoint": 0, "rewards": {}}}
+        from terralocal.server.domain.periodic_rewards import ledger
+
+        history = ledger(ctx)["periods"]
         for category, target in targets.items():
             current_selection = source.selection(category, at)
             if current_selection is None:
@@ -264,14 +263,19 @@ def project(ctx, *, at):
             projected = {}
             if value:
                 opening, selected = value["opening"], value["selection"]
+                point_state = history.get((category, target), {"claimed": set(), "redeemed": set(), "points": 0})
                 for rule in selected["missions"]:
                     original = opening.get(rule["id"], {"progress": 0, "claimed": False})
                     count = original["progress"] + sum(contribution(rule, event.definition["facts"]) for event in events
                         if (event.daily_period if category == "DAILY" else event.weekly_period) == target)
-                    ready = all(opening.get(p, {}).get("claimed", False) for p in rule["predecessors"])
-                    projected[rule["id"]] = {"state": 3 if original["claimed"] else 2 if ready else 1,
+                    ready = all(opening.get(p, {}).get("claimed", False) or p in point_state["claimed"]
+                                for p in rule["predecessors"])
+                    claimed = original["claimed"] or rule["id"] in point_state["claimed"]
+                    projected[rule["id"]] = {"state": 3 if claimed else 2 if ready else 1,
                         "progress": [{"target": rule["target"], "value": min(rule["target"], count), "compare": ">="}]}
-                result["missionRewards"]["rewards"][category] = {r["id"]: 0 for r in selected["rewards"]}
+                result["missionRewards"][category.lower() + "Point"] = point_state["points"]
+                result["missionRewards"]["rewards"][category] = {
+                    r["id"]: int(r["id"] in point_state["redeemed"]) for r in selected["rewards"]}
             else:
                 result["missionRewards"]["rewards"][category] = {}
             result["missions"][category] = projected

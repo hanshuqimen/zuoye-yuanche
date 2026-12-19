@@ -612,6 +612,49 @@ class PeriodicMissionEvent(Base):
     )
 
 
+class PeriodicPointClaim(Base):
+    __tablename__ = "periodic_point_claims"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    category: Mapped[str] = mapped_column(String(8), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    mission_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36))
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (CheckConstraint("category IN ('DAILY','WEEKLY')"),)
+
+
+class PeriodicRewardClaim(Base):
+    __tablename__ = "periodic_reward_claims"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    category: Mapped[str] = mapped_column(String(8), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    reward_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36))
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (CheckConstraint("category IN ('DAILY','WEEKLY')"),)
+
+
+class PeriodicSupplyGrant(Base):
+    __tablename__ = "periodic_supply_grants"
+    consumable_id: Mapped[int] = mapped_column(ForeignKey("consumables.id", ondelete="CASCADE"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    category: Mapped[str] = mapped_column(String(8))
+    period: Mapped[str] = mapped_column(String(10))
+    reward_id: Mapped[str] = mapped_column(String(96))
+    item_id: Mapped[str] = mapped_column(String(96))
+    granted_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36))
+    credited: Mapped[int] = mapped_column(Integer)
+    spent: Mapped[int] = mapped_column(Integer, default=0)
+    expired: Mapped[int] = mapped_column(Integer, default=0)
+    expired_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    __table_args__ = (UniqueConstraint("account_id", "category", "period", "reward_id", "item_id"),)
+
+
 class MissionProgress(Base):
     __tablename__ = "mission_progress"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

@@ -88,10 +88,12 @@ def test_normal_battle_hook_counts_clear_and_kills_but_does_not_claim_rewards(ru
     assert value(after["mission"], "clear") == 1 and value(after["mission"], "kills") == 100
     assert value(after["mission"], "support") == 0
     assert after["mission"]["missionRewards"]["dailyPoint"] == 0
-    unchanged = rows(runtime)
-    pending = client.post("/mission/confirmMission", json={"missionId": "weekday_clear"},
-        headers={"secret": token, "seqnum": "points-pending"})
-    assert pending.status_code == 501 and rows(runtime) == unchanged
+    claimed = client.post("/mission/confirmMission", json={"missionId": "weekday_clear"},
+        headers={"secret": token, "seqnum": "points-now-implemented"})
+    assert claimed.status_code == 200
+    view = snapshot(runtime, token)
+    assert view["missionRewards"]["dailyPoint"] == 1
+    assert view["missionRewards"]["rewards"]["DAILY"] == {"weekday_reward": 0}
 
 
 @pytest.mark.parametrize("practice,stars,friend,expected", [(False, 3, True, 1),

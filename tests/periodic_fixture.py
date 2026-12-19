@@ -36,3 +36,17 @@ def mission_table():
         "tagState": None, "periodList": [
             {"missionGroupId": "weekday", "rewardGroupId": "weekday_rewards", "period": [1, 2, 3, 4, 5]},
             {"missionGroupId": "weekend", "rewardGroupId": "weekend_rewards", "period": [6, 7]}]}]}
+
+
+def reward_mission_table():
+    table = mission_table()
+    for name, category, key in (("weekday", "DAILY", "periodicalRewards"),
+                                ("weekend", "DAILY", "periodicalRewards"),
+                                ("week", "WEEKLY", "weeklyRewards")):
+        original = table[key][name + "_reward"]
+        second = {**original, "id": name + "_second", "sortIndex": 2, "periodicalPointCost": 2,
+            "rewards": [{"id": "material", "type": "MATERIAL", "count": 2}]}
+        if category == "WEEKLY":
+            second["rewards"].append({"id": "ap_supply_test", "type": "AP_SUPPLY", "count": 2})
+        table[key][second["id"]] = second
+    return table

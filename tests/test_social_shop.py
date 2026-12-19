@@ -66,10 +66,14 @@ def buy(client, token, good, count=1, key="buy", **extra):
 @pytest.fixture
 def runtime(tmp_path, request):
     tables = miniature()
-    if getattr(request, "param", None) == "periodic":
-        from periodic_fixture import mission_table
+    if getattr(request, "param", None) in {"periodic", "periodic-rewards"}:
+        from periodic_fixture import mission_table, reward_mission_table
 
-        tables["mission_table"] = mission_table()
+        tables["mission_table"] = (reward_mission_table() if request.param == "periodic-rewards" else mission_table())
+        if request.param == "periodic-rewards":
+            tables["item_table"]["items"]["ap_supply_test"] = {
+                "itemId": "ap_supply_test", "itemType": "AP_SUPPLY", "name": "Authored supply"}
+            tables["item_table"]["apSupplies"] = {"ap_supply_test": {"id": "ap_supply_test", "hasTs": True, "ap": 120}}
     items = tables["item_table"]["items"]
     for ident, kind in {"4004": "HGG_SHD", "4005": "LGG_SHD"}.items():
         items[ident] = {"itemId": ident, "itemType": kind, "name": ident}
