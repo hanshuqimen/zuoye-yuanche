@@ -217,6 +217,11 @@ class StartupInputs:
         if self.data:
             self.data.guide_mission_catalog = self.guide_mission_catalog
         mission_group_preflight(self.data, database_path)
+        from terralocal.server.gamedata.roster_missions import catalog as roster_catalog
+
+        self.roster_mission_catalog = roster_catalog(self.data)
+        if self.data:
+            self.data.roster_mission_catalog = self.roster_mission_catalog
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -392,6 +397,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.periodic_missions import reconcile as reconcile_periodic
 
             reconcile_periodic(ctx)
+            from terralocal.server.domain.mission_roster import reconcile as reconcile_roster
+
+            reconcile_roster(ctx)
             from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
 
             reconcile_guide(ctx)
@@ -414,6 +422,7 @@ class Runtime(StartupInputs):
 
             reconcile_mail(ctx)
             result = action(ctx)
+            reconcile_roster(ctx)
             reconcile_guide(ctx)
             from terralocal.server.domain.mission_stages import reconcile as reconcile_stage_missions
 
@@ -470,16 +479,19 @@ class Runtime(StartupInputs):
 
             if reconcile_periodic(ctx):
                 ctx.profile.revision += 1
-            from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
-
-            if reconcile_guide(ctx):
-                ctx.profile.revision += 1
             if initialize_crisis(ctx):
                 ctx.profile.revision += 1
             reconcile_before_sync(ctx, self.protocol_profile)
             reconcile_packs(ctx, self.protocol_profile)
             initialize_campaign(ctx)
             if reconcile_stages(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
+            from terralocal.server.domain.mission_roster import reconcile as reconcile_roster
+
+            if reconcile_roster(ctx):
+                ctx.profile.revision += 1
+            if reconcile_guide(ctx):
                 ctx.profile.revision += 1
             if reconcile_stage_missions(ctx):
                 ctx.profile.revision += 1

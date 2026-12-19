@@ -36,6 +36,11 @@ def upgrade_char_rule(definition) -> dict:
 
 
 def target(definition) -> int:
+    from terralocal.server.gamedata.roster_missions import applies
+    from terralocal.server.gamedata.roster_missions import rule as roster_rule
+
+    if definition.get("type") in {"GUIDE", "SUB"} and applies(definition):
+        return roster_rule(definition)["target"]
     if definition.get("type") == "GUIDE":
         from terralocal.server.gamedata.guide_missions import rule
 

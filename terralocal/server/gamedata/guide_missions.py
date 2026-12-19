@@ -18,6 +18,11 @@ PROFESSIONS = {"PIONEER", "SNIPER", "MEDIC", "TANK", "CASTER", "WARRIOR", "SUPPO
 
 
 def rule(definition):
+    from terralocal.server.gamedata.roster_missions import applies
+    from terralocal.server.gamedata.roster_missions import rule as roster_rule
+
+    if applies(definition):
+        return roster_rule(definition)
     template, params = definition.get("template"), definition.get("param")
     if type(params) is not list or not params or any(type(p) is not str for p in params):
         raise DomainError("MISSION_DEFINITION_INVALID", "见习任务参数不是明确字符串数组", 503)
@@ -44,15 +49,8 @@ def rule(definition):
         result["target"] = _integer(params[1])
         if template == "GainTeamChar":
             result["kind"] = "state-pending-source"
-    elif template in {"UpgradeSkill", "UpgradeSpecialization"} and len(params) == 2 and params[0] in {"0", "1"}:
-        result.update(target=_integer(params[1]), kind="event" if params[0] == "0" else "state")
-    elif template == "UpgradePlayer" and len(params) == 2 and params[0] == "0":
-        result.update(target=_integer(params[1], 1, 1_000_000), kind="state")
-    elif template == "SetAssistCharList" and len(params) == 2 and params[0] == "1":
-        result.update(target=_integer(params[1], 1, 3), kind="state-pending-source")
-    elif template == "CharIntimacy" and len(params) == 3 and params[0] == "0":
-        _integer(params[2], 1, 200)
-        result.update(target=_integer(params[1]), kind="state-pending-source")
+    elif template in {"UpgradeSkill", "UpgradeSpecialization"} and len(params) == 2 and params[0] == "0":
+        result.update(target=_integer(params[1]), kind="event")
     elif template in {"ManufactureItem", "DeliveryOrder", "WorkshopSynthesis"} and len(params) == 3 and params[0] == "0" and params[2]:
         result.update(target=_integer(params[1]), item_id=params[2])
     elif template == "StageWithReplay" and params == ["0", "1", "1"]:
@@ -64,9 +62,6 @@ def rule(definition):
     elif template == "HasRoom" and len(params) == 4 and params[0] == "0" and params[3] in ROOMS:
         _integer(params[2], 1, 9)
         result.update(target=_integer(params[1]), kind="state-pending-source")
-    elif template in {"EvolveChar", "BoostPotential"} and len(params) == 3 and params[0] == "1":
-        _integer(params[2], 1, 2 if template == "EvolveChar" else 6)
-        result.update(target=_integer(params[1]), kind="state")
     elif template == "DiyComfort" and len(params) in {2, 3}:
         if params[0] == "1" and len(params) == 2:
             result.update(target=_integer(params[1]), kind="state-pending-source")

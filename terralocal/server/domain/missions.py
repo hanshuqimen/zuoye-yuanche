@@ -18,15 +18,18 @@ def _definition(table: dict, mission_id: str) -> dict:
     if not isinstance(definition, dict) or definition.get("id") != mission_id:
         raise DomainError("MISSION_DEFINITION_INVALID", "任务定义与任务编号不一致", 503)
     category = definition.get("type")
+    from terralocal.server.gamedata.roster_missions import applies
+
+    roster = category in {"GUIDE", "SUB"} and applies(definition)
     supported_category = category in {"MAIN", "SUB", "GUIDE"} or (
         category == "RETRO" and definition.get("template") == "CompleteAnyStage")
     unlock = definition.get("unlockParam")
-    stage_unlock = ((definition.get("template") == "CompleteAnyStage" or category == "GUIDE")
+    stage_unlock = ((definition.get("template") == "CompleteAnyStage" or category == "GUIDE" or roster)
                     and definition.get("unlockCondition") == "StageCondition"
                     and isinstance(unlock, list) and len(unlock) == 2
                     and unlock[0] in {"2", "3"} and isinstance(unlock[1], str))
     if (not supported_category
-            or category != "GUIDE" and definition.get("template") not in PERMANENT_TEMPLATES
+            or category != "GUIDE" and not roster and definition.get("template") not in PERMANENT_TEMPLATES
             or definition.get("periodicalPoint") != 0
             or definition.get("countEndTs") != -1
             or not stage_unlock and (definition.get("unlockCondition") is not None
@@ -176,12 +179,14 @@ def auto_confirm(ctx: Context, category: str) -> dict:
     if category not in {"MAIN", "SUB", "GUIDE", "RETRO"}:
         raise DomainError("MISSION_AUTO_UNSUPPORTED", "此任务分类的批量领取尚未适配", 501)
     from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
+    from terralocal.server.domain.mission_roster import reconcile as reconcile_roster
     from terralocal.server.domain.mission_stages import reconcile as reconcile_stages
 
     table, items = ctx.data.table("mission_table"), []
     # Each successful iteration consumes at least one unclaimed mission. New
     # individual/main successors can be derived; a GUIDE group is never granted here.
     for _ in range(len(table["missions"]) + 1):
+        reconcile_roster(ctx)
         reconcile_guide(ctx)
         reconcile_stages(ctx)
         count = 0

@@ -2,7 +2,6 @@
 from collections import Counter, defaultdict
 
 from terralocal.server.domain.errors import DomainError
-from terralocal.server.domain.mission_rules import upgrade_char_rule
 from terralocal.server.persistence import models as m
 
 EVENTS = {"OperatorSkillLeveled", "SquadRenamed", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived"}
@@ -34,21 +33,13 @@ def active(ctx, completed=None):
     return result
 
 
-def _state(ctx, parsed, definition, operators, formations):
-    template, params = parsed["template"], parsed["params"]
-    if template == "UpgradePlayer":
-        return ctx.profile.level
-    if template == "UpgradeSkill" and params[0] == "1":
-        return max((op.skill_level for op in operators.values()), default=0)
-    if template == "EvolveChar":
-        return sum(op.evolve_phase >= int(params[2]) for op in operators.values())
-    if template == "BoostPotential":
-        return sum(op.potential + 1 >= int(params[2]) for op in operators.values())
-    if template == "UpgradeChar":
-        rule = upgrade_char_rule(definition)
-        if rule["mode"] == 1:
-            return sum(op.evolve_phase > rule["phase"] or op.evolve_phase == rule["phase"] and op.level >= rule["level"]
-                       for op in operators.values())
+def _state(ctx, parsed, definition, operators, formations, auxiliary):
+    from terralocal.server.domain.mission_roster import value
+    from terralocal.server.gamedata.roster_missions import applies
+
+    if applies(definition):
+        return value(ctx, definition, operators=operators, auxiliary=auxiliary)
+    template = parsed["template"]
     if template == "SquadFormation":
         # The positive scope is regular owned slots; selected alternate-form
         # profession qualification remains unverified and is not inferred.
@@ -76,7 +67,7 @@ def reconcile(ctx):
     formations = defaultdict(list)
     for slot in ctx.rows(m.SquadSlot):
         formations[slot.squad_id].append(slot)
-    changed = False
+    changed, auxiliary = False, {}
     for ident, parsed in source.rules.items():
         definition = table["missions"][ident]
         if definition["missionGroup"] not in eligible:
@@ -94,9 +85,9 @@ def reconcile(ctx):
         required = definition.get("preMissionIds") or []
         if any(p not in saved or not saved[p].claimed for p in required):
             continue
-        value = _state(ctx, parsed, definition, operators, formations)
-        if value is not None and value > row.progress:
-            row.progress = value
+        observed = _state(ctx, parsed, definition, operators, formations, auxiliary)
+        if observed is not None and observed > row.progress:
+            row.progress = observed
             changed = True
     ctx.session.flush()
     return changed

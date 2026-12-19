@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "distinct_passed": 29,
+  "new_distinct_passed": 23,
+  "related_distinct_passed": 6,
+  "test_results": [
+    {
+      "id": "tests.test_roster_mission_sources.test_native_growth_counts_exact_rarity_profession_promotion_and_claim_successors[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_native_support_publication_counts_owned_nonempty_slots_and_keeps_achievement_after_clear[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_trust_uses_declared_percentage_frames_and_distinct_owned_operators[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_mastery_uses_completed_rank_not_pending_time_or_operation_count[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_pending_role_attribution_does_not_infer_alternate_form_profession[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_cold_restart_and_new_claim_key_preserve_derived_progress[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[trust-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[skill-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[phase-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[potential-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[progress-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[foreign-skill-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_bad_owned_state_is_refused_without_repair_or_partial_sync[mastery-condition-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_failure_after_native_action_rolls_back_training_and_derived_tasks[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_foreign_native_operator_cannot_progress_receivers_roster_tasks[roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_has_char_target_is_distinct_operator_count[params0-2-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_has_char_target_is_distinct_operator_count[params1-1-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_unknown_filter_and_bad_catalog_sources_are_explicit[filter-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_unknown_filter_and_bad_catalog_sources_are_explicit[phase-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_unknown_filter_and_bad_catalog_sources_are_explicit[type-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_unknown_filter_and_bad_catalog_sources_are_explicit[missing-stage-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_unknown_filter_and_bad_catalog_sources_are_explicit[cycle-roster]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_one_plain_local_battle_finish_naturally_crosses_trust_threshold_in_delta[roster]",
+      "status": "passed",
+      "run": "natural-battle-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_natural_upgrade_skill_name_formation_and_player_state_sources[guide]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_group_unlock_derives_saved_candidate_clear_in_the_award_delta[guide]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_parallel_group_replay_across_login_and_cold_restart[guide]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_main_batch_follows_saved_clear_successors_and_sub_individual_dependency[guide]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_friend_assists.test_publication_delta_empty_slots_no_training_and_clear",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_operator_missions.test_native_upgrade_updates_count_and_roster_missions_without_unlocking_future_groups",
+      "status": "passed",
+      "run": "related-v1"
+    }
+  ],
+  "successful_executions": 29,
+  "failed_test_executions": 0,
+  "ruff_files": 10,
+  "ruff_passed": true,
+  "initial_static_diagnostics": [
+    "Two aliased import ordering diagnostics, corrected"
+  ],
+  "actual_data": {
+    "version": "V077/77.6.0",
+    "tables": 127,
+    "requests": 14,
+    "normal_200": 14,
+    "rules": 80,
+    "by_template": {
+      "HasChar": 70,
+      "EvolveChar": 6,
+      "UpgradeSpecialization": 3,
+      "UpgradeChar": 1
+    },
+    "stage": {
+      "id": "main_01-05",
+      "stage_type": "MAIN",
+      "difficulty": "NORMAL",
+      "diff_group": "NONE",
+      "zone": "main_1",
+      "mode": "Plain local backend start/finish, not native gameplay",
+      "complete_favor": 6
+    },
+    "natural_targets": [
+      "sub_7",
+      "sub_21",
+      "sub_23",
+      "guide_11",
+      "guide_12"
+    ],
+    "target_task_counts_seeded": false,
+    "opening_qa_prefix_retained": true,
+    "complete_deltas": true,
+    "old_127_rows_and_receipts_retained": true,
+    "other_account_unchanged": true,
+    "cold_and_new_local_sql_copy": true,
+    "source_original_unchanged": true
+  },
+  "schema": "0064_mission_groups unchanged",
+  "all_natural_sources_complete": false,
+  "alternate_form_profession_qualification_verified": false,
+  "support_high_water_native_removal_verified": false,
+  "native_gameplay": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "source_commit": "7e0fd0374bc7d51639c4ffe3d904c73dbea6c227",
+  "old_exe_schema": "0042_squad_templates"
+}
