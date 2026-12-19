@@ -714,6 +714,9 @@ def finish(ctx: Context, battle_id: str, stars: int, *, drop_rules: dict,
     from terralocal.server.domain.social_credit import settle as settle_credit
 
     settle_credit(ctx, battle, stars)
+    from terralocal.server.domain.periodic_missions import battle_finished as periodic_battle_finished
+
+    periodic_battle_finished(ctx, battle, stars, kills)
     return result
 
 

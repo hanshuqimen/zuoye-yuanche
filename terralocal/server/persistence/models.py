@@ -576,6 +576,42 @@ class ModuleMissionEvent(Base):
     credited_at: Mapped[int] = mapped_column(Integer)
 
 
+class PeriodicMissionAccount(Base):
+    __tablename__ = "periodic_mission_accounts"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    initialized_at: Mapped[int] = mapped_column(Integer)
+    last_at: Mapped[int] = mapped_column(Integer)
+
+
+class PeriodicMissionPeriod(Base):
+    __tablename__ = "periodic_mission_periods"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    category: Mapped[str] = mapped_column(String(8), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    created_at: Mapped[int] = mapped_column(Integer)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (CheckConstraint("category IN ('DAILY','WEEKLY')"),)
+
+
+class PeriodicMissionEvent(Base):
+    __tablename__ = "periodic_mission_events"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    occurred_at: Mapped[int] = mapped_column(Integer)
+    daily_period: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    weekly_period: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (
+        Index("ix_periodic_event_daily", "account_id", "daily_period"),
+        Index("ix_periodic_event_weekly", "account_id", "weekly_period"),
+    )
+
+
 class MissionProgress(Base):
     __tablename__ = "mission_progress"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

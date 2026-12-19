@@ -206,8 +206,12 @@ class Context:
         return op, is_new
 
     def emit(self, name: str, value: int = 1, **payload) -> None:
-        self.session.add(m.DomainEvent(id=str(uuid.uuid4()), account_id=self.account_id,
-                                       event_type=name, payload={"value": value, **payload}, occurred_at=self.now))
+        event = m.DomainEvent(id=str(uuid.uuid4()), account_id=self.account_id,
+                              event_type=name, payload={"value": value, **payload}, occurred_at=self.now)
+        self.session.add(event)
+        from terralocal.server.domain.periodic_missions import record
+
+        record(self, event)
         if "mission_table" not in self.data.manifest["tables"]:
             return
         if name in {"BattleFinished", "StoryStageFinished"}:
@@ -236,6 +240,8 @@ class Context:
             elif definition["template"] != template:
                 continue
             kind = {"DAILY": "daily", "WEEKLY": "weekly"}.get(definition["type"], "permanent")
+            if kind in {"daily", "weekly"} and getattr(self.data, "periodic_mission_catalog", None) is not None:
+                continue  # Managed counters derive from the independent source ledger.
             period = self.clock.period(kind, at=self.now)
             row = self.session.get(m.MissionProgress, (self.account_id, mission_id, period))
             if kind in {"daily", "weekly"} and row is None:

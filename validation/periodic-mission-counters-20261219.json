@@ -1,0 +1,317 @@
+{
+  "passed": true,
+  "distinct_passed": 56,
+  "new_tests": 53,
+  "related_tests": 3,
+  "successful_executions": 57,
+  "historical_failed_executions": 1,
+  "historical_collection_errors": 1,
+  "historical_failure_categories": [
+    "source fixture missing test parameter at collection; fixed fixture declaration",
+    "warm missing allocation was regenerated; product now rejects without writes"
+  ],
+  "static_historical_failures": [
+    "fixture-name shadowing and unused import; corrected"
+  ],
+  "ruff_distinct_python_files": 14,
+  "ruff_passed": true,
+  "suites": [
+    {
+      "suite": "catalog-checks-v1",
+      "cases": [
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[CompleteStageAnyType-params0-75]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[EnemyKillInAnyStage-params1-5000]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[StageWithEnemyKill-params2-5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[StageWithAssistChar-params3-5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[UpgradeChar-params4-5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[ReceiveSocialPoint-params5-5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[BuyShopItem-params6-20]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[NormalGacha-params7-20]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[GainIntimacy-params8-100]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[ManufactureItem-params9-20]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[DeliveryOrder-params10-80]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[RecoverCharBaseAp-params11-80]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_template_specific_targets_do_not_treat_subtype_as_count[VisitBuilding-params12-5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[StageWithAssistChar-params0]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[CompleteStageAnyType-params1]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[NormalGacha-params2]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[ReceiveSocialPoint-params3]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[UpgradeChar-params4]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[Unknown-params5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_unknown_layouts_and_nonnumeric_targets_are_refused[BuyShopItem-params6]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_cn_four_am_weekend_and_monday_calendar_switches",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_selection_is_a_frozen_definition_not_a_mutable_table_view",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[overlap]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[duplicate-weekday]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[missing-weekday]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[bad-reference]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[cycle]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[foreign-predecessor]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[reward-order]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[reward-type]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[partial-tables]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_invalid_calendars_refs_cycles_and_reward_tiers_are_explicit[template-subtype]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_optional_absence_and_closed_calendar_do_not_invent_a_default_pool",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_catalog::test_closed_dates_and_unknown_categories_are_not_silently_activated",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "source-checks-v1",
+      "cases": [
+        {
+          "id": "::tests.test_periodic_mission_sources",
+          "status": "collection-error"
+        }
+      ]
+    },
+    {
+      "suite": "source-checks-v2",
+      "cases": [
+        {
+          "id": "tests.test_periodic_mission_sources::test_assignment_selects_one_pool_and_projects_evidenced_zero_reward_shape[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_real_credit_purchase_counts_both_periods_once_and_keeps_full_delta[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_business_event_fanout_and_duplicate_source_do_not_increment_twice[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_normal_battle_hook_counts_clear_and_kills_but_does_not_claim_rewards[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_support_eligibility_does_not_expand_to_unverified_nonfriend_or_practice[False-3-True-1-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_support_eligibility_does_not_expand_to_unverified_nonfriend_or_practice[True-3-True-0-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_support_eligibility_does_not_expand_to_unverified_nonfriend_or_practice[False-0-True-0-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_support_eligibility_does_not_expand_to_unverified_nonfriend_or_practice[False-3-False-0-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_weekend_rollover_has_fresh_daily_values_and_keeps_weekly_source[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_counter_fault_after_award_rolls_back_purchase_and_source[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[binding-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[period-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[event-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[origin-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[missing-period-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_bad_counter_history_is_refused_before_writable_startup[missing-table-periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_cold_source_recovery_keeps_counter_and_immutable_purchase_receipt[periodic]",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "calendar-checks-v1",
+      "cases": [
+        {
+          "id": "tests.test_periodic_mission_sources::test_rollover_delta_removes_prior_pool_from_both_old_and_fresh_mission_views[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_warm_missing_assignment_is_rejected_instead_of_regenerating_counter_basis[periodic]",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "suite": "calendar-checks-v2",
+      "cases": [
+        {
+          "id": "tests.test_periodic_mission_sources::test_warm_missing_assignment_is_rejected_instead_of_regenerating_counter_basis[periodic]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_periodic_mission_sources::test_rollover_delta_removes_prior_pool_from_both_old_and_fresh_mission_views[periodic]",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "suite": "related-checks-v1",
+      "cases": [
+        {
+          "id": "tests.test_native_mission_claim::test_concurrent_claim_retry_new_session_delta_and_restart",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_operator_missions::test_native_upgrade_updates_count_and_roster_missions_without_unlocking_future_groups",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_social_shop::test_account_scoped_retry_after_new_login_cannot_charge_twice",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "actual_data": {
+    "version": "V077/77.6.0",
+    "tables": 123,
+    "counter_requests": 12,
+    "counter_success_responses": 10,
+    "unimplemented_point_claim_responses": 1,
+    "injected_counter_failure_responses": 1,
+    "recruit_requests": 5,
+    "recruit_success_responses": 4,
+    "recruit_duplicate_refusals": 1,
+    "only_recruit_completion_counts": true,
+    "recruit_retries_no_extra_count": true,
+    "source_original_unchanged": true,
+    "cold_and_new_local_sql_copy": true,
+    "seed_policy": "Explicit isolated QA relationships, prerequisites, resources, historic clock and authored battle report; no native gameplay"
+  },
+  "schema": "0062_periodic_missions",
+  "periodic_point_claims_complete": false,
+  "all_event_families_complete": false,
+  "native_gameplay": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "publication_redaction": {
+    "raw_failure_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "source_commit": "d210b0de5b93d9ceab3dfded9cdbba10a6122b59",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -14,6 +14,8 @@ def progress(ctx, event: str) -> None:
         if definition.get("template") != "UpgradeChar":
             continue
         kind = {"DAILY": "daily", "WEEKLY": "weekly"}.get(definition.get("type"), "permanent")
+        if kind in {"daily", "weekly"} and getattr(ctx.data, "periodic_mission_catalog", None) is not None:
+            continue
         period = ctx.clock.period(kind, at=ctx.now)
         row = ctx.session.get(m.MissionProgress, (ctx.account_id, mission_id, period))
         if kind == "permanent":

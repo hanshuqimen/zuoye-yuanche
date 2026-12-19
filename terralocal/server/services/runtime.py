@@ -200,6 +200,13 @@ class StartupInputs:
         if self.data:
             self.data.social_shop_catalog = self.social_shop_catalog
         social_shop_preflight(self.data, database_path)
+        from terralocal.server.domain.periodic_missions import preflight as periodic_preflight
+        from terralocal.server.gamedata.periodic_missions import catalog as periodic_catalog
+
+        self.periodic_mission_catalog = periodic_catalog(self.data)
+        if self.data:
+            self.data.periodic_mission_catalog = self.periodic_mission_catalog
+        periodic_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -372,6 +379,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
             reconcile_credit(ctx)
+            from terralocal.server.domain.periodic_missions import reconcile as reconcile_periodic
+
+            reconcile_periodic(ctx)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
             initialize_crisis(ctx)
@@ -405,6 +415,9 @@ class Runtime(StartupInputs):
             delta = diff(before, after)
             if getattr(ctx.data, "social_shop_catalog", None) is not None:
                 delta["modified"].setdefault("shop", {})["SOCIAL"] = after["shop"]["SOCIAL"]
+            from terralocal.server.domain.periodic_missions import reassert as reassert_periodic
+
+            reassert_periodic(ctx.data, after["mission"], delta)
             if "yesterdayReward" in after.get("social", {}):
                 delta["modified"].setdefault("social", {})["yesterdayReward"] = after["social"]["yesterdayReward"]
             if after.get("gacha", {}).get("limit"):
@@ -435,6 +448,10 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
             if reconcile_credit(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.periodic_missions import reconcile as reconcile_periodic
+
+            if reconcile_periodic(ctx):
                 ctx.profile.revision += 1
             if initialize_crisis(ctx):
                 ctx.profile.revision += 1
