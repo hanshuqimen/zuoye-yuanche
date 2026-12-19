@@ -75,6 +75,8 @@ def skill_level(ctx: Context, operator_id: int) -> dict:
         raise DomainError("SKILL_CONDITION", "技能升级条件未满足")
     ctx.consume(definition["lvlUpCost"])
     op.skill_level += 1
+    if getattr(ctx.data, "guide_mission_catalog", None) is not None:
+        ctx.emit("OperatorSkillLeveled", operator_id=op.id, level=op.skill_level)
     return {"mainSkillLvl": op.skill_level}
 
 
@@ -144,5 +146,8 @@ def formation(ctx: Context, squad_id: str, slots: list[dict | None], name: str |
     if name is not None:
         if not name.strip() or len(name) > 32:
             raise DomainError("INVALID_SQUAD_NAME", "编队名称长度必须为 1 至 32 字")
+        changed = squad.name != name
         squad.name = name
+        if changed and getattr(ctx.data, "guide_mission_catalog", None) is not None:
+            ctx.emit("SquadRenamed", squad_id=squad_id)
     return {"squadId": squad_id}

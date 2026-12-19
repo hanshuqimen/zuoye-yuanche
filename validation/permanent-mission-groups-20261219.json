@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "distinct_passed": 46,
+  "new_distinct_passed": 39,
+  "related_distinct_passed": 7,
+  "successful_executions": 56,
+  "historical_failed_executions": 2,
+  "historical_failure_categories": [
+    "Fixture omitted RETRO group in full group-map equality",
+    "Direct retry fixture omitted account_scoped=True"
+  ],
+  "test_results": [
+    {
+      "id": "tests.test_permanent_mission_groups.test_individual_batch_does_not_grant_group_and_group_uses_normal_acquisition[guide]",
+      "status": "failed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_duplicate_character_group_reward_preserves_potential_and_rewards_token_and_certificate[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_group_stage_gate_and_future_battle_do_not_allocate_or_count_locked_tasks[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_natural_upgrade_skill_name_formation_and_player_state_sources[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_main_batch_follows_saved_clear_successors_and_sub_individual_dependency[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_parallel_group_replay_across_login_and_cold_restart[guide]",
+      "status": "failed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[batch-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[group-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[assemble-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body0-404-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body1-409-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body2-409-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body3-501-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body4-422-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_incomplete_unknown_and_wrong_group_contracts_preserve_all_rows[body5-422-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[definition-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[uid-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[member-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[event-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[table-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_additive_0063_migration_keeps_old_rows[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[UpgradeChar-params0-3-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[UpgradePlayer-params1-10-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[HasRoom-params2-2-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[ManufactureItem-params3-5-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[NormalGacha-params4-4-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[CharIntimacy-params5-3-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_explicit_target_layout_uses_count_or_threshold_without_last_argument_guess[DiyComfort-params6-2-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_bad_catalog_references_and_unknown_targets_are_rejected[cycle-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_bad_catalog_references_and_unknown_targets_are_rejected[stage-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_bad_catalog_references_and_unknown_targets_are_rejected[reward-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_bad_catalog_references_and_unknown_targets_are_rejected[sort-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_bad_catalog_references_and_unknown_targets_are_rejected[parameter-guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_normal_group_reward_and_retro_batch_follow_saved_qualifications[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_group_parent_time_blocks_future_unlock_during_explicit_clock_rewind[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_sdk_and_foreign_uid_cannot_claim_group_or_batch[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_recomputed_snapshot_cannot_hide_wrong_character_rewards[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_restore_candidate_validates_group_sources_before_replacing_live_save[guide]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_individual_batch_does_not_grant_group_and_group_uses_normal_acquisition[guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_parallel_group_replay_across_login_and_cold_restart[guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[definition-guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[uid-guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[member-guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[event-guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_cold_preflight_refuses_corrupt_or_missing_sources_without_repair[table-guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_recomputed_snapshot_cannot_hide_wrong_character_rewards[guide]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_native_mission_claim.test_concurrent_claim_retry_new_session_delta_and_restart",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_operator_missions.test_native_upgrade_updates_count_and_roster_missions_without_unlocking_future_groups",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_operator_missions.test_upgrade_claim_unlocks_only_individual_prerequisite_not_group_reward",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_any_stage_missions.test_candidate_mission_grants_typed_skin_furniture_and_operator_once",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_periodic_mission_rewards.test_batch_follows_predecessors_and_keeps_cumulative_facts[periodic-rewards]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_periodic_mission_rewards.test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged[autoConfirmMissions-body8-501-periodic-rewards]",
+      "status": "passed",
+      "run": "related-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_group_unlock_derives_saved_candidate_clear_in_the_award_delta[guide]",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[batch-guide]",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[group-guide]",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_post_reward_failures_roll_back_every_table[assemble-guide]",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    },
+    {
+      "id": "tests.test_native_mission_claim.test_concurrent_claim_retry_new_session_delta_and_restart",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    },
+    {
+      "id": "tests.test_any_stage_missions.test_main_successor_uses_existing_candidate_clear_in_claim_delta",
+      "status": "passed",
+      "run": "delta-regression-v1"
+    }
+  ],
+  "ruff_files": 17,
+  "ruff_passed": true,
+  "actual_data": {
+    "version": "V077/77.6.0",
+    "tables": 127,
+    "requests": 26,
+    "normal_200": 22,
+    "expected_refusals": 4,
+    "groups": 8,
+    "guide_missions": 72,
+    "main_claims": 2,
+    "sub_claims": 1,
+    "qualification": "Explicit QA progress and saved stage clears",
+    "old_source_and_original_rows_retained": true,
+    "cold_and_new_local_sql_copy": true,
+    "all_original_deltas_passed": false,
+    "preserved_product_counterexample": "Group two award omitted derived guide_20 candidate-clear value",
+    "post_fix_resumed_requests": 20,
+    "post_fix_success_deltas_passed": true,
+    "new_regression_passed": true,
+    "texas_normal_acquisition_count": 1,
+    "natural_sources_complete": false
+  },
+  "publication_redaction": {
+    "raw_failure_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "schema": "0064_mission_groups",
+  "new_exe": false,
+  "native_gameplay": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "080d731409786e4ef5da6e8d89ae39458e39b6b4",
+  "old_exe_schema": "0042_squad_templates"
+}

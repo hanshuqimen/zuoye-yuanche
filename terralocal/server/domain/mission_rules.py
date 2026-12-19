@@ -36,6 +36,10 @@ def upgrade_char_rule(definition) -> dict:
 
 
 def target(definition) -> int:
+    if definition.get("type") == "GUIDE":
+        from terralocal.server.gamedata.guide_missions import rule
+
+        return rule(definition)["target"]
     params = definition.get("param") or []
     template = definition["template"]
     if template == "UpgradeChar":

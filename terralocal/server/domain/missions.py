@@ -1,9 +1,4 @@
-"""Single permanent countable missions from the frozen CN GameData.
-
-Managed periodic points dispatch to their separate source ledger. Timed
-permanent missions and separate group rewards remain explicitly unsupported
-instead of silently granting partial rewards or claiming group completion.
-"""
+"""Permanent single/batch claims; periodic and GUIDE group grants stay separate."""
 
 from terralocal.server.domain.context import CURRENCY_TYPES, Context
 from terralocal.server.domain.errors import DomainError
@@ -26,12 +21,12 @@ def _definition(table: dict, mission_id: str) -> dict:
     supported_category = category in {"MAIN", "SUB", "GUIDE"} or (
         category == "RETRO" and definition.get("template") == "CompleteAnyStage")
     unlock = definition.get("unlockParam")
-    stage_unlock = (definition.get("template") == "CompleteAnyStage"
+    stage_unlock = ((definition.get("template") == "CompleteAnyStage" or category == "GUIDE")
                     and definition.get("unlockCondition") == "StageCondition"
                     and isinstance(unlock, list) and len(unlock) == 2
                     and unlock[0] in {"2", "3"} and isinstance(unlock[1], str))
     if (not supported_category
-            or definition.get("template") not in PERMANENT_TEMPLATES
+            or category != "GUIDE" and definition.get("template") not in PERMANENT_TEMPLATES
             or definition.get("periodicalPoint") != 0
             or definition.get("countEndTs") != -1
             or not stage_unlock and (definition.get("unlockCondition") is not None
@@ -82,8 +77,13 @@ def _prerequisites(ctx: Context, table: dict, definition: dict, group: dict) -> 
     if not isinstance(previous, dict) or not isinstance(previous.get("missionIds"), list):
         raise DomainError("MISSION_DEFINITION_INVALID", "前置任务组定义无效", 503)
     if previous.get("rewards"):
-        # Individual claims cannot prove that a distinct group reward was claimed.
-        raise DomainError("MISSION_GROUP_UNSUPPORTED", "前置任务组奖励尚未完成适配", 501)
+        if previous.get("type") != "GUIDE":
+            raise DomainError("MISSION_GROUP_UNSUPPORTED", "前置任务组奖励尚未完成适配", 501)
+        from terralocal.server.domain.mission_groups import history
+
+        claim = history(ctx).get(predecessor)
+        if claim is None or claim.claimed_at > ctx.now:
+            raise DomainError("MISSION_LOCKED", "前置任务组独立奖励尚未在当前时间领取", 409)
     if not _claimed(ctx, previous["missionIds"]):
         raise DomainError("MISSION_LOCKED", "前置任务组尚未完成领取", 409)
 
@@ -134,7 +134,7 @@ def _activate_main_successors(ctx: Context, table: dict, group: dict) -> None:
                                              period="permanent", progress=progress, claimed=False))
 
 
-def confirm(ctx: Context, mission_id: str) -> dict:
+def confirm(ctx: Context, mission_id: str, *, item_sink: list | None = None) -> dict:
     table = ctx.data.table("mission_table")
     if table["missions"].get(mission_id, {}).get("type") in {"DAILY", "WEEKLY"}:
         from terralocal.server.domain.periodic_rewards import confirm as confirm_periodic
@@ -152,15 +152,62 @@ def confirm(ctx: Context, mission_id: str) -> dict:
         from terralocal.server.domain.mission_stages import validate_claim
 
         validate_claim(ctx, table, definition, group)
-    if row.progress < 0:
+    if type(row.progress) is not int or not 0 <= row.progress <= 2_000_000_000:
         raise DomainError("INVALID_MISSION_PROGRESS", "存档中的任务进度无效", 503)
     if definition["template"] == "CompleteAnyStage":
         row.progress = 1  # validate_claim proved the saved stage condition above.
     if row.progress < target(definition):
         raise DomainError("MISSION_NOT_COMPLETE", "任务尚未完成", 409)
     entries = _rewards(ctx, definition)
-    ctx.rewards(entries)
+    granted = ctx.rewards(entries)
+    if item_sink is not None:
+        item_sink.extend({k: item[k] for k in ("id", "type", "count")} for item in granted)
     row.claimed = True
     _activate_main_successors(ctx, table, group)
     ctx.emit("MissionClaimed", mission_id=mission_id, category=definition["type"])
     return {}
+
+
+def auto_confirm(ctx: Context, category: str) -> dict:
+    if category in {"DAILY", "WEEKLY"}:
+        from terralocal.server.domain.periodic_rewards import auto_confirm as periodic
+
+        return periodic(ctx, category)
+    if category not in {"MAIN", "SUB", "GUIDE", "RETRO"}:
+        raise DomainError("MISSION_AUTO_UNSUPPORTED", "此任务分类的批量领取尚未适配", 501)
+    from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
+    from terralocal.server.domain.mission_stages import reconcile as reconcile_stages
+
+    table, items = ctx.data.table("mission_table"), []
+    # Each successful iteration consumes at least one unclaimed mission. New
+    # individual/main successors can be derived; a GUIDE group is never granted here.
+    for _ in range(len(table["missions"]) + 1):
+        reconcile_guide(ctx)
+        reconcile_stages(ctx)
+        count = 0
+        for row in sorted(ctx.rows(m.MissionProgress), key=lambda r: r.mission_id):
+            if row.period != "permanent" or row.claimed:
+                continue
+            definition = table["missions"].get(row.mission_id)
+            if definition is None:
+                raise DomainError("UNKNOWN_SAVED_MISSION", "存档中的任务不在当前数据中", 503)
+            if definition.get("type") != category:
+                continue
+            if type(row.progress) is not int or not 0 <= row.progress <= 2_000_000_000:
+                raise DomainError("INVALID_MISSION_PROGRESS", "存档中的任务进度无效", 503)
+            if row.progress == 0:
+                continue  # Unknown pending sources are not invented by batch claims.
+            checked = _definition(table, row.mission_id)
+            if row.progress < target(checked):
+                continue
+            try:
+                _prerequisites(ctx, table, checked, _group(table, checked))
+            except DomainError as error:
+                if error.code == "MISSION_LOCKED":
+                    continue
+                raise
+            confirm(ctx, row.mission_id, item_sink=items)
+            count += 1
+        if not count:
+            return {"items": items}
+    raise DomainError("MISSION_BATCH_CONVERGENCE", "任务批领状态未收敛，本次修改已回滚", 503)

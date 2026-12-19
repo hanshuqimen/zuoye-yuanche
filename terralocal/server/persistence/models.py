@@ -655,6 +655,18 @@ class PeriodicSupplyGrant(Base):
     __table_args__ = (UniqueConstraint("account_id", "category", "period", "reward_id", "item_id"),)
 
 
+class MissionGroupClaim(Base):
+    __tablename__ = "mission_group_claims"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    group_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36))
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class MissionProgress(Base):
     __tablename__ = "mission_progress"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

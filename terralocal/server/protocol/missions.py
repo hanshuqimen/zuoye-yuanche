@@ -19,6 +19,10 @@ class ExchangeMissionRewards(Command):
     targetRewardsId: str = Field(min_length=1, max_length=96, pattern=r"^[A-Za-z0-9_.-]+$")
 
 
+class ConfirmMissionGroup(Command):
+    missionGroupId: str = Field(min_length=1, max_length=96, pattern=r"^[A-Za-z0-9_.-]+$")
+
+
 def router(runtime):
     api = APIRouter()
 
@@ -35,12 +39,20 @@ def router(runtime):
 
     @api.post("/mission/autoConfirmMissions")
     def auto_confirm(payload: AutoConfirmMissions, request: Request):
-        from terralocal.server.domain.periodic_rewards import auto_confirm
         from terralocal.server.main import credentials
 
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
         return runtime.mutate(*credentials(request), key,
-            "mission-auto-confirm", payload.model_dump(), lambda ctx: auto_confirm(ctx, payload.type), account_scoped=True)
+            "mission-auto-confirm", payload.model_dump(), lambda ctx: missions.auto_confirm(ctx, payload.type), account_scoped=True)
+
+    @api.post("/mission/confirmMissionGroup")
+    def confirm_group(payload: ConfirmMissionGroup, request: Request):
+        from terralocal.server.domain.mission_groups import confirm
+        from terralocal.server.main import credentials
+
+        key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
+        return runtime.mutate(*credentials(request), key,
+            "mission-group-confirm", payload.model_dump(), lambda ctx: confirm(ctx, payload.missionGroupId), account_scoped=True)
 
     @api.post("/mission/exchangeMissionRewards")
     def exchange_rewards(payload: ExchangeMissionRewards, request: Request):

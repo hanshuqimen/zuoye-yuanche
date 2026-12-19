@@ -12,6 +12,16 @@ def snapshot(ctx, *, at: int) -> dict:
     groups = {name: {} for name in CATEGORIES}
     valid_periods = {"permanent", ctx.clock.period("daily", at=at), ctx.clock.period("weekly", at=at)}
     rows = [row for row in ctx.rows(m.MissionProgress) if row.period in valid_periods]
+    from terralocal.server.domain.guide_missions import active
+    from terralocal.server.domain.mission_groups import history
+
+    guide_claims = history(ctx)
+    guide_source = getattr(ctx.data, "guide_mission_catalog", None)
+    if guide_source is not None:
+        active_guides = active(ctx, guide_claims)
+        definitions = ctx.data.table("mission_table")["missions"]
+        rows = [row for row in rows if row.claimed or definitions.get(row.mission_id, {}).get("type") != "GUIDE"
+                or definitions[row.mission_id]["missionGroup"] in active_guides]
     if getattr(ctx.data, "periodic_mission_catalog", None) is not None:
         definitions = ctx.data.table("mission_table")["missions"]
         rows = [row for row in rows if definitions.get(row.mission_id, {}).get("type") not in {"DAILY", "WEEKLY"}]
@@ -36,7 +46,7 @@ def snapshot(ctx, *, at: int) -> dict:
     # MAIN groups without separate rewards finish when their member missions
     # have been claimed. GUIDE group rewards require an independent claim and
     # must never be advertised as claimed from individual mission progress.
-    visible_groups = {}
+    visible_groups = {ident: int(ident in guide_claims) for ident in guide_source.groups} if guide_source else {}
     if rows:
         saved = {row.mission_id: row for row in rows if row.period == "permanent"}
         for group_id, group in ctx.data.table("mission_table").get("missionGroups", {}).items():
@@ -46,7 +56,7 @@ def snapshot(ctx, *, at: int) -> dict:
             if group.get("type") in {"MAIN", "RETRO"} and not group.get("rewards"):
                 visible_groups[group_id] = int(all(ident in saved and saved[ident].claimed for ident in members))
             elif group.get("type") == "GUIDE":
-                visible_groups[group_id] = 0  # No independent group-reward claim has been implemented.
+                visible_groups[group_id] = int(group_id in guide_claims)
     result = {"missions": groups, "missionGroups": visible_groups}
     from terralocal.server.domain.periodic_missions import project
 

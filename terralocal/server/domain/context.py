@@ -212,6 +212,9 @@ class Context:
         from terralocal.server.domain.periodic_missions import record
 
         record(self, event)
+        from terralocal.server.domain.guide_missions import record as record_guide
+
+        record_guide(self, event)
         if "mission_table" not in self.data.manifest["tables"]:
             return
         if name in {"BattleFinished", "StoryStageFinished"}:
@@ -244,6 +247,18 @@ class Context:
                 continue  # Managed counters derive from the independent source ledger.
             period = self.clock.period(kind, at=self.now)
             row = self.session.get(m.MissionProgress, (self.account_id, mission_id, period))
+            if definition["type"] == "GUIDE" and getattr(self.data, "guide_mission_catalog", None) is not None:
+                from terralocal.server.domain.missions import _group, _prerequisites
+
+                if row is None:
+                    continue  # A matching battle cannot allocate a future GUIDE group.
+                try:
+                    _prerequisites(self, self.data.table("mission_table"), definition,
+                                   _group(self.data.table("mission_table"), definition))
+                except DomainError as error:
+                    if error.code == "MISSION_LOCKED":
+                        continue
+                    raise
             if kind in {"daily", "weekly"} and row is None:
                 # Only assigned periodic missions may progress. Assigning an
                 # entire catalog here would activate every daily pool variant.

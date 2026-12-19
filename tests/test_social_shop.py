@@ -66,6 +66,10 @@ def buy(client, token, good, count=1, key="buy", **extra):
 @pytest.fixture
 def runtime(tmp_path, request):
     tables = miniature()
+    if getattr(request, "param", None) == "guide":
+        from guide_fixture import add_guide_tables
+
+        add_guide_tables(tables)
     if getattr(request, "param", None) in {"periodic", "periodic-rewards"}:
         from periodic_fixture import mission_table, reward_mission_table
 

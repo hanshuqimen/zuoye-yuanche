@@ -210,6 +210,13 @@ class StartupInputs:
         from terralocal.server.domain.periodic_rewards import preflight as periodic_reward_preflight
 
         periodic_reward_preflight(self.data, database_path)
+        from terralocal.server.domain.mission_groups import preflight as mission_group_preflight
+        from terralocal.server.gamedata.guide_missions import catalog as guide_catalog
+
+        self.guide_mission_catalog = guide_catalog(self.data)
+        if self.data:
+            self.data.guide_mission_catalog = self.guide_mission_catalog
+        mission_group_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -385,6 +392,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.periodic_missions import reconcile as reconcile_periodic
 
             reconcile_periodic(ctx)
+            from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
+
+            reconcile_guide(ctx)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
             initialize_crisis(ctx)
@@ -404,6 +414,10 @@ class Runtime(StartupInputs):
 
             reconcile_mail(ctx)
             result = action(ctx)
+            reconcile_guide(ctx)
+            from terralocal.server.domain.mission_stages import reconcile as reconcile_stage_missions
+
+            reconcile_stage_missions(ctx)
             from terralocal.server.domain.character_templates import reconcile as reconcile_templates
 
             reconcile_templates(ctx)
@@ -455,6 +469,10 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.periodic_missions import reconcile as reconcile_periodic
 
             if reconcile_periodic(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
+
+            if reconcile_guide(ctx):
                 ctx.profile.revision += 1
             if initialize_crisis(ctx):
                 ctx.profile.revision += 1

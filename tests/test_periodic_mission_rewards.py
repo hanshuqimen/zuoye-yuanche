@@ -99,7 +99,7 @@ def test_parallel_exchange_deducts_once_and_sets_only_its_own_flag(runtime, clie
     ("exchangeMissionRewards", {"targetRewardsId": "weekend_reward"}, 409),
     ("exchangeMissionRewards", {"missionId": "weekday_reward"}, 422),
     ("exchangeMissionRewards", {"targetRewardsId": "weekday_reward", "count": 2}, 422),
-    ("autoConfirmMissions", {"type": "MAIN"}, 501)])
+    ("autoConfirmMissions", {"type": "ACTIVITY"}, 501)])
 def test_incomplete_locked_stale_and_wrong_contracts_leave_all_rows_unchanged(runtime, client, token, route, body, status):
     runtime.sync(token)
     before = rows(runtime)
