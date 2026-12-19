@@ -162,6 +162,7 @@ def _configuration_hashes(inputs: StartupInputs) -> dict[str, str | None]:
         "headhunting_catalog_hash": inputs.headhunting_rules,
         "skin_catalog_hash": inputs.skin_shop_catalog,
         "voucher_catalog_hash": inputs.voucher_shop_catalog,
+        "social_shop_catalog_hash": getattr(inputs, "social_shop_catalog", None),
         "gacha_exchange_catalog_hash": inputs.gacha_exchange_catalog,
         "cash_catalog_hash": inputs.cash_shop_catalog,
         "gift_pack_catalog_hash": inputs.gift_pack_catalog,
@@ -445,6 +446,11 @@ class BackupService:
                 from terralocal.server.domain.gacha_exchange import preflight as preflight_exchange
 
                 preflight_exchange(self.runtime.gacha_exchange_catalog, candidate.path)
+                from terralocal.server.domain.social_credit import preflight as preflight_credit
+                from terralocal.server.domain.social_shop import preflight as preflight_social_shop
+
+                preflight_credit(self.runtime.data, candidate.path)
+                preflight_social_shop(self.runtime.data, candidate.path)
                 candidate.initialize()
                 admit_exchange(self.runtime.gacha_exchange_catalog, candidate)
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog

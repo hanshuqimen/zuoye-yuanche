@@ -1,5 +1,9 @@
 # 验证证据登记
 
+## 本次功能汇总续核：当前Git、路由和发行物
+
+只读git status/log确认HEAD0d40758；main.py实际挂载friend_assists和social_credit，social_shop目前只在gamedata目录和离线准备器中，未挂载购买/列表路由。persistence/migrations.py的当前REVISION为0060_social_credit。既有.cache/social-20261218/public-checkpoint-credit-v1/publication-result.json为source0d40758/public e557794、uploaded=true/readback_verified=false，仅上传回执。现存dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe仍14407533字节；未新建发行。初始检索误用不存在的server/db路径，随后按rg实物定位到persistence，不将路径错误作为功能缺失证据。本次没有运行测试、游戏、文件SHA或下载校验；信用商店两个新增Python文件的存在不证明其可用，仍待检查及交易实现。
+
 ## 2026-12-18 本次全部功能概况的实物核对
 
 只读git status/log为HEAD226a0e1，普通助战源代码/测试仍在工作区；实际协议可见普通开战/结算/代理、寻访/公招、养成、活动登录/签到及邮件入口。ordinary-assist-validation-summary-v2.json记录44不同检查通过、15后台请求/113表、native_gameplay_verified=false/new_exe=false；upload-latest.json记录source226a0e1/public904639d且readback_verified=false。旧dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe存在、14407533字节。仅读取既有证据，无新增测试、游戏输入、文件SHA、下载验证或远程文件读取；不由目录数或检查数推断全模式成熟。
@@ -2410,3 +2414,9 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 证据入口：docs/social-credit-2026-12-18.md；.cache/social-20261218/credit-validation-summary-v1.json、credit-transactions-v1/verification.json、四批新检查和一批关联JUnit/log、credit-actual-v1/v2.log。工具路径/类型ID误读已按实际目录纠正，不当玩法规则；一次文档补丁上下文未命中，整体未应用，读取实际标题后修正。没有新逆向进程或官方认证访问。
 
 2026-12-18 信用提交前补三项边界：最大客户端日期首次溢出不再多算下一日导致datetime溢出；已结束战斗丢失信用结算状态在写库前拒绝；领域内重试坏领取记录明确503而非泄露ValueError为500。3新检查全过843df3/0，31新/4关联35不同具通过证据，52执行35成功17历史失败保持。12不同Python有最终Ruff证据，晚改2文件复核；实际16请求/117表/30与20/旧113行保持证据不为补记录重跑。v2汇总.cache/social-20261218/credit-validation-summary-v2.json；first非零/提醒、氛围、信用商品/任务及原版/EXE和完整目标未完，ACTIVE。
+
+2026-12-18 普通助战信用源码0d40758已上传Public MIT maine557794，treeb5f7252/父6f8569b。33上传对象/1314自有源码/529完整开发历史、3809856字节历史包；38新Git对象/25新blob及路径/凭据样式扫描过。原始blob批次/tree/commit/ref和ref请求及publication-result.json位于.cache/social-20261218/public-checkpoint-credit-v1，单次非强制CAS成功。31新/4相关35不同检查、12不同Python Ruff及晚改2文件、实际V077一新main_01-03后台会话/16HTTP/11正常200/5全117表回滚、30/20各一次、完整delta/cold/新本地SQL副本、原底稿及旧113表业务行/收据保持（版本戳除外）范围已上传。52执行35成功17旧失败、零请求关卡准备失败与全部纠正保留，QA种子/时钟/人工加密战报不是原版游玩。上传元数据传输曾因工具更新丢失旧JS编码函数中止，重定义后补存；一次已创建tree的回执保存遇闭包作用域错误，从已保存结果补存同一tree后续行，没有重发tree/commit/ref等mutation。本地大计划读取64..71的八会话返回在途句柄，均按原句柄收取终态并拼接初始输出，未重启。源码0060、旧12-06 EXE0042不变；first非零/提醒邮件、氛围、信用商店/日周任务、失败退出精确资格、原版/新EXE及完整目标未完成，ACTIVE。0Android/管理输入、文件SHA或下载验证，只有实际上传回执，不冒称恢复通过。upload-latest保留旧raw后轮换，旧heartbeat/保存/失败/发行/Git保持；晚到回执随下一实质点收录，不循环发布纯回执。
+
+信用商店0061本批源码与后台范围已接：25普通组合/18合同档、原版列表/购买路由、每日10格、CN04:00刷新、未购合同保留及按实际支付累计的次日资格、正常干员获得/重复信物、防重/并发/UID隔离、时间回退及只读冷预检。源价格/合同来自已记录社区修订及匹配GameData；每日选品/SKU/折扣分布为明确本地策略，不称官方随机供给或完整REA。备份加入目录绑定和恢复候选信用/商店预检；两新增检查仅元数据/业务拒绝，不冒称完整备份文件验收。50新/4关联54不同检查已有通过，90执行54成功36旧夹具失败保留；35语音目录缺漏和1余额不足状态码误期望均定向纠正。首次Ruff夹具缺括号16诊断与随后2自动修正亦保留；14不同Python最终Ruff过。实际V077 18HTTP/12正常200/5预期409/1注入503，三天讯使保留/嘉维尔资格、普通发货、六次全120表回滚、完整delta、cold重放/新本地SQL副本与旧117表行/收据保持（版本戳除外）过，原底稿完全保持。600信用/角色和历史时钟为QA，0原版输入/新EXE；18混合请求样本P95约77.6ms，不称达成普通API全目标。slotItem非空替换/原版显示、first非零/提醒、氛围及助战日周任务仍未完。当前源码待提交及时上传，上一0d40758/Publice557794；现用保存及12-06/schema0042 EXE未部署本批，完整目标ACTIVE。0文件SHA/下载校验/远程文件回读，所有新增仅项目内，旧保存/失败/发行/Git保留。
+
+证据：.cache/social-shop-20261218/shop-validation-summary-v1.json；checks-v1/v2/v3、prepare-checks-v1、related-checks-v1、backup-guard-checks-v1的JUnit/log；实际shop-transactions-v1的prepare-command/calls/rollback/verification.json。实际进程50813已收终态d6725e/0，非因观察超时重启。

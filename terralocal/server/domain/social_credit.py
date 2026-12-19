@@ -302,8 +302,10 @@ def preflight(data, path):
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         required = {"social_credit_accounts", "social_credit_battles", "social_credit_claims", "social_credit_rollovers"}
         if not required & tables:
+            from terralocal.server.persistence.migrations import revision_at_least
+
             version = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
-            if version is not None and version[0] == "0060_social_credit":
+            if version is not None and revision_at_least(version[0], "0060_social_credit"):
                 raise ValueError("信用版本已声明但缺少来源表")
             return
         if not required <= tables:

@@ -1,0 +1,475 @@
+{
+  "passed": true,
+  "distinct_passed": 54,
+  "new_distinct_passed": 50,
+  "related_distinct_passed": 4,
+  "executions": 90,
+  "successful_executions": 54,
+  "historical_failed_executions": 36,
+  "suites": [
+    {
+      "name": "checks-v1",
+      "cases": 35,
+      "failed": 35
+    },
+    {
+      "name": "checks-v2",
+      "cases": 35,
+      "failed": 1
+    },
+    {
+      "name": "checks-v3",
+      "cases": 4,
+      "failed": 0
+    },
+    {
+      "name": "prepare-checks-v1",
+      "cases": 8,
+      "failed": 0
+    },
+    {
+      "name": "related-checks-v1",
+      "cases": 6,
+      "failed": 0
+    },
+    {
+      "name": "backup-guard-checks-v1",
+      "cases": 2,
+      "failed": 0
+    }
+  ],
+  "passed_cases": [
+    "tests.test_social_credit::test_0059_upgrade_adds_only_empty_credit_tables_and_keeps_old_rows[credit]",
+    "tests.test_social_credit::test_independent_credit_source_survives_borrower_deletion_and_cold_open[credit]",
+    "tests.test_social_shop::test_04_boundary_rewind_new_group_and_maximum_day",
+    "tests.test_social_shop::test_account_scoped_retry_after_new_login_cannot_charge_twice",
+    "tests.test_social_shop::test_additive_migration_keeps_0060_rows_and_missing_credit_tables_are_not_recreated",
+    "tests.test_social_shop::test_award_failure_rolls_back_wallet_stock_spend_calendar_and_receipt",
+    "tests.test_social_shop::test_backup_metadata_binds_credit_catalog_without_file_hashes",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[counter]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[day]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[identity]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[missing-purchase]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[missing-source]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[partial-tables]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[purchase]",
+    "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[spent]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[duplicate]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[group]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[profile]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[rare]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[reference]",
+    "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[rounding]",
+    "tests.test_social_shop::test_cold_replay_retains_purchase_daily_stock_and_all_business_rows",
+    "tests.test_social_shop::test_contract_uses_normal_acquisition_and_unlock_waits_for_next_day",
+    "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[-1-422]",
+    "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[0-422]",
+    "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[2-409]",
+    "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[True-422]",
+    "tests.test_social_shop::test_declared_0061_cannot_silently_recreate_missing_credit_sources",
+    "tests.test_social_shop::test_deleted_account_id_reuse_cannot_reuse_old_stock",
+    "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[CARD_EXP]",
+    "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[GOLD]",
+    "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[MATERIAL]",
+    "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[TKT_INST_FIN]",
+    "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[TKT_RECRUIT]",
+    "tests.test_social_shop::test_forged_price_cross_account_and_insufficient_credit_roll_back",
+    "tests.test_social_shop::test_full_authored_contract_sequence_and_thresholds",
+    "tests.test_social_shop::test_legacy_credit_purchases_without_spending_source_are_not_inferred",
+    "tests.test_social_shop::test_missing_declared_shop_tables_are_not_recreated",
+    "tests.test_social_shop::test_native_stock_fields_and_stable_reopening",
+    "tests.test_social_shop::test_parallel_purchases_and_idempotency_conflict",
+    "tests.test_social_shop::test_refresh_reports_capacity_and_full_delta_clears_previous_day_counts",
+    "tests.test_social_shop::test_restore_candidate_checks_credit_history_before_active_replacement",
+    "tests.test_social_shop::test_unsold_contract_carries_but_ordinary_stock_expires_and_failed_refresh_rolls_back",
+    "tests.test_social_shop::test_without_catalog_is_explicitly_unavailable",
+    "tests.test_social_shop_prepare::test_preparer_preserves_twenty_five_bundles_and_eighteen_contract_prices",
+    "tests.test_social_shop_prepare::test_preparer_refuses_incomplete_or_ambiguous_supply[ambiguous-name]",
+    "tests.test_social_shop_prepare::test_preparer_refuses_incomplete_or_ambiguous_supply[missing-price]",
+    "tests.test_social_shop_prepare::test_preparer_refuses_incomplete_or_ambiguous_supply[wrong-contract-order]",
+    "tests.test_social_shop_prepare::test_preparer_requires_the_recorded_revision_identity[article]",
+    "tests.test_social_shop_prepare::test_preparer_requires_the_recorded_revision_identity[page_id]",
+    "tests.test_social_shop_prepare::test_preparer_requires_the_recorded_revision_identity[revision]",
+    "tests.test_social_shop_prepare::test_preparer_requires_the_recorded_revision_identity[revision_timestamp]",
+    "tests.test_voucher_shop::test_all_catalog_lists_reassert_real_scoped_state_without_mutations",
+    "tests.test_voucher_shop::test_purchase_state_reports_total_capacity_not_bought_or_remaining"
+  ],
+  "historical_failures": [
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_native_stock_fields_and_stable_reopening",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[GOLD]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[CARD_EXP]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[MATERIAL]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[TKT_RECRUIT]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_each_material_type_cost_delta_inventory_and_exact_retry[TKT_INST_FIN]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_contract_uses_normal_acquisition_and_unlock_waits_for_next_day",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_unsold_contract_carries_but_ordinary_stock_expires_and_failed_refresh_rolls_back",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_parallel_purchases_and_idempotency_conflict",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[0-422]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[-1-422]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[True-422]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_count_cannot_buy_multiple_stocks[2-409]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_forged_price_cross_account_and_insufficient_credit_roll_back",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_award_failure_rolls_back_wallet_stock_spend_calendar_and_receipt",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_04_boundary_rewind_new_group_and_maximum_day",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_refresh_reports_capacity_and_full_delta_clears_previous_day_counts",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[day]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[purchase]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[spent]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[counter]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[identity]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[missing-source]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[missing-purchase]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_bad_history_is_refused_read_only_before_startup[partial-tables]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_cold_replay_retains_purchase_daily_stock_and_all_business_rows",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_additive_migration_keeps_0060_rows_and_missing_credit_tables_are_not_recreated",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[reference]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[group]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[profile]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[rounding]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[duplicate]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_catalog_rejects_wrong_version_refs_prices_and_unproven_discounts[rare]",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_without_catalog_is_explicitly_unavailable",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v1",
+      "case": "tests.test_social_shop::test_full_authored_contract_sequence_and_thresholds",
+      "reason": "Authored new-character voice catalog missing; fixture setup failed before HTTP."
+    },
+    {
+      "suite": "checks-v2",
+      "case": "tests.test_social_shop::test_forged_price_cross_account_and_insufficient_credit_roll_back",
+      "reason": "Authored HTTP expectation corrected: established 400/INSUFFICIENT_ITEM, not 409."
+    }
+  ],
+  "first_static_failure": {
+    "tool_result": "5bd770/1",
+    "diagnostics": 16,
+    "cause": "Missing closing list bracket in new authored fixture; corrected before pytest"
+  },
+  "failure_scope": "35 fixture setup errors from missing new-character voice entries; one authored HTTP expectation corrected from 409 to established 400/INSUFFICIENT_ITEM; no passing unaffected tests repeated",
+  "ruff_distinct_python_files": 14,
+  "ruff_passed": true,
+  "final_ruff": [
+    "e6dd00/0",
+    "b5c45d/0"
+  ],
+  "actual_data": {
+    "gamedata": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "schema": "0061_social_shop",
+    "ordinary_combinations": 25,
+    "contract_stages": 18,
+    "days": 3,
+    "courier_and_gavial_purchases": true,
+    "contract_carries_unsold_and_eligibility_waits_next_day": true,
+    "paid_spend_only": true,
+    "requests": 18,
+    "status_counts": {
+      "200": 12,
+      "409": 5,
+      "503": 1
+    },
+    "full_delta": true,
+    "rollback_count": 6,
+    "rollback_all_tables": 120,
+    "cold_replay_and_new_local_sql_copy": true,
+    "old_117_rows_preserved_except_version": true,
+    "source_original_all_rows_unchanged": true,
+    "qa_credit_seed_per_actor": 600,
+    "historical_qa_clock": [
+      1797004800,
+      1797091200,
+      1797177600
+    ],
+    "native_gameplay_verified": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "selection_ids_discount_distribution": "explicit local policy, not official random distribution",
+    "request_ms": {
+      "min": 3.080999999838241,
+      "max": 92.29850000019724,
+      "p95_sample": 77.58739999962927
+    },
+    "calls": [
+      {
+        "route": "/shop/getSocialGoodList",
+        "key": "day-zero-list",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 92.299
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "ordinary",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 76.221
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "ordinary",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 3.081
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "sold-out",
+        "status": 409,
+        "expected": 409,
+        "elapsed_ms": 35.531
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "foreign-stock",
+        "status": 409,
+        "expected": 409,
+        "elapsed_ms": 35.522
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "bulk",
+        "status": 409,
+        "expected": 409,
+        "elapsed_ms": 34.675
+      },
+      {
+        "route": "/shop/getGoodPurchaseState",
+        "key": "capacity",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 4.751
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "stale-day",
+        "status": 409,
+        "expected": 409,
+        "elapsed_ms": 38.702
+      },
+      {
+        "route": "/shop/getSocialGoodList",
+        "key": "day-one-list",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 75.659
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "courier",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 67.187
+      },
+      {
+        "route": "/shop/getSocialGoodList",
+        "key": "same-day-after-courier",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 68.091
+      },
+      {
+        "route": "/shop/getSocialGoodList",
+        "key": "day-two-list",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 74.338
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "gavial-fault",
+        "status": 503,
+        "expected": 503,
+        "elapsed_ms": 38.852
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "gavial-fault",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 71.669
+      },
+      {
+        "route": "/shop/getSocialGoodList",
+        "key": "final-list",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 77.587
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "final-duplicate",
+        "status": 409,
+        "expected": 409,
+        "elapsed_ms": 36.691
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "ordinary",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 26.397
+      },
+      {
+        "route": "/shop/buySocialGood",
+        "key": "gavial-fault",
+        "status": 200,
+        "expected": 200,
+        "elapsed_ms": 4.281
+      }
+    ]
+  },
+  "backup_guard_scope": "Catalog metadata and corrupted-candidate rejection only; product file integrity gates stubbed in that unit check to avoid prohibited file SHA, not full backup validation",
+  "schema": "0061_social_shop",
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "ordinary_api_global_p95_met": false,
+  "performance_scope": "18 isolated mixed calls, sample p95 77.587ms/max92.299ms; not full production benchmark",
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "bc8423f215a1464de4426edebc18864565fdd179",
+  "old_exe_schema": "0042_squad_templates",
+  "publication_redaction": {
+    "raw_runtime_assertions_retained_locally_only": true,
+    "error_categories_only": true,
+    "original_unredacted_plan_uploaded": false
+  }
+}

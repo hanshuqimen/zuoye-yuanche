@@ -108,6 +108,11 @@ def prepare(ctx, modules: int, goods: dict[str, list[str]] | None = None) -> dic
         pack_capacities, pack_recognized = pack_limits(ctx, requested)
         capacities.update(pack_capacities)
         recognized.update(pack_recognized)
+        from terralocal.server.domain.social_shop import purchase_limits as social_limits
+
+        social_capacities, social_recognized = social_limits(ctx, requested)
+        capacities.update(social_capacities)
+        recognized.update(social_recognized)
         for row in ctx.rows(m.ShopState):
             category = ("GP" if row.shop_id.startswith("GP:") else
                         "CASH" if row.shop_id == "FURNI" else row.shop_id)

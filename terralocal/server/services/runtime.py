@@ -191,6 +191,15 @@ class StartupInputs:
         from terralocal.server.domain.social_credit import preflight as credit_preflight
 
         credit_preflight(self.data, database_path)
+        from terralocal.server.domain.social_shop import preflight as social_shop_preflight
+        from terralocal.server.gamedata.social_shop import read_catalog as read_social_shop
+
+        social_path = settings.data_dir / "social_shop.json"
+        self.social_shop_catalog = (read_social_shop(social_path, self.require_data(), self.protocol_profile)
+                                    if social_path.exists() or social_path.is_symlink() else None)
+        if self.data:
+            self.data.social_shop_catalog = self.social_shop_catalog
+        social_shop_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -394,6 +403,8 @@ class Runtime(StartupInputs):
             session.flush()
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
+            if getattr(ctx.data, "social_shop_catalog", None) is not None:
+                delta["modified"].setdefault("shop", {})["SOCIAL"] = after["shop"]["SOCIAL"]
             if "yesterdayReward" in after.get("social", {}):
                 delta["modified"].setdefault("social", {})["yesterdayReward"] = after["social"]["yesterdayReward"]
             if after.get("gacha", {}).get("limit"):

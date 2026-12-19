@@ -44,4 +44,9 @@ def purchase_counters(ctx, *, at: int | None = None) -> dict:
 
     for shop in ("LMTGS", "EPGS"):
         result[shop] = exchange_progress(ctx, shop)
+    from terralocal.server.domain.social_shop import project as social_progress
+
+    social = social_progress(ctx, at=period_at)
+    if social is not None:
+        result["SOCIAL"] = social
     return result

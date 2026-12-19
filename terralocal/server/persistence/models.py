@@ -964,6 +964,45 @@ class SocialCreditRollover(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class SocialShopAccount(Base):
+    __tablename__ = "social_shop_accounts"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    definition: Mapped[dict] = mapped_column(JSON)
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    initialized_at: Mapped[int] = mapped_column(Integer)
+    last_at: Mapped[int] = mapped_column(Integer)
+    last_period: Mapped[str] = mapped_column(String(10))
+    spent: Mapped[int] = mapped_column(Integer, default=0)
+    __table_args__ = (CheckConstraint("spent >= 0 AND spent <= 2000000000"),)
+
+
+class SocialShopDay(Base):
+    __tablename__ = "social_shop_days"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10), primary_key=True)
+    created_at: Mapped[int] = mapped_column(Integer)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
+class SocialShopPurchase(Base):
+    __tablename__ = "social_shop_purchases"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    good_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    period: Mapped[str] = mapped_column(String(10))
+    sequence: Mapped[int] = mapped_column(Integer)
+    purchased_at: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (
+        UniqueConstraint("account_id", "sequence"),
+        Index("ix_social_shop_purchase_day", "account_id", "period"),
+        CheckConstraint("sequence > 0 AND amount > 0 AND amount <= 2000000000"),
+    )
+
+
 class ShopState(Base):
     __tablename__ = "shop_states"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
