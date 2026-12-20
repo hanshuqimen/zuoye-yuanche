@@ -110,6 +110,10 @@ def _definition(source, slot_id, room_id, level, current, previous, *, automatic
     _floor(source, slot_id, current)
     if not source.requirement_met(slot_id, room_id, level, _placements(current), instance_number=number):
         raise DomainError("BUILDING_PREREQUISITE_REQUIRED", "未达到该阶段及实例的房间前置条件", 409)
+    if definition["requirement"]["type"] == "FUNCTIONAL":
+        # Bind the exact aggregate rule to this new version. Old prepared and
+        # concrete-prerequisite definitions retain their original shape.
+        definition["functional_rule"] = source.functional_rule()
     replacement = {**_placements(current), slot_id: {"room_id": room_id, "level": level}}
     if source.power(replacement)["available"] < 0:
         raise DomainError("BUILDING_POWER_REQUIRED", "可用电力不足以建造或升级此房间", 409)

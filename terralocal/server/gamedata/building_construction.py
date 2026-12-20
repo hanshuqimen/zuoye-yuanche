@@ -13,6 +13,13 @@ from terralocal.server.gamedata.repository import fingerprint
 _ID = re.compile(r"[A-Za-z0-9_#.-]{1,128}")
 _MARKERS = {"controlSlotId", "initMaxLabor", "laborRecoverTime", "roomUnlockConds"}
 _TRANSPORT = {"CORRIDOR", "ELEVATOR"}
+# FUNCTIONAL is a room-type aggregate, not the narrower FUNCTION slot category.
+# Keep this rule immutable: new room types require a separately evidenced rule.
+_FUNCTIONAL_MEMBERS = {"DORMITORY": "CUSTOM", "HIRE": "FUNCTION", "MANUFACTURE": "OUTPUT",
+    "MEETING": "FUNCTION", "POWER": "OUTPUT", "TRADING": "OUTPUT", "TRAINING": "FUNCTION",
+    "WORKSHOP": "FUNCTION"}
+_FUNCTIONAL_EXCLUDED = {"CONTROL": "SPECIAL", "CORRIDOR": "SPECIAL", "ELEVATOR": "SPECIAL",
+    "PRIVATE": "CUSTOM_P"}
 
 
 def _integer(value, minimum=0, maximum=2_000_000_000):
@@ -285,13 +292,24 @@ class ConstructionCatalog:
         generation, consumption = sum(max(0, n) for n in values), sum(max(0, -n) for n in values)
         return {"generation": generation, "consumption": consumption, "available": generation - consumption}
 
+    def functional_rule(self):
+        """An explicit compatibility rule; unknown types are not silently counted."""
+        categories = {**_FUNCTIONAL_MEMBERS, **_FUNCTIONAL_EXCLUDED}
+        if any(kind not in categories or room["category"] != categories[kind]
+               for kind, room in self._rooms.items()):
+            raise DomainError("BUILDING_PREREQUISITE_UNVERIFIED", "新增房间或类别尚无匹配的功能设施统计规则", 501)
+        return {"schema": "building-functional-rooms-v1", "members": sorted(_FUNCTIONAL_MEMBERS),
+            "excluded": sorted(_FUNCTIONAL_EXCLUDED)}
+
     def requirement_met(self, slot_id, room_id, level, placements, *, instance_number=1):
         definition = self.room(slot_id, room_id, level, instance_number=instance_number)
         rooms = self._placements(placements)
         condition = definition["requirement"]
-        if condition is None or condition["type"] == "FUNCTIONAL":
+        if condition is None:
             raise DomainError("BUILDING_PREREQUISITE_UNVERIFIED", "此类建造前置的统计或自动房间规则尚未核实", 501)
-        return (condition["type"] == "NONE" or sum(room["room_id"] == condition["type"]
+        kinds = (set(self.functional_rule()["members"]) if condition["type"] == "FUNCTIONAL"
+                 else {condition["type"]})
+        return (condition["type"] == "NONE" or sum(room["room_id"] in kinds
             and room["level"] >= condition["level"] for room in rooms) >= condition["count"])
 
 

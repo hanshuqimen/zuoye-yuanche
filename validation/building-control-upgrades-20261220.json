@@ -1,0 +1,170 @@
+{
+  "distinct_passed": 27,
+  "new_control_module_checks": 24,
+  "related_or_updated_guards": 3,
+  "successful_check_executions": 27,
+  "historical_selector_error_executed_no_tests": true,
+  "historical_ruff_import_diagnostic_corrected": true,
+  "ruff_distinct_python_files_final_passed": 5,
+  "actual_audit_v1_clock_table_name_assertion_retained": true,
+  "actual_audit_continuation_repeated_business_calls": 0,
+  "actual": {
+    "passed": true,
+    "schema": "0067_building_clearing",
+    "tables": 133,
+    "source_rows_unchanged": true,
+    "initial_all_133_tables_unchanged": true,
+    "all_old_rows_preserved_except_explicit_qa_clock_fixed_at": true,
+    "native_url_backend_requests": 37,
+    "normal_successes": 31,
+    "expected_409": 5,
+    "isolated_replays": 1,
+    "control_levels": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "qualified_facilities": [
+      5,
+      6,
+      8,
+      10
+    ],
+    "current_rooms": 11,
+    "room_versions": 35,
+    "all_materials_and_drone_charges_exact": true,
+    "full_and_incremental_views_consistent": true,
+    "cold_and_new_local_sql_copy_all_rows_and_user_equal": true,
+    "prepared_slots_rooms_materials_and_clock_refills_are_qa": true,
+    "natural_initialization": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "new_training_or_battle_commands": 0,
+    "native_inputs": 0,
+    "protected_method_decoding": false,
+    "file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "plain_metadata_method_body_access": false,
+  "official_function_body_verified": false,
+  "native_acceptance": false,
+  "new_exe": false,
+  "new_file_sha": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "tests": [
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[DORMITORY]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[HIRE]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[MANUFACTURE]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[MEETING]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[POWER]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[TRADING]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[TRAINING]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_each_supported_facility_counts_and_control_itself_does_not[WORKSHOP]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_control_transport_and_activity_room_cannot_satisfy_a_missing_facility[central-CONTROL]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_control_transport_and_activity_room_cannot_satisfy_a_missing_facility[hall_a-CORRIDOR]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_control_transport_and_activity_room_cannot_satisfy_a_missing_facility[lift_a-ELEVATOR]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_control_transport_and_activity_room_cannot_satisfy_a_missing_facility[private_a-PRIVATE]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_instances_count_individually_and_only_at_or_above_the_required_level",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_unknown_room_or_changed_category_stays_unverified[new_type]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_unknown_room_or_changed_category_stays_unverified[changed_category]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_rule_is_explicit_and_returned_members_cannot_mutate_it",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_building_a_dorm_unblocks_control_with_exact_charges_and_immutable_versions",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_native_upgrade_delta_relogin_replay_and_cold_history_agree",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_concurrent_control_upgrades_with_one_key_charge_once",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_upgrade_failure_after_debit_rolls_back_rule_version_and_all_rows",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_forged_rule_is_rejected_even_if_its_hash_and_event_payload_are_rewritten[omit_rule]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_forged_rule_is_rejected_even_if_its_hash_and_event_payload_are_rewritten[include_control]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_forged_rule_is_rejected_even_if_its_hash_and_event_payload_are_rewritten[different_schema]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_construction.test_functional_requires_qualifying_completed_rooms_instead_of_an_unknown_rule",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_construction.test_automatic_transport_rule_cannot_authorize_ordinary_construction",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[functional]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_changed_target_and_another_accounts_same_key_cannot_reuse_a_control_receipt",
+      "status": "passed"
+    }
+  ],
+  "raw_diagnostics_exported": false,
+  "source_commit": "ec128cc86d17d01145caf2f32e474a32c446c6e3",
+  "old_exe_schema": "0042_squad_templates"
+}

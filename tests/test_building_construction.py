@@ -72,11 +72,14 @@ def test_per_instance_requirements_and_completed_level_are_not_collapsed(definit
         {"function_b": {"room_id": "HIRE", "level": 1}})
 
 
-@pytest.mark.parametrize(("slot", "room", "level"), [("central", "CONTROL", 2), ("lift_a", "ELEVATOR", 1)])
-def test_unverified_functional_or_automatic_transport_rule_cannot_authorize(slot, room, level, definitions):
+def test_automatic_transport_rule_cannot_authorize_ordinary_construction(definitions):
     with pytest.raises(DomainError) as failure:
-        definitions.requirement_met(slot, room, level, {})
+        definitions.requirement_met("lift_a", "ELEVATOR", 1, {})
     assert failure.value.status == 501
+
+
+def test_functional_requires_qualifying_completed_rooms_instead_of_an_unknown_rule(definitions):
+    assert not definitions.requirement_met("central", "CONTROL", 2, {})
 
 
 def test_power_uses_current_absolute_level_and_shared_room_limit(definitions):

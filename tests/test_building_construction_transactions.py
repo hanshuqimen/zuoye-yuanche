@@ -171,7 +171,7 @@ def test_business_rejection_rolls_back_every_table(runtime, failure):
     args = {"prerequisite": ("function_b", "HIRE"), "floor": ("output_new", "MANUFACTURE"),
             "functional": ("central", "CONTROL", 2)}.get(failure, ("function_a", "WORKSHOP"))
     assert_rejected_unchanged(runtime, lambda: construct(runtime, *args),
-                             400 if failure == "materials" else 501 if failure == "functional" else 409)
+                             400 if failure == "materials" else 409)
 
 
 def test_upgrade_reserves_absolute_power_and_refuses_skips_without_consumption(runtime):
