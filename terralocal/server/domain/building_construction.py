@@ -215,23 +215,36 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
         expected = current.get(slot.slot_id)
         if slot.current_version != (expected.id if expected else None):
             raise _bad()
+    training = get(m.NativeTrainingRoom, state.account_id)
+    if training is not None:
+        version = current.get(training.slot_id)
+        training_source = getattr(data, "training_catalog", None)
+        if (version is None or version.room_id != "TRAINING" or training_source is None
+                or training.uid != state.uid or training.data_hash != state.data_hash
+                or type(training.level) is not int or training.level != version.level):
+            raise _bad()
+        expected_training = {**training_source.room(version.slot_id, version.level), "building_version_id": version.id}
+        if (not same_json_value(training.definition, expected_training)
+                or training.definition_hash != fingerprint(expected_training)):
+            raise _bad()
     value, progress = _advance(value, progress, state.last_observed_at - at, capacity, source.labor_recover_time)
     if _int(state.labor_value, 0, capacity) != value or _int(state.labor_progress, 0, source.labor_recover_time - 1) != progress:
         raise _bad()
     return current, references
 
 
-def _conflict(ctx):
+def _conflict(ctx, *, include_training=True):
     return bool(ctx.session.get(m.Building, ctx.account_id) or ctx.rows(m.BuildingRoom)
-        or ctx.rows(m.BuildingOperatorAssignment) or ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
-        or ctx.rows(m.TrainingJob))
+        or ctx.rows(m.BuildingOperatorAssignment) or include_training and (
+            ctx.session.get(m.NativeTrainingRoom, ctx.account_id) or ctx.rows(m.TrainingJob)))
 
 
 def history(ctx):
     state = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
     slots, versions = ctx.rows(m.NativeBuildingSlot), ctx.rows(m.BuildingRoomVersion)
     try:
-        current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get, _conflict(ctx) if state else False)
+        current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
+                                      _conflict(ctx, include_training=False) if state else False)
         actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
             m.DomainEvent.event_type.in_(EVENTS))))
         if actual != expected:
@@ -334,6 +347,14 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
                 or previous.room_id != room_id):
             raise DomainError("BUILDING_UPGRADE_INVALID", "升级必须是当前房间的下一等级", 409)
         level, origin = target_level, "UPGRADE"
+    if previous is not None and room_id == "TRAINING":
+        from terralocal.server.domain import building_training
+
+        training, jobs, _ = building_training.history(ctx)
+        if training is not None:
+            building_training._clock(ctx, training)
+            if training.trainee_id is not None or any(job.state == "RUNNING" for job in jobs):
+                raise DomainError("TRAINING_UPGRADE_BUSY", "训练室需完成训练并移出学员后再升级", 409)
     definition = _definition(source, slot_id, room_id, level, current, previous)
     capacity = source.capacity([row.slot_id for row in slots])
     value, progress = _advance(state.labor_value, state.labor_progress, ctx.now - state.last_observed_at,
@@ -352,6 +373,10 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
     slot.current_version = version.id
     state.labor_value, state.labor_progress, state.last_observed_at = value - definition["labor"], progress, ctx.now
     ctx.session.flush()
+    if room_id == "TRAINING":
+        from terralocal.server.domain.building_training import link_constructed
+
+        link_constructed(ctx, version)
     history(ctx)
     return {"room_slot_id": slot_id, "room_version_id": version.id, "level": level}
 
@@ -438,8 +463,7 @@ def preflight(data, path):
         try:
             for account in accounts:
                 conflict = bool(get(m.Building, account) or rows(m.BuildingRoom, account)
-                    or rows(m.BuildingOperatorAssignment, account) or get(m.NativeTrainingRoom, account)
-                    or rows(m.TrainingJob, account))
+                    or rows(m.BuildingOperatorAssignment, account))
                 _, references = _validated(data, next((row for row in states if row.account_id == account), None),
                     [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
                     get, conflict)

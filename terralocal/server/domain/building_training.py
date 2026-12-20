@@ -16,7 +16,8 @@ from terralocal.server.persistence import models as m
 PREPARED = "TrainingRoomPrepared"
 STARTED = "SkillMasteryStarted"
 COMPLETED = "SkillMasteryCompleted"
-EVENTS = {PREPARED, STARTED, COMPLETED}
+LINKED = "TrainingRoomLinked"
+EVENTS = {PREPARED, LINKED, STARTED, COMPLETED}
 MAX_TIME = 253_402_300_799
 
 
@@ -63,20 +64,39 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
     owner = get(m.Account, room.account_id)
     if source is None or owner is None or room.uid != owner.uid or room.data_hash != source.data_hash:
         raise _bad()
-    expected_room = source.room(room.slot_id, room.level)
-    if type(room.definition) is not dict or set(room.definition) != set(expected_room) | {"preparation"}:
-        raise _bad()
-    provenance = room.definition["preparation"]
-    if type(provenance) is not str or not provenance.strip() or len(provenance) > 500:
-        raise _bad()
-    expected_room["preparation"] = provenance
-    if room.definition != expected_room or room.definition_hash != fingerprint(expected_room):
-        raise _bad()
     _int(room.created_at)
     _int(room.last_observed_at, room.created_at)
-    _event(get, room.preparation_event_id, PREPARED, room.account_id, room.created_at,
-           {"slot_id": room.slot_id, "level": room.level, "definition_hash": room.definition_hash,
-            "preparation": provenance})
+    linked_versions, linked_at_version = None, None
+    if type(room.definition) is dict and "building_version_id" in room.definition:
+        from terralocal.server.domain.training_rooms import chain
+
+        linked_versions = chain(data, room, get)
+        expected_room = linked_versions[room.definition["building_version_id"]]["definition"]
+        link = get(m.DomainEvent, room.preparation_event_id)
+        if link is None or type(link.payload) is not dict:
+            raise _bad()
+        linked_at_version = linked_versions[link.payload["building_version_id"]]
+        linked_definition = linked_at_version["definition"]
+        if (linked_at_version["version"].completed_at > room.created_at
+                or linked_at_version["until"] is not None and room.created_at > linked_at_version["until"]):
+            raise _bad()
+        _event(get, room.preparation_event_id, LINKED, room.account_id, room.created_at,
+            {"slot_id": room.slot_id, "building_version_id": linked_definition["building_version_id"],
+             "definition_hash": fingerprint(linked_definition)})
+    else:
+        expected_room = source.room(room.slot_id, room.level)
+        if type(room.definition) is not dict or set(room.definition) != set(expected_room) | {"preparation"}:
+            raise _bad()
+        provenance = room.definition["preparation"]
+        if type(provenance) is not str or not provenance.strip() or len(provenance) > 500:
+            raise _bad()
+        expected_room["preparation"] = provenance
+        _event(get, room.preparation_event_id, PREPARED, room.account_id, room.created_at,
+            {"slot_id": room.slot_id, "level": room.level, "definition_hash": room.definition_hash,
+             "preparation": provenance})
+    if (type(room.level) is not int or room.level != expected_room["level"]
+            or not same_json_value(room.definition, expected_room) or room.definition_hash != fingerprint(expected_room)):
+        raise _bad()
     if (any(r.room_id == room.slot_id or r.room_type == "TRAINING" for r in legacy_rooms)
             or any(r.room_id == room.slot_id for r in assignments)):
         raise _bad()  # Legacy rooms need an explicit adoption path, never silent conversion.
@@ -97,9 +117,19 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
         if op is None or op.account_id != room.account_id or op.char_id != job.char_id:
             raise _bad()
         expected = source.skill(job.char_id, _int(job.skill_index, 0, 2), _int(job.initial_level, 0, 2))
-        expected["room_definition_hash"] = room.definition_hash
+        job_room = expected_room
+        if linked_versions is not None:
+            bound = linked_versions[job.definition["building_version_id"]]
+            job_room = bound["definition"]
+            if (bound["version"].sequence < linked_at_version["version"].sequence
+                    or job.started_at < bound["version"].completed_at
+                    or bound["until"] is not None and (job.state != "COMPLETED" or job.completed_at > bound["until"]
+                                                       or job.due_at > bound["until"])):
+                raise _bad()
+            expected["building_version_id"] = job_room["building_version_id"]
+        expected["room_definition_hash"] = fingerprint(job_room)
         if (job.skill_id != expected["skill_id"] or _int(job.target_level, 1, 3) != expected["target_level"]
-                or job.target_level > expected_room["specialization_limit"] or job.definition != expected
+                or job.target_level > job_room["specialization_limit"] or not same_json_value(job.definition, expected)
                 or job.definition_hash != fingerprint(expected)):
             raise _bad()
         skill = skill_get(op.id, job.skill_id)
@@ -157,6 +187,10 @@ def history(ctx):
     skills = {(s.operator_id, s.skill_id): s for s in ctx.session.scalars(
         select(m.OperatorSkill).join(m.Operator).where(m.Operator.account_id == ctx.account_id))}
     try:
+        if type(room.definition) is dict and "building_version_id" in room.definition:
+            from terralocal.server.domain.building_construction import history as construction_history
+
+            construction_history(ctx)
         expected = _validated(ctx.data, room, jobs, ctx.session.get,
                               lambda op, skill: skills.get((op, skill)),
                               ctx.rows(m.BuildingRoom), ctx.rows(m.BuildingOperatorAssignment))
@@ -178,6 +212,37 @@ def _emit(ctx, name, **payload):
     if len(events) != 1:
         raise _bad()
     return events[0].id
+
+
+def link_constructed(ctx, version):
+    """Explicit command linkage; never adopt an independent legacy prepared room."""
+    from terralocal.server.domain.training_rooms import definition
+
+    owner = ctx.session.get(m.Account, ctx.account_id)
+    _, expected = definition(ctx.data, version.id, ctx.session.get, account_id=ctx.account_id,
+                             uid=owner.uid, slot_id=version.slot_id)
+    slot = ctx.session.get(m.NativeBuildingSlot, (ctx.account_id, version.slot_id))
+    if slot is None or slot.current_version != version.id:
+        raise _bad()
+    room = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
+    if room is None:
+        if ctx.rows(m.TrainingJob):
+            raise _bad()
+        digest = fingerprint(expected)
+        event = _emit(ctx, LINKED, slot_id=version.slot_id, building_version_id=version.id, definition_hash=digest)
+        room = m.NativeTrainingRoom(account_id=ctx.account_id, uid=owner.uid, data_hash=version.data_hash,
+            slot_id=version.slot_id, level=version.level, trainee_id=None, created_at=ctx.now, last_observed_at=ctx.now,
+            preparation_event_id=event, definition=expected, definition_hash=digest)
+        ctx.session.add(room)
+    else:
+        if (type(room.definition) is not dict or room.definition.get("building_version_id") != version.previous_id
+                or room.slot_id != version.slot_id or room.trainee_id is not None):
+            raise DomainError("TRAINING_CONSTRUCTION_CONFLICT", "训练室需完成训练并移出学员后再升级", 409)
+        _clock(ctx, room)
+        room.level, room.definition, room.definition_hash = version.level, expected, fingerprint(expected)
+        room.last_observed_at = ctx.now
+    ctx.session.flush()
+    return room
 
 
 def prepare_room(ctx, slot_id, level, *, preparation, actor="local-gm"):
@@ -217,7 +282,16 @@ def _room(ctx):
     _catalog(ctx)
     room, jobs, skills = history(ctx)
     if room is None:
-        raise DomainError("TRAINING_ROOM_REQUIRED", "尚无已建造或明确本地准备的训练室", 409)
+        if ctx.session.get(m.NativeBuildingAccount, ctx.account_id) is not None:
+            from terralocal.server.domain.building_construction import _account
+
+            _, _, _, _, current = _account(ctx)
+            versions = [version for version in current.values() if version.room_id == "TRAINING"]
+            if len(versions) == 1:
+                link_constructed(ctx, versions[0])
+                room, jobs, skills = history(ctx)
+        if room is None:
+            raise DomainError("TRAINING_ROOM_REQUIRED", "尚无已建造或明确本地准备的训练室", 409)
     _clock(ctx, room)
     return room, jobs, skills
 
@@ -269,6 +343,8 @@ def start(ctx, skill_index):
         raise DomainError("TRAINING_LEGACY_PLAN", "此技能已有未绑定来源的训练时间，不能覆盖", 409)
     definition = {**_catalog(ctx).skill(op.char_id, skill_index, skill.mastery),
                   "room_definition_hash": room.definition_hash}
+    if "building_version_id" in room.definition:
+        definition["building_version_id"] = room.definition["building_version_id"]
     if definition["target_level"] > room.definition["specialization_limit"]:
         raise DomainError("TRAINING_ROOM_LEVEL_REQUIRED", "训练室等级不支持此专精阶段", 409)
     if not check_condition(op, definition["source"]["unlockCond"]):
@@ -344,7 +420,9 @@ def inspect(ctx):
         "slotChoices": sorted(source.slots) if source else [], "maxRoomLevel": len(source.limits) if source else 0,
         "instructorsSupported": False,
         "room": {"slotId": room.slot_id, "level": room.level, "traineeId": room.trainee_id,
-                 "preparedAt": room.created_at, "preparation": room.definition["preparation"]} if room else None,
+                 "preparedAt": room.created_at,
+                 "preparation": room.definition.get("preparation", "来自已记录的房间建造"),
+                 "buildingVersionId": room.definition.get("building_version_id")} if room else None,
         "jobs": [{"id": job.id, "charId": job.char_id, "operatorId": job.operator_id,
                   "skillIndex": job.skill_index, "initialLevel": job.initial_level, "targetLevel": job.target_level,
                   "state": "DUE" if job.state == "RUNNING" and ctx.now >= job.due_at else job.state,
@@ -365,7 +443,8 @@ def preflight(data, path):
             from terralocal.server.persistence.migrations import BUILDING_TRAINING_REVISION, revision_at_least
 
             version = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
-            orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (?,?,?) LIMIT 1", tuple(EVENTS)).fetchone()
+            orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (" + ','.join('?' for _ in EVENTS)
+                                 + ") LIMIT 1", tuple(EVENTS)).fetchone()
                       if "domain_events" in tables else None)
             if managed & tables or orphan or version and revision_at_least(version[0], BUILDING_TRAINING_REVISION):
                 raise ValueError("训练保存版本缺少绑定或计划表")
@@ -395,6 +474,9 @@ def preflight(data, path):
 
         rooms = {r["account_id"]: convert(m.NativeTrainingRoom, r) for r in db.execute("SELECT * FROM native_training_rooms")}
         jobs = [convert(m.TrainingJob, r) for r in db.execute("SELECT * FROM training_jobs")]
+        if (any(type(room.definition) is dict and "building_version_id" in room.definition for room in rooms.values())
+                and not {"native_building_accounts", "native_building_slots", "building_room_versions"} <= tables):
+            raise ValueError("训练室联结缺少基建版本表")
         expected = set()
         for account in set(rooms) | {j.account_id for j in jobs}:
             def skill_get(op, skill):
@@ -407,6 +489,7 @@ def preflight(data, path):
                     [convert(m.BuildingOperatorAssignment, r) for r in db.execute("SELECT * FROM building_assignments WHERE account_id=?", (account,))])
             except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
                 raise ValueError("训练来源、技能或房间绑定不匹配") from error
-        actual = {r[0] for r in db.execute("SELECT id FROM domain_events WHERE event_type IN (?,?,?)", tuple(EVENTS))}
+        actual = {r[0] for r in db.execute("SELECT id FROM domain_events WHERE event_type IN (" + ','.join('?' for _ in EVENTS)
+                                         + ")", tuple(EVENTS))}
         if actual != expected:
             raise ValueError("训练事件集合与来源不一致")

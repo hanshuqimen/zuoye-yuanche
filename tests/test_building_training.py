@@ -20,6 +20,7 @@ from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata import import_data
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
+from terralocal.server.persistence.migrations import REVISION
 from terralocal.server.protocol.delta import apply
 from terralocal.server.services.runtime import Runtime
 
@@ -480,7 +481,7 @@ def test_additive_0064_migration_preserves_all_prior_business_rows(runtime, toke
     try:
         after = rows(restarted)
         assert after["native_training_rooms"] == after["training_jobs"] == []
-        assert after["alembic_version"] == [("0065_building_training",)]
+        assert after["alembic_version"] == [(REVISION,)]
         assert {k: v for k, v in after.items() if k not in {"alembic_version", "native_training_rooms", "training_jobs"}} == {
             k: v for k, v in before.items() if k != "alembic_version"}
     finally:

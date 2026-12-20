@@ -1,0 +1,537 @@
+{
+  "passed": true,
+  "distinct_pytest_with_pass_evidence": 77,
+  "new_pytest_passed": 10,
+  "affected_legacy_training_checks": 64,
+  "affected_construction_checks": 3,
+  "continued_completed_case_checks": 1,
+  "successful_valid_pytest_executions": 77,
+  "historical_pytest_failures_retained": 11,
+  "withdrawn_early_false_positive": {
+    "run": "bridge-checks-v1",
+    "test": "test_link_failure_rolls_back_room_version_materials_labor_events_and_receipt",
+    "reason": "Missing HIRE prerequisite raised an unrelated DomainError before the injected hook; now asserts exact INJECTED code/status and uses a valid prerequisite baseline"
+  },
+  "failure_classification": "Nine missing-HIRE fixture failures, one incorrect OperatorSkill primary-key assertion, one stale hardcoded schema0065 assertion; product rules not relaxed",
+  "test_results": [
+    {
+      "id": "tests.test_training_construction_bridge.test_three_masteries_remain_bound_to_the_room_version_that_started_them",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[False]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[True]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_link_failure_rolls_back_room_version_materials_labor_events_and_receipt",
+      "status": "passed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_explicit_training_request_links_preexisting_version_without_starting_a_new_build",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[current-level]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[current-foreign-version]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[missing-job-version]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[future-job-version]",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_source_room_boundaries_are_part_of_job_admission",
+      "status": "failed",
+      "run": "bridge-checks-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_three_masteries_remain_bound_to_the_room_version_that_started_them",
+      "status": "failed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[False]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[True]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_link_failure_rolls_back_room_version_materials_labor_events_and_receipt",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_explicit_training_request_links_preexisting_version_without_starting_a_new_build",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[current-level]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[current-foreign-version]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[missing-job-version]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_mismatched_room_or_job_version_is_rejected_before_any_write[future-job-version]",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_source_room_boundaries_are_part_of_job_admission",
+      "status": "passed",
+      "run": "bridge-checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_native_cost_timer_completion_delta_and_operation_source_once",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_offline_due_job_survives_cold_start_and_completes_without_confirmation",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[True]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[False]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_room_cap_and_all_three_masteries_follow_distinct_costs_and_durations",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_level_one_room_refuses_mastery_two_without_charging",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[phase]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[rank]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[cost]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[legacy-plan]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body0-422]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body1-422]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body2-400]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body3-422]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body4-409]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body5-409]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body6-501]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body7-404]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[completeUpgradeSpecialization-body8-422]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_active_trainee_cannot_move_and_clock_rewind_freezes_remaining_work",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_failure_after_cost_or_completion_rolls_back_every_table",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[uid]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[due]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[source]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event-type]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[skill]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[room]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[missing-table]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_completed_skill_cannot_keep_an_unmanaged_timer",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_gm_full_roster_cannot_overwrite_a_running_training_job",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_deleted_training_tables_cannot_be_hidden_by_a_downgraded_stamp",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_empty_current_training_table_must_have_all_declared_columns",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_foreign_operator_account_uid_and_sdk_cannot_use_another_training_room",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_room_preparation_is_explicit_audited_and_never_overwrites",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_preparation_refuses_legacy_assignment_even_without_a_room_row",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[zero-null]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[wrong-cost-key]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[boolean-time]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[duplicate-cost]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_prepares_room_with_csrf_reason_audit_and_no_overwrite",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_due_view_is_read_only_and_game_sync_registers_completion",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_additive_0064_migration_preserves_all_prior_business_rows",
+      "status": "failed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_restore_candidate_training_validation_precedes_active_replacement",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_prepared_room_is_projected_as_built_instead_of_empty",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_native_learner_uses_second_sparse_position",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_first_position_is_not_silently_treated_as_the_learner",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[False-False]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[False-True]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[True-False]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[True-True]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[second-position]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[room-level]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[node-mismatch]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[foreign-binding]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[trainer-state]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[learner-state]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[boolean-trainer-state]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[boolean-learner-state]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-0-0]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-1-1]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-2-1]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[MANUFACTURE-0-1]",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_changed_assignment_request_does_not_reuse_or_rewrite_old_request_identity",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_same_second_dependencies_costs_and_append_only_room_versions",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_manufacture_trading_workshop_hire_training_dependency_chain_is_enforced",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_upgrade_reserves_absolute_power_and_refuses_skips_without_consumption",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_restore_rejects_an_invalid_constructed_training_job_before_replacing_live_data",
+      "status": "passed",
+      "run": "legacy-regression-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_additive_0064_migration_preserves_all_prior_business_rows",
+      "status": "passed",
+      "run": "migration-expectation-v1"
+    }
+  ],
+  "continued_case": {
+    "passed": true,
+    "continued_case": "test_three_masteries_remain_bound_to_the_room_version_that_started_them",
+    "method": "Continue the persisted post-three-mastery fixture after correcting a test-only primary-key query; no construction, assignment or training commands rerun",
+    "mastery": 3,
+    "jobs": 3,
+    "distinct_bound_versions": 3,
+    "cold_all_rows_unchanged": true,
+    "new_business_commands": 0,
+    "new_file_sha": false,
+    "download_verification": false
+  },
+  "actual_data": {
+    "passed": true,
+    "tables": 132,
+    "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "schema_unchanged": "0066_building_construction",
+    "canonical_room_commands": 5,
+    "constructed_or_upgraded_rooms": 3,
+    "expected_busy_refusals": 2,
+    "training_http": 13,
+    "training_http_successes": 12,
+    "isolated_replays": 1,
+    "management_http": 2,
+    "masteries_completed": 3,
+    "distinct_frozen_room_versions": 3,
+    "training_link_events": 1,
+    "training_completion_events": 3,
+    "mastery_durations": [
+      28800,
+      57600,
+      86400
+    ],
+    "old_job_rows_and_receipts_preserved": true,
+    "old_source_rows_preserved_except_qa_clock": true,
+    "cold_and_new_local_sql_copy_all_rows_preserved": true,
+    "source_save_unchanged": true,
+    "qa_cleared_slots": 38,
+    "qa_capacity": 200,
+    "excluded_price_families": [
+      "CORRIDOR_P",
+      "CUSTOM_P",
+      "ELEVATOR_P"
+    ],
+    "native_initialization_or_clearing": false,
+    "native_building_routes": false,
+    "full_building_projection": false,
+    "native_client_inputs": 0,
+    "new_exe": false,
+    "new_file_sha": false,
+    "download_verification": false,
+    "download_restore": false,
+    "protected_method_decode": false,
+    "full_goal_complete": false
+  },
+  "schema": "0066_building_construction unchanged",
+  "ruff_files": 7,
+  "ruff_passed": true,
+  "new_native_building_routes": false,
+  "full_building_projection": false,
+  "instructor_or_mood_implemented": false,
+  "new_exe": false,
+  "native_client_acceptance": false,
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "protected_method_decode": false,
+  "full_goal_complete": false,
+  "source_commit": "a38f3ce6de16bb59e41eb351cacbe70283a99fe8",
+  "old_exe_schema": "0042_squad_templates"
+}
