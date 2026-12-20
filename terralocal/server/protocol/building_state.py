@@ -1,0 +1,95 @@
+"""Room/labor projection for explicitly versioned, unstaffed construction saves.
+
+No workers, morale, production jobs, orders, clues or recruitment refreshes are
+invented. Empty nodes follow clear DTOs and public wire shapes; their native UI
+consumption remains a separate acceptance gate.
+"""
+from terralocal.server.domain import building_construction as construction
+from terralocal.server.domain.building_training import snapshot as training_snapshot
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.building_state import TRANSPORT
+
+
+def _diy():
+    return {"wallPaper": None, "floor": None, "carpet": [], "other": []}
+
+
+def empty_node(source, kind, level, at):
+    phase = source.phase(kind, level)
+    if kind in TRANSPORT:
+        return None  # No corresponding PlayerBuildingRoom bucket exists.
+    if kind == "CONTROL":
+        return {"buff": {"global": {"apCost": 0}}, "apCost": source.base_ap_cost, "presetQueue": []}
+    if kind == "POWER":
+        return {"buff": {"laborSpeed": 0.0}, "presetQueue": []}
+    if kind == "WORKSHOP":
+        return {"buff": {"rate": {"all": 1.0}, "apRate": {}, "frate": [], "goldFree": {},
+            "cost": {"type": "", "limit": 0, "reduction": 0},
+            "costRe": {"type": "", "from": 0, "change": 0}, "costFormula": None,
+            "costForce": {"type": "", "cost": 0}, "costDevide": None}}
+    if kind == "DORMITORY":
+        return {"buff": {"apCost": {"all": 0, "single": {"target": None, "value": 0}}},
+            "comfort": 0, "diySolution": _diy(), "lockQueue": [0] * phase["maxStationedNum"]}
+    if kind == "PRIVATE":
+        return {"owners": [], "comfort": 0, "diySolution": _diy()}
+    if kind == "TRAINING":
+        return {"buff": {"speed": 0.0, "reduceTimeBd": {"activated": False, "cnt": 0}},
+            "lastUpdateTime": at, "trainer": {"state": 0, "charInstId": -1},
+            "trainee": {"state": 0, "charInstId": -1, "processPoint": 0.0, "speed": 1.0, "targetSkill": -1},
+            "completeWorkTime": -1}
+    if kind == "HIRE":
+        return {"buff": {"speed": 0.0}, "recruitSlotId": 0, "state": 0, "processPoint": 0.0,
+            "speed": source.hire_speeds[level], "lastUpdateTime": at, "refreshCount": 0,
+            "completeWorkTime": -1, "presetQueue": []}
+    if kind == "MEETING":
+        return {"visitedUser": [], "buff": {"speed": 0.0}, "state": 0, "processPoint": 0, "speed": 0.0,
+            "ownStock": [], "receiveStock": [], "board": {}, "socialReward": {"daily": False, "search": False},
+            "dailyReward": None, "received": 0, "infoShare": {"ts": -1, "reward": 0}, "lastUpdateTime": at,
+            "presetQueue": [], "messageLeave": {"inUse": False, "lastVisitTs": -1, "lastShowTs": -1,
+                "lastUpdateSpTs": -1, "sp": {"lastWeek": 0, "lastWeekSum": 0, "thisWeek": 0, "thisWeekSum": 0}},
+            "diySolution": _diy()}
+    shared = {"state": 0, "lastUpdateTime": at, "completeWorkTime": -1, "presetQueue": [],
+              "display": {"base": source.base_ap_cost, "buff": 0}}
+    if kind == "MANUFACTURE":
+        return {**shared, "buff": {"speed": 0.0, "capacity": 0}, "formulaId": "", "remainSolutionCnt": 0,
+            "outputSolutionCnt": 0, "processPoint": 0.0, "saveTime": 0, "capacity": source.capacities[level],
+            "apCost": source.base_ap_cost}
+    if kind == "TRADING":
+        return {**shared, "buff": {"speed": 0.0, "limit": 0}, "strategy": "O_GOLD",
+            "stockLimit": source.order_limits[level], "apCost": 0, "stock": [], "next": None}
+    raise DomainError("BUILDING_PROJECTION_UNSUPPORTED", "当前房间类型的同步尚未匹配", 501)
+
+
+def snapshot(ctx):
+    state, slots, _, current = construction.history(ctx)
+    training = training_snapshot(ctx)
+    if state is None:
+        return training
+    source = getattr(ctx.data, "room_state_catalog", None)
+    if source is None:
+        raise DomainError("BUILDING_PROJECTION_UNAVAILABLE", "当前数据缺少匹配的房间同步目录", 503)
+    definitions = ctx.data.construction_catalog
+    at = max(ctx.now, state.last_observed_at)
+    capacity = definitions.capacity([row.slot_id for row in slots])
+    value, progress = construction._advance(state.labor_value, state.labor_progress,
+        at - state.last_observed_at, capacity, definitions.labor_recover_time)
+    result = {"status": {"labor": {"buffSpeed": 0.0, "processPoint": float(progress), "value": value,
+        "lastUpdateTime": at, "maxValue": capacity}, "workshop": {"bonus": {}}}, "roomSlots": {}, "rooms": {}}
+    for row in sorted(slots, key=lambda r: r.slot_id):
+        version = current.get(row.slot_id)
+        if version is None:
+            result["roomSlots"][row.slot_id] = {"level": 0, "state": 0, "roomId": "NONE",
+                "charInstIds": [], "completeConstructTime": -1}
+            continue
+        kind, level = version.room_id, version.level
+        phase = source.phase(kind, level)
+        result["roomSlots"][row.slot_id] = {"level": level, "state": 2, "roomId": kind,
+            "charInstIds": [-1] * phase["maxStationedNum"], "completeConstructTime": -1}
+        node = empty_node(source, kind, level, version.completed_at)
+        if node is not None:
+            result["rooms"].setdefault(kind, {})[row.slot_id] = node
+    if training:
+        result["roomSlots"].update(training["roomSlots"])
+        for kind, nodes in training["rooms"].items():
+            result["rooms"].setdefault(kind, {}).update(nodes)
+    return result

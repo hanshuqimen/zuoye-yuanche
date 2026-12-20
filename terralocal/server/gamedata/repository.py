@@ -93,7 +93,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
     if "building_data" in tables:
         from terralocal.server.gamedata.building_construction import validate_table as validate_construction
 
-        validate_construction(tables["building_data"], items)
+        if validate_construction(tables["building_data"], items) is not None:
+            from terralocal.server.gamedata.building_state import RoomStateCatalog
+
+            RoomStateCatalog(tables["building_data"])
     if "retro_table" in tables:
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
@@ -495,6 +498,12 @@ class GameData:
     @cached_property
     def construction_catalog(self):
         from terralocal.server.gamedata.building_construction import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def room_state_catalog(self):
+        from terralocal.server.gamedata.building_state import catalog
 
         return catalog(self)
 

@@ -57,6 +57,10 @@ def tables():
         clean[family] = {"id": family, "number": {str(index): {"items": [] if index == 0 else [
             {"id": "material", "type": "MATERIAL", "count": index + 2}]} for index in range(count)}}
     values["building_data"] = {"controlSlotId": "central", "initMaxLabor": 7, "laborRecoverTime": 17,
+        "manpowerDisplayFactor": 7200,
+        "manufactData": {"phases": [{"outputCapacity": n} for n in (7, 13, 21)]},
+        "tradingData": {"phases": [{"orderLimit": n} for n in (2, 4, 6)]},
+        "hireData": {"phases": [{"resSpeed": n} for n in (10, 20, 30)]},
         "rooms": rooms, "roomUnlockConds": unlocks, "trainingData": {"basicSpeedBuff": 0.05,
             "phases": [{"specSkillLvlLimit": n} for n in (1, 2, 3)]},
         "layouts": {"v0": {"id": "v0", "slots": slots, "cleanCosts": clean, "storeys": {

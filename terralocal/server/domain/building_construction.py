@@ -381,6 +381,14 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
     return {"room_slot_id": slot_id, "room_version_id": version.id, "level": level}
 
 
+def upgrade(ctx, slot_id, target_level):
+    _, _, _, _, current = _account(ctx)
+    previous = current.get(slot_id)
+    if previous is None:
+        raise DomainError("BUILDING_UPGRADE_INVALID", "舱位没有可升级的房间", 409)
+    return construct(ctx, slot_id, previous.room_id, target_level=target_level)
+
+
 def complete(ctx, slot_id, target_level):
     _, _, _, _, current = _account(ctx)
     version = current.get(slot_id)

@@ -45,7 +45,11 @@ def router(runtime):
     @api.post("/building/sync")
     def sync(payload: EmptyRequest, request: Request):
         def action(ctx):
-            training._room(ctx)
+            from terralocal.server.domain.building_construction import history
+
+            state, _, _, _ = history(ctx)
+            if state is None:
+                training._room(ctx)
             return {}
 
         return mutate(request, "training-sync", payload.model_dump(), action)

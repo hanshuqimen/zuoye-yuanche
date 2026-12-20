@@ -223,6 +223,7 @@ class StartupInputs:
         if self.data:
             self.data.roster_mission_catalog = self.roster_mission_catalog
         self.construction_catalog = self.data.construction_catalog if self.data else None
+        self.room_state_catalog = self.data.room_state_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog
 
@@ -406,8 +407,10 @@ class Runtime(StartupInputs):
             # rollover. Reasserting that view's changes is safe after syncData.
             period_at = last_refreshed_at(ctx) if campaign_available(ctx.data) else ctx.now
             before = SyncDataAssembler(ctx, period_at=period_at).assemble()
+            from terralocal.server.domain.building_construction import reconcile as reconcile_building
             from terralocal.server.domain.building_training import reconcile as reconcile_training
 
+            reconcile_building(ctx)
             reconcile_training(ctx)
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
@@ -457,7 +460,8 @@ class Runtime(StartupInputs):
             session.flush()
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
-            if "TRAINING" in after.get("building", {}).get("rooms", {}):
+            if ("labor" in after.get("building", {}).get("status", {})
+                    or "TRAINING" in after.get("building", {}).get("rooms", {})):
                 # Reassert timers against the client's earlier clock baseline.
                 delta["modified"]["building"] = after["building"]
             if getattr(ctx.data, "social_shop_catalog", None) is not None:
@@ -491,8 +495,11 @@ class Runtime(StartupInputs):
         with self.maintenance, self.database.transaction() as session:
             account, local_session = authenticate_session(session, token, uid)
             ctx = Context(session, self.require_data(), account.id, local_session=local_session)
+            from terralocal.server.domain.building_construction import reconcile as reconcile_building
             from terralocal.server.domain.building_training import reconcile as reconcile_training
 
+            if reconcile_building(ctx):
+                ctx.profile.revision += 1
             if reconcile_training(ctx):
                 ctx.profile.revision += 1
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
