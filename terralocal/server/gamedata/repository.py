@@ -90,6 +90,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         counts[name] = len(entries)
     chars, skills = tables["character_table"], tables["skill_table"]
     items, stages = tables["item_table"]["items"], tables["stage_table"]["stages"]
+    if "building_data" in tables:
+        from terralocal.server.gamedata.building_construction import validate_table as validate_construction
+
+        validate_construction(tables["building_data"], items)
     if "retro_table" in tables:
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
@@ -487,6 +491,12 @@ class GameData:
     def furnitures(self) -> dict:
         return (self.table("building_data").get("customData", {}).get("furnitures", {})
                 if "building_data" in self.manifest["tables"] else {})
+
+    @cached_property
+    def construction_catalog(self):
+        from terralocal.server.gamedata.building_construction import catalog
+
+        return catalog(self)
 
     @cached_property
     def mainline_records(self):

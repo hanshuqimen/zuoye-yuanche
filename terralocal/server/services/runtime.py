@@ -222,6 +222,7 @@ class StartupInputs:
         self.roster_mission_catalog = roster_catalog(self.data)
         if self.data:
             self.data.roster_mission_catalog = self.roster_mission_catalog
+        self.construction_catalog = self.data.construction_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog
 

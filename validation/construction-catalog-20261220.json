@@ -1,0 +1,369 @@
+{
+  "passed": true,
+  "distinct_current_checks_passed": 44,
+  "successful_check_executions": 63,
+  "withdrawn_overstrict_check_ids": [
+    "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[empty-noncontrol-floor]"
+  ],
+  "test_results": [
+    {
+      "id": "tests.test_building_construction.test_clean_price_uses_cleared_family_count_not_slot_order_or_other_categories",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_cleaning_capacity_does_not_imply_a_drone_balance_or_floor_for_control",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_explicit_free_cost_and_zero_duration_stay_zero",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_transport_category_exception_is_explicit_and_missing_unlock_is_not_none",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_per_instance_requirements_and_completed_level_are_not_collapsed",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_unverified_functional_or_automatic_transport_rule_cannot_authorize[central-CONTROL-2]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_unverified_functional_or_automatic_transport_rule_cannot_authorize[lift_a-ELEVATOR-1]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_power_uses_current_absolute_level_and_shared_room_limit",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements0]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements1]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements2]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements3]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements4]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_ambiguous_or_impossible_power_state_is_rejected[placements5]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_duplicate_already_cleared_and_unknown_slots_cannot_get_a_new_price[cleaned0]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_duplicate_already_cleared_and_unknown_slots_cannot_get_a_new_price[cleaned1]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_duplicate_already_cleared_and_unknown_slots_cannot_get_a_new_price[cleaned2]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_duplicate_already_cleared_and_unknown_slots_cannot_get_a_new_price[central]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_duplicate_already_cleared_and_unknown_slots_cannot_get_a_new_price[cleaned4]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_input_and_returned_definitions_cannot_mutate_live_catalog",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_version_and_changed_prices_bind_different_domain_definition_identity",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-marker]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-cost-tier]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[noncanonical-tier]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-material]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[wrong-item-type]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[duplicate-material]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-build-condition]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-instance-condition]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-condition-kind]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[none-not-zero]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-floor]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[empty-noncontrol-floor]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[bad-control-slot]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[bad-size]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[boolean-power]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[boolean-time]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[negative-labor]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[zero-recovery-time]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unexpected-infinite-room]",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_partial_feature_tables_do_not_silently_advertise_construction",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_runtime_exposes_versioned_catalog_without_initializing_a_base",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_bad_catalog_is_refused_before_existing_database_is_opened_or_migrated",
+      "status": "passed",
+      "run": "catalog-checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_explicit_floorless_transport_stays_floorless_instead_of_becoming_a_storey",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-marker]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-cost-tier]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[noncanonical-tier]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-material]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[wrong-item-type]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[duplicate-material]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-build-condition]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[missing-instance-condition]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-condition-kind]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[none-not-zero]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unknown-floor]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[null-floor]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[bad-control-slot]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[bad-size]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[boolean-power]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[boolean-time]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[negative-labor]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[zero-recovery-time]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_import_validation_rejects_bad_construction_instead_of_defaulting[unexpected-infinite-room]",
+      "status": "passed",
+      "run": "catalog-floor-guards-v1"
+    }
+  ],
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "schema": "0065_building_training unchanged",
+  "ordinary_phase_instance_definitions": 94,
+  "automatic_transport_definitions_without_ordinary_unlock_rows": 2,
+  "actual_profiles": [
+    {
+      "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "tables": 23,
+      "slots": 51,
+      "room_types": 12,
+      "phases": 36,
+      "passed": true
+    },
+    {
+      "data_identity": "755d4366fce2c14ef848b5a27555096ecb5a96217d1b4997554936a6ce16b9b8",
+      "tables": 21,
+      "slots": 51,
+      "room_types": 12,
+      "phases": 36,
+      "passed": true
+    }
+  ],
+  "primary_profile_method": "Existing AcceptedDataSnapshot and GameData.verify without file SHA; static definitions only",
+  "second_profile_method": "Existing accepted clear tables, structural catalog compile only",
+  "retained_real_data_failure": "v1 rejected three legitimate floorless elevator slots; corrected to preserve explicit empty storey IDs",
+  "natural_construction_mutations_implemented": false,
+  "functional_membership_verified": false,
+  "initial_drone_balance_verified": false,
+  "cleaning_connectivity_verified": false,
+  "new_database_open_or_migration_in_actual_audit": false,
+  "new_http_or_native_gameplay": 0,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "protected_method_decode": false,
+  "full_goal_complete": false,
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "source_commit": "74d5409110bf0f4de7be6694ee9435fc87132b70",
+  "old_exe_schema": "0042_squad_templates"
+}

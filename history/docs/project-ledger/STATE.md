@@ -1,7 +1,7 @@
 # 当前状态与按需入口
 
-2026-12-20 训练投影修正工作区已验：已建state由0改2，进驻改为协助者0/学员1；只对明确绑定且符合旧形状的历史响应转换这两个字段，原回执/费用/计划/事件不覆盖或重发，未知形状503、改变请求409。新增独立字段检查先复现3个产品反例（09c27a/1），修复后60检查过、晚加4拒绝守卫及1关联复验过；累计20新/44因进驻/同步合同改变而受影响训练检查共64不同有通过证据，65成功执行/3旧产品失败保留。未重复其余无关系统；1Ruff导入排序纠正，5Python最终Ruff过。实际V077新隔离候选7HTTP/5正常200/1预期409/1预期501，2个既有旧响应只变投影、全部旧回执/理智材料/训练计划/完成事件保持；只新增3回执及本账号revision+3，其他129表原行/另账号和源底稿保持，cold/新本地SQL副本通过7527终态6b5882/0。没有新训练/战斗或旧正向业务重做。依据为明文DTO/枚举名字和两个独立公开实现，不冒称原服非零快照或原版验收。建造数据另逐项核36阶段time全部0、429角色maxManpower均8640000、slot_34提供容量32且无楼层ID；不推初始可用无人机余额、不覆盖旧morale，FUNCTIONAL统计及自然建造继续待核。源码准备及时上传，已上传仍0c6ac13/Public48514e1，旧EXE/schema0042与现用保存保持；完整目标ACTIVE。所有新增仅项目内，无Android/管理浏览器/受保护解码、文件SHA或下载校验。
+2026-12-20 建造数据层工作区已接：严格房间/实例/材料/布局/楼层引用、按同清理类型已清理数量定价、无人机容量及当前等级绝对电力、具体前置查询；未知FUNCTIONAL/自动交通授权明确501。已接导入/GameData/启动预检，坏目录在打开/迁移数据库前拒绝。当前44不同检查具通过证据、63成功执行，1旧过严期望撤回；5Python Ruff过。实际V077主23表及另一21表编译51舱位/12房间/36阶段，主档另逐项94普通阶段实例、2交通阶段及51清理价格通过。首次实际v1错误拒绝3个无楼层电梯，撤回仅控制舱可空楼层假设，原失败保留；走廊/电梯解锁条目为缺失而非空表，不能补NONE。实际审计0数据库打开/HTTP/原版输入，schema0065/旧EXE及现用保存保持。清理/建造/升级持久化交易、连通、初始无人机余额、FUNCTIONAL统计及完整基建仍未完；完整目标ACTIVE。无受保护解码、文件SHA或下载/下载恢复验收。详[建造数据层报告](../building-construction-catalog-2026-12-20.md)。
 
-[建造/训练投影审计](../building-construction-2026-12-20.md)，.cache/building-construction-20261220/validation-summary-v1.json、actual-wire-v1/verification.json与construction-aggregates-v1.json。检查和实际会话均已终态，不重跑。下一先公开该真实兼容缺陷修复，再继续自然建造/清理/无人机/电力，核清初始余额与FUNCTIONAL设施统计；协助Buff/心情及完整基建UI仍未实现，未将目录或本次修复当全基建完成。
+本批源码待提交及时上传；上一已上传源码92db729/Public eaed59b/schema0065，对应.cache/building-construction-20261220/public-checkpoint-training-wire-v1。新建造摘要.cache/building-construction-20261220/construction-catalog-validation-v1.json，两实际配置construction-catalog-actual-v2.json及construction-catalog-second-profile-v1.json；v1失败保留。训练既有64不同检查及实际后台证据未重跑，见[训练投影](../building-construction-2026-12-20.md)。
 
-完整目标保持全部高级模式/活动/社交/最新发行/断网Golden/两小时/性能/HarmonyOS。Esc停止未归还，不操作Android或被阻止管理浏览器。[功能表](FEATURES.md)。
+下一继续核初始可用无人机、清理连通、FUNCTIONAL成员/自动交通，再接自然清理/建造/升级/完成事务、全量增量及管理审计；不能修改旧训练计划绑定或回执。自然建造/电力约束交易、生产/贸易/心情/协助，基建社交、全部高级模式和其他主题/活动、最新EXE、断网Golden/两小时/性能/HarmonyOS均保留未完成。Esc原生停止未归还，不操作Android或被阻止管理页面；[功能总表](FEATURES.md)。
