@@ -66,4 +66,13 @@ def tables():
         "layouts": {"v0": {"id": "v0", "slots": slots, "cleanCosts": clean, "storeys": {
             "floor_a": {"id": "floor_a", "type": "DOWNGROUND", "yOffset": 2, "unlockControlLevel": 1},
             "floor_b": {"id": "floor_b", "type": "DOWNGROUND", "yOffset": 0, "unlockControlLevel": 2}}}}}
+    values["building_data"]["rooms"]["DORMITORY"]["defaultPrefabId"] = "authored_dorm"
+    values["building_data"]["prefabs"] = {"authored_dorm": {"id": "authored_dorm", "size": {"col": 6, "row": 2}}}
+    values["building_data"]["customData"] = {"furnitures": {
+        "authored_starter_a": {"id": "authored_starter_a", "name": "Authored starter A", "rarity": 1},
+        "authored_starter_b": {"id": "authored_starter_b", "name": "Authored starter B", "rarity": 1}},
+        "defaultFurnitures": {"authored_dorm": [
+            {"defaultPrefabId": "authored_dorm", "furnitureId": "authored_starter_a", "xOffset": 1, "yOffset": 0},
+            {"defaultPrefabId": "authored_dorm", "furnitureId": "authored_starter_a", "xOffset": 3, "yOffset": 0},
+            {"defaultPrefabId": "authored_dorm", "furnitureId": "authored_starter_b", "xOffset": 5, "yOffset": 0}]}}
     return values

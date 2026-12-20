@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "distinct_passed": 32,
+  "new_starter_checks": 27,
+  "affected_shared_history_checks": 5,
+  "successful_check_executions": 32,
+  "historical_failed_executions": 12,
+  "historical_product_wrong_reward_method_failures": 11,
+  "historical_missing_prerequisite_fixture_failure": 1,
+  "ruff_distinct_python_files_final_passed": 7,
+  "initial_ruff_import_diagnostics_corrected": 2,
+  "actual_data": {
+    "passed": true,
+    "schema": "0067_building_clearing",
+    "tables": 133,
+    "source_rows_unchanged": true,
+    "startup_old_133_tables_identical": true,
+    "all_old_rows_preserved_without_clock_exception": true,
+    "native_url_backend_requests": 8,
+    "normal_successes": 5,
+    "expected_409": 2,
+    "isolated_replays": 1,
+    "first_dorm_slots": 4,
+    "distinct_furniture_ids": 12,
+    "total_gift_units": 48,
+    "tracking_events": 1,
+    "grant_events": 4,
+    "room_versions": 7,
+    "exact_materials_and_drones": true,
+    "full_and_incremental_consistent": true,
+    "cold_and_new_local_sql_copy_all_rows_and_user_equal": true,
+    "qa_prepared_baseline_and_materials": true,
+    "clock_advanced": false,
+    "natural_initialization": false,
+    "default_layout_installed": false,
+    "comfort_implemented": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "new_training_or_battle_commands": 0,
+    "protected_method_decode": false,
+    "new_file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "tests": [
+    {
+      "id": "tests.test_building_initial_furniture.test_definition_counts_each_placement_and_returned_quotes_are_independent",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[prefab]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[size]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[missing_item]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[empty]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[duplicate]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[coordinate]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[bool_rarity]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_malformed_default_sources_are_rejected[wrong_default]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_absent_optional_source_does_not_fabricate_a_default_set",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_failure_during_tracking_or_after_gift_has_no_partial_rows[BuildingInitialFurnitureTrackingStarted]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_missing_catalog_refuses_before_any_durable_charge",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_new_dorm_grants_exact_items_once_with_the_construction_and_relogin_receipt",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_second_new_slot_gets_its_own_set_while_old_seeded_dorm_is_not_backfilled",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_two_new_slots_receive_two_sets_instead_of_an_account_wide_once_flag",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_native_delta_and_cold_start_keep_furniture_and_all_sources",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_failure_during_tracking_or_after_gift_has_no_partial_rows[BuildingInitialFurnitureGranted]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_concurrent_same_build_key_never_duplicates_a_set",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[drop_grant]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[drop_tracker]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[wrong_cut]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[wrong_quantity]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[wrong_slot]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_source_or_marker_is_rejected_without_mutating_save[missing_marker]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_invalid_default_catalog_is_rejected_before_opening_a_database",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_account_scoped_receipts_and_initial_sets_are_independent",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_control.test_building_a_dorm_unblocks_control_with_exact_charges_and_immutable_versions",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_0065_migration_only_adds_empty_version_tables_and_preserves_all_existing_rows",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_read_only_inspection_and_cold_start_preserve_old_versions_and_progress",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_clearing.test_native_clearing_then_build_interleaves_in_the_same_second_and_preserves_baseline",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_clearing.test_untouched_clearing_survives_cold_start_without_new_rewards_or_events",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_initial_furniture.test_partial_building_data_does_not_advertise_starter_construction_support",
+      "status": "passed"
+    }
+  ],
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "official_function_body_verified": false,
+  "source_reverse_basis": "Existing plain type/field/route names and accepted V077 clear data, plus public community documentation",
+  "new_exe": false,
+  "file_sha": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "94397aa3726157ec85448c547b7a19ef4fcc6148",
+  "old_exe_schema": "0042_squad_templates"
+}

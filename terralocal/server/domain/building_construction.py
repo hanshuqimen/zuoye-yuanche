@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 from sqlalchemy import select
 
+from terralocal.server.domain import building_initial_furniture as initial_furniture
 from terralocal.server.domain.building_clearing import CLEARED
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.repository import fingerprint
@@ -21,7 +22,7 @@ from terralocal.server.persistence import models as m
 PREPARED = "BuildingBaselinePrepared"
 STARTED = "BuildingRoomConstructionStarted"
 COMPLETED = "BuildingRoomConstructionCompleted"
-EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED}
+EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED} | initial_furniture.EVENTS
 MAX_TIME = 253_402_300_799
 
 
@@ -120,9 +121,9 @@ def _definition(source, slot_id, room_id, level, current, previous, *, automatic
     return definition
 
 
-def _validated(data, state, slots, versions, get, legacy_conflict, clearings=()):
+def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=()):
     if state is None:
-        if slots or versions or clearings:
+        if slots or versions or clearings or furniture_events:
             raise _bad()
         return {}, set()
     source = _source(data)
@@ -165,6 +166,7 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=())
     ordered = sorted(versions, key=lambda row: _int(row.sequence, 1))
     if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
         raise _bad()
+    furniture_markers, furniture_refs = initial_furniture.validate(data, state, versions, furniture_events)
     clean_order = sorted(clearings, key=lambda row: _int(row.sequence, 1))
     if [row.sequence for row in clean_order] != list(range(1, len(clean_order) + 1)):
         raise _bad()
@@ -240,6 +242,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=())
                 raise _bad()
             definition = _definition(source, version.slot_id, version.room_id, version.level, current, previous,
                                      automatic=automatic)
+            if version.id in furniture_markers:
+                definition[initial_furniture.MARKER] = furniture_markers[version.id]
             value, progress = _advance(value, progress, version.started_at - at, capacity, source.labor_recover_time)
             if value < definition["labor"]:
                 raise _bad()
@@ -260,7 +264,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=())
                 _floor(source, ident, current)
     if pending is not None or seed_count != len(seeds) or source.control_slot_id not in current:
         raise _bad()
-    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings):
+    references.update(furniture_refs)
+    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings) + len(furniture_refs):
         raise _bad()
     if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
             or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
@@ -298,9 +303,11 @@ def history(ctx):
     state = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
     slots, versions = ctx.rows(m.NativeBuildingSlot), ctx.rows(m.BuildingRoomVersion)
     clearings = ctx.rows(m.BuildingSlotClearing)
+    furniture_events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type.in_(initial_furniture.EVENTS))).all()
     try:
         current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
-                                      _conflict(ctx, include_training=False) if state else False, clearings)
+                                      _conflict(ctx, include_training=False) if state else False, clearings, furniture_events)
         actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
             m.DomainEvent.event_type.in_(EVENTS))))
         if actual != expected:
@@ -417,6 +424,10 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
                               capacity, source.labor_recover_time)
     if value < definition["labor"]:
         raise DomainError("BUILDING_LABOR_REQUIRED", "可用无人机不足", 409)
+    furniture_marker = (initial_furniture.begin(ctx, state, versions, slot_id)
+                        if room_id == "DORMITORY" and origin == "BUILD" else None)
+    if furniture_marker is not None:
+        definition[initial_furniture.MARKER] = furniture_marker
     ctx.consume(definition["items"])
     version = m.BuildingRoomVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=state.uid,
         data_hash=state.data_hash, sequence=len(versions) + 1, slot_id=slot_id, room_id=room_id, level=level,
@@ -429,6 +440,8 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
     slot.current_version = version.id
     state.labor_value, state.labor_progress, state.last_observed_at = value - definition["labor"], progress, ctx.now
     ctx.session.flush()
+    if furniture_marker is not None:
+        initial_furniture.finish(ctx, version, furniture_marker)
     if room_id == "TRAINING":
         from terralocal.server.domain.building_training import link_constructed
 
@@ -539,7 +552,9 @@ def preflight(data, path):
 
         states, slots, versions = rows(m.NativeBuildingAccount), rows(m.NativeBuildingSlot), rows(m.BuildingRoomVersion)
         clearings = rows(m.BuildingSlotClearing)
-        accounts = {row.account_id for row in states + slots + versions + clearings}
+        furniture_events = [convert(m.DomainEvent, row) for row in db.execute(
+            'SELECT * FROM domain_events WHERE event_type IN (?,?)', tuple(sorted(initial_furniture.EVENTS)))]
+        accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events}
         expected = set()
         try:
             for account in accounts:
@@ -547,7 +562,8 @@ def preflight(data, path):
                     or rows(m.BuildingOperatorAssignment, account))
                 _, references = _validated(data, next((row for row in states if row.account_id == account), None),
                     [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
-                    get, conflict, [row for row in clearings if row.account_id == account])
+                    get, conflict, [row for row in clearings if row.account_id == account],
+                    [row for row in furniture_events if row.account_id == account])
                 expected |= references
         except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError("基建房间版本、来源或无人机账本不匹配") from error
