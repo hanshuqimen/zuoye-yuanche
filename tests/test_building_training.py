@@ -61,7 +61,7 @@ def post(client, token, route, body=None, key=None):
 
 
 def assign(client, token, positions=None, key="assign"):
-    return post(client, token, "assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [1, -1] if positions is None else positions}, key)
+    return post(client, token, "assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [-1, 1] if positions is None else positions}, key)
 
 
 def start(client, token, key="start", skill=0):
@@ -209,8 +209,8 @@ def test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically(runtime, 
     ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [True]}, 422),
     ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [1, 1]}, 409),
     ("assignChar", {"roomSlotId": "slot_unknown", "charInstIdList": [1]}, 409),
-    ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [-1, 1]}, 501),
-    ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [999]}, 404),
+    ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [1, -1]}, 501),
+    ("assignChar", {"roomSlotId": "slot_qa", "charInstIdList": [-1, 999]}, 404),
     ("completeUpgradeSpecialization", {"charInstId": 1}, 422),
 ])
 def test_sparse_roles_strict_native_dto_and_unknown_sources(runtime, client, token, route, body, status):
@@ -376,7 +376,7 @@ def test_foreign_operator_account_uid_and_sdk_cannot_use_another_training_room(r
     runtime.sync(token)
     runtime.sync(other_token)
     before = rows(runtime)
-    assert assign(client, token, positions=[foreign]).status_code == 404
+    assert assign(client, token, positions=[-1, foreign]).status_code == 404
     assert start(client, other_token).status_code == 409
     assert start(client, sdk).status_code in {401, 403}
     response = client.post("/building/upgradeSpecialization", json={"skillIndex": 0},

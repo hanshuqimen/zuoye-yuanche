@@ -230,9 +230,9 @@ def assign(ctx, slot_id, positions):
     if len(selected) != len(set(selected)):
         raise DomainError("TRAINING_DUPLICATE_OPERATOR", "同一干员不能占两个训练室位置", 409)
     owned = {ident: ctx.operator(ident) for ident in selected}
-    if len(positions) > 1 and positions[1] != -1:
+    if positions and positions[0] != -1:
         raise DomainError("TRAINING_INSTRUCTOR_PENDING", "训练协助者的技能及心情结算尚未接通", 501)
-    trainee = positions[0] if positions and positions[0] != -1 else None
+    trainee = positions[1] if len(positions) > 1 and positions[1] != -1 else None
     if any(job.state == "RUNNING" for job in jobs) and trainee != room.trainee_id:
         raise DomainError("TRAINING_TRAINEE_LOCKED", "训练中的学员不能移出或替换", 409)
     if trainee is not None:
@@ -329,8 +329,8 @@ def snapshot(ctx):
             "processPoint": float(max(0, active.due_at - at)) if active else 0.0,
             "speed": 1.0, "targetSkill": active.skill_index if active else -1},
         "completeWorkTime": active.due_at if active else -1}
-    return {"roomSlots": {room.slot_id: {"level": room.level, "state": 0, "roomId": "TRAINING",
-                "charInstIds": [room.trainee_id if room.trainee_id is not None else -1, -1], "completeConstructTime": -1}},
+    return {"roomSlots": {room.slot_id: {"level": room.level, "state": 2, "roomId": "TRAINING",
+                "charInstIds": [-1, room.trainee_id if room.trainee_id is not None else -1], "completeConstructTime": -1}},
             "rooms": {"TRAINING": {room.slot_id: training}}}
 
 

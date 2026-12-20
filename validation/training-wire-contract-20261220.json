@@ -1,0 +1,391 @@
+{
+  "passed": true,
+  "schema": "0065_building_training unchanged storage",
+  "distinct_passed": 64,
+  "new_distinct_passed": 20,
+  "affected_training_distinct_passed": 44,
+  "successful_executions": 65,
+  "test_results": [
+    {
+      "id": "tests.test_training_wire_contract.test_prepared_room_is_projected_as_built_instead_of_empty",
+      "status": "failed",
+      "run": "wire-before-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_native_learner_uses_second_sparse_position",
+      "status": "failed",
+      "run": "wire-before-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_first_position_is_not_silently_treated_as_the_learner",
+      "status": "failed",
+      "run": "wire-before-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_prepared_room_is_projected_as_built_instead_of_empty",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_native_learner_uses_second_sparse_position",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_first_position_is_not_silently_treated_as_the_learner",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[False-False]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[False-True]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[True-False]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[True-True]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[second-position]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[room-level]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[node-mismatch]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[foreign-binding]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-0-0]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-1-1]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[TRAINING-2-1]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_compatible_or_unrelated_projection_never_needs_a_training_context[MANUFACTURE-0-1]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_changed_assignment_request_does_not_reuse_or_rewrite_old_request_identity",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_native_cost_timer_completion_delta_and_operation_source_once",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_offline_due_job_survives_cold_start_and_completes_without_confirmation",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[True]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[False]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_room_cap_and_all_three_masteries_follow_distinct_costs_and_durations",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_level_one_room_refuses_mastery_two_without_charging",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[phase]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[rank]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[cost]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[legacy-plan]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body0-422]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body1-422]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body2-400]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body3-422]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body4-409]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body5-409]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body6-501]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body7-404]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[completeUpgradeSpecialization-body8-422]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_active_trainee_cannot_move_and_clock_rewind_freezes_remaining_work",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_failure_after_cost_or_completion_rolls_back_every_table",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[uid]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[due]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[source]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event-type]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[skill]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[room]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[missing-table]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_completed_skill_cannot_keep_an_unmanaged_timer",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_gm_full_roster_cannot_overwrite_a_running_training_job",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_deleted_training_tables_cannot_be_hidden_by_a_downgraded_stamp",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_empty_current_training_table_must_have_all_declared_columns",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_foreign_operator_account_uid_and_sdk_cannot_use_another_training_room",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_room_preparation_is_explicit_audited_and_never_overwrites",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_preparation_refuses_legacy_assignment_even_without_a_room_row",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[zero-null]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[wrong-cost-key]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[boolean-time]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[duplicate-cost]",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_prepares_room_with_csrf_reason_audit_and_no_overwrite",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_due_view_is_read_only_and_game_sync_registers_completion",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_additive_0064_migration_preserves_all_prior_business_rows",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_restore_candidate_training_validation_precedes_active_replacement",
+      "status": "passed",
+      "run": "wire-after-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[trainer-state]",
+      "status": "passed",
+      "run": "wire-guards-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[learner-state]",
+      "status": "passed",
+      "run": "wire-guards-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[boolean-trainer-state]",
+      "status": "passed",
+      "run": "wire-guards-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_unknown_legacy_shape_or_binding_is_refused_without_silent_repair[boolean-learner-state]",
+      "status": "passed",
+      "run": "wire-guards-v1"
+    },
+    {
+      "id": "tests.test_training_wire_contract.test_old_start_reply_is_reprojected_without_debit_completion_or_receipt_changes[True-True]",
+      "status": "passed",
+      "run": "wire-guards-v1"
+    }
+  ],
+  "historical_product_counterexamples": [
+    "built_training_room_reported_as_empty",
+    "learner_in_second_position_rejected_as_instructor",
+    "instructor_in_first_position_silently_assigned_as_learner"
+  ],
+  "baseline_product_failures": 3,
+  "initial_ruff_diagnostics": 1,
+  "ruff_passed": true,
+  "ruff_python_files": 5,
+  "actual_data": {
+    "requests": 7,
+    "tables": 129,
+    "legacy_responses_reprojected": 2,
+    "normal_200": 5,
+    "expected_409": 1,
+    "expected_501": 1,
+    "no_new_training_jobs_costs_or_completion_events": true,
+    "all_old_receipts_unchanged": true,
+    "new_receipts": 3,
+    "profile_revision_increment": 3,
+    "all_other_rows_unchanged": true,
+    "source_preserved": true,
+    "cold": true,
+    "new_local_sql_copy": true
+  },
+  "wire_basis": "Plain DTO/enum names and two independently read public implementations; native acceptance pending",
+  "native_gameplay": false,
+  "new_exe": false,
+  "visual_acceptance": false,
+  "natural_construction_implemented": false,
+  "instructor_effects_implemented": false,
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "92db72905bc2d43282f26be8ebfc554fd751ad26",
+  "old_exe_schema": "0042_squad_templates"
+}

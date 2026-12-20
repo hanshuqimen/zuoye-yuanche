@@ -382,12 +382,16 @@ class Runtime(StartupInputs):
             if old is not None:
                 if old.request_hash != hashed:
                     raise DomainError("IDEMPOTENCY_CONFLICT", "同一幂等键不能提交不同请求", 409)
+                from terralocal.server.protocol.training_projection import adapt, legacy_slots
+
+                replay = (adapt(Context(session, self.require_data(), account.id, local_session=local_session), old.result)
+                          if legacy_slots(old.result) else old.result)
                 if old.key != namespaced_key:
                     # A matching retry in its original session confirms the legacy receipt.
                     session.add(m.Receipt(account_id=account.id, key=namespaced_key,
                                           request_hash=old.request_hash, result=old.result,
                                           created_at=old.created_at))
-                return old.result
+                return replay
             ctx = Context(session, self.require_data(), account.id, local_session=local_session)
             from terralocal.server.domain.campaign import available as campaign_available
             from terralocal.server.domain.campaign import initialize as initialize_campaign
