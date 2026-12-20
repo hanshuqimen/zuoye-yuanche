@@ -1,0 +1,451 @@
+"""Transactional room versions and standard unstaffed drones.
+
+Baseline preparation is explicit local provenance, not an inferred official new
+account. Clearing/connectivity and native room-node projections remain separate.
+Only the matched zero-duration construction phases are enabled here.
+"""
+import json
+import sqlite3
+import uuid
+from contextlib import closing
+from types import SimpleNamespace
+
+from sqlalchemy import select
+
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.repository import fingerprint
+from terralocal.server.json_values import same_json_value
+from terralocal.server.persistence import models as m
+
+PREPARED = "BuildingBaselinePrepared"
+STARTED = "BuildingRoomConstructionStarted"
+COMPLETED = "BuildingRoomConstructionCompleted"
+EVENTS = {PREPARED, STARTED, COMPLETED}
+MAX_TIME = 253_402_300_799
+
+
+def _bad():
+    return DomainError("BUILDING_STATE", "基建版本、来源或无人机账本不匹配，请保留原保存", 503)
+
+
+def _int(value, minimum=0, maximum=MAX_TIME):
+    if type(value) is not int or not minimum <= value <= maximum:
+        raise _bad()
+    return value
+
+
+def _uuid(value):
+    if type(value) is not str or str(uuid.UUID(value)) != value:
+        raise _bad()
+    return value
+
+
+def _source(data):
+    result = getattr(data, "construction_catalog", None)
+    if result is None:
+        raise DomainError("BUILDING_UNAVAILABLE", "当前数据没有匹配的建造目录", 501)
+    return result
+
+
+def _advance(value, progress, seconds, capacity, interval):
+    # Whole drones overflow at capacity; fractional recovery is not reset there.
+    units, remainder = divmod(progress + seconds, interval)
+    return min(capacity, value + units), remainder
+
+
+def _placements(current):
+    return {slot: {"room_id": version.room_id, "level": version.level} for slot, version in current.items()}
+
+
+def _floor(source, slot_id, current):
+    floor = source.storey(slot_id)
+    control = current.get(source.control_slot_id)
+    if (control is None or control.room_id != "CONTROL"
+            or floor is not None and control.level < floor["unlockControlLevel"]):
+        raise DomainError("BUILDING_FLOOR_LOCKED", "控制中枢未达到此楼层的开放条件", 409)
+
+
+def _payload(version):
+    return {"version_id": version.id, "slot_id": version.slot_id, "room_id": version.room_id,
+        "level": version.level, "previous_id": version.previous_id, "sequence": version.sequence,
+        "definition_hash": version.definition_hash}
+
+
+def _event(get, ident, name, account, at, payload):
+    row = get(m.DomainEvent, ident)
+    if (row is None or row.account_id != account or row.event_type != name
+            or type(row.occurred_at) is not int or row.occurred_at != at
+            or not same_json_value(row.payload, {"value": 1, **payload})):
+        raise _bad()
+
+
+def _emit(ctx, name, **payload):
+    ctx.emit(name, **payload)
+    ctx.session.flush()
+    key = "version_id" if "version_id" in payload else "definition_hash"
+    events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type == name, m.DomainEvent.payload[key].as_string() == payload[key])).all()
+    if len(events) != 1:
+        raise _bad()
+    return events[0].id
+
+
+def _definition(source, slot_id, room_id, level, current, previous):
+    number = (previous.definition["instance_number"] if previous else
+              1 + sum(row.room_id == room_id for row in current.values()))
+    definition = source.room(slot_id, room_id, level, instance_number=number)
+    if room_id in {"CORRIDOR", "ELEVATOR"}:
+        raise DomainError("BUILDING_AUTOMATIC_ROOM_UNVERIFIED", "交通房间的自动清理建造规则尚未核实", 501)
+    if definition["duration"] != 0:
+        raise DomainError("BUILDING_DURATION_UNVERIFIED", "当前只启用已匹配的即时建造阶段", 501)
+    _floor(source, slot_id, current)
+    if not source.requirement_met(slot_id, room_id, level, _placements(current), instance_number=number):
+        raise DomainError("BUILDING_PREREQUISITE_REQUIRED", "未达到该阶段及实例的房间前置条件", 409)
+    replacement = {**_placements(current), slot_id: {"room_id": room_id, "level": level}}
+    if source.power(replacement)["available"] < 0:
+        raise DomainError("BUILDING_POWER_REQUIRED", "可用电力不足以建造或升级此房间", 409)
+    return definition
+
+
+def _validated(data, state, slots, versions, get, legacy_conflict):
+    if state is None:
+        if slots or versions:
+            raise _bad()
+        return {}, set()
+    source = _source(data)
+    owner = get(m.Account, state.account_id)
+    if (owner is None or owner.uid != state.uid or state.data_hash != source.data_hash
+            or state.catalog_hash != source.hash or legacy_conflict):
+        raise _bad()
+    baseline = state.definition
+    keys = {"schema", "uid", "data_hash", "catalog_hash", "prepared_at", "reason", "cleaned_slots",
+            "rooms", "labor_value", "labor_progress"}
+    if (type(baseline) is not dict or set(baseline) != keys or baseline["schema"] != "local-building-baseline-v1"
+            or baseline["uid"] != state.uid or baseline["data_hash"] != state.data_hash
+            or baseline["catalog_hash"] != state.catalog_hash or type(baseline["reason"]) is not str
+            or not baseline["reason"].strip() or len(baseline["reason"]) > 500
+            or fingerprint(baseline) != state.definition_hash):
+        raise _bad()
+    _int(state.created_at)
+    _int(state.last_observed_at, state.created_at)
+    if type(baseline["prepared_at"]) is not int or baseline["prepared_at"] != state.created_at:
+        raise _bad()
+    cleared = baseline["cleaned_slots"]
+    if type(cleared) is not list or cleared != sorted(set(cleared)):
+        raise _bad()
+    capacity = source.capacity(cleared)
+    value = _int(baseline["labor_value"], 0, capacity)
+    progress = _int(baseline["labor_progress"], 0, source.labor_recover_time - 1)
+    _event(get, state.preparation_event_id, PREPARED, state.account_id, state.created_at,
+        {"definition_hash": state.definition_hash, "reason": baseline["reason"]})
+    references = {state.preparation_event_id}
+    if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
+            or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
+                   or row.cleaned_at != state.created_at for row in slots)):
+        raise _bad()
+    seeds = baseline["rooms"]
+    if (type(seeds) is not list or any(type(row) is not dict or set(row) != {"slot_id", "room_id", "level", "version_id"}
+                                    for row in seeds)
+            or [row["slot_id"] for row in seeds] != sorted({row["slot_id"] for row in seeds})):
+        raise _bad()
+    expected_seeds = {row["version_id"]: row for row in seeds}
+    if len(expected_seeds) != len(seeds):
+        raise _bad()
+    ordered = sorted(versions, key=lambda row: _int(row.sequence, 1))
+    if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
+        raise _bad()
+    current, at, seed_count = {}, state.created_at, 0
+    for version in ordered:
+        _uuid(version.id)
+        if (version.account_id != state.account_id or version.uid != state.uid or version.data_hash != state.data_hash
+                or version.slot_id not in cleared or version.state != "COMPLETED"
+                or type(version.due_at) is not int or type(version.completed_at) is not int
+                or _int(version.started_at, at, state.last_observed_at) != version.due_at
+                or version.completed_at != version.started_at):
+            raise _bad()
+        previous = current.get(version.slot_id)
+        if version.origin == "PREPARED":
+            if version.sequence > len(seeds) or previous is not None or version.previous_id is not None:
+                raise _bad()
+            row = expected_seeds.get(version.id)
+            if row is None or not same_json_value(row, {"version_id": version.id, "slot_id": version.slot_id,
+                    "room_id": version.room_id, "level": version.level}):
+                raise _bad()
+            number = 1 + sum(room.room_id == version.room_id for room in current.values())
+            definition = source.room(version.slot_id, version.room_id, version.level, instance_number=number)
+            if (version.started_at != state.created_at or version.start_event_id != state.preparation_event_id
+                    or version.completion_event_id != state.preparation_event_id):
+                raise _bad()
+            seed_count += 1
+        else:
+            if seed_count != len(seeds):
+                raise _bad()
+            if version.origin == "BUILD":
+                if previous is not None or version.previous_id is not None or type(version.level) is not int or version.level != 1:
+                    raise _bad()
+            elif version.origin == "UPGRADE":
+                if (previous is None or version.previous_id != previous.id or previous.room_id != version.room_id
+                        or type(version.level) is not int or version.level != previous.level + 1):
+                    raise _bad()
+            else:
+                raise _bad()
+            definition = _definition(source, version.slot_id, version.room_id, version.level, current, previous)
+            value, progress = _advance(value, progress, version.started_at - at, capacity, source.labor_recover_time)
+            if value < definition["labor"]:
+                raise _bad()
+            value -= definition["labor"]
+            _event(get, version.start_event_id, STARTED, state.account_id, version.started_at, _payload(version))
+            _event(get, version.completion_event_id, COMPLETED, state.account_id, version.completed_at, _payload(version))
+            if version.start_event_id == version.completion_event_id:
+                raise _bad()
+            references.update((version.start_event_id, version.completion_event_id))
+        if not same_json_value(version.definition, definition) or version.definition_hash != fingerprint(definition):
+            raise _bad()
+        current[version.slot_id], at = version, version.started_at
+        if seed_count == len(seeds):
+            if source.power(_placements(current))["available"] < 0:
+                raise _bad()
+            for ident in current:
+                _floor(source, ident, current)
+    if seed_count != len(seeds) or source.control_slot_id not in current:
+        raise _bad()
+    if len(references) != 1 + 2 * (len(versions) - seed_count):
+        raise _bad()
+    for slot in slots:
+        expected = current.get(slot.slot_id)
+        if slot.current_version != (expected.id if expected else None):
+            raise _bad()
+    value, progress = _advance(value, progress, state.last_observed_at - at, capacity, source.labor_recover_time)
+    if _int(state.labor_value, 0, capacity) != value or _int(state.labor_progress, 0, source.labor_recover_time - 1) != progress:
+        raise _bad()
+    return current, references
+
+
+def _conflict(ctx):
+    return bool(ctx.session.get(m.Building, ctx.account_id) or ctx.rows(m.BuildingRoom)
+        or ctx.rows(m.BuildingOperatorAssignment) or ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
+        or ctx.rows(m.TrainingJob))
+
+
+def history(ctx):
+    state = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
+    slots, versions = ctx.rows(m.NativeBuildingSlot), ctx.rows(m.BuildingRoomVersion)
+    try:
+        current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get, _conflict(ctx) if state else False)
+        actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
+            m.DomainEvent.event_type.in_(EVENTS))))
+        if actual != expected:
+            raise _bad()
+    except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
+        raise _bad() from error
+    return state, slots, versions, current
+
+
+def prepare(ctx, cleared_slots, placements, *, labor_value, reason, labor_progress=0, actor="local-gm"):
+    """Explicit empty-worker baseline; never infer a retail account's initial base."""
+    source = _source(ctx.data)
+    state, slots, versions, _ = history(ctx)
+    if state or slots or versions or _conflict(ctx):
+        raise DomainError("BUILDING_PREPARATION_CONFLICT", "已有基建或专精保存不能被准备入口覆盖", 409)
+    if type(reason) is not str or not reason.strip() or len(reason) > 500:
+        raise DomainError("BUILDING_PREPARATION_REASON", "准备基建必须记录具体本地依据")
+    _int(ctx.now)
+    if type(cleared_slots) is not list:
+        raise DomainError("BUILDING_SLOTS_INVALID", "准备基建必须明确已清理舱位")
+    capacity = source.capacity(cleared_slots)
+    _int(labor_value, 0, capacity)
+    _int(labor_progress, 0, source.labor_recover_time - 1)
+    if source.power(placements)["available"] < 0 or not placements:
+        raise DomainError("BUILDING_PREPARATION_POWER", "准备基建必须具有足够电力及控制中枢", 409)
+    cleaned, current, seeds, instances = sorted(cleared_slots), {}, [], {}
+    for ident, row in sorted(placements.items()):
+        if ident not in cleaned:
+            raise DomainError("BUILDING_SLOT_UNCLEAN", "不能在未清理舱位准备房间", 409)
+        kind = row["room_id"]
+        instances[kind] = instances.get(kind, 0) + 1
+        definition = source.room(ident, kind, row["level"], instance_number=instances[kind])
+        version = m.BuildingRoomVersion(id=str(uuid.uuid4()), account_id=ctx.account_id,
+            uid=ctx.session.get(m.Account, ctx.account_id).uid, data_hash=source.data_hash, sequence=len(seeds) + 1,
+            slot_id=ident, room_id=kind, level=row["level"], previous_id=None, origin="PREPARED",
+            started_at=ctx.now, due_at=ctx.now, completed_at=ctx.now, state="COMPLETED",
+            start_event_id="", completion_event_id=None, definition=definition, definition_hash=fingerprint(definition))
+        current[ident] = version
+        seeds.append({"version_id": version.id, "slot_id": ident, "room_id": kind, "level": version.level})
+    for ident in current:
+        _floor(source, ident, current)
+    baseline = {"schema": "local-building-baseline-v1", "uid": ctx.session.get(m.Account, ctx.account_id).uid,
+        "data_hash": source.data_hash, "catalog_hash": source.hash, "prepared_at": ctx.now, "reason": reason,
+        "cleaned_slots": cleaned, "rooms": seeds, "labor_value": labor_value, "labor_progress": labor_progress}
+    digest = fingerprint(baseline)
+    event = _emit(ctx, PREPARED, definition_hash=digest, reason=reason)
+    for version in current.values():
+        version.start_event_id = version.completion_event_id = event
+        ctx.session.add(version)
+    ctx.session.flush()
+    ctx.session.add(m.NativeBuildingAccount(account_id=ctx.account_id, uid=baseline["uid"], data_hash=source.data_hash,
+        catalog_hash=source.hash, created_at=ctx.now, last_observed_at=ctx.now, labor_value=labor_value,
+        labor_progress=labor_progress, preparation_event_id=event, definition=baseline, definition_hash=digest))
+    for ident in cleaned:
+        ctx.session.add(m.NativeBuildingSlot(account_id=ctx.account_id, slot_id=ident, cleaned_at=ctx.now,
+            current_version=current[ident].id if ident in current else None))
+    ctx.session.add(m.AuditLog(actor=actor, account_id=ctx.account_id, action="building-baseline-prepare",
+        detail={"reason": reason, "definition_hash": digest}, created_at=ctx.now))
+    ctx.session.flush()
+    history(ctx)
+    return {"prepared": True, "definition_hash": digest}
+
+
+def _account(ctx):
+    source = _source(ctx.data)
+    state, slots, versions, current = history(ctx)
+    if state is None:
+        raise DomainError("BUILDING_BASELINE_REQUIRED", "自然初始化尚未核实，需要明确绑定的基建来源", 501)
+    _int(ctx.now)
+    if ctx.now < state.last_observed_at:
+        raise DomainError("BUILDING_CLOCK_REWOUND", "基建记录已观察到更晚时间，回调期间不能建造", 409)
+    return source, state, slots, versions, current
+
+
+def reconcile(ctx):
+    state, slots, _, _ = history(ctx)
+    if state is None or ctx.now <= state.last_observed_at:
+        return False
+    source = _source(ctx.data)
+    _int(ctx.now)
+    state.labor_value, state.labor_progress = _advance(state.labor_value, state.labor_progress,
+        ctx.now - state.last_observed_at, source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
+    state.last_observed_at = ctx.now
+    ctx.session.flush()
+    return True
+
+
+def construct(ctx, slot_id, room_id, *, target_level=None):
+    source, state, slots, versions, current = _account(ctx)
+    slot = next((row for row in slots if row.slot_id == slot_id), None)
+    if slot is None:
+        raise DomainError("BUILDING_SLOT_UNCLEAN", "舱位尚未清理，不能建造", 409)
+    previous = current.get(slot_id)
+    if target_level is None:
+        if previous is not None:
+            raise DomainError("BUILDING_SLOT_OCCUPIED", "舱位已有房间，不能重复建造", 409)
+        level, origin = 1, "BUILD"
+    else:
+        if (previous is None or type(target_level) is not int or target_level != previous.level + 1
+                or previous.room_id != room_id):
+            raise DomainError("BUILDING_UPGRADE_INVALID", "升级必须是当前房间的下一等级", 409)
+        level, origin = target_level, "UPGRADE"
+    definition = _definition(source, slot_id, room_id, level, current, previous)
+    capacity = source.capacity([row.slot_id for row in slots])
+    value, progress = _advance(state.labor_value, state.labor_progress, ctx.now - state.last_observed_at,
+                              capacity, source.labor_recover_time)
+    if value < definition["labor"]:
+        raise DomainError("BUILDING_LABOR_REQUIRED", "可用无人机不足", 409)
+    ctx.consume(definition["items"])
+    version = m.BuildingRoomVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=state.uid,
+        data_hash=state.data_hash, sequence=len(versions) + 1, slot_id=slot_id, room_id=room_id, level=level,
+        previous_id=previous.id if previous else None, origin=origin, started_at=ctx.now, due_at=ctx.now,
+        completed_at=ctx.now, state="COMPLETED", definition=definition, definition_hash=fingerprint(definition))
+    version.start_event_id = _emit(ctx, STARTED, **_payload(version))
+    version.completion_event_id = _emit(ctx, COMPLETED, **_payload(version))
+    ctx.session.add(version)
+    ctx.session.flush()
+    slot.current_version = version.id
+    state.labor_value, state.labor_progress, state.last_observed_at = value - definition["labor"], progress, ctx.now
+    ctx.session.flush()
+    history(ctx)
+    return {"room_slot_id": slot_id, "room_version_id": version.id, "level": level}
+
+
+def complete(ctx, slot_id, target_level):
+    _, _, _, _, current = _account(ctx)
+    version = current.get(slot_id)
+    if version is None or type(target_level) is not int or version.level != target_level:
+        raise DomainError("BUILDING_COMPLETE_INVALID", "完成确认与当前已完成的房间阶段不匹配", 409)
+    return {"room_slot_id": slot_id, "room_version_id": version.id, "level": version.level}
+
+
+def inspect(ctx):
+    state, slots, versions, current = history(ctx)
+    source = getattr(ctx.data, "construction_catalog", None)
+    if state is None:
+        return {"available": source is not None, "prepared": False, "nativeInitializationVerified": False}
+    value, progress = _advance(state.labor_value, state.labor_progress, max(0, ctx.now - state.last_observed_at),
+        source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
+    return {"available": True, "prepared": True, "nativeInitializationVerified": False,
+        "reason": state.definition["reason"], "preparedAt": state.created_at, "observedAt": state.last_observed_at,
+        "labor": {"stored": state.labor_value, "projected": value, "progressSeconds": progress,
+                  "capacity": source.capacity([slot.slot_id for slot in slots])},
+        "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
+        "rooms": {slot: {"roomId": room.room_id, "level": room.level, "versionId": room.id} for slot, room in current.items()},
+        "versions": [{"id": row.id, "sequence": row.sequence, "slotId": row.slot_id, "roomId": row.room_id,
+                      "level": row.level, "origin": row.origin, "previousId": row.previous_id,
+                      "completedAt": row.completed_at} for row in sorted(versions, key=lambda row: row.sequence)]}
+
+
+def preflight(data, path):
+    """Read-only validation before migration or replacement of any candidate save."""
+    if not path.exists():
+        return
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        models = (m.NativeBuildingAccount, m.NativeBuildingSlot, m.BuildingRoomVersion)
+        managed = {model.__tablename__ for model in models}
+        names = tuple(sorted(EVENTS))
+        if not managed <= tables:
+            from terralocal.server.persistence.migrations import (
+                BUILDING_CONSTRUCTION_REVISION,
+                revision_at_least,
+            )
+
+            version = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
+            orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (?,?,?) LIMIT 1", names).fetchone()
+                      if "domain_events" in tables else None)
+            if managed & tables or orphan or version and revision_at_least(version[0], BUILDING_CONSTRUCTION_REVISION):
+                raise ValueError("基建版本保存缺少已声明的账户、舱位或版本表")
+            return
+        for model in models:
+            columns = {r[1] for r in db.execute('PRAGMA table_info("' + model.__tablename__ + '")')}
+            if not {column.name for column in model.__table__.columns} <= columns:
+                raise ValueError("基建保存表缺少已声明字段")
+
+        def convert(model, row):
+            values = dict(row)
+            for column in model.__table__.columns:
+                if column.type.__class__.__name__ == "JSON" and values[column.name] is not None:
+                    values[column.name] = json.loads(values[column.name])
+            return SimpleNamespace(**values)
+
+        def rows(model, account=None):
+            query = 'SELECT * FROM "' + model.__tablename__ + '"'
+            args = () if account is None else (account,)
+            if args:
+                query += ' WHERE account_id=?'
+            return [convert(model, row) for row in db.execute(query, args)]
+
+        def get(model, ident):
+            keys = list(model.__table__.primary_key.columns)
+            args = ident if isinstance(ident, tuple) else (ident,)
+            if len(keys) != len(args):
+                raise ValueError("基建引用主键不匹配")
+            query = 'SELECT * FROM "' + model.__tablename__ + '" WHERE ' + ' AND '.join('"' + c.name + '"=?' for c in keys)
+            row = db.execute(query, args).fetchone()
+            return convert(model, row) if row is not None else None
+
+        states, slots, versions = rows(m.NativeBuildingAccount), rows(m.NativeBuildingSlot), rows(m.BuildingRoomVersion)
+        accounts = {row.account_id for row in states + slots + versions}
+        expected = set()
+        try:
+            for account in accounts:
+                conflict = bool(get(m.Building, account) or rows(m.BuildingRoom, account)
+                    or rows(m.BuildingOperatorAssignment, account) or get(m.NativeTrainingRoom, account)
+                    or rows(m.TrainingJob, account))
+                _, references = _validated(data, next((row for row in states if row.account_id == account), None),
+                    [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
+                    get, conflict)
+                expected |= references
+        except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
+            raise ValueError("基建房间版本、来源或无人机账本不匹配") from error
+        actual = {row[0] for row in db.execute("SELECT id FROM domain_events WHERE event_type IN (?,?,?)", names)}
+        if actual != expected:
+            raise ValueError("基建事件集合与版本来源不一致")

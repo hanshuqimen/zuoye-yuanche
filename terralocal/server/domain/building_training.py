@@ -183,6 +183,8 @@ def _emit(ctx, name, **payload):
 def prepare_room(ctx, slot_id, level, *, preparation, actor="local-gm"):
     """Explicit local GM preparation, not material/labor/electricity construction."""
     source = _catalog(ctx)
+    if ctx.session.get(m.NativeBuildingAccount, ctx.account_id) is not None:
+        raise DomainError("TRAINING_VERSIONED_BASE", "已有版本基建需要明确的训练室接续，不能另行覆盖", 409)
     room, jobs, _ = history(ctx)
     if room is not None or jobs:
         raise DomainError("TRAINING_ROOM_EXISTS", "此账号已有明确绑定的训练室，不能覆盖", 409)

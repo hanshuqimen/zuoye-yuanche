@@ -230,6 +230,9 @@ class StartupInputs:
         if self.data:
             self.data.training_catalog = self.training_catalog
         training_preflight(self.data, database_path)
+        from terralocal.server.domain.building_construction import preflight as construction_preflight
+
+        construction_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

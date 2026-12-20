@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "distinct_passed": 32,
+  "successful_check_executions": 32,
+  "historical_test_failures_retained": 2,
+  "test_results": [
+    {
+      "id": "tests.test_building_construction_transactions.test_no_implicit_baseline_and_unprepared_command_cannot_charge",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_same_second_dependencies_costs_and_append_only_room_versions",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_idempotency_across_login_and_changed_payload_keeps_receipt_and_all_rows",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[materials]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[labor]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[prerequisite]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[floor]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[uncleared]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_business_rejection_rolls_back_every_table[functional]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_upgrade_reserves_absolute_power_and_refuses_skips_without_consumption",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_nonzero_duration_is_explicitly_unsupported_instead_of_inventing_a_timer",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_injected_failure_after_material_debit_has_no_partial_room_labor_event_or_receipt",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_concurrent_unique_room_limit_serializes_without_double_payment",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_drone_recovery_at_capacity_discards_whole_overflow_and_keeps_fraction",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_backward_clock_freezes_observation_and_refuses_new_spending",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_completion_ack_does_not_reaward_or_rewrite_a_version",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_read_only_inspection_and_cold_start_preserve_old_versions_and_progress",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_training_preparation_cannot_overwrite_a_versioned_base",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_existing_training_is_not_silently_adopted_as_a_building_baseline",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[uid]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[labor]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[progress]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[current-version]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[definition]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[event]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_corrupt_state_is_rejected_read_only_before_startup_migration[orphan]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_missing_version_table_in_declared_schema_cannot_be_recreated_silently",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_0065_migration_only_adds_empty_version_tables_and_preserves_all_existing_rows",
+      "status": "failed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_0065_migration_only_adds_empty_version_tables_and_preserves_all_existing_rows",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_same_key_and_room_kind_are_isolated_between_accounts",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_management_endpoint_reports_projected_labor_without_settling_it",
+      "status": "failed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_restore_checks_building_candidate_before_active_save_replacement",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_management_endpoint_reports_projected_labor_without_settling_it",
+      "status": "passed",
+      "run": "checks-admin-v1"
+    },
+    {
+      "id": "tests.test_building_construction_transactions.test_manufacture_trading_workshop_hire_training_dependency_chain_is_enforced",
+      "status": "passed",
+      "run": "checks-prerequisites-v1"
+    }
+  ],
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "schema": "0066_building_construction",
+  "actual_data": {
+    "passed": true,
+    "data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "tables_before": 129,
+    "tables_after": 132,
+    "canonical_domain_calls": 15,
+    "normal_constructions": 10,
+    "expected_power_refusals": 1,
+    "expected_labor_refusals": 1,
+    "deliberate_replays": 2,
+    "isolated_replay_checks_passed": 1,
+    "retained_mixed_sync_replay_check_failure": 1,
+    "retained_setup_prerequisite_refusals": 1,
+    "completion_acks": 1,
+    "management_http": 2,
+    "game_http": 0,
+    "native_inputs": 0,
+    "inventory_delta_checks": 10,
+    "room_versions": 11,
+    "cleared_slots_qa": 45,
+    "capacity_qa": 216,
+    "power": {
+      "generation": 270,
+      "consumption": 100,
+      "available": 170
+    },
+    "drone_balance": 0,
+    "cold_rows_and_versions_preserved": true,
+    "new_local_sql_copy_preserved": true,
+    "all_old_rows_preserved_except_stamp_and_explicit_qa_clock": true,
+    "source_save_unchanged": true,
+    "natural_initialization_or_clearing": false,
+    "native_building_routes_or_projection": false,
+    "existing_training_jobs_adopted": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "download_restore": false,
+    "full_goal_complete": false
+  },
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "source_scope": "Domain transactions, immutable versions, unstaffed labor and readonly management; native routes/projection not connected",
+  "old_training_room_versions_adopted": false,
+  "natural_initialization_or_clearing": false,
+  "protected_method_decode": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "11daa54795fe3e1179192426cd7fb0604ff86050",
+  "old_exe_schema": "0042_squad_templates"
+}

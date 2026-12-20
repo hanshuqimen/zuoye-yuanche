@@ -463,6 +463,9 @@ class BackupService:
                 from terralocal.server.domain.building_training import preflight as preflight_training
 
                 preflight_training(self.runtime.data, candidate.path)
+                from terralocal.server.domain.building_construction import preflight as preflight_construction
+
+                preflight_construction(self.runtime.data, candidate.path)
                 candidate.initialize()
                 admit_exchange(self.runtime.gacha_exchange_catalog, candidate)
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog

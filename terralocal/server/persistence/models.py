@@ -833,6 +833,53 @@ class BuildingOperatorAssignment(Base):
     updated_at: Mapped[int] = mapped_column(Integer)
 
 
+class NativeBuildingAccount(Base):
+    __tablename__ = "native_building_accounts"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[int] = mapped_column(Integer)
+    last_observed_at: Mapped[int] = mapped_column(Integer)
+    labor_value: Mapped[int] = mapped_column(Integer)
+    labor_progress: Mapped[int] = mapped_column(Integer)
+    preparation_event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
+class NativeBuildingSlot(Base):
+    __tablename__ = "native_building_slots"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    slot_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    cleaned_at: Mapped[int] = mapped_column(Integer)
+    current_version: Mapped[str | None] = mapped_column(ForeignKey("building_room_versions.id", ondelete="RESTRICT"), nullable=True)
+
+
+class BuildingRoomVersion(Base):
+    __tablename__ = "building_room_versions"
+    __table_args__ = (UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("origin IN ('PREPARED', 'BUILD', 'UPGRADE')"), CheckConstraint("state = 'COMPLETED'"))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    sequence: Mapped[int] = mapped_column(Integer)
+    slot_id: Mapped[str] = mapped_column(String(32))
+    room_id: Mapped[str] = mapped_column(String(32))
+    level: Mapped[int] = mapped_column(Integer)
+    previous_id: Mapped[str | None] = mapped_column(ForeignKey("building_room_versions.id", ondelete="RESTRICT"), nullable=True)
+    origin: Mapped[str] = mapped_column(String(16))
+    started_at: Mapped[int] = mapped_column(Integer)
+    due_at: Mapped[int] = mapped_column(Integer)
+    completed_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    state: Mapped[str] = mapped_column(String(16))
+    start_event_id: Mapped[str] = mapped_column(String(36))
+    completion_event_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class NativeTrainingRoom(Base):
     __tablename__ = "native_training_rooms"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

@@ -15,7 +15,14 @@ from pydantic import Field, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
-from terralocal.server.domain import accounts, building_training, mail, mail_collection, mail_supplies
+from terralocal.server.domain import (
+    accounts,
+    building_construction,
+    building_training,
+    mail,
+    mail_collection,
+    mail_supplies,
+)
 from terralocal.server.domain.clock import ServerClock
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -177,6 +184,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     "mailCollection": mail_collection.inspect(ctx),
                     "mailSupplies": mail_supplies.inspect(ctx),
                     "training": building_training.inspect(ctx),
+                    "construction": building_construction.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
