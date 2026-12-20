@@ -3,6 +3,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from terralocal.server.domain import building_construction as building
+from terralocal.server.domain.building_clearing import clear
 
 
 class BuildRoom(BaseModel):
@@ -15,6 +16,11 @@ class UpgradeRoom(BaseModel):
     model_config = ConfigDict(extra="forbid")
     roomSlotId: str = Field(min_length=1, max_length=128)
     targetLevel: StrictInt = Field(ge=1, le=32)
+
+
+class CleanRoomSlot(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    roomSlotId: str = Field(min_length=1, max_length=128)
 
 
 def router(runtime):
@@ -33,6 +39,10 @@ def router(runtime):
             return {"alert": []}
 
         return mutate(request, "building-build", payload.model_dump(), action)
+
+    @api.post("/building/cleanRoomSlot")
+    def clean(payload: CleanRoomSlot, request: Request):
+        return mutate(request, "building-clear", payload.model_dump(), lambda ctx: clear(ctx, payload.roomSlotId))
 
     @api.post("/building/upgradeRoom")
     def upgrade(payload: UpgradeRoom, request: Request):

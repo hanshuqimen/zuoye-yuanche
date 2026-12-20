@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 from sqlalchemy import select
 
+from terralocal.server.domain.building_clearing import CLEARED
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.json_values import same_json_value
@@ -20,7 +21,7 @@ from terralocal.server.persistence import models as m
 PREPARED = "BuildingBaselinePrepared"
 STARTED = "BuildingRoomConstructionStarted"
 COMPLETED = "BuildingRoomConstructionCompleted"
-EVENTS = {PREPARED, STARTED, COMPLETED}
+EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED}
 MAX_TIME = 253_402_300_799
 
 
@@ -90,12 +91,20 @@ def _emit(ctx, name, **payload):
     return events[0].id
 
 
-def _definition(source, slot_id, room_id, level, current, previous):
+def _definition(source, slot_id, room_id, level, current, previous, *, automatic=False):
     number = (previous.definition["instance_number"] if previous else
               1 + sum(row.room_id == room_id for row in current.values()))
     definition = source.room(slot_id, room_id, level, instance_number=number)
     if room_id in {"CORRIDOR", "ELEVATOR"}:
-        raise DomainError("BUILDING_AUTOMATIC_ROOM_UNVERIFIED", "交通房间的自动清理建造规则尚未核实", 501)
+        if not automatic:
+            raise DomainError("BUILDING_AUTOMATIC_ROOM_UNVERIFIED", "交通房间只能由匹配的清理交易创建", 501)
+        if (previous is not None or level != 1 or definition["items"] or definition["labor"]
+                or definition["duration"] or definition["electricity"] or definition["max_stationed"]):
+            raise _bad()
+        _floor(source, slot_id, current)
+        return definition
+    if automatic:
+        raise _bad()
     if definition["duration"] != 0:
         raise DomainError("BUILDING_DURATION_UNVERIFIED", "当前只启用已匹配的即时建造阶段", 501)
     _floor(source, slot_id, current)
@@ -107,9 +116,9 @@ def _definition(source, slot_id, room_id, level, current, previous):
     return definition
 
 
-def _validated(data, state, slots, versions, get, legacy_conflict):
+def _validated(data, state, slots, versions, get, legacy_conflict, clearings=()):
     if state is None:
-        if slots or versions:
+        if slots or versions or clearings:
             raise _bad()
         return {}, set()
     source = _source(data)
@@ -133,16 +142,14 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
     cleared = baseline["cleaned_slots"]
     if type(cleared) is not list or cleared != sorted(set(cleared)):
         raise _bad()
+    cleared = list(cleared)
+    cleaned_times = dict.fromkeys(cleared, state.created_at)
     capacity = source.capacity(cleared)
     value = _int(baseline["labor_value"], 0, capacity)
     progress = _int(baseline["labor_progress"], 0, source.labor_recover_time - 1)
     _event(get, state.preparation_event_id, PREPARED, state.account_id, state.created_at,
         {"definition_hash": state.definition_hash, "reason": baseline["reason"]})
     references = {state.preparation_event_id}
-    if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
-            or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
-                   or row.cleaned_at != state.created_at for row in slots)):
-        raise _bad()
     seeds = baseline["rooms"]
     if (type(seeds) is not list or any(type(row) is not dict or set(row) != {"slot_id", "room_id", "level", "version_id"}
                                     for row in seeds)
@@ -154,8 +161,42 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
     ordered = sorted(versions, key=lambda row: _int(row.sequence, 1))
     if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
         raise _bad()
-    current, at, seed_count = {}, state.created_at, 0
-    for version in ordered:
+    clean_order = sorted(clearings, key=lambda row: _int(row.sequence, 1))
+    if [row.sequence for row in clean_order] != list(range(1, len(clean_order) + 1)):
+        raise _bad()
+    cuts = [_int(row.after_version_sequence, len(seeds), len(ordered)) for row in clean_order]
+    if cuts != sorted(cuts):
+        raise _bad()
+    operations = [(row.sequence - 1, 1, 0, row) for row in ordered]
+    operations.extend((row.after_version_sequence, 0, row.sequence, row) for row in clean_order)
+    current, at, seed_count, version_count, pending = {}, state.created_at, 0, 0, None
+    for _, kind, _, item in sorted(operations, key=lambda operation: operation[:3]):
+        if kind == 0:
+            from terralocal.server.domain import building_clearing
+
+            row = item
+            _uuid(row.id)
+            if (pending is not None or seed_count != len(seeds) or row.after_version_sequence != version_count
+                    or row.account_id != state.account_id or row.uid != state.uid or row.data_hash != state.data_hash):
+                raise _bad()
+            _int(row.cleared_at, at, state.last_observed_at)
+            quote = building_clearing.definition(data, row.slot_id, cleared, current, sequence=row.sequence,
+                after_version_sequence=row.after_version_sequence, automatic_version_id=row.automatic_version_id)
+            if not same_json_value(row.definition, quote) or row.definition_hash != fingerprint(quote):
+                raise _bad()
+            _event(get, row.event_id, CLEARED, state.account_id, row.cleared_at, building_clearing._payload(row))
+            value, progress = _advance(value, progress, row.cleared_at - at, capacity, source.labor_recover_time)
+            if value < quote["price"]["labor"]:
+                raise _bad()
+            value = value - quote["price"]["labor"] + quote["labor_grant"]
+            capacity = quote["capacity_after"]
+            cleared.append(row.slot_id)
+            cleaned_times[row.slot_id] = row.cleared_at
+            references.add(row.event_id)
+            at, pending = row.cleared_at, row if row.automatic_version_id is not None else None
+            continue
+        version = item
+        version_count += 1
         _uuid(version.id)
         if (version.account_id != state.account_id or version.uid != state.uid or version.data_hash != state.data_hash
                 or version.slot_id not in cleared or version.state != "COMPLETED"
@@ -180,6 +221,10 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
         else:
             if seed_count != len(seeds):
                 raise _bad()
+            automatic = pending is not None
+            if automatic and (version.id != pending.automatic_version_id or version.slot_id != pending.slot_id
+                    or version.sequence != pending.after_version_sequence + 1 or version.started_at != pending.cleared_at):
+                raise _bad()
             if version.origin == "BUILD":
                 if previous is not None or version.previous_id is not None or type(version.level) is not int or version.level != 1:
                     raise _bad()
@@ -189,7 +234,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
                     raise _bad()
             else:
                 raise _bad()
-            definition = _definition(source, version.slot_id, version.room_id, version.level, current, previous)
+            definition = _definition(source, version.slot_id, version.room_id, version.level, current, previous,
+                                     automatic=automatic)
             value, progress = _advance(value, progress, version.started_at - at, capacity, source.labor_recover_time)
             if value < definition["labor"]:
                 raise _bad()
@@ -202,14 +248,19 @@ def _validated(data, state, slots, versions, get, legacy_conflict):
         if not same_json_value(version.definition, definition) or version.definition_hash != fingerprint(definition):
             raise _bad()
         current[version.slot_id], at = version, version.started_at
+        pending = None
         if seed_count == len(seeds):
             if source.power(_placements(current))["available"] < 0:
                 raise _bad()
             for ident in current:
                 _floor(source, ident, current)
-    if seed_count != len(seeds) or source.control_slot_id not in current:
+    if pending is not None or seed_count != len(seeds) or source.control_slot_id not in current:
         raise _bad()
-    if len(references) != 1 + 2 * (len(versions) - seed_count):
+    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings):
+        raise _bad()
+    if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
+            or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
+                   or row.cleaned_at != cleaned_times[row.slot_id] for row in slots)):
         raise _bad()
     for slot in slots:
         expected = current.get(slot.slot_id)
@@ -242,9 +293,10 @@ def _conflict(ctx, *, include_training=True):
 def history(ctx):
     state = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
     slots, versions = ctx.rows(m.NativeBuildingSlot), ctx.rows(m.BuildingRoomVersion)
+    clearings = ctx.rows(m.BuildingSlotClearing)
     try:
         current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
-                                      _conflict(ctx, include_training=False) if state else False)
+                                      _conflict(ctx, include_training=False) if state else False, clearings)
         actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
             m.DomainEvent.event_type.in_(EVENTS))))
         if actual != expected:
@@ -410,6 +462,11 @@ def inspect(ctx):
                   "capacity": source.capacity([slot.slot_id for slot in slots])},
         "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
         "rooms": {slot: {"roomId": room.room_id, "level": room.level, "versionId": room.id} for slot, room in current.items()},
+        "clearings": [{"id": row.id, "slotId": row.slot_id, "sequence": row.sequence,
+            "clearedAt": row.cleared_at, "afterVersionSequence": row.after_version_sequence,
+            "automaticVersionId": row.automatic_version_id, "laborGrant": row.definition["labor_grant"],
+            "items": row.definition["price"]["items"]}
+            for row in sorted(ctx.rows(m.BuildingSlotClearing), key=lambda item: item.sequence)],
         "versions": [{"id": row.id, "sequence": row.sequence, "slotId": row.slot_id, "roomId": row.room_id,
                       "level": row.level, "origin": row.origin, "previousId": row.previous_id,
                       "completedAt": row.completed_at} for row in sorted(versions, key=lambda row: row.sequence)]}
@@ -425,18 +482,27 @@ def preflight(data, path):
         models = (m.NativeBuildingAccount, m.NativeBuildingSlot, m.BuildingRoomVersion)
         managed = {model.__tablename__ for model in models}
         names = tuple(sorted(EVENTS))
+        placeholders = ",".join("?" for _ in names)
+        version = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
         if not managed <= tables:
             from terralocal.server.persistence.migrations import (
                 BUILDING_CONSTRUCTION_REVISION,
                 revision_at_least,
             )
 
-            version = db.execute("SELECT version_num FROM alembic_version").fetchone() if "alembic_version" in tables else None
-            orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (?,?,?) LIMIT 1", names).fetchone()
+            orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (" + placeholders + ") LIMIT 1", names).fetchone()
                       if "domain_events" in tables else None)
-            if managed & tables or orphan or version and revision_at_least(version[0], BUILDING_CONSTRUCTION_REVISION):
+            if (managed & tables or m.BuildingSlotClearing.__tablename__ in tables or orphan
+                    or version and revision_at_least(version[0], BUILDING_CONSTRUCTION_REVISION)):
                 raise ValueError("基建版本保存缺少已声明的账户、舱位或版本表")
             return
+        if m.BuildingSlotClearing.__tablename__ in tables:
+            models += (m.BuildingSlotClearing,)
+        elif version:
+            from terralocal.server.persistence.migrations import BUILDING_CLEARING_REVISION, revision_at_least
+
+            if revision_at_least(version[0], BUILDING_CLEARING_REVISION):
+                raise ValueError("基建清理保存缺少已声明的清理来源表")
         for model in models:
             columns = {r[1] for r in db.execute('PRAGMA table_info("' + model.__tablename__ + '")')}
             if not {column.name for column in model.__table__.columns} <= columns:
@@ -450,6 +516,8 @@ def preflight(data, path):
             return SimpleNamespace(**values)
 
         def rows(model, account=None):
+            if model is m.BuildingSlotClearing and model.__tablename__ not in tables:
+                return []  # A pre-0067 save has no clearing ledger; migration only adds it empty.
             query = 'SELECT * FROM "' + model.__tablename__ + '"'
             args = () if account is None else (account,)
             if args:
@@ -466,7 +534,8 @@ def preflight(data, path):
             return convert(model, row) if row is not None else None
 
         states, slots, versions = rows(m.NativeBuildingAccount), rows(m.NativeBuildingSlot), rows(m.BuildingRoomVersion)
-        accounts = {row.account_id for row in states + slots + versions}
+        clearings = rows(m.BuildingSlotClearing)
+        accounts = {row.account_id for row in states + slots + versions + clearings}
         expected = set()
         try:
             for account in accounts:
@@ -474,10 +543,10 @@ def preflight(data, path):
                     or rows(m.BuildingOperatorAssignment, account))
                 _, references = _validated(data, next((row for row in states if row.account_id == account), None),
                     [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
-                    get, conflict)
+                    get, conflict, [row for row in clearings if row.account_id == account])
                 expected |= references
         except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError("基建房间版本、来源或无人机账本不匹配") from error
-        actual = {row[0] for row in db.execute("SELECT id FROM domain_events WHERE event_type IN (?,?,?)", names)}
+        actual = {row[0] for row in db.execute("SELECT id FROM domain_events WHERE event_type IN (" + placeholders + ")", names)}
         if actual != expected:
             raise ValueError("基建事件集合与版本来源不一致")

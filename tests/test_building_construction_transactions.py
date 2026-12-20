@@ -408,7 +408,7 @@ def test_missing_version_table_in_declared_schema_cannot_be_recreated_silently(r
 def test_0065_migration_only_adds_empty_version_tables_and_preserves_all_existing_rows(runtime):
     runtime.database.close()
     with sqlite3.connect(runtime.settings.database_path) as db:
-        for table in ("native_building_slots", "building_room_versions", "native_building_accounts"):
+        for table in ("building_slot_clearings", "native_building_slots", "building_room_versions", "native_building_accounts"):
             db.execute('DROP TABLE "' + table + '"')
         db.execute("UPDATE alembic_version SET version_num=?", (BUILDING_TRAINING_REVISION,))
     before = rows(runtime)
@@ -418,7 +418,8 @@ def test_0065_migration_only_adds_empty_version_tables_and_preserves_all_existin
         for table, value in before.items():
             if table != "alembic_version":
                 assert after[table] == value
-        assert set(after) - set(before) == {"native_building_accounts", "native_building_slots", "building_room_versions"}
+        assert set(after) - set(before) == {"native_building_accounts", "native_building_slots", "building_room_versions",
+                                           "building_slot_clearings"}
         assert after["alembic_version"] == [(REVISION,)]
     finally:
         cold.database.close()

@@ -880,6 +880,25 @@ class BuildingRoomVersion(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class BuildingSlotClearing(Base):
+    __tablename__ = "building_slot_clearings"
+    __table_args__ = (UniqueConstraint("account_id", "sequence"), UniqueConstraint("account_id", "slot_id"),
+        CheckConstraint("sequence > 0 AND after_version_sequence >= 0 AND cleared_at >= 0"))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    sequence: Mapped[int] = mapped_column(Integer)
+    slot_id: Mapped[str] = mapped_column(String(128))
+    after_version_sequence: Mapped[int] = mapped_column(Integer)
+    automatic_version_id: Mapped[str | None] = mapped_column(
+        ForeignKey("building_room_versions.id", ondelete="RESTRICT"), nullable=True, unique=True)
+    cleared_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class NativeTrainingRoom(Base):
     __tablename__ = "native_training_rooms"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
