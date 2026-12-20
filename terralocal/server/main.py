@@ -249,6 +249,9 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(campaign_battles.router(runtime))
     app.include_router(campaign_claims.router(runtime))
     app.include_router(missions.router(runtime))
+    from terralocal.server.protocol import building_training
+
+    app.include_router(building_training.router(runtime))
     app.include_router(roguelike.router(runtime))
     from terralocal.server.protocol import crisis_v2
 

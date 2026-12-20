@@ -222,6 +222,13 @@ class StartupInputs:
         self.roster_mission_catalog = roster_catalog(self.data)
         if self.data:
             self.data.roster_mission_catalog = self.roster_mission_catalog
+        from terralocal.server.domain.building_training import preflight as training_preflight
+        from terralocal.server.gamedata.building_training import catalog as training_catalog
+
+        self.training_catalog = training_catalog(self.data)
+        if self.data:
+            self.data.training_catalog = self.training_catalog
+        training_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -391,6 +398,9 @@ class Runtime(StartupInputs):
             # rollover. Reasserting that view's changes is safe after syncData.
             period_at = last_refreshed_at(ctx) if campaign_available(ctx.data) else ctx.now
             before = SyncDataAssembler(ctx, period_at=period_at).assemble()
+            from terralocal.server.domain.building_training import reconcile as reconcile_training
+
+            reconcile_training(ctx)
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
             reconcile_credit(ctx)
@@ -439,6 +449,9 @@ class Runtime(StartupInputs):
             session.flush()
             after = SyncDataAssembler(ctx).assemble()
             delta = diff(before, after)
+            if "TRAINING" in after.get("building", {}).get("rooms", {}):
+                # Reassert timers against the client's earlier clock baseline.
+                delta["modified"]["building"] = after["building"]
             if getattr(ctx.data, "social_shop_catalog", None) is not None:
                 delta["modified"].setdefault("shop", {})["SOCIAL"] = after["shop"]["SOCIAL"]
             from terralocal.server.domain.periodic_missions import reassert as reassert_periodic
@@ -470,6 +483,10 @@ class Runtime(StartupInputs):
         with self.maintenance, self.database.transaction() as session:
             account, local_session = authenticate_session(session, token, uid)
             ctx = Context(session, self.require_data(), account.id, local_session=local_session)
+            from terralocal.server.domain.building_training import reconcile as reconcile_training
+
+            if reconcile_training(ctx):
+                ctx.profile.revision += 1
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 

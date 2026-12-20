@@ -15,7 +15,7 @@ from pydantic import Field, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
-from terralocal.server.domain import accounts, mail, mail_collection, mail_supplies
+from terralocal.server.domain import accounts, building_training, mail, mail_collection, mail_supplies
 from terralocal.server.domain.clock import ServerClock
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
@@ -36,7 +36,7 @@ class GM(s.Command):
     @model_validator(mode="after")
     def required_identifier(self):
         if self.action in {"grant-item", "set-item", "grant-operator", "set-acquisition-count", "unlock-stage",
-                           "queue-mainline-cache", "send-collection-mail"}:
+                           "queue-mainline-cache", "send-collection-mail", "prepare-training-room"}:
             if self.id is None:
                 raise ValueError("该 GM 操作需要标识")
         return self
@@ -176,6 +176,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     "mails": mail.inspect_mail(ctx),
                     "mailCollection": mail_collection.inspect(ctx),
                     "mailSupplies": mail_supplies.inspect(ctx),
+                    "training": building_training.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
@@ -226,6 +227,9 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                 ctx.acquire_operator(payload.id)
             elif payload.action == "complete-roster":
                 outcome = accounts.complete_roster(ctx)
+            elif payload.action == "prepare-training-room":
+                outcome = building_training.prepare_room(ctx, payload.id, payload.value,
+                    preparation=payload.title, actor="admin")
             elif payload.action == "set-acquisition-count":
                 from terralocal.server.domain.acquisitions import set_verified_count
 
@@ -264,6 +268,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             extra = ({"cache": outcome} if payload.action == "queue-mainline-cache" else
                      {"collectionMail": outcome} if payload.action == "send-collection-mail" else
                      {"roster": outcome} if payload.action == "complete-roster" else
+                     {"trainingRoom": outcome} if payload.action == "prepare-training-room" else
                      {"acquisition": outcome}) if outcome else {}
             return {"ok": True, "revision": ctx.profile.revision, **extra}
 

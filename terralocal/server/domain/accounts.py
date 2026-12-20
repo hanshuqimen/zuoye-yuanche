@@ -66,6 +66,9 @@ def complete_roster(ctx: Context) -> dict:
     Repeated applications update existing instances and never grant duplicate tokens.
     Levels advance only as far as required to unlock the requested skill training.
     """
+    if ctx.session.scalar(select(m.TrainingJob.id).where(
+            m.TrainingJob.account_id == ctx.account_id, m.TrainingJob.state == "RUNNING").limit(1)) is not None:
+        raise DomainError("TRAINING_ACTIVE_GM_CONFLICT", "专精训练进行中，不能用全干员预设覆盖技能状态", 409)
     trust_limit = maximum_trust(ctx.data)
     targets = {cid: _full_roster_target(char) for cid, char in ctx.data.characters.items()
                if cid.startswith("char_") and not char.get("isNotObtainable")}

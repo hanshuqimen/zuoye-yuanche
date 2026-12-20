@@ -148,6 +148,11 @@ class SyncDataAssembler:
         credit = credit_snapshot(ctx, at=self.period_at)
         if credit is not None:
             social = {**(social or {}), "yesterdayReward": credit}
+        from terralocal.server.domain.building_training import snapshot as training_snapshot
+
+        building = training_snapshot(ctx) or {}
+        if furniture:
+            building["furniture"] = {row.item_id: {"count": row.count, "inUse": 0} for row in furniture}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
                 **({"social": social} if social is not None else {}),
                 **({"mainline": mainline_record_snapshot(ctx)}
@@ -162,8 +167,7 @@ class SyncDataAssembler:
                 **({"gacha": headhunting_snapshot(ctx, at=self.period_at)} if "gacha_table" in ctx.data.manifest["tables"] else {}),
                 **initial_display(ctx),
                 **self.namecard(),
-                **({"building": {"furniture": {row.item_id: {"count": row.count, "inUse": 0}
-                                               for row in furniture}}} if furniture else {}),
+                **({"building": building} if building else {}),
                 "troop": {"chars": {str(o.id): self.operator(o, skills, equipment.get(o.id)) for o in operators}, "squads": squads,
                           "curCharInstId": max((o.id for o in operators), default=0),
                           "curSquadCount": len(squads), "charGroup": {}},

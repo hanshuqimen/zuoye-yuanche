@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "distinct_passed": 48,
+  "new_distinct_passed": 44,
+  "related_distinct_passed": 4,
+  "successful_executions": 53,
+  "test_results": [
+    {
+      "id": "tests.test_building_training.test_native_cost_timer_completion_delta_and_operation_source_once",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_offline_due_job_survives_cold_start_and_completes_without_confirmation",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[True]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_concurrent_start_and_cross_login_retry_never_charge_twice[False]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_room_cap_and_all_three_masteries_follow_distinct_costs_and_durations",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_level_one_room_refuses_mastery_two_without_charging",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[phase]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[rank]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[cost]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_invalid_growth_resources_and_unmanaged_plan_refuse_atomically[legacy-plan]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body0-422]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body1-422]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[upgradeSpecialization-body2-400]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body3-422]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body4-409]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body5-409]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body6-501]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[assignChar-body7-404]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_sparse_roles_strict_native_dto_and_unknown_sources[completeUpgradeSpecialization-body8-422]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_active_trainee_cannot_move_and_clock_rewind_freezes_remaining_work",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_failure_after_cost_or_completion_rolls_back_every_table",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[uid]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[due]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[source]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event-type]",
+      "status": "failed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[skill]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[room]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[missing-table]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_additive_0064_migration_preserves_all_prior_business_rows",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_restore_candidate_training_validation_precedes_active_replacement",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_training.test_native_cost_timer_completion_delta_and_operation_source_once",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_offline_due_job_survives_cold_start_and_completes_without_confirmation",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_room_cap_and_all_three_masteries_follow_distinct_costs_and_durations",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_corrupt_candidate_is_refused_read_only_before_initialization[event-type]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_additive_0064_migration_preserves_all_prior_business_rows",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_restore_candidate_training_validation_precedes_active_replacement",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_completed_skill_cannot_keep_an_unmanaged_timer",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_gm_full_roster_cannot_overwrite_a_running_training_job",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_deleted_training_tables_cannot_be_hidden_by_a_downgraded_stamp",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_empty_current_training_table_must_have_all_declared_columns",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_foreign_operator_account_uid_and_sdk_cannot_use_another_training_room",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_room_preparation_is_explicit_audited_and_never_overwrites",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[zero-null]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[wrong-cost-key]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[boolean-time]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_incomplete_concrete_mastery_source_never_becomes_free_or_default_training[duplicate-cost]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_prepares_room_with_csrf_reason_audit_and_no_overwrite",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_admin_due_view_is_read_only_and_game_sync_registers_completion",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_full_roster.test_full_roster_repeated_and_account_scoped_after_restart",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_full_roster.test_sandbox_creation_and_admin_apply_are_audited",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_natural_upgrade_skill_name_formation_and_player_state_sources[guide]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_mastery_uses_completed_rank_not_pending_time_or_operation_count[roster]",
+      "status": "passed",
+      "run": "checks-v3"
+    },
+    {
+      "id": "tests.test_building_training.test_preparation_refuses_legacy_assignment_even_without_a_room_row",
+      "status": "passed",
+      "run": "checks-v4"
+    }
+  ],
+  "historical_failures": [
+    {
+      "category": "corruption_fixture_not_written_to_sqlite",
+      "run": "checks-v1",
+      "corrected_by": "explicit_core_update_and_stored_JSON_type_check",
+      "retained": true
+    }
+  ],
+  "static_checks": {
+    "ruff_distinct_python_files": 14,
+    "passed": true,
+    "initial_diagnostics": 3,
+    "javascript_syntax_passed": true,
+    "javascript_observed_command_chunk": "e8805b"
+  },
+  "schema": "0065_building_training",
+  "actual_data": {
+    "requests": 13,
+    "normal_200": 9,
+    "expected_409": 4,
+    "tables": 129,
+    "root_skill_stages_audited": 2775,
+    "distinct_characters_audited": 394,
+    "unsupported_skill_stages": 9,
+    "unsupported_character_open_status_verified": false,
+    "duration_seconds": 28800,
+    "completion_events": 1,
+    "management_readonly_inspections": 2,
+    "cold_running_and_finished": true,
+    "new_local_sql_copy": true,
+    "source_preserved": true,
+    "old_business_rows_preserved_except_version_and_QA_clock": true,
+    "other_actor_preserved_in_training_run": true,
+    "opening_QA": [
+      "room preparation",
+      "E2 skill7 operator",
+      "exact training materials"
+    ],
+    "time_advance_is_QA": true,
+    "initial_catalog_audit_stopped_before_actors_or_HTTP": true,
+    "same_candidate_continued": true
+  },
+  "scope": "standard training without instructor; explicitly prepared local room",
+  "instructor_effects_implemented": false,
+  "natural_construction_implemented": false,
+  "all_root_skills_supported": false,
+  "native_gameplay": false,
+  "visual_acceptance": false,
+  "new_exe": false,
+  "new_file_sha_calculation": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "publication_redaction": {
+    "raw_assertions_exported": false,
+    "runtime_session_literals_exported": false
+  },
+  "full_goal_complete": false,
+  "source_review_guard": "Room preparation rejects a legacy assignment even if its room row is absent",
+  "source_commit": "0c6ac13af9f946cd9cbaa5bf4b59d6e4b1c84704",
+  "old_exe_schema": "0042_squad_templates"
+}

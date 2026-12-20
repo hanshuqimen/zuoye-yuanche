@@ -4,7 +4,8 @@ from collections import Counter, defaultdict
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.persistence import models as m
 
-EVENTS = {"OperatorSkillLeveled", "SquadRenamed", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived"}
+EVENTS = {"OperatorSkillLeveled", "SquadRenamed", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived",
+          "SkillMasteryCompleted"}
 
 
 def configured(data):
@@ -116,6 +117,8 @@ def record(ctx, event):
             raise
         template, params, amount = parsed["template"], parsed["params"], 0
         if event.event_type == "OperatorSkillLeveled" and template == "UpgradeSkill" and params[0] == "0":
+            amount = 1
+        elif event.event_type == "SkillMasteryCompleted" and template == "UpgradeSpecialization" and params[0] == "0":
             amount = 1
         elif event.event_type == "SquadRenamed" and template == "ChangeSquadName":
             amount = 1

@@ -833,6 +833,49 @@ class BuildingOperatorAssignment(Base):
     updated_at: Mapped[int] = mapped_column(Integer)
 
 
+class NativeTrainingRoom(Base):
+    __tablename__ = "native_training_rooms"
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    slot_id: Mapped[str] = mapped_column(String(32))
+    level: Mapped[int] = mapped_column(Integer)
+    trainee_id: Mapped[int | None] = mapped_column(ForeignKey("operators.id", ondelete="RESTRICT"), nullable=True)
+    created_at: Mapped[int] = mapped_column(Integer)
+    last_observed_at: Mapped[int] = mapped_column(Integer)
+    preparation_event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
+class TrainingJob(Base):
+    __tablename__ = "training_jobs"
+    __table_args__ = (
+        UniqueConstraint("account_id", "operator_id", "skill_id", "target_level"),
+        Index("one_running_training_per_account", "account_id", unique=True, sqlite_where=text("state = 'RUNNING'")),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    room_slot: Mapped[str] = mapped_column(String(32))
+    operator_id: Mapped[int] = mapped_column(ForeignKey("operators.id", ondelete="RESTRICT"))
+    char_id: Mapped[str] = mapped_column(String(96))
+    skill_id: Mapped[str] = mapped_column(String(96))
+    skill_index: Mapped[int] = mapped_column(Integer)
+    initial_level: Mapped[int] = mapped_column(Integer)
+    target_level: Mapped[int] = mapped_column(Integer)
+    started_at: Mapped[int] = mapped_column(Integer)
+    due_at: Mapped[int] = mapped_column(Integer)
+    last_observed_at: Mapped[int] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(16))
+    completed_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    start_event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    completion_event_id: Mapped[str | None] = mapped_column(String(36), nullable=True, unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class Mail(Base):
     __tablename__ = "mails"
     id: Mapped[int] = mapped_column(primary_key=True)
