@@ -462,6 +462,9 @@ class BackupService:
                 preflight_mission_groups(self.runtime.data, candidate.path)
                 from terralocal.server.domain.building_construction import preflight as preflight_construction
                 from terralocal.server.domain.building_morale import preflight as preflight_morale
+                from terralocal.server.domain.building_morale_cursor import (
+                    preflight as preflight_morale_cursor,
+                )
                 from terralocal.server.domain.building_staffing import preflight as preflight_staff
                 from terralocal.server.domain.building_training import preflight as preflight_training
 
@@ -469,6 +472,7 @@ class BackupService:
                 preflight_training(self.runtime.data, candidate.path)
                 preflight_staff(self.runtime.data, candidate.path)
                 preflight_morale(self.runtime.data, candidate.path)
+                preflight_morale_cursor(self.runtime.data, candidate.path)
                 candidate.initialize()
                 admit_exchange(self.runtime.gacha_exchange_catalog, candidate)
                 from terralocal.server.gamedata.voucher_shop import admit_catalog, preflight_saved_catalog

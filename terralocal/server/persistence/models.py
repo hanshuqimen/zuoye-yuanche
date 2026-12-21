@@ -880,6 +880,19 @@ class BuildingRoomVersion(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class BuildingMoraleCursor(Base):
+    __tablename__ = "building_morale_cursors"
+    __table_args__ = (CheckConstraint("observed_at >= 0"),)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    version_id: Mapped[str] = mapped_column(ForeignKey("building_morale_versions.id", ondelete="RESTRICT"))
+    observed_at: Mapped[int] = mapped_column(Integer)
+    frame: Mapped[dict] = mapped_column(JSON)
+    state_hash: Mapped[str] = mapped_column(String(64))
+
+
 class BuildingMoraleVersion(Base):
     __tablename__ = "building_morale_versions"
     __table_args__ = (UniqueConstraint("account_id", "sequence"),

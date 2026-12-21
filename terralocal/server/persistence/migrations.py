@@ -17,6 +17,7 @@ from terralocal.server.persistence.models import (
     AssistRefreshState,
     Base,
     BuildingDiyVersion,
+    BuildingMoraleCursor,
     BuildingMoraleVersion,
     BuildingRoomVersion,
     BuildingSlotClearing,
@@ -179,7 +180,8 @@ BUILDING_CLEARING_REVISION = "0067_building_clearing"
 BUILDING_DIY_REVISION = "0068_building_diy"
 BUILDING_STAFF_REVISION = "0069_building_staff"
 BUILDING_MORALE_REVISION = "0070_building_morale"
-REVISION = BUILDING_MORALE_REVISION
+BUILDING_MORALE_CURSOR_REVISION = "0071_building_morale_cursor"
+REVISION = BUILDING_MORALE_CURSOR_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -191,7 +193,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                      SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                      MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                     BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, REVISION)
+                     BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -211,7 +213,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                        SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                        MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                       BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, REVISION}
+                       BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -444,6 +446,26 @@ def _mail_attachment_schema(connection):
             ap_amount=0, ap_before=None, ap_after=None))
 
 
+def _morale_cursor_schema(connection, *, allow_adoption):
+    from terralocal.server.domain.building_morale_cursor import adoption_values
+
+    BuildingMoraleCursor.__table__.create(connection, checkfirst=True)
+    latest = {row['account_id']: row for row in connection.execute(
+        select(BuildingMoraleVersion.__table__).order_by(BuildingMoraleVersion.sequence)).mappings()}
+    existing = set(connection.execute(select(BuildingMoraleCursor.account_id)).scalars())
+    if not existing <= set(latest):
+        raise ValueError('基建心情观察状态缺少对应轨迹')
+    for account, raw in latest.items():
+        if account in existing:
+            continue
+        if not allow_adoption:
+            raise ValueError('基建心情观察状态缺失，不能自动补写已声明状态')
+        base = connection.execute(select(NativeBuildingAccount.__table__).where(
+            NativeBuildingAccount.account_id == account)).mappings().one_or_none()
+        values = adoption_values(SimpleNamespace(**raw), SimpleNamespace(**base) if base else None)
+        connection.execute(BuildingMoraleCursor.__table__.insert().values(**values))
+
+
 def upgrade(engine) -> None:
     with engine.connect() as connection:
         driver = connection.connection.driver_connection
@@ -484,6 +506,8 @@ def upgrade(engine) -> None:
                     BuildingDiyVersion.__table__.create(connection, checkfirst=True)
                     BuildingStaffVersion.__table__.create(connection, checkfirst=True)
                     BuildingMoraleVersion.__table__.create(connection, checkfirst=True)
+                    _morale_cursor_schema(connection, allow_adoption=bool(original and original[0] in
+                        SUPPORTED_REVISIONS - {BUILDING_MORALE_CURSOR_REVISION}))
                     for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
                         entity.__table__.create(connection, checkfirst=True)
                     for entity in (MainlineRecordClaim, MainlineRecordAvatar):
@@ -544,7 +568,7 @@ def upgrade(engine) -> None:
                                    MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                                    SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                                    MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                                   BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION):
+                                   BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

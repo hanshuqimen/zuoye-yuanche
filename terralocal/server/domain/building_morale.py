@@ -235,7 +235,7 @@ def validate(data, base, rooms, staff, diy, records, get):
     return previous_frame, references
 
 
-def _capture(ctx, old, *, states=None, balances=None):
+def _capture(ctx, old, *, states=None, balances=None, allow_new_zero=False):
     from terralocal.server.domain import building_staffing as staffing
 
     base, rooms, current, staff, _ = staffing.history(ctx)
@@ -254,6 +254,10 @@ def _capture(ctx, old, *, states=None, balances=None):
         for slot, room in current.items() if room.room_id != 'TRANSPORT'}
     if balances is None:
         balances = {ident: before['workers'][ident]['ap'] if ident in before['workers'] else Fraction(0) for ident in members}
+    elif allow_new_zero:
+        if not set(balances) <= set(members):
+            raise _bad()
+        balances = {ident: balances.get(ident, Fraction(0)) for ident in members}
     frame = _frame(rules, sorted(rooms, key=lambda r: r.sequence), sorted(staff, key=lambda r: r.sequence),
                    sorted(diy, key=lambda r: r.sequence), bindings, statuses, members, balances)
     return base, bindings, frame, members
@@ -264,7 +268,7 @@ def history(ctx, *, check_current=True):
     actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(
         m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == CHANGED)))
     if not records:
-        if actual:
+        if actual or ctx.session.get(m.BuildingMoraleCursor, ctx.account_id) is not None:
             raise _bad()
         return None, None
     try:
@@ -299,6 +303,9 @@ def _append(ctx, previous, origin, definition):
     row.event_id = events[0].id
     ctx.session.add(row)
     ctx.session.flush()
+    from terralocal.server.domain.building_morale_cursor import bind
+
+    bind(ctx, row)
     return row
 
 
@@ -325,14 +332,30 @@ def prepare(ctx, balances, states, *, reason):
 
 
 def _observe(ctx, last, frame):
-    if ctx.now < last.observed_at:
-        raise DomainError('BUILDING_MORALE_CLOCK_BACKWARDS', '服务器时间早于已结算心情，不能重复计算', 409)
-    if ctx.now == last.observed_at:
-        return last, False
-    after = maths.advance(_source(ctx.data), frame, ctx.now - last.observed_at).frame
+    from terralocal.server.domain import building_construction as building
+    from terralocal.server.domain.building_morale_cursor import observe
+
+    base = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
+    if base.last_observed_at < ctx.now:
+        building.reconcile(ctx)
+    return last, observe(ctx, last, frame)
+
+
+def _freeze_observation(ctx, last, point, frame):
+    """Keep one immutable endpoint when inputs change, rather than one per poll."""
+    if point.observed_at != ctx.now:
+        raise _bad()
+    if last.observed_at == ctx.now:
+        return last
     value = copy.deepcopy(last.definition)
-    value['frame'], value['command'] = _pack(after), {}
-    return _append(ctx, last, 'OBSERVE', value), True
+    value['frame'], value['command'] = _pack(frame), {}
+    return _append(ctx, last, 'OBSERVE', value)
+
+
+def _inputs(value):
+    return {**{key: item for key, item in value.items() if key not in {'frame', 'command'}},
+        'frame': {'rooms': value['frame']['rooms'], 'workers': {ident: {
+            key: item for key, item in worker.items() if key != 'ap'} for ident, worker in value['frame']['workers'].items()}}}
 
 
 def reconcile(ctx):
@@ -345,25 +368,32 @@ def reconcile(ctx):
 
 def refresh(ctx):
     """Close old inputs before recording changes made at this transaction's time."""
+    from terralocal.server.domain.building_morale_cursor import read
+
     last, frame = history(ctx, check_current=False)
     if last is None:
         return False
     last, observed = _observe(ctx, last, frame)
-    _, bindings, after, members = _capture(ctx, last.definition)
+    point, current_frame = read(ctx, last, frame)
+    balances = {ident: worker['ap'] for ident, worker in current_frame['workers'].items()}
+    _, bindings, after, members = _capture(ctx, last.definition, balances=balances, allow_new_zero=True)
     definition = _definition(bindings, after, members, last.definition['reason'])
-    comparable = {**last.definition, 'command': {}}
-    if same_json_value(definition, comparable):
+    if same_json_value(_inputs(definition), _inputs(last.definition)):
         return observed
+    last = _freeze_observation(ctx, last, point, current_frame)
     _append(ctx, last, 'INPUTS', definition)
     history(ctx)
     return True
 
 
 def set_activity(ctx, states):
+    from terralocal.server.domain.building_morale_cursor import read
+
     reconcile(ctx)
-    last, frame = history(ctx)
+    last, root_frame = history(ctx)
     if last is None:
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '设施状态需要已准备的明确心情轨迹', 409)
+    point, frame = read(ctx, last, root_frame)
     if type(states) is not dict or not states or not set(states) <= set(frame['rooms']):
         raise DomainError('BUILDING_MORALE_ACTIVITY_INVALID', '设施状态必须引用当前明确房间', 409)
     after = copy.deepcopy(frame)
@@ -372,6 +402,7 @@ def set_activity(ctx, states):
     maths.normalise(_source(ctx.data), after)
     if same_json_value(_pack(after), _pack(frame)):
         return {}
+    last = _freeze_observation(ctx, last, point, frame)
     value = copy.deepcopy(last.definition)
     value['frame'], value['command'] = _pack(after), {'states': dict(states)}
     _append(ctx, last, 'ACTIVITY', value)
@@ -380,15 +411,19 @@ def set_activity(ctx, states):
 
 
 def inspect(ctx):
-    last, frame = history(ctx)
+    from terralocal.server.domain.building_morale_cursor import read
+
+    last, root_frame = history(ctx)
     flags = {'prepared': last is not None, 'nativeAvailable': False, 'skillEffectsIncluded': False,
              'naturalInitializationVerified': False}
     if last is None:
         return flags
-    forecast = maths.advance(_source(ctx.data), frame, max(0, ctx.now - last.observed_at))
-    return {**flags, 'versionId': last.id, 'sequence': last.sequence, 'observedAt': last.observed_at,
-        'projectedAt': max(ctx.now, last.observed_at), 'clockBackwards': ctx.now < last.observed_at,
-        'policy': dict(POLICY), 'reason': last.definition['reason'], 'stored': last.definition['frame'],
+    point, frame = read(ctx, last, root_frame)
+    forecast = maths.advance(_source(ctx.data), frame, max(0, ctx.now - point.observed_at))
+    return {**flags, 'versionId': last.id, 'sequence': last.sequence, 'observedAt': point.observed_at,
+        'versionObservedAt': last.observed_at, 'observationStorage': 'cursor',
+        'projectedAt': max(ctx.now, point.observed_at), 'clockBackwards': ctx.now < point.observed_at,
+        'policy': dict(POLICY), 'reason': last.definition['reason'], 'stored': copy.deepcopy(point.frame),
         'projected': _pack(forecast.frame),
         'baseRates': {ident: maths.wire_rate_compat(rate) for ident, rate in forecast.rates.items()}}
 

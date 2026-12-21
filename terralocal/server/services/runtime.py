@@ -244,6 +244,9 @@ class StartupInputs:
         from terralocal.server.domain.building_morale import preflight as morale_preflight
 
         morale_preflight(self.data, database_path)
+        from terralocal.server.domain.building_morale_cursor import preflight as morale_cursor_preflight
+
+        morale_cursor_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
