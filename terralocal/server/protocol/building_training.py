@@ -1,8 +1,13 @@
-"""Matched training DTOs; no aliases for unverified charBuild specialization APIs."""
+"""Matched staffing/training DTOs; no aliases for unverified specialization APIs."""
+from typing import Annotated
+
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
+from terralocal.server.domain import building_staffing as staffing
 from terralocal.server.domain import building_training as training
+
+NativeInt = Annotated[StrictInt, Field(ge=-(2**31), le=2**31 - 1)]
 
 
 class EmptyRequest(BaseModel):
@@ -12,7 +17,7 @@ class EmptyRequest(BaseModel):
 class AssignChar(BaseModel):
     model_config = ConfigDict(extra="forbid")
     roomSlotId: str = Field(min_length=1, max_length=32)
-    charInstIdList: list[StrictInt] = Field(max_length=2)
+    charInstIdList: list[NativeInt]
 
 
 class UpgradeSpecialization(BaseModel):
@@ -22,6 +27,11 @@ class UpgradeSpecialization(BaseModel):
 
 def router(runtime):
     api = APIRouter()
+    source = getattr(runtime, 'building_staff_catalog', None)
+    capacity = max([2, *[value for levels in source.rooms.values() for value in levels]]) if source else 2
+
+    class BoundedAssignChar(AssignChar):
+        charInstIdList: list[NativeInt] = Field(max_length=capacity)
 
     def mutate(request, operation, payload, action):
         from terralocal.server.main import credentials
@@ -30,9 +40,10 @@ def router(runtime):
         return runtime.mutate(*credentials(request), key, operation, payload, action, account_scoped=True)
 
     @api.post("/building/assignChar")
-    def assign(payload: AssignChar, request: Request):
+    def assign(payload: BoundedAssignChar, request: Request):
+        # Preserve the historical receipt namespace and request shape across the dispatcher change.
         return mutate(request, "training-assign", payload.model_dump(),
-                      lambda ctx: training.assign(ctx, payload.roomSlotId, payload.charInstIdList))
+                      lambda ctx: staffing.assign_native(ctx, payload.roomSlotId, payload.charInstIdList))
 
     @api.post("/building/upgradeSpecialization")
     def start(payload: UpgradeSpecialization, request: Request):

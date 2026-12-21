@@ -251,6 +251,28 @@ def assign(ctx, slot_id, positions):
     return {}
 
 
+def assign_native(ctx, slot_id, positions):
+    """Keep training's existing transaction; ordinary rooms require an explicit AP source."""
+    from terralocal.server.domain import building_construction as building
+    from terralocal.server.domain import building_morale as morale
+    from terralocal.server.domain import building_training as training
+
+    state, _, _, current = building.history(ctx)
+    if state is None:
+        return training.assign(ctx, slot_id, positions)
+    room = current.get(slot_id)
+    if room is None:
+        raise DomainError('BUILDING_STAFF_ROOM_REQUIRED', '进驻舱位尚无已建房间', 409)
+    if room.room_id == 'TRAINING':
+        return training.assign(ctx, slot_id, positions)
+    if room.room_id not in _source(ctx.data).rooms:
+        raise DomainError('BUILDING_STAFF_ROOM_UNVERIFIED', '此房间类型尚无已接通的普通进驻规则', 501)
+    last, _ = morale.history(ctx)
+    if last is None:
+        raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
+    return assign(ctx, slot_id, positions)
+
+
 def release_for_training(ctx, slot_id, operator_id):
     if operator_id is None or not ctx.rows(m.BuildingStaffVersion):
         return False
@@ -273,8 +295,10 @@ def construction_guard(ctx, slot_id, room_id, level, *, base=None):
 def inspect(ctx, *, base=None):
     _, _, _, records, layout = history(ctx, base=base)
     latest = max(records, key=lambda r: r.sequence) if records else None
+    has_morale = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id) is not None
     return {'available': getattr(ctx.data, 'building_staff_catalog', None) is not None,
-        'nativeAssignmentAvailable': False, 'moraleSupported': False, 'buffEffectsSupported': False,
+        'nativeAssignmentAvailable': has_morale, 'nativeAssignmentVerified': False,
+        'baseMoralePersisted': has_morale, 'moraleSupported': False, 'buffEffectsSupported': False,
         'positions': layout, 'qualificationAtAssignment': latest.definition['members'] if latest else {},
         'versions': [{'id': row.id, 'sequence': row.sequence, 'origin': row.origin,
             'roomVersionId': row.room_version_id, 'afterVersionSequence': row.after_version_sequence,

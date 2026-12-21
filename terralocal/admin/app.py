@@ -4,20 +4,23 @@ import secrets
 import time
 from pathlib import Path
 from threading import Lock
+from typing import Annotated
 from urllib.parse import urlsplit
 
 from argon2.exceptions import VerificationError
 from fastapi import Depends, FastAPI, Request
+from fastapi import Path as RequestPath
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import Field, model_validator
+from pydantic import Field, StrictInt, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
 from terralocal.server.domain import (
     accounts,
     building_construction,
+    building_morale,
     building_training,
     mail,
     mail_collection,
@@ -31,8 +34,14 @@ from terralocal.server.protocol.sync import SyncDataAssembler
 from terralocal.server.services.backups import BackupService
 
 
+class PrepareBuildingMorale(s.Command):
+    balances: dict[str, StrictInt] = Field(max_length=2048)
+    states: dict[str, str] = Field(max_length=256)
+    reason: str = Field(min_length=1, max_length=500)
+
+
 class GM(s.Command):
-    accountId: int = Field(ge=1)
+    accountId: int = Field(ge=1, le=2**63 - 1)
     action: str
     id: str | None = Field(default=None, min_length=1, max_length=96, pattern=r"^\S+$")
     value: int = Field(default=0, ge=0, le=1_000_000_000)
@@ -223,10 +232,21 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                          and (key not in sources or sources[key]["scheduled_at"] <= now <= sources[key]["supply_expires_at"])}
                         for key, r in catalog["entries"].items()] if catalog else []}
 
+    @app.post('/api/accounts/{account_id}/construction/morale/prepare', dependencies=[Depends(authorize)])
+    def prepare_building_morale(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: PrepareBuildingMorale):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_morale.prepare(ctx, payload.balances, payload.states, reason=payload.reason)
+            ctx.profile.revision += 1
+            audit(session, 'prepare-building-morale', account_id, balances=payload.balances,
+                  states=payload.states, reason=payload.reason, policy=dict(building_morale.POLICY))
+            return {'ok': True, 'morale': building_morale.inspect(ctx)}
+
     @app.post("/api/gm", dependencies=[Depends(authorize)])
     def gm(payload: GM):
         with runtime.maintenance, runtime.database.transaction() as session:
             ctx = Context(session, runtime.require_data(), payload.accountId)
+            building_morale.reconcile(ctx)
             outcome = None
             if payload.action in {"grant-item", "set-item"}:
                 ctx.change_item(payload.id, payload.value if payload.action == "grant-item" else
@@ -270,6 +290,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                 outcome = queue(ctx, payload.id, payload.title, [r.model_dump() for r in payload.rewards])
             else:
                 raise DomainError("NOT_IMPLEMENTED", "该 GM 操作尚未实现", 501)
+            building_morale.refresh(ctx)
             ctx.profile.revision += 1
             audit(session, payload.action, ctx.account_id, id=payload.id, value=payload.value,
                   title=payload.title, rewards=[r.model_dump() for r in payload.rewards], outcome=outcome)

@@ -421,6 +421,7 @@ def inspect(ctx):
     point, frame = read(ctx, last, root_frame)
     forecast = maths.advance(_source(ctx.data), frame, max(0, ctx.now - point.observed_at))
     return {**flags, 'versionId': last.id, 'sequence': last.sequence, 'observedAt': point.observed_at,
+        'wireProjectionAvailable': True, 'wireScope': 'explicit-base-only',
         'versionObservedAt': last.observed_at, 'observationStorage': 'cursor',
         'projectedAt': max(ctx.now, point.observed_at), 'clockBackwards': ctx.now < point.observed_at,
         'policy': dict(POLICY), 'reason': last.definition['reason'], 'stored': copy.deepcopy(point.frame),

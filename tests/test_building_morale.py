@@ -106,7 +106,7 @@ def test_no_profile_is_implicitly_created_by_sync_assignment_or_cold_start(runti
         cold.database.close()
 
 
-def test_preparation_freezes_explicit_balances_inputs_and_policy_without_native_projection(runtime):
+def test_preparation_freezes_explicit_balances_inputs_and_policy_with_wire_projection(runtime):
     dorm(runtime)
     prepare(runtime, balances={'1': 1234, '2': 2345, '3': 3456})
     result = view(runtime)
@@ -115,7 +115,8 @@ def test_preparation_freezes_explicit_balances_inputs_and_policy_without_native_
     assert result['stored']['workers']['1']['slot_id'] == 'dorm_a'
     assert result['policy']['new_operator_ap'] == 'explicit-zero'
     assert result['sequence'] == 1 and versions(runtime)[0][2] == 'PREPARE'
-    assert 'chars' not in sync(runtime)['user']['building']
+    projected = sync(runtime)['user']['building']['chars']['1']
+    assert projected['ap'] == 1234 and projected['roomSlotId'] == 'dorm_a'
     reject(runtime, lambda: prepare(runtime, key='replace-not-permitted'), 409)
 
 

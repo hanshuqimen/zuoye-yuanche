@@ -1,8 +1,8 @@
-"""Room/labor projection for explicitly versioned, unstaffed construction saves.
+"""Room/labor projection for explicitly versioned construction saves.
 
-No workers, morale, production jobs, orders, clues or recruitment refreshes are
-invented. Empty nodes follow clear DTOs and public wire shapes; their native UI
-consumption remains a separate acceptance gate.
+Worker positions and AP are projected only from their explicit histories.
+Production jobs, orders, clues and recruitment refreshes are not invented.
+Native UI consumption remains a separate acceptance gate.
 """
 import copy
 
@@ -111,4 +111,9 @@ def snapshot(ctx):
     _, _, _, _, placements = staff.history(ctx, base=(state, versions, current))
     for slot_id, positions in placements.items():
         result["roomSlots"][slot_id]["charInstIds"] = list(positions)
+    from terralocal.server.protocol.building_morale import snapshot as morale_snapshot
+
+    characters = morale_snapshot(ctx)
+    if characters is not None:
+        result['chars'] = characters
     return result

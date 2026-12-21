@@ -1,0 +1,605 @@
+{
+  "passed": true,
+  "schema": "0071_building_morale_cursor",
+  "distinct_passed": 86,
+  "new_native_wire_checks": 39,
+  "affected_persistence_checks": 40,
+  "affected_cursor_checks": 3,
+  "affected_building_and_training_checks": 4,
+  "successful_check_executions": 87,
+  "failed_executions_retained": 4,
+  "setup_code_error_executions": 1,
+  "assertion_failure_executions": 3,
+  "repeated_pass_reason": "One management happy path rechecked only after adding signed-int64 path/GM bounds.",
+  "failure_scope": "Initial app creation referenced StaffCatalog.capacities instead of rooms; both new references fixed before retry. Legacy session receipt is intentionally promoted into account scope without replay, old row preserved. Two complete-roster fixture failures lacked base definitions; explicit authored complete fixture and a negative whole-transaction rollback case added, no product validation relaxed.",
+  "ruff_python_files_passed": 8,
+  "initial_import_or_unused_errors_fixed": 7,
+  "runs": {
+    "native-morale-smoke-v1": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_native_dorm_accepts_three_positions_and_delta_has_matching_ap_indices",
+          "status": "error"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_preparation_requires_auth_csrf_and_records_one_audit",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-smoke-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_native_dorm_accepts_three_positions_and_delta_has_matching_ap_indices",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-contracts-v1": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_ap_wire_floor_rate_and_current_skin_are_distinct_from_exact_stored_fraction",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_native_moving_worker_updates_both_rooms_and_character_projection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_no_ap_native_assignment_refuses_without_implicitly_preparing_balances",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions0-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions1-404]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions2-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions3-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[output_a-positions4-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[absent-positions5-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions6-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions7-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions8-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions9-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_native_requests_preserve_every_row[dorm_a-positions10-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_native_training_uses_original_transaction_and_ordinary_to_training_release",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_old_training_assign_receipts_replay_without_running_new_dispatch[account]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_old_training_assign_receipts_replay_without_running_new_dispatch[session]",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_concurrent_native_duplicate_creates_one_placement_and_one_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[missing-balance-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[wrong-room-state-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[bool-balance-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[float-balance-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[extra-field-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_bad_management_preparation_rolls_back_every_row_and_never_defaults[blank-reason-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_audit_failure_cannot_leave_prepared_morale_without_its_audit",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_building_sync_reasserts_ap_for_the_clients_previous_clock_baseline",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_native_receipt_replays_across_relogin_without_advancing_or_moving_again",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_unknown_native_field_is_rejected_instead_of_becoming_an_implicit_option",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_existing_gm_roster_actions_keep_prepared_ap_consistent_and_record_new_zero_policy[grant-operator]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_existing_gm_roster_actions_keep_prepared_ap_consistent_and_record_new_zero_policy[complete-roster]",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_unknown_gm_action_rolls_back_its_preceding_ap_observation",
+          "status": "passed"
+        }
+      ],
+      "passed": 29,
+      "failed": 2,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-contracts-v2": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_old_training_assign_receipts_replay_without_running_new_dispatch[session]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_existing_gm_roster_actions_keep_prepared_ap_consistent_and_record_new_zero_policy[complete-roster]",
+          "status": "failed"
+        }
+      ],
+      "passed": 1,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-contracts-v3": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_existing_gm_roster_actions_keep_prepared_ap_consistent_and_record_new_zero_policy[complete-roster]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_gm_complete_roster_with_missing_base_definitions_rolls_back_all_new_operators_and_ap",
+          "status": "passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-shared-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_morale.test_no_profile_is_implicitly_created_by_sync_assignment_or_cold_start",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_preparation_freezes_explicit_balances_inputs_and_policy_with_wire_projection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[missing-balance]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[unknown-balance]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[int-key]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[negative]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[over-cap]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[bool]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[float]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[missing-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[unknown-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[bad-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_move_settles_old_dorm_inputs_before_switching_to_work",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_dorm_upgrade_changes_future_recovery_without_rewriting_old_inputs",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_diy_change_settles_previous_ambience_and_only_changes_future_recovery",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_fractional_remainder_survives_restart_and_split_observations",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_cached_receipt_does_not_reapply_time_or_placement",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_clock_rollback_refuses_without_rewriting_any_trajectory_or_other_rows",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_activity_transition_charges_only_the_previous_active_interval",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_training_transition_releases_dorm_and_keeps_trainee_base_ap_constant",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_concurrent_duplicate_move_has_one_input_transition_and_one_elapsed_interval",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_failure_after_old_ap_observation_rolls_back_staff_labor_events_and_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_0069_migration_adds_an_empty_trajectory_table_without_initializing_balances",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[ap-with-recomputed-hash]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[noncanonical-fraction]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[event]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[members]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[cuts]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[denominator]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[orphan-event]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[old-stamp]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[missing-table]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[empty-table-missing-column]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_restore_cannot_trigger_safety_backup_or_replace_live_database",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_management_projects_ap_without_changing_rows_or_claiming_native_support",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_new_operator_uses_explicit_zero_policy_without_reinitializing_existing_workers",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_changed_qualification_is_frozen_at_transition_and_never_rewrites_previous_members",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_unrecorded_external_assignment_is_rejected_instead_of_retroactively_rebasing",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_new_facility_and_placement_do_not_silently_claim_production_has_started",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_identical_request_keys_and_operator_balances_are_isolated_between_accounts",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_query_count_does_not_grow_with_observation_count",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_fatigue_boundaries_are_exact_across_cursor_observations_without_history_growth",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_0070_adoption_copies_verified_endpoint_and_preserves_every_old_row",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_native_wire.test_native_build_upgrade_complete_delta_and_relogin_retry_charge_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_native_wire.test_independent_prepared_training_keeps_its_existing_wire_shape",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_training.test_native_cost_timer_completion_delta_and_operation_source_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_training.test_offline_due_job_survives_cold_start_and_completes_without_confirmation",
+          "status": "passed"
+        }
+      ],
+      "passed": 47,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "native-morale-range-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_morale_wire.test_management_account_identifier_is_bounded_before_sql_lookup[0-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_account_identifier_is_bounded_before_sql_lookup[-1-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_account_identifier_is_bounded_before_sql_lookup[9223372036854775808-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_account_identifier_is_bounded_before_sql_lookup[9223372036854775807-404]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_gm_account_overflow_refuses_before_observation_or_sql_binding",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_wire.test_management_preparation_requires_auth_csrf_and_records_one_audit",
+          "status": "passed"
+        }
+      ],
+      "passed": 6,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  },
+  "actual_data": {
+    "passed": true,
+    "version": "V077/77.6.0 Change123576/2026-09-17/client2.7.71",
+    "schema": "0071_building_morale_cursor",
+    "tables": 137,
+    "owned_AP_members": 5,
+    "selected_workers": 5,
+    "http_calls": 16,
+    "game_http_calls": 10,
+    "admin_http_calls": 6,
+    "calls": [
+      {
+        "name": "prepare-without-login",
+        "surface": "admin",
+        "status": 401
+      },
+      {
+        "name": "admin-session",
+        "surface": "admin",
+        "status": 200
+      },
+      {
+        "name": "prepare-without-csrf",
+        "surface": "admin",
+        "status": 403
+      },
+      {
+        "name": "prepare-explicit-ap",
+        "surface": "admin",
+        "status": 200
+      },
+      {
+        "name": "initial-full-sync",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "five-slot-dorm",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "after-five-slot-full",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "building-sixty-seconds",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "after-sixty-seconds-full",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "native-move-power",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "after-move-full",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "after-thirty-work-seconds",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "cached-native-move",
+        "surface": "game",
+        "status": 200
+      },
+      {
+        "name": "foreign-worker",
+        "surface": "game",
+        "status": 404
+      },
+      {
+        "name": "prepare-does-not-overwrite",
+        "surface": "admin",
+        "status": 409
+      },
+      {
+        "name": "management-state",
+        "surface": "admin",
+        "status": 200
+      }
+    ],
+    "additional_cold_and_new_local_copy_sync_calls": 2,
+    "new_ap_versions": 4,
+    "new_staff_versions": 2,
+    "initial_AP": 6000000,
+    "final_selected_AP": [
+      6008400,
+      6017100,
+      6017100,
+      6017100,
+      6017100
+    ],
+    "projection_fields_checked": true,
+    "five_slot_assignment": true,
+    "full_delta": true,
+    "rejected_requests_all_tables_rollback": true,
+    "one_admin_preparation_audit": true,
+    "cached_move_no_writes": true,
+    "old_rows_preserved_except_explicit_candidate_clock": true,
+    "clock_advance_seconds": 90,
+    "source_sql_unchanged": true,
+    "cold_all_tables_and_user": true,
+    "new_local_sql_copy_all_tables_and_user": true,
+    "native_assignment_endpoint_enabled": true,
+    "android_inputs": 0,
+    "native_client_acceptance": false,
+    "json_private_alias_officially_verified": false,
+    "visit_skin_is_equipped_local_policy": true,
+    "natural_initialization": false,
+    "buff_effects_included": false,
+    "new_exe": false,
+    "file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "rea_plain_metadata_only": true,
+  "private_bubble_wire_alias_source": "Public compatibility reference; clear index has privateBubble, no JSON attribute alias table",
+  "private_bubble_alias_officially_verified": false,
+  "visit_skin_policy": "equipped operator skin, local compatibility choice",
+  "favor_bubble_production_implemented": false,
+  "ap_integer_projection": "floor exact balance; nearest-ties-positive-infinity rate reference",
+  "native_assignment_endpoint_enabled_for_explicit_ap": true,
+  "legacy_receipt_identity_preserved": true,
+  "management_preparation_with_audit": true,
+  "gm_before_after_morale_hooks": true,
+  "native_client_acceptance": false,
+  "buff_effects_implemented": false,
+  "natural_initialization": false,
+  "current_performance_gate_passed": false,
+  "old_performance_numbers_apply_to_prior_afd3960_only": true,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "protected_method_decode": false,
+  "new_exe": false,
+  "new_file_sha": false,
+  "download_verification": false,
+  "publication_remote_file_readback": false,
+  "third_party_public_source_read_for_research": true,
+  "full_goal_complete": false,
+  "source_commit": "c821cc036349b1c194dce7b8bc4cdeb4bdb1db83",
+  "old_exe_schema": "0042_squad_templates"
+}
