@@ -1,0 +1,293 @@
+{
+  "passed": true,
+  "distinct_passed": 46,
+  "successful_check_executions": 46,
+  "historical_failed_executions_retained": 2,
+  "ruff_files": 6,
+  "ruff_passed": true,
+  "initial_lint_errors_fixed": 15,
+  "runs": {
+    "manufacture-core-v1": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_math.test_material_reservation_resize_and_completed_consumption_are_separate",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_capacity_counts_recipe_volume_not_product_quantity_and_discards_blocked_time",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_tired_workers_keep_base_production_but_empty_facility_does_not",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_exact_fatigue_boundary_interval_and_partition_invariance",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_capacity_bonus_loss_preserves_existing_output_and_resumes_after_collection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_exact_negative_savings_are_retained_but_zero_rate_freezes_progress",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_exhausted_queue_cannot_keep_partial_progress_or_gain_extra_output",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_partial_progress_survives_resize_but_not_cancel_and_formula_switch",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_switch_refuses_to_relabel_uncollected_outputs_and_nets_same_material_reservation",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_collection_only_grants_completed_outputs_and_never_reserves_paid_refills",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_pack_round_trip_preserves_exact_signed_values_and_input_objects",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[different-version]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[bool-remaining]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[float-progress]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[finished-progress]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[unreduced-progress]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[zero-denominator]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_corrupt_queue_inputs_are_rejected[extra-key]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval0]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval1]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval2]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval3]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval4]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_or_unknown_production_intervals_fail_instead_of_guessing[interval6]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_unlock_uses_historical_levels_not_only_current_level_and_requires_stage",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_room_counts_use_distinct_simultaneous_slots_not_number_of_versions",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_multiple_unlock_conditions_must_coexist_at_a_historical_checkpoint",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[bad-item]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[wrong-cost-kind]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[duplicate-cost]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[unknown-room]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[bad-stage]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[zero-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[bool-weight]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[unknown-field]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[missing-capacity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_catalog_rejects_bad_references_units_and_partial_definitions[nan-speed]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_absent_old_catalog_is_not_silently_initialized_but_declared_empty_is_invalid",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_queue_quantities_never_create_reservations[True]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_queue_quantities_never_create_reservations[-1]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_queue_quantities_never_create_reservations[100]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_math.test_invalid_queue_quantities_never_create_reservations[1.0]",
+          "status": "passed"
+        }
+      ],
+      "passed": 42,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-core-failed-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_math.test_pack_round_trip_preserves_exact_signed_values_and_input_objects",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-admission-v1": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_catalog.test_runtime_loads_manufacturing_catalog_without_creating_base_or_inventory",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_manufacture_catalog.test_old_data_without_recipe_definitions_remains_unavailable_without_initializing",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_catalog.test_mismatched_manufacturing_reference_is_rejected_before_save_is_opened",
+          "status": "passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-admission-failed-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_catalog.test_runtime_loads_manufacturing_catalog_without_creating_base_or_inventory",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  },
+  "actual_data": {
+    "passed": true,
+    "scope": "Pure recipe and production-core arithmetic only",
+    "version": "V077/77.6.0 Change123576/2026-09-17/client2.7.71",
+    "recipes": 14,
+    "free_recipes": 4,
+    "costed_recipes": 10,
+    "duration_distribution": {
+      "2700": 1,
+      "1": 8,
+      "3600": 2,
+      "4800": 1,
+      "10800": 1,
+      "4320": 1
+    },
+    "historically_unlocked_recipes": 14,
+    "level_one_only_unlocked_recipes": 2,
+    "completed_solutions": 28,
+    "partial_round_trips": 14,
+    "worker_intervals": "explicit tired stationed worker; no buffs",
+    "runtime_opened": false,
+    "sqlite_opened": false,
+    "native_http_calls": 0,
+    "android_inputs": 0,
+    "queue_persistence_implemented": false,
+    "native_consumption_verified": false,
+    "skill_composition_implemented": false,
+    "natural_initialization": false,
+    "new_exe": false,
+    "file_sha_calculated": false,
+    "download_verification": false,
+    "protected_body_read": false,
+    "full_goal_complete": false
+  },
+  "schema": "0071_building_morale_cursor unchanged",
+  "manufacture_catalog_loaded": true,
+  "queue_math_implemented": true,
+  "queue_persistence_implemented": false,
+  "native_manufacture_routes_implemented": false,
+  "native_client_acceptance": false,
+  "operator_skill_composition_implemented": false,
+  "trading_chain_implemented": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "032469530d182710bd6fdb387058c2a189d9b839",
+  "old_exe_schema": "0042_squad_templates"
+}

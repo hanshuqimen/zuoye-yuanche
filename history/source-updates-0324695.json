@@ -1,0 +1,11 @@
+{
+  "path": "history/source-updates-0324695.bundle",
+  "bytes": 4993439,
+  "source_commit": "032469530d182710bd6fdb387058c2a189d9b839",
+  "branch": "codex/development",
+  "source_files": 1471,
+  "source_history_commits": 550,
+  "requires_commit": "d40aee9aa816db5c447bf908da4335d5a7731648",
+  "base_bundle": "history/source-history-d40aee9.bundle",
+  "verification_method": "Prepared source-history bundle; upload receipts only, no download verification or restoration"
+}

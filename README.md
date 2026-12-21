@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `c821cc0`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `0324695`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1052,3 +1052,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-morale-wire-2026-12-21.md) · [验证摘要](validation/building-native-morale-20261221.json)。
 
 [源码历史增量](history/source-updates-c821cc0.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 制造站配方与队列计算核心
+
+制造站版本配方目录、GameData/Runtime准入、历史断面解锁、精确生产/容量/原料预留退还/领取变化和规范分数已接。46不同检查（43核心3加载）具有通过证据，46成功/2夹具失败及修正保留，6Python Ruff过，初始15风格错误修正。当前V07714配方/4免费10原料，28份纯计算制造收取及14半份往返；8双芯片实际1秒，历史高后低14解锁/仅1级2解锁。实际数据检查0Runtime/SQLite/HTTP/Android，不称玩家生产可玩。resize剩余份数、未领取产物先处理再switch为内部安全契约，非原版请求结论。schema0071保持，队列持久化/同事务扣发/原版制造接口、全部技能/贸易/自然初始化/新EXE及最终目标仍未完成，ACTIVE。未重跑已过且未受影响旧项；无受保护解码、文件SHA或下载验收，只记录实际上传回执，旧历史和保存保持。
+
+[阶段范围](docs/building-manufacture-core-2026-12-21.md) · [验证摘要](validation/building-manufacture-core-20261221.json)。
+
+[源码历史增量](history/source-updates-0324695.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
