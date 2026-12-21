@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `bb5084d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `6853036`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1076,3 +1076,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-manufacture-persistence-2026-12-21.md) · [验证摘要](validation/building-manufacture-save-20261221.json)。
 
 [源码历史增量](history/source-updates-bb5084d.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 制造房间与原版URL接线
+
+制造房间联合501已解除；13字段、排产/收取原版URL、账号收据、CLEAR取消退料及管理采用登录/CSRF/审计已接，纠正display.baseBuff。38不同检查（34新4受影响）通过/38成功、1审计夹具错误保留修正，8Python Ruff过。冻结V077明确设施/原料/AP的两厂两人QA，24进程内ASGI含18前缀6继续、18正常6预期拒绝，6收据/10AP版本/1审计；无中间全量收取delta、跨登录重试无写、拒绝全137表回滚、cold和新本地SQL副本137表及完整user具证据。v1遗漏重登录后全量初始化导致仅两登录字段影子差异，失败SQL保留、新副本只续6请求，未重跑排产/收取。时间/补货等明确兼容策略的原版消费未验；0Android、无人机加速/全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，schema0072及旧EXE0042保持。用户功能总结已纠正旧501表述；只提交自有源码/测试/文档，上传回执不冒称下载恢复；无文件SHA/下载验收/受保护解码。
+
+[阶段范围](docs/building-manufacture-wire-2026-12-21.md) · [验证摘要](validation/building-manufacture-wire-20261221.json)。
+
+[源码历史增量](history/source-updates-6853036.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

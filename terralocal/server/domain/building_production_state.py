@@ -133,6 +133,15 @@ def transition(data, frame, state, action):
                 else factory.switch(catalog, collected.queue, action['formula_id'], action['remaining']))
         merge(change.inventory_delta)
         queues[slot], enabled[slot] = change.queue, action['enabled']
+    elif action['op'] == 'CLEAR':
+        if set(action) != {'op', 'slot_id'} or type(action['slot_id']) is not str or action['slot_id'] not in queues:
+            raise _bad()
+        slot = action['slot_id']
+        if queues[slot] is not None:
+            collected = factory.collect(catalog, queues[slot])
+            merge(collected.inventory_delta)
+            merge(factory.resize(catalog, collected.queue, 0).inventory_delta)
+        queues[slot], enabled[slot] = None, False
     elif action['op'] == 'COLLECT':
         if (set(action) != {'op', 'slots', 'auto_replenish'} or type(action['auto_replenish']) is not bool
                 or type(action['slots']) is not list or not action['slots']

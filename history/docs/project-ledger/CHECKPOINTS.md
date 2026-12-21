@@ -732,3 +732,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 制造/心情联合时钟源码1aacbf4已上传Public MIT mainc4dffde，tree4a3fcdc/父798886c；23上传对象/1476自有文件/551开发提交、5023430字节历史包，24新Git对象/15新blob审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-production-20261221/public-checkpoint-manufacture-clock-v1。20不同新检查全过、20成功0失败/2Python Ruff过；实际V07714配方、28份与14停工/14分段纯计算过。旧46/39/86未重跑，实际数据0Runtime/SQL/HTTP/Android。联合结果还未接APv1游标/队列存档/原版请求，需要版本化联合观察、原料/产物同事务、防重及冷恢复预检；不得先独立观察再补生产。schema0071及旧EXE0042保持，全部技能/贸易/自然初始化/原版/新EXE/最终目标未完ACTIVE。无文件SHA或下载验收，仅据实际上传回执，不冒称恢复通过。 [报告](../building-manufacture-clock-2026-12-21.md)。
+
+
+联合领域存档源码bb5084d/schema0072已上传Public MIT mainc7c3f14，treeec67942/父c4dffde；32上传对象/1484自有文件/552开发提交、5156220字节历史包，35新Git对象/24新blob审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-production-20261221/public-checkpoint-manufacture-save-v1。97不同检查（30新40受影响旧AP27受影响旧观察）全过、97成功0测试失败/10Python Ruff过；2实际辅助脚本缺导入失败保留，v3完成。V077137表只增nullable production，14领域事务/10正常4预期拒绝，12芯片2免费产物/10AP版本，停工AP/全库回滚/空领取无写/cold及新本地SQL副本137表与联合AP/队列/库存视图一致；旧行除戳/候选时钟6017秒保持，源SQL保持。0HTTP/Android，联合账号原版房间暂明确501、制造路由/新请求收据/全量增量未验，不称原版可玩或完整user恢复。全部技能/贸易/自然初始化/原版/新EXE及完整目标未完ACTIVE，旧EXE0042；无文件SHA或下载验收，仅据上传回执，不冒称恢复通过。 [报告](../building-manufacture-persistence-2026-12-21.md)。

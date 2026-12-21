@@ -1,0 +1,420 @@
+{
+  "passed": true,
+  "distinct_passed": 38,
+  "new_wire_checks": 34,
+  "affected_previous_checks": 4,
+  "successful_check_executions": 38,
+  "historical_failed_check_executions": 1,
+  "actual_fixture_failures_retained": 1,
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "runs": {
+    "manufacture-wire-smoke-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_wire.test_original_change_route_emits_exact_manufacture_fields_and_full_delta",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_explicit_admin_adoption_requires_login_csrf_and_audits_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_native_room_projection_reports_explicit_empty_queue_after_adoption",
+          "status": "passed"
+        }
+      ],
+      "passed": 3,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-wire-contracts-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_wire.test_settlement_grants_only_completed_output_and_retries_do_not_observe_again",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_cancel_empty_formula_collects_output_refunds_unused_inputs_and_is_retry_safe",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_free_replenishment_acknowledges_flag_and_paid_recipe_never_reserves_it",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_full_warehouse_sync_has_stopped_rate_finite_capacity_and_no_uncollected_inventory",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_receipt_is_account_scoped_across_new_login_without_restarting_plan",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_concurrent_duplicate_plan_charges_one_reservation_and_creates_one_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_same_receipt_key_with_different_plan_is_rejected_without_any_writes",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body0-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body1-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body2-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body3-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body4-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body5-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body6-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[changeManufactureSolution-body7-404]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body8-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body9-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body10-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body11-422]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body12-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_bad_native_requests_preserve_every_row_and_do_not_issue_receipts[settleManufacture-body13-404]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_legacy_account_is_not_implicitly_adopted_by_plan_request",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_other_account_cannot_modify_this_factory_through_shared_slot_identifier",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_rewound_clock_cannot_start_or_collect_a_second_timeline",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_cold_restart_replays_cancel_receipt_and_exact_full_user_view",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_empty_manufacture_and_trading_display_keys_match_current_clear_dto",
+          "status": "passed"
+        }
+      ],
+      "passed": 26,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-wire-extra-v1": {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_wire.test_native_failure_after_debit_rolls_back_delta_versions_inventory_and_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_adoption_audit_failure_rolls_back_v2_boundary_revision_and_cursor",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_adoption_rejects_implicit_balance_or_plan_fields",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_predicted_deadline_uses_joint_future_boundaries_not_constant_initial_speed[fatigue-before-completion]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_predicted_deadline_uses_joint_future_boundaries_not_constant_initial_speed[storage-before-whole-plan]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_native_wire.test_explicit_cleared_slots_and_unstaffed_labor_are_projected",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_native_wire.test_native_dependency_chain_exposes_exact_capacity_without_fabricated_production",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_native_wire.test_native_build_upgrade_complete_delta_and_relogin_retry_charge_once",
+          "status": "passed"
+        }
+      ],
+      "passed": 7,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-wire-audit-delta-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_wire.test_adoption_audit_failure_rolls_back_v2_boundary_revision_and_cursor",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_wire.test_settlement_delta_includes_elapsed_factory_and_ap_without_intermediate_full_sync",
+          "status": "passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  },
+  "actual_data": {
+    "passed": true,
+    "schema": "0072_building_production",
+    "tables": 137,
+    "version": "V077/77.6.0 Change123576/2026-09-17/client2.7.71",
+    "selected_workers": 2,
+    "factories": 2,
+    "http_calls": 24,
+    "prefix_http_calls": 18,
+    "continuation_http_calls": 6,
+    "game_http_calls": 20,
+    "admin_http_calls": 4,
+    "calls": [
+      {
+        "name": "admin-no-session",
+        "surface": "admin",
+        "status": 401,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "admin-session",
+        "surface": "admin",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "admin-no-csrf",
+        "surface": "admin",
+        "status": 403,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "admin-explicit-adoption",
+        "surface": "admin",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "initial-native-shape",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "paid-plan",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "paid-plan-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "gold-plan",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "gold-plan-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "paid-collect-without-intermediate-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "paid-collected-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "batch-collect-and-free-refill",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "batch-collected-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "batch-retry",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "batch-relogin-retry",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "reject-shared-key-different-request",
+        "surface": "game",
+        "status": 409,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "cancel-empty-target",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "cancelled-full",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v1 sequential prefix before retained assertion"
+      },
+      {
+        "name": "fresh-login-required-full-initialization",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v2 continuation"
+      },
+      {
+        "name": "joint-building-sync",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v2 continuation"
+      },
+      {
+        "name": "building-sync-full-comparison",
+        "surface": "game",
+        "status": 200,
+        "evidence": "v2 continuation"
+      },
+      {
+        "name": "reject-nonnative-bool-count",
+        "surface": "game",
+        "status": 422,
+        "evidence": "v2 continuation",
+        "rollback": true
+      },
+      {
+        "name": "reject-duplicate-collection-room",
+        "surface": "game",
+        "status": 409,
+        "evidence": "v2 continuation",
+        "rollback": true
+      },
+      {
+        "name": "reject-foreign-room",
+        "surface": "game",
+        "status": 404,
+        "evidence": "v2 continuation",
+        "rollback": true
+      }
+    ],
+    "normal_200": 18,
+    "expected_rejections": 6,
+    "retained_fixture_failures": 1,
+    "retained_failure_paths": [
+      "user.pushFlags.status",
+      "user.status.lastOnlineTs"
+    ],
+    "failure_correction": "New local copy, perform SDK-login full initialization, continue remaining checks without repeating passed plans or collections",
+    "new_ap_versions": 10,
+    "account_scoped_receipts": 6,
+    "admin_adoption_audits": 1,
+    "full_delta_without_intermediate_sync_for_paid_collection": true,
+    "cancel_business_delta_matched_except_omitted_login_initialization": true,
+    "unit_cancel_delta_and_cold_receipt_verified": true,
+    "building_sync_after_fresh_login_full_delta": true,
+    "receipt_replay_and_relogin_no_writes": true,
+    "rejected_calls_all_137_tables_rollback": true,
+    "cold_all_137_tables_and_full_user": true,
+    "new_local_sql_copy_all_137_tables_and_full_user": true,
+    "old_rows_preserved_except_explicit_candidate_clock": true,
+    "source_and_failed_sql_preserved": true,
+    "android_inputs": 0,
+    "native_client_acceptance": false,
+    "native_protocol_enabled": true,
+    "wire_timing_and_supplement_policy_officially_verified": false,
+    "all_skill_effects_included": false,
+    "manufacture_acceleration_implemented": false,
+    "natural_initialization": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "schema": "0072_building_production unchanged",
+  "native_protocol_enabled": true,
+  "native_projection_501_removed": true,
+  "cancel_clear_command_implemented": true,
+  "current_baseBuff_dto_key_corrected": true,
+  "wire_timing_and_supplement_policy_officially_verified": false,
+  "native_client_acceptance": false,
+  "manufacture_acceleration_implemented": false,
+  "all_skill_effects_included": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "6853036350e03237dc8e174f588519476ea6872f",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -54,7 +54,7 @@ def empty_node(source, kind, level, at):
                 "lastUpdateSpTs": -1, "sp": {"lastWeek": 0, "lastWeekSum": 0, "thisWeek": 0, "thisWeekSum": 0}},
             "diySolution": _diy()}
     shared = {"state": 0, "lastUpdateTime": at, "completeWorkTime": -1, "presetQueue": [],
-              "display": {"base": source.base_ap_cost, "buff": 0}}
+              "display": {"baseBuff": source.base_ap_cost, "buff": 0}}
     if kind == "MANUFACTURE":
         return {**shared, "buff": {"speed": 0.0, "capacity": 0}, "formulaId": "", "remainSolutionCnt": 0,
             "outputSolutionCnt": 0, "processPoint": 0.0, "saveTime": 0, "capacity": source.capacities[level],
@@ -66,10 +66,6 @@ def empty_node(source, kind, level, at):
 
 
 def snapshot(ctx):
-    observation = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id)
-    if observation is not None and observation.production is not None:
-        raise DomainError('BUILDING_MANUFACTURE_PROJECTION_UNVERIFIED',
-            '制造联合存档的原版房间投影尚未核实，不能用空房间掩盖已有生产', 501)
     state, slots, versions, current = construction.history(ctx)
     training = training_snapshot(ctx)
     if state is None:
@@ -120,4 +116,11 @@ def snapshot(ctx):
     characters = morale_snapshot(ctx)
     if characters is not None:
         result['chars'] = characters
+    from terralocal.server.protocol.building_manufacture import snapshot as manufacture_snapshot
+
+    manufacturing = manufacture_snapshot(ctx)
+    if manufacturing:
+        if set(manufacturing) != set(result['rooms'].get('MANUFACTURE', {})):
+            raise DomainError('BUILDING_MANUFACTURE_SOURCE_INVALID', '制造房间与联合保存来源不匹配', 503)
+        result['rooms']['MANUFACTURE'].update(manufacturing)
     return result

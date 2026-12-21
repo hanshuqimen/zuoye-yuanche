@@ -81,12 +81,21 @@ def collect(ctx, slots, *, auto_replenish=False):
     return _commit(ctx, last, point, frame, {'op': 'COLLECT', 'slots': slots, 'auto_replenish': auto_replenish})
 
 
+def cancel(ctx, slot_id):
+    last, point, frame = _point(ctx)
+    if type(slot_id) is not str or slot_id not in point.production['queues']:
+        raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
+    return _commit(ctx, last, point, frame, {'op': 'CLEAR', 'slot_id': slot_id})
+
+
 def inspect(ctx):
     last, root = morale.history(ctx)
     if last is None or not production.is_joint(last.definition):
-        return {'adopted': False, 'nativeAvailable': False}
+        return {'adopted': False, 'nativeAvailable': False,
+                'nativeProtocolAvailable': getattr(ctx.data, 'building_manufacture_catalog', None) is not None}
     point, frame = cursor.read(ctx, last, root)
     projected = cursor.project(ctx.data, last, frame, max(0, ctx.now - point.observed_at), point.production)
-    return {'adopted': True, 'nativeAvailable': False, 'policy': dict(production.POLICY),
+    return {'adopted': True, 'nativeAvailable': False, 'nativeProtocolAvailable': True,
+        'nativeAcceptanceVerified': False, 'policy': dict(production.POLICY),
         'observedAt': point.observed_at, 'projectedAt': max(ctx.now, point.observed_at),
         'production': projected.production, 'frame': morale._pack(projected.frame)}

@@ -20,6 +20,7 @@ from terralocal.server.api import schemas as s
 from terralocal.server.domain import (
     accounts,
     building_construction,
+    building_manufacture,
     building_morale,
     building_training,
     mail,
@@ -37,6 +38,10 @@ from terralocal.server.services.backups import BackupService
 class PrepareBuildingMorale(s.Command):
     balances: dict[str, StrictInt] = Field(max_length=2048)
     states: dict[str, str] = Field(max_length=256)
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class AdoptBuildingManufacture(s.Command):
     reason: str = Field(min_length=1, max_length=500)
 
 
@@ -194,6 +199,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     "mailSupplies": mail_supplies.inspect(ctx),
                     "training": building_training.inspect(ctx),
                     "construction": building_construction.inspect(ctx),
+                    "manufacture": building_manufacture.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
@@ -241,6 +247,17 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             audit(session, 'prepare-building-morale', account_id, balances=payload.balances,
                   states=payload.states, reason=payload.reason, policy=dict(building_morale.POLICY))
             return {'ok': True, 'morale': building_morale.inspect(ctx)}
+
+    @app.post('/api/accounts/{account_id}/construction/manufacture/adopt', dependencies=[Depends(authorize)])
+    def adopt_building_manufacture(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingManufacture):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_manufacture.adopt(ctx, reason=payload.reason)
+            ctx.profile.revision += 1
+            from terralocal.server.domain.building_production_state import POLICY
+
+            audit(session, 'adopt-manufacture-joint', account_id, reason=payload.reason, policy=dict(POLICY))
+            return {'ok': True, 'manufacture': building_manufacture.inspect(ctx)}
 
     @app.post("/api/gm", dependencies=[Depends(authorize)])
     def gm(payload: GM):

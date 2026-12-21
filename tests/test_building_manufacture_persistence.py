@@ -133,12 +133,13 @@ def test_observations_stay_bounded_and_full_factory_stops_charging_ap(runtime):
     assert final['frame']['rooms']['output_b']['status'] == 'STOPPED'
 
 
-def test_native_room_projection_is_explicitly_closed_instead_of_showing_empty_stock(runtime):
+def test_native_room_projection_reports_explicit_empty_queue_after_adoption(runtime):
     adopt(runtime)
     with runtime.database.transaction(write=False) as session:
-        with pytest.raises(DomainError) as caught:
-            snapshot(Context(session, runtime.data, 1))
-        assert caught.value.code == 'BUILDING_MANUFACTURE_PROJECTION_UNVERIFIED'
+        projected = snapshot(Context(session, runtime.data, 1))['rooms']['MANUFACTURE']['output_b']
+    assert projected['formulaId'] == '' and projected['remainSolutionCnt'] == projected['outputSolutionCnt'] == 0
+    assert projected['capacity'] == 16 and projected['state'] == 0
+    assert projected['display'] == {'baseBuff': 0, 'buff': 0}
 
 
 def test_same_recipe_change_collects_stock_refunds_only_unused_materials_and_keeps_progress(runtime):

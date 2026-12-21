@@ -1738,3 +1738,11 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 2026-12-21 联合存档0072工作区已验：旧v1历史/hash保持，明确ADOPT、队列/AP同观察、原料预留/退款/领取同事务、输入边界/有界观察及启动恢复预检已接。97不同检查（30新40旧AP27旧观察）全过/97成功0测试失败，10Python Ruff过；2实际辅助脚本缺导入失败保留，v3场景过49345终态2e6e6b/exit0。实际V077137表仅增nullable production，14领域事务10正常4预期拒绝、12芯片2免费产物/10AP版本及1联合观察，停工AP闭式/拒绝全137表回滚/空领取无写/cold及新本地SQL副本137表和联合视图一致，旧行除戳/候选时钟6017秒保持，源SQL保持。0HTTP/Android，联合账号原版房间暂明确501，制造路由/新请求收据和全量增量未验；不得称原版可玩或完整user恢复。全部技能/贸易/自然初始化/新EXE/完整目标未完ACTIVE，无受保护解码、文件SHA或下载验收。 [报告](../building-manufacture-persistence-2026-12-21.md)。
+
+
+联合领域存档源码bb5084d/schema0072已上传Public MIT mainc7c3f14，treeec67942/父c4dffde；32上传对象/1484自有文件/552开发提交、5156220字节历史包，35新Git对象/24新blob审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-production-20261221/public-checkpoint-manufacture-save-v1。97不同检查（30新40受影响旧AP27受影响旧观察）全过、97成功0测试失败/10Python Ruff过；2实际辅助脚本缺导入失败保留，v3完成。V077137表只增nullable production，14领域事务/10正常4预期拒绝，12芯片2免费产物/10AP版本，停工AP/全库回滚/空领取无写/cold及新本地SQL副本137表与联合AP/队列/库存视图一致；旧行除戳/候选时钟6017秒保持，源SQL保持。0HTTP/Android，联合账号原版房间暂明确501、制造路由/新请求收据/全量增量未验，不称原版可玩或完整user恢复。全部技能/贸易/自然初始化/原版/新EXE及完整目标未完ACTIVE，旧EXE0042；无文件SHA或下载验收，仅据上传回执，不冒称恢复通过。 [报告](../building-manufacture-persistence-2026-12-21.md)。
+
+
+2026-12-21 制造原版URL/房间工作区已验：解除联合501、13字段/账号收据、管理adopt登录CSRF审计、CLEAR取消，明文纠正display.baseBuff。38不同检查（34新4相关）具通过证据/38成功、1审计夹具错误保留修正，8Python Ruff过。V077两厂/两人明确AP与设施原料QA，24ASGI含18前缀6继续、18正常6预期拒绝；6收据/10AP版本/1审计，无中间全量收取delta/重试跨登录无写/全137表拒绝回滚/cold及新本地SQL副本137表完整user过。v1取消影子只差登录两字段，未做新登录全量初始化；保留失败SQL并新副本继续，未重跑排产收取，81541终态1f0e2f/exit0。时刻/工点/补货和0/1是明示兼容策略、原版消费未验，0Android/原版；无人机/全部技能/贸易/自然初始化/新EXE与完整目标未完ACTIVE。schema0072保持，无文件SHA/受保护解码/下载验收，源和失败SQL保持。 [报告](../building-manufacture-wire-2026-12-21.md)。
+
+- 2026-12-21 用户要求的当前功能汇总：`docs/function-summary-2026-12-21.md`首段/表格与`FEATURES.md`基建行已对齐当前工作区；旧稿`state-archive/function-summary-before-current-status-20261221.md`及`STATE-before-current-feature-summary-20261221.md`保持。原版/成熟交付未完，最新制造接线待提交上传；本次只读证据不重复测试。
