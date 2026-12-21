@@ -1,6 +1,8 @@
 # 功能总结（2026-12-21）
 
-按用户本次“实现了哪些、哪些没实现”的请求，核对当前文件、Git、检查输出及已保存上传回执。已提交源码为 `c821cc0` / `0071_building_morale_cursor`；公开 MIT 仓库实际上传回执对应 `main ebfcb9f`。普通房间进驻和基础心情持久化/结算已进入该源码检查点；旧版摘要保存在 `project-ledger/state-archive/function-summary-before-native-wire-20261221.md`。本次整理没有重跑已通过且未受影响的业务检查，也没有操作模拟器或管理页面。
+当前最新源码0324695已上传Public798886c；制造目录和计算核心新增，队列存档与制造接口仍未接，原版/发行等上表未完成项保持。[本阶段](building-manufacture-core-2026-12-21.md)。
+
+本页前次汇总核对了当时文件、Git、检查输出及已保存上传回执。当时已提交源码为 `c821cc0` / `0071_building_morale_cursor`；公开 MIT 仓库实际上传回执对应 `main ebfcb9f`。普通房间进驻和基础心情持久化/结算已进入该源码检查点；旧版摘要保存在 `project-ledger/state-archive/function-summary-before-native-wire-20261221.md`。本次整理没有重跑已通过且未受影响的业务检查，也没有操作模拟器或管理页面。
 
 这里的“已实现”是相应源码及记录中的限定验证范围，不表示整类功能全部完成或全部经过原版客户端验收。没有以测试数量估算总体完成百分比。
 

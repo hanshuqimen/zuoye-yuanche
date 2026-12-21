@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "distinct_passed": 20,
+  "successful_check_executions": 20,
+  "historical_failed_executions_retained": 0,
+  "ruff_files": 2,
+  "ruff_passed": true,
+  "runs": {
+    "manufacture-coupled-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_base_simulation.test_full_capacity_stops_heart_consumption_at_exact_fraction_not_observation_end",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_finished_queue_stops_heart_before_capacity_and_respects_paid_reservations",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_fatigue_boundary_removes_only_worker_bonus_and_base_work_continues",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_large_observation_equals_partitioned_observations_without_idle_time_credit",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[explicit-pause]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[empty-plan]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[zero-quantity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[unmanned]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_control_fatigue_recomputes_global_heart_rate_before_factory_finishes",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_two_factories_stop_independently_while_dorm_recovers",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_inputs_remain_unchanged_and_zero_time_only_derives_explicit_idle_status",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[source]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[capacity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[missing-queue]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[missing-enable]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[bool-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[float-time]",
+          "status": "passed"
+        }
+      ],
+      "passed": 17,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-coupled-boundaries-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_base_simulation.test_fatigue_and_full_storage_at_same_fraction_share_one_boundary",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_simultaneous_factory_completion_is_deterministic_and_does_not_double_consume",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[bad-queue]",
+          "status": "passed"
+        }
+      ],
+      "passed": 3,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  },
+  "actual_data": {
+    "passed": true,
+    "scope": "Pure base-only joint clock, explicit worker/AP; no save or native acceptance",
+    "version": "V077/77.6.0 Change123576/2026-09-17/client2.7.71",
+    "recipes": 14,
+    "completed_solutions": 28,
+    "idle_morale_checks": 14,
+    "partition_checks": 14,
+    "explicit_initial_AP": 6000000,
+    "base_only": true,
+    "runtime_opened": false,
+    "sqlite_opened": false,
+    "http_calls": 0,
+    "android_inputs": 0,
+    "skill_effects_included": false,
+    "joint_persistence_implemented": false,
+    "natural_initialization": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "schema": "0071_building_morale_cursor unchanged",
+  "joint_math_implemented": true,
+  "joint_persistence_implemented": false,
+  "native_manufacture_routes_implemented": false,
+  "skill_effects_implemented": false,
+  "old_ap_cursor_uses_joint_clock": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "1aacbf4202a177f3e517c262be28ac8f3416c338",
+  "old_exe_schema": "0042_squad_templates"
+}

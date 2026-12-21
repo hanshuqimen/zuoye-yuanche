@@ -726,3 +726,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 普通进驻/AP协议源码c821cc0、schema0071已上传Public MIT main ebfcb9f（tree46b7d26/父26fb584）。28上传对象/1463自有文件/549开发提交，4984774字节历史包；31新Git对象/20新blob已作路径和凭据样式审查。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-morale-wire-20261221/public-checkpoint-native-morale-v1。86不同检查具有通过证据（39新/40持久化/3观察/4建造训练）、87成功执行及8Python Ruff过，4历史失败和修正保留。实际V077隔离候选5人明确AP、五人宿舍/恢复/一人移发电；16 ASGI HTTP含10游戏6管理，另2冷/新本地SQL副本同步，完整delta/拒绝全137表回滚/缓存无写/cold和新本地SQL副本137表及完整视图一致，源SQL保持。普通assignChar仅对已有明确AP轨迹开放；private别名、访问外观和取整为明示兼容策略，原版消费尚未验。信赖气泡/完整Buff/生产贸易/自然初始化/训练协助、新EXE及全部最终验收未完成，完整目标ACTIVE。0 Android/原版输入，不重跑未受影响已过内容；无文件SHA或下载验收，仅据上传回执，不冒称恢复通过。 [报告](../building-morale-wire-2026-12-21.md)。
+
+
+制造配方/队列计算核心源码0324695已上传Public MIT main798886c，treea4f103d/父ebfcb9f；28上传对象/1471自有文件/550开发提交、4993439字节历史包，30新Git对象/19新blob审查过。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-production-20261221/public-checkpoint-manufacture-core-v1。46不同检查（43核心3加载）、46成功执行/2夹具失败保留修正、6Python Ruff过；实际V07714配方/28份制造收取和14半份序列化纯计算通过。实际数据检查0Runtime/SQL/HTTP/Android，队列存档/制造接口/技能组合/贸易/自然初始化/原版/新EXE及全部最终目标未完，ACTIVE。schema0071保持，旧EXE0042；未重跑无关已过内容，无文件SHA或下载验收，仅据上传回执，不冒称恢复通过。 [报告](../building-manufacture-core-2026-12-21.md)。
