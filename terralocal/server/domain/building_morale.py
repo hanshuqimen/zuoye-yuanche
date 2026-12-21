@@ -1,0 +1,467 @@
+"""Versioned base-AP trajectories. Skill composition and natural initialization remain separate."""
+import copy
+import json
+import sqlite3
+import uuid
+from contextlib import closing
+from fractions import Fraction
+from types import SimpleNamespace
+
+from sqlalchemy import select
+
+from terralocal.server.domain import building_morale_math as maths
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.repository import fingerprint
+from terralocal.server.json_values import same_json_value
+from terralocal.server.persistence import models as m
+
+SCHEMA = 'building-base-morale-trajectory-v1'
+CHANGED = 'BuildingMoraleVersionAppended'
+# These are explicit preparation policies, not claims about a retail account.
+POLICY = {'scope': 'base-only', 'new_operator_ap': 'explicit-zero',
+          'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
+
+
+def _bad():
+    return DomainError('BUILDING_MORALE_HISTORY_INVALID', '基建心情来源、余额或版本记录不匹配', 503)
+
+
+def _source(data):
+    rules = getattr(data, 'building_morale_rules', None)
+    if rules is None:
+        raise DomainError('BUILDING_MORALE_UNAVAILABLE', '当前版本缺少完整基础心情定义', 501)
+    return rules
+
+
+def _int(value, low=0, high=253_402_300_799):
+    if type(value) is not int or not low <= value <= high:
+        raise _bad()
+    return value
+
+
+def _pack(frame):
+    result = copy.deepcopy(frame)
+    for worker in result['workers'].values():
+        value = Fraction(worker['ap'])
+        worker['ap'] = {'numerator': value.numerator, 'denominator': value.denominator}
+    return result
+
+
+def _unpack(rules, raw):
+    frame = copy.deepcopy(raw)
+    for worker in frame['workers'].values():
+        value = worker['ap']
+        if (type(value) is not dict or set(value) != {'numerator', 'denominator'}
+                or type(value['numerator']) is not int or value['numerator'] < 0
+                or type(value['denominator']) is not int or value['denominator'] < 1):
+            raise _bad()
+        worker['ap'] = Fraction(value['numerator'], value['denominator'])
+    frame = maths.normalise(rules, frame)
+    if not same_json_value(_pack(frame), raw):
+        raise _bad()
+    return frame
+
+
+def _inactive(kind):
+    return {'DORMITORY': 'REST', 'WORKSHOP': 'INSTANT', 'TRAINING': 'TRAINEE'}.get(kind, 'STOPPED')
+
+
+def _member(source, op, frozen=None):
+    if op.current_template is not None and frozen is None:
+        raise DomainError('BUILDING_MORALE_TEMPLATE_UNVERIFIED', '形态心情需要独立的资格和技能规则', 501)
+    phase, level = (op.evolve_phase, op.level) if frozen is None else (frozen['phase'], frozen['level'])
+    buffs = source.active_buffs(op.char_id, phase=phase, level=level)
+    expected = {'char_id': op.char_id, 'phase': phase, 'level': level, 'template': None,
+                'buff_ids': [row['buffId'] for row in buffs]}
+    if frozen is not None and not same_json_value(frozen, expected):
+        raise _bad()
+    return expected
+
+
+def _at(records, cut):
+    _int(cut, 0, len(records))
+    return records[:cut]
+
+
+def _frame(rules, rooms, staff, diy, bindings, statuses, members, balances):
+    if type(bindings) is not dict or set(bindings) != {'room_cut', 'staff_cut', 'diy_cut', 'training'}:
+        raise _bad()
+    current = {row.slot_id: row for row in _at(rooms, bindings['room_cut'])}
+    furniture = {row.slot_id: row for row in _at(diy, bindings['diy_cut'])}
+    assignments = _at(staff, bindings['staff_cut'])
+    layout = assignments[-1].definition['layout'] if assignments else {}
+    positions, facilities = {}, {}
+    if type(statuses) is not dict:
+        raise _bad()
+    for slot, room in current.items():
+        if room.room_id == 'TRANSPORT':
+            continue
+        if room.room_id not in rules.capacities:
+            raise DomainError('BUILDING_MORALE_ROOM_UNVERIFIED', '当前设施缺少基础心情规则', 501)
+        comfort = 0
+        if room.room_id == 'DORMITORY' and slot in furniture:
+            comfort = min(rules.global_comfort_limit, rules.comfort_limits[room.level - 1],
+                          furniture[slot].definition['comfort_raw'])
+        if slot not in statuses:
+            raise _bad()
+        facilities[slot] = {'kind': room.room_id, 'level': room.level, 'comfort': comfort, 'status': statuses[slot]}
+    if set(statuses) != set(facilities):
+        raise _bad()
+    for slot, assigned in layout.items():
+        for index, ident in enumerate(assigned):
+            if ident == -1:
+                continue
+            if str(ident) in positions:
+                raise _bad()
+            positions[str(ident)] = (slot, index)
+    training = bindings['training']
+    if training is not None:
+        if type(training) is not dict or set(training) != {'slot_id', 'trainee_id'}:
+            raise _bad()
+        slot, ident = training['slot_id'], _int(training['trainee_id'], 1, 2_147_483_647)
+        if slot not in facilities or facilities[slot]['kind'] != 'TRAINING' or str(ident) in positions:
+            raise _bad()
+        positions[str(ident)] = (slot, 1)
+    if set(balances) != set(members) or not set(positions) <= set(members):
+        raise _bad()
+    workers = {ident: {'char_id': member['char_id'], 'slot_id': positions.get(ident, ('', -1))[0],
+        'index': positions.get(ident, ('', -1))[1], 'ap': balances[ident]} for ident, member in members.items()}
+    return maths.normalise(rules, {'rooms': facilities, 'workers': workers})
+
+
+def _payload(row):
+    return {'value': 1, 'morale_version_id': row.id, 'sequence': row.sequence, 'previous_id': row.previous_id,
+            'origin': row.origin, 'definition_hash': row.definition_hash}
+
+
+def _definition(bindings, frame, members, reason, command=None):
+    return {'schema': SCHEMA, 'policy': dict(POLICY), 'reason': reason, 'bindings': copy.deepcopy(bindings),
+            'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
+
+
+def validate(data, base, rooms, staff, diy, records, get):
+    if not records:
+        return None, set()
+    if base is None:
+        raise _bad()
+    rules, source = _source(data), data.building_staff_catalog
+    rooms, staff, diy = [sorted(values, key=lambda r: r.sequence) for values in (rooms, staff, diy)]
+    ordered = sorted(records, key=lambda r: _int(r.sequence, 1))
+    if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
+        raise _bad()
+    previous, previous_frame, references = None, None, set()
+    for row in ordered:
+        value = row.definition
+        if (str(uuid.UUID(row.id)) != row.id or row.account_id != base.account_id or row.uid != base.uid
+                or row.data_hash != base.data_hash or row.catalog_hash != rules.hash
+                or row.previous_id != (previous.id if previous else None)
+                or type(value) is not dict or set(value) != {'schema', 'policy', 'reason', 'bindings', 'frame', 'members', 'command'}
+                or value['schema'] != SCHEMA or not same_json_value(value['policy'], POLICY)
+                or type(value['reason']) is not str or not value['reason'].strip() or len(value['reason']) > 500
+                or type(value['members']) is not dict or type(value['command']) is not dict
+                or row.definition_hash != fingerprint(value)):
+            raise _bad()
+        _int(row.observed_at, previous.observed_at if previous else base.created_at)
+        frame = _unpack(rules, value['frame'])
+        for ident, member in value['members'].items():
+            if ident not in frame['workers']:
+                raise _bad()
+            op = get(m.Operator, int(ident))
+            if op is None or op.account_id != base.account_id:
+                raise _bad()
+            _member(source, op, member)
+        bindings = value['bindings']
+        statuses = {slot: room['status'] for slot, room in frame['rooms'].items()}
+        canonical = _frame(rules, rooms, staff, diy, bindings, statuses, value['members'],
+                           {ident: worker['ap'] for ident, worker in frame['workers'].items()})
+        if not same_json_value(_pack(canonical), value['frame']):
+            raise _bad()
+        for name, entries, at in (('room_cut', rooms, 'started_at'), ('staff_cut', staff, 'assigned_at'), ('diy_cut', diy, 'saved_at')):
+            cut = bindings[name]
+            minimum = previous.definition['bindings'][name] if previous else 0
+            _int(cut, minimum, len(entries))
+            if (cut and getattr(entries[cut - 1], at) > row.observed_at
+                    or cut < len(entries) and getattr(entries[cut], at) < row.observed_at):
+                raise _bad()
+            if previous and row.origin == 'INPUTS' and any(getattr(item, at) != row.observed_at for item in entries[minimum:cut]):
+                raise _bad()
+        if previous is None:
+            if row.origin != 'PREPARE' or value['command']:
+                raise _bad()
+        else:
+            old = previous.definition
+            if value['reason'] != old['reason'] or row.origin == 'PREPARE':
+                raise _bad()
+            if row.origin == 'OBSERVE':
+                expected = maths.advance(rules, previous_frame, row.observed_at - previous.observed_at).frame
+                if (row.observed_at == previous.observed_at or value['command']
+                        or not same_json_value(bindings, old['bindings'])
+                        or not same_json_value(value['members'], old['members'])):
+                    raise _bad()
+            elif row.origin in {'INPUTS', 'ACTIVITY'}:
+                if row.observed_at != previous.observed_at:
+                    raise _bad()
+                aps = {ident: previous_frame['workers'][ident]['ap'] if ident in previous_frame['workers'] else Fraction(0)
+                       for ident in value['members']}
+                if not set(old['members']) <= set(value['members']):
+                    raise _bad()
+                prior_status = {slot: prior['status'] for slot, prior in previous_frame['rooms'].items()}
+                expected_status = {slot: prior_status[slot] if slot in previous_frame['rooms']
+                    and room['kind'] == previous_frame['rooms'][slot]['kind'] else _inactive(room['kind'])
+                    for slot, room in frame['rooms'].items()}
+                if row.origin == 'ACTIVITY':
+                    changes = value['command'].get('states')
+                    if (set(value['command']) != {'states'} or type(changes) is not dict or not changes
+                            or not set(changes) <= set(expected_status) or not same_json_value(bindings, old['bindings'])
+                            or not same_json_value(value['members'], old['members'])):
+                        raise _bad()
+                    expected_status.update(changes)
+                elif value['command']:
+                    raise _bad()
+                expected = _frame(rules, rooms, staff, diy, bindings, expected_status, value['members'], aps)
+                if same_json_value(value, old):
+                    raise _bad()
+            else:
+                raise _bad()
+            if not same_json_value(_pack(expected), value['frame']):
+                raise _bad()
+        event = get(m.DomainEvent, row.event_id)
+        if (event is None or event.account_id != row.account_id or event.event_type != CHANGED
+                or type(event.occurred_at) is not int or event.occurred_at != row.observed_at
+                or not same_json_value(event.payload, _payload(row)) or event.id in references):
+            raise _bad()
+        references.add(event.id)
+        previous, previous_frame = row, frame
+    return previous_frame, references
+
+
+def _capture(ctx, old, *, states=None, balances=None):
+    from terralocal.server.domain import building_staffing as staffing
+
+    base, rooms, current, staff, _ = staffing.history(ctx)
+    if base is None:
+        raise DomainError('BUILDING_MORALE_BASE_REQUIRED', '心情保存需要明确的基建来源', 409)
+    diy = ctx.rows(m.BuildingDiyVersion)
+    trainee = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
+    bindings = {'room_cut': len(rooms), 'staff_cut': len(staff), 'diy_cut': len(diy),
+        'training': {'slot_id': trainee.slot_id, 'trainee_id': trainee.trainee_id}
+        if trainee is not None and trainee.trainee_id is not None else None}
+    rules, source = _source(ctx.data), ctx.data.building_staff_catalog
+    members = {str(op.id): _member(source, op) for op in ctx.rows(m.Operator)}
+    before = _unpack(rules, old['frame']) if old else {'rooms': {}, 'workers': {}}
+    statuses = states if states is not None else {slot: before['rooms'][slot]['status']
+        if slot in before['rooms'] and room.room_id == before['rooms'][slot]['kind'] else _inactive(room.room_id)
+        for slot, room in current.items() if room.room_id != 'TRANSPORT'}
+    if balances is None:
+        balances = {ident: before['workers'][ident]['ap'] if ident in before['workers'] else Fraction(0) for ident in members}
+    frame = _frame(rules, sorted(rooms, key=lambda r: r.sequence), sorted(staff, key=lambda r: r.sequence),
+                   sorted(diy, key=lambda r: r.sequence), bindings, statuses, members, balances)
+    return base, bindings, frame, members
+
+
+def history(ctx, *, check_current=True):
+    records = ctx.rows(m.BuildingMoraleVersion)
+    actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(
+        m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == CHANGED)))
+    if not records:
+        if actual:
+            raise _bad()
+        return None, None
+    try:
+        frame, expected = validate(ctx.data, ctx.session.get(m.NativeBuildingAccount, ctx.account_id),
+            ctx.rows(m.BuildingRoomVersion), ctx.rows(m.BuildingStaffVersion), ctx.rows(m.BuildingDiyVersion),
+            records, ctx.session.get)
+        last = max(records, key=lambda r: r.sequence)
+        if actual != expected:
+            raise _bad()
+        if check_current:
+            _, bindings, current, members = _capture(ctx, last.definition)
+            candidate = _definition(bindings, current, members, last.definition['reason'], last.definition['command'])
+            if not same_json_value(candidate, last.definition):
+                raise _bad()
+        return last, frame
+    except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
+        raise _bad() from error
+
+
+def _append(ctx, previous, origin, definition):
+    base = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
+    row = m.BuildingMoraleVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=base.uid,
+        data_hash=base.data_hash, catalog_hash=_source(ctx.data).hash, sequence=previous.sequence + 1 if previous else 1,
+        previous_id=previous.id if previous else None, origin=origin, observed_at=ctx.now,
+        definition=definition, definition_hash=fingerprint(definition))
+    ctx.emit(CHANGED, **{key: value for key, value in _payload(row).items() if key != 'value'})
+    ctx.session.flush()
+    events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type == CHANGED, m.DomainEvent.payload['morale_version_id'].as_string() == row.id)).all()
+    if len(events) != 1:
+        raise _bad()
+    row.event_id = events[0].id
+    ctx.session.add(row)
+    ctx.session.flush()
+    return row
+
+
+def prepare(ctx, balances, states, *, reason):
+    """Explicit audited balances; never initialize morale from a maximum/capacity."""
+    if ctx.rows(m.BuildingMoraleVersion):
+        raise DomainError('BUILDING_MORALE_ALREADY_PREPARED', '已有心情轨迹不能被重新准备覆盖', 409)
+    if type(reason) is not str or not reason.strip() or len(reason) > 500 or type(balances) is not dict or type(states) is not dict:
+        raise DomainError('BUILDING_MORALE_PREPARATION_INVALID', '心情准备需要明确余额、设施状态和原因', 409)
+    from terralocal.server.domain import building_construction as building
+
+    building.reconcile(ctx)
+    try:
+        _, bindings, frame, members = _capture(ctx, None, states=states, balances=balances)
+    except DomainError as error:
+        if error.status == 501:
+            raise
+        raise DomainError('BUILDING_MORALE_PREPARATION_INVALID', '准备余额或设施状态不匹配，不能自动补齐', 409) from error
+    if any(type(value) is not int for value in balances.values()):
+        raise DomainError('BUILDING_MORALE_PREPARATION_INVALID', '准备余额必须为明确整数', 409)
+    _append(ctx, None, 'PREPARE', _definition(bindings, frame, members, reason))
+    history(ctx)
+    return {}
+
+
+def _observe(ctx, last, frame):
+    if ctx.now < last.observed_at:
+        raise DomainError('BUILDING_MORALE_CLOCK_BACKWARDS', '服务器时间早于已结算心情，不能重复计算', 409)
+    if ctx.now == last.observed_at:
+        return last, False
+    after = maths.advance(_source(ctx.data), frame, ctx.now - last.observed_at).frame
+    value = copy.deepcopy(last.definition)
+    value['frame'], value['command'] = _pack(after), {}
+    return _append(ctx, last, 'OBSERVE', value), True
+
+
+def reconcile(ctx):
+    last, frame = history(ctx)
+    if last is None:
+        return False
+    _, changed = _observe(ctx, last, frame)
+    return changed
+
+
+def refresh(ctx):
+    """Close old inputs before recording changes made at this transaction's time."""
+    last, frame = history(ctx, check_current=False)
+    if last is None:
+        return False
+    last, observed = _observe(ctx, last, frame)
+    _, bindings, after, members = _capture(ctx, last.definition)
+    definition = _definition(bindings, after, members, last.definition['reason'])
+    comparable = {**last.definition, 'command': {}}
+    if same_json_value(definition, comparable):
+        return observed
+    _append(ctx, last, 'INPUTS', definition)
+    history(ctx)
+    return True
+
+
+def set_activity(ctx, states):
+    reconcile(ctx)
+    last, frame = history(ctx)
+    if last is None:
+        raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '设施状态需要已准备的明确心情轨迹', 409)
+    if type(states) is not dict or not states or not set(states) <= set(frame['rooms']):
+        raise DomainError('BUILDING_MORALE_ACTIVITY_INVALID', '设施状态必须引用当前明确房间', 409)
+    after = copy.deepcopy(frame)
+    for slot, state in states.items():
+        after['rooms'][slot]['status'] = state
+    maths.normalise(_source(ctx.data), after)
+    if same_json_value(_pack(after), _pack(frame)):
+        return {}
+    value = copy.deepcopy(last.definition)
+    value['frame'], value['command'] = _pack(after), {'states': dict(states)}
+    _append(ctx, last, 'ACTIVITY', value)
+    history(ctx)
+    return {}
+
+
+def inspect(ctx):
+    last, frame = history(ctx)
+    flags = {'prepared': last is not None, 'nativeAvailable': False, 'skillEffectsIncluded': False,
+             'naturalInitializationVerified': False}
+    if last is None:
+        return flags
+    forecast = maths.advance(_source(ctx.data), frame, max(0, ctx.now - last.observed_at))
+    return {**flags, 'versionId': last.id, 'sequence': last.sequence, 'observedAt': last.observed_at,
+        'projectedAt': max(ctx.now, last.observed_at), 'clockBackwards': ctx.now < last.observed_at,
+        'policy': dict(POLICY), 'reason': last.definition['reason'], 'stored': last.definition['frame'],
+        'projected': _pack(forecast.frame),
+        'baseRates': {ident: maths.wire_rate_compat(rate) for ident, rate in forecast.rates.items()}}
+
+
+def preflight(data, path):
+    """Check the complete trajectory read-only before startup/restore can migrate anything."""
+    if not path.is_file():
+        return
+    from terralocal.server.persistence.migrations import BUILDING_MORALE_REVISION, revision_at_least
+
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        version = db.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
+        events = list(db.execute('SELECT * FROM domain_events WHERE event_type=?', (CHANGED,))) if 'domain_events' in tables else []
+        model = m.BuildingMoraleVersion
+        if model.__tablename__ not in tables:
+            if events or version and revision_at_least(version[0], BUILDING_MORALE_REVISION):
+                raise ValueError('基建心情保存缺少已声明的轨迹表')
+            return
+        columns = {row[1] for row in db.execute('PRAGMA table_info(building_morale_versions)')}
+        if not {column.name for column in model.__table__.columns} <= columns:
+            raise ValueError('基建心情轨迹表缺少声明字段')
+
+        def convert(entity, raw):
+            values = dict(raw)
+            for column in entity.__table__.columns:
+                if column.type.__class__.__name__ == 'JSON' and values[column.name] is not None:
+                    values[column.name] = json.loads(values[column.name])
+            return SimpleNamespace(**values)
+
+        def rows(entity, account=None):
+            if entity.__tablename__ not in tables:
+                return []
+            query = 'SELECT * FROM "' + entity.__tablename__ + '"'
+            return [convert(entity, row) for row in db.execute(query + (' WHERE account_id=?' if account is not None else ''),
+                                                             (account,) if account is not None else ())]
+
+        def get(entity, ident):
+            if entity.__tablename__ not in tables:
+                return None
+            keys = list(entity.__table__.primary_key.columns)
+            args = ident if isinstance(ident, tuple) else (ident,)
+            if len(keys) != len(args):
+                raise ValueError('基建心情主键形状不匹配')
+            raw = db.execute('SELECT * FROM "' + entity.__tablename__ + '" WHERE ' +
+                ' AND '.join('"' + key.name + '"=?' for key in keys), args).fetchone()
+            return convert(entity, raw) if raw else None
+
+        records = rows(model)
+        if records and (version is None or not revision_at_least(version[0], BUILDING_MORALE_REVISION)):
+            raise ValueError('基建心情轨迹与较旧数据库版本戳不匹配')
+        try:
+            for account in {row.account_id for row in records} | {row['account_id'] for row in events}:
+                owned = [row for row in records if row.account_id == account]
+                _, refs = validate(data, get(m.NativeBuildingAccount, account), rows(m.BuildingRoomVersion, account),
+                    rows(m.BuildingStaffVersion, account), rows(m.BuildingDiyVersion, account), owned, get)
+                if refs != {row['id'] for row in events if row['account_id'] == account}:
+                    raise _bad()
+                if owned:
+                    # Inputs are additionally matched by current room/staff/DIY cuts and owned roster.
+                    last = max(owned, key=lambda row: row.sequence).definition
+                    if (last['bindings']['room_cut'] != len(rows(m.BuildingRoomVersion, account))
+                            or last['bindings']['staff_cut'] != len(rows(m.BuildingStaffVersion, account))
+                            or last['bindings']['diy_cut'] != len(rows(m.BuildingDiyVersion, account))
+                            or set(last['members']) != {str(op.id) for op in rows(m.Operator, account)}):
+                        raise _bad()
+                    for op in rows(m.Operator, account):
+                        if not same_json_value(_member(data.building_staff_catalog, op), last['members'][str(op.id)]):
+                            raise _bad()
+                    room = get(m.NativeTrainingRoom, account)
+                    trainee = {'slot_id': room.slot_id, 'trainee_id': room.trainee_id} if room and room.trainee_id is not None else None
+                    if not same_json_value(trainee, last['bindings']['training']):
+                        raise _bad()
+        except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
+            raise ValueError('基建心情来源、余额或版本记录不匹配') from error

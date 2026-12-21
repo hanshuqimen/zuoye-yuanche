@@ -241,6 +241,9 @@ class StartupInputs:
         from terralocal.server.domain.building_staffing import preflight as staff_preflight
 
         staff_preflight(self.data, database_path)
+        from terralocal.server.domain.building_morale import preflight as morale_preflight
+
+        morale_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -419,6 +422,9 @@ class Runtime(StartupInputs):
 
             reconcile_building(ctx)
             reconcile_training(ctx)
+            from terralocal.server.domain.building_morale import reconcile as reconcile_morale
+
+            reconcile_morale(ctx)
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
 
             reconcile_credit(ctx)
@@ -459,6 +465,9 @@ class Runtime(StartupInputs):
 
             reconcile_templates(ctx)
             response_ts = ctx.now
+            from terralocal.server.domain.building_morale import refresh as refresh_morale
+
+            refresh_morale(ctx)
             if preserve_result_ts:
                 response_ts = result.get("ts")
                 if type(response_ts) is not int or not 0 <= response_ts < 2**63:
@@ -508,6 +517,10 @@ class Runtime(StartupInputs):
             if reconcile_building(ctx):
                 ctx.profile.revision += 1
             if reconcile_training(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.building_morale import reconcile as reconcile_morale
+
+            if reconcile_morale(ctx):
                 ctx.profile.revision += 1
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
             from terralocal.server.domain.social_credit import reconcile as reconcile_credit
@@ -562,5 +575,9 @@ class Runtime(StartupInputs):
             if retro_signin(ctx):
                 ctx.profile.revision += 1
             ctx.sanity()
+            from terralocal.server.domain.building_morale import refresh as refresh_morale
+
+            if refresh_morale(ctx):
+                ctx.profile.revision += 1
             return {"result": 0, "user": SyncDataAssembler(ctx).assemble(), "ts": ctx.now,
                     "revision": ctx.profile.revision}

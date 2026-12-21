@@ -481,7 +481,7 @@ def complete(ctx, slot_id, target_level):
 
 
 def inspect(ctx):
-    from terralocal.server.domain import building_staffing
+    from terralocal.server.domain import building_morale, building_staffing
 
     state, slots, versions, current = history(ctx)
     source = getattr(ctx.data, "construction_catalog", None)
@@ -496,6 +496,7 @@ def inspect(ctx):
         "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
         "diy": diy.inspect(ctx, current),
         "staff": building_staffing.inspect(ctx, base=(state, versions, current)),
+        "morale": building_morale.inspect(ctx),
         "rooms": {slot: {"roomId": room.room_id, "level": room.level, "versionId": room.id} for slot, room in current.items()},
         "clearings": [{"id": row.id, "slotId": row.slot_id, "sequence": row.sequence,
             "clearedAt": row.cleared_at, "afterVersionSequence": row.after_version_sequence,

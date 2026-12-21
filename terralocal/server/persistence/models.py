@@ -880,6 +880,25 @@ class BuildingRoomVersion(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class BuildingMoraleVersion(Base):
+    __tablename__ = "building_morale_versions"
+    __table_args__ = (UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("sequence > 0 AND observed_at >= 0"),
+        CheckConstraint("origin IN ('PREPARE', 'OBSERVE', 'INPUTS', 'ACTIVITY')"))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    sequence: Mapped[int] = mapped_column(Integer)
+    previous_id: Mapped[str | None] = mapped_column(ForeignKey("building_morale_versions.id", ondelete="RESTRICT"), nullable=True)
+    origin: Mapped[str] = mapped_column(String(16))
+    observed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class BuildingStaffVersion(Base):
     __tablename__ = "building_staff_versions"
     __table_args__ = (UniqueConstraint("account_id", "sequence"),

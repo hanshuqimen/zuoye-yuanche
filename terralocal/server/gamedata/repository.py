@@ -543,6 +543,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_morale_rules(self):
+        from terralocal.server.gamedata.building_morale import catalog
+
+        return catalog(self)
+
+    @cached_property
     def mainline_records(self):
         from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 
