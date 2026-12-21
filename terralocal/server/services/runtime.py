@@ -238,6 +238,9 @@ class StartupInputs:
 
         construction_preflight(self.data, database_path)
         training_preflight(self.data, database_path)
+        from terralocal.server.domain.building_staffing import preflight as staff_preflight
+
+        staff_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

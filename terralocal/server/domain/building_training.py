@@ -318,6 +318,9 @@ def assign(ctx, slot_id, positions):
             raise DomainError("TRAINING_TRAINEE_INELIGIBLE", "该干员没有可训练的专精技能", 409)
         if any(r.operator_id == op.id for r in ctx.rows(m.BuildingOperatorAssignment)):
             raise DomainError("TRAINING_WORKER_CONFLICT", "该干员已进驻其他房间，不能静默调动", 409)
+    from terralocal.server.domain.building_staffing import release_for_training
+
+    release_for_training(ctx, room.slot_id, trainee)
     room.trainee_id, room.last_observed_at = trainee, ctx.now
     return {}
 

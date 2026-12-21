@@ -1,0 +1,342 @@
+"""Append-only ordinary-room placement transactions; morale and effects are separate."""
+import json
+import sqlite3
+import uuid
+from contextlib import closing
+from types import SimpleNamespace
+
+from sqlalchemy import select
+
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.repository import fingerprint
+from terralocal.server.json_values import same_json_value
+from terralocal.server.persistence import models as m
+
+CHANGED = 'BuildingStaffLayoutChanged'
+SCHEMA = 'building-staff-layout-v1'
+
+
+def _bad():
+    return DomainError('BUILDING_STAFF_STATE', '基建进驻来源或保存状态不匹配，请保留原保存', 503)
+
+
+def _source(data):
+    source = getattr(data, 'building_staff_catalog', None)
+    if source is None:
+        raise DomainError('BUILDING_STAFF_UNAVAILABLE', '当前数据没有匹配的进驻目录', 501)
+    return source
+
+
+def _int(value, low=0, high=253_402_300_799):
+    if type(value) is not int or not low <= value <= high:
+        raise _bad()
+    return value
+
+
+def _positions(source, room, positions):
+    capacity = source.capacity(room.room_id, room.level)
+    if type(positions) is not list or len(positions) > capacity:
+        raise DomainError('BUILDING_STAFF_CAPACITY', '进驻名单超过当前房间等级人数', 409)
+    if any(type(value) is not int or value != -1 and not 1 <= value <= 2_147_483_647 for value in positions):
+        raise DomainError('BUILDING_STAFF_OPERATOR', '进驻干员必须为持有实例或-1空位', 409)
+    selected = [value for value in positions if value != -1]
+    if len(selected) != len(set(selected)):
+        raise DomainError('BUILDING_STAFF_DUPLICATE', '同一干员不能占多个位置', 409)
+    return [*positions, *([-1] * (capacity - len(positions)))]
+
+
+def _normalise(source, rooms, layout):
+    if type(layout) is not dict:
+        raise _bad()
+    result, used = {}, set()
+    for slot, positions in sorted(layout.items()):
+        room = rooms.get(slot)
+        if room is None or room.room_id == 'TRAINING':
+            raise _bad()
+        positions = _positions(source, room, positions)
+        selected = {value for value in positions if value != -1}
+        if selected & used:
+            raise _bad()
+        used.update(selected)
+        if selected:
+            result[slot] = positions
+    return result
+
+
+def _transition(source, rooms, previous, room, origin, command):
+    layout = _normalise(source, rooms, previous)
+    if type(command) is not dict:
+        raise _bad()
+    if origin == 'ASSIGN':
+        if room.room_id == 'TRAINING' or set(command) != {'positions'}:
+            raise _bad()
+        positions = _positions(source, room, command['positions'])
+        if len(command['positions']) != len(positions):
+            raise _bad()
+        selected = {value for value in positions if value != -1}
+    elif origin == 'TRAINING_RELEASE':
+        if room.room_id != 'TRAINING' or set(command) != {'operator_id'}:
+            raise _bad()
+        selected = {_int(command['operator_id'], 1)}
+        if not selected & {ident for positions in layout.values() for ident in positions}:
+            raise _bad()
+    else:
+        raise _bad()
+    for slot, values in layout.items():
+        layout[slot] = [-1 if ident in selected else ident for ident in values]
+    if origin == 'ASSIGN':
+        layout[room.slot_id] = positions
+    return _normalise(source, rooms, layout)
+
+
+def _members(source, layout, rooms, account_id, get, frozen=None):
+    members = {}
+    for slot, positions in layout.items():
+        for ident in positions:
+            if ident == -1:
+                continue
+            op = get(m.Operator, ident)
+            if op is None or op.account_id != account_id:
+                raise DomainError('BUILDING_STAFF_OWNERSHIP', '进驻名单含未持有干员', 409)
+            if frozen is None:
+                if op.current_template is not None:
+                    raise DomainError('BUILDING_STAFF_TEMPLATE_UNVERIFIED', '形态进驻尚缺独立规则依据', 501)
+                phase, level, template = op.evolve_phase, op.level, None
+            else:
+                value = frozen[str(ident)]
+                if type(value) is not dict or set(value) != {'char_id', 'phase', 'level', 'template', 'buff_ids'}:
+                    raise _bad()
+                if value['char_id'] != op.char_id or value['template'] is not None:
+                    raise _bad()
+                phase, level, template = value['phase'], value['level'], value['template']
+            buffs = source.active_buffs(op.char_id, phase=phase, level=level, room_id=rooms[slot].room_id)
+            members[str(ident)] = {'char_id': op.char_id, 'phase': phase, 'level': level,
+                'template': template, 'buff_ids': [buff['buffId'] for buff in buffs]}
+    if frozen is not None and (type(frozen) is not dict or set(frozen) != set(members)):
+        raise _bad()
+    return members
+
+
+def _definition(source, room, origin, command, rooms, previous, account_id, get, frozen=None):
+    layout = _transition(source, rooms, previous, room, origin, command)
+    return {'schema': SCHEMA, 'data_hash': source.data_hash, 'catalog_hash': source.hash,
+        'source_slot_id': room.slot_id, 'source_room_version_id': room.id,
+        'source_room_definition_hash': room.definition_hash, 'command': command, 'layout': layout,
+        'members': _members(source, layout, rooms, account_id, get, frozen)}
+
+
+def _payload(row):
+    return {'value': 1, 'staff_version_id': row.id, 'sequence': row.sequence,
+        'after_version_sequence': row.after_version_sequence, 'room_version_id': row.room_version_id,
+        'previous_id': row.previous_id, 'origin': row.origin, 'definition_hash': row.definition_hash}
+
+
+def validate(data, state, rooms, records, get):
+    if not records:
+        return {}, set()
+    if state is None:
+        raise _bad()
+    source = _source(data)
+    ordered_rooms = sorted(rooms, key=lambda r: r.sequence)
+    ordered = sorted(records, key=lambda r: _int(r.sequence, 1))
+    if [r.sequence for r in ordered] != list(range(1, len(ordered) + 1)):
+        raise _bad()
+    layout, current, cursor, previous, previous_cut, at, references = {}, {}, 0, None, len(state.definition['rooms']), state.created_at, set()
+    for row in ordered:
+        if (str(uuid.UUID(row.id)) != row.id or row.account_id != state.account_id or row.uid != state.uid
+                or row.data_hash != state.data_hash or row.catalog_hash != source.hash
+                or row.previous_id != previous):
+            raise _bad()
+        cut = _int(row.after_version_sequence, previous_cut, len(rooms))
+        _int(row.assigned_at, at, state.last_observed_at)
+        while cursor < cut:
+            room = ordered_rooms[cursor]
+            current[room.slot_id] = room
+            cursor += 1
+        room = current.get(row.definition['source_slot_id'])
+        if (room is None or room.id != row.room_version_id or room.completed_at > row.assigned_at
+                or ordered_rooms[cut - 1].started_at > row.assigned_at
+                or cut < len(rooms) and ordered_rooms[cut].started_at < row.assigned_at):
+            raise _bad()
+        definition = _definition(source, room, row.origin, row.definition['command'], current, layout,
+                                 state.account_id, get, row.definition['members'])
+        if not same_json_value(row.definition, definition) or row.definition_hash != fingerprint(definition):
+            raise _bad()
+        event = get(m.DomainEvent, row.event_id)
+        if (event is None or event.account_id != state.account_id or event.event_type != CHANGED
+                or type(event.occurred_at) is not int or event.occurred_at != row.assigned_at
+                or not same_json_value(event.payload, _payload(row)) or event.id in references):
+            raise _bad()
+        references.add(event.id)
+        layout, previous, previous_cut, at = definition['layout'], row.id, cut, row.assigned_at
+    for room in ordered_rooms[cursor:]:
+        current[room.slot_id] = room
+    layout = _normalise(source, current, layout)
+    training = get(m.NativeTrainingRoom, state.account_id)
+    if training is not None and training.trainee_id in {ident for values in layout.values() for ident in values}:
+        raise _bad()
+    return layout, references
+
+
+def history(ctx, *, base=None):
+    from terralocal.server.domain import building_construction as building
+
+    if base is None:
+        state, _, rooms, current = building.history(ctx)
+    else:
+        state, rooms, current = base
+    records = ctx.rows(m.BuildingStaffVersion)
+    try:
+        layout, references = validate(ctx.data, state, rooms, records, ctx.session.get)
+        actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(
+            m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == CHANGED)))
+        if references != actual:
+            raise _bad()
+    except (DomainError, ValueError, TypeError, KeyError, AttributeError) as error:
+        raise _bad() from error
+    return state, rooms, current, records, layout
+
+
+def _append(ctx, slot_id, origin, command):
+    from terralocal.server.domain import building_construction as building
+
+    building._account(ctx)
+    building.reconcile(ctx)
+    state, rooms, current, records, previous = history(ctx)
+    room = current.get(slot_id)
+    if room is None:
+        raise DomainError('BUILDING_STAFF_ROOM_REQUIRED', '进驻舱位尚无已建房间', 409)
+    source = _source(ctx.data)
+    definition = _definition(source, room, origin, command, current, previous, ctx.account_id, ctx.session.get)
+    last = max(records, key=lambda r: r.sequence) if records else None
+    if (same_json_value(definition['layout'], previous)
+            and same_json_value(definition['members'], last.definition['members'] if last else {})):
+        return False
+    row = m.BuildingStaffVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=state.uid,
+        data_hash=state.data_hash, catalog_hash=source.hash, sequence=len(records) + 1,
+        after_version_sequence=len(rooms), room_version_id=room.id,
+        previous_id=last.id if last else None,
+        origin=origin, assigned_at=ctx.now, definition=definition, definition_hash=fingerprint(definition))
+    ctx.emit(CHANGED, **{k: v for k, v in _payload(row).items() if k != 'value'})
+    ctx.session.flush()
+    events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type == CHANGED, m.DomainEvent.payload['staff_version_id'].as_string() == row.id)).all()
+    if len(events) != 1:
+        raise _bad()
+    row.event_id = events[0].id
+    ctx.session.add(row)
+    ctx.session.flush()
+    history(ctx)
+    return True
+
+
+def assign(ctx, slot_id, positions):
+    from terralocal.server.domain import building_construction as building
+    from terralocal.server.domain import building_training as training
+
+    _, _, _, _, current = building._account(ctx)
+    room = current.get(slot_id)
+    if room is None:
+        raise DomainError('BUILDING_STAFF_ROOM_REQUIRED', '进驻舱位尚无已建房间', 409)
+    if room.room_id == 'TRAINING':
+        raise DomainError('BUILDING_STAFF_TRAINING_ROUTE', '训练进驻需沿用独立训练事务', 409)
+    positions = _positions(_source(ctx.data), room, positions)
+    selected = {ident for ident in positions if ident != -1}
+    for ident in selected:
+        ctx.operator(ident)
+    training_room = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
+    if training_room is not None and training_room.trainee_id in selected:
+        training.assign(ctx, training_room.slot_id, [-1, -1])
+    _append(ctx, slot_id, 'ASSIGN', {'positions': positions})
+    return {}
+
+
+def release_for_training(ctx, slot_id, operator_id):
+    if operator_id is None or not ctx.rows(m.BuildingStaffVersion):
+        return False
+    _, _, _, _, layout = history(ctx)
+    if operator_id not in {ident for positions in layout.values() for ident in positions}:
+        return False
+    return _append(ctx, slot_id, 'TRAINING_RELEASE', {'operator_id': operator_id})
+
+
+def construction_guard(ctx, slot_id, room_id, level, *, base=None):
+    if not ctx.rows(m.BuildingStaffVersion):
+        return
+    _, _, _, _, layout = history(ctx, base=base)
+    if slot_id in layout:
+        capacity = _source(ctx.data).capacity(room_id, level)
+        if any(ident != -1 for ident in layout[slot_id][capacity:]):
+            raise DomainError('BUILDING_STAFF_CAPACITY', '目标房间人数不足以保留现有进驻', 409)
+
+
+def inspect(ctx, *, base=None):
+    _, _, _, records, layout = history(ctx, base=base)
+    latest = max(records, key=lambda r: r.sequence) if records else None
+    return {'available': getattr(ctx.data, 'building_staff_catalog', None) is not None,
+        'nativeAssignmentAvailable': False, 'moraleSupported': False, 'buffEffectsSupported': False,
+        'positions': layout, 'qualificationAtAssignment': latest.definition['members'] if latest else {},
+        'versions': [{'id': row.id, 'sequence': row.sequence, 'origin': row.origin,
+            'roomVersionId': row.room_version_id, 'afterVersionSequence': row.after_version_sequence,
+            'previousId': row.previous_id, 'assignedAt': row.assigned_at}
+            for row in sorted(records, key=lambda r: r.sequence)]}
+
+
+def preflight(data, path):
+    """Reject missing or inconsistent placement history before migration/restore writes."""
+    if not path.is_file():
+        return
+    from terralocal.server.persistence.migrations import BUILDING_STAFF_REVISION, revision_at_least
+
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        version = db.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
+        events = (list(db.execute('SELECT * FROM domain_events WHERE event_type=?', (CHANGED,)))
+                  if 'domain_events' in tables else [])
+        model = m.BuildingStaffVersion
+        if model.__tablename__ not in tables:
+            if events or version and revision_at_least(version[0], BUILDING_STAFF_REVISION):
+                raise ValueError('基建进驻保存缺少已声明的版本表')
+            return
+        columns = {r[1] for r in db.execute('PRAGMA table_info(building_staff_versions)')}
+        if not {c.name for c in model.__table__.columns} <= columns:
+            raise ValueError('基建进驻版本表缺少声明字段')
+
+        def convert(entity, raw):
+            values = dict(raw)
+            for column in entity.__table__.columns:
+                if column.type.__class__.__name__ == 'JSON' and values[column.name] is not None:
+                    values[column.name] = json.loads(values[column.name])
+            return SimpleNamespace(**values)
+
+        def rows(entity, account=None):
+            if entity.__tablename__ not in tables:
+                return []
+            query = 'SELECT * FROM "' + entity.__tablename__ + '"'
+            return [convert(entity, r) for r in db.execute(query + (' WHERE account_id=?' if account is not None else ''),
+                                                         (account,) if account is not None else ())]
+
+        def get(entity, ident):
+            if entity.__tablename__ not in tables:
+                return None
+            keys = list(entity.__table__.primary_key.columns)
+            args = ident if isinstance(ident, tuple) else (ident,)
+            if len(keys) != len(args):
+                raise ValueError('基建进驻主键形状不匹配')
+            raw = db.execute('SELECT * FROM "' + entity.__tablename__ + '" WHERE ' +
+                ' AND '.join('"' + key.name + '"=?' for key in keys), args).fetchone()
+            return convert(entity, raw) if raw else None
+
+        records = rows(model)
+        if records and (version is None or not revision_at_least(version[0], BUILDING_STAFF_REVISION)):
+            raise ValueError('基建进驻记录与较旧数据库版本戳不匹配')
+        accounts = {r.account_id for r in records} | {r['account_id'] for r in events}
+        try:
+            for account in accounts:
+                _, references = validate(data, get(m.NativeBuildingAccount, account), rows(m.BuildingRoomVersion, account),
+                    [r for r in records if r.account_id == account], get)
+                if references != {r['id'] for r in events if r['account_id'] == account}:
+                    raise _bad()
+        except (DomainError, ValueError, TypeError, KeyError, AttributeError) as error:
+            raise ValueError('基建进驻来源或版本记录不匹配') from error

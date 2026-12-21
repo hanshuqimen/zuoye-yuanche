@@ -425,6 +425,9 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
             building_training._clock(ctx, training)
             if training.trainee_id is not None or any(job.state == "RUNNING" for job in jobs):
                 raise DomainError("TRAINING_UPGRADE_BUSY", "训练室需完成训练并移出学员后再升级", 409)
+    from terralocal.server.domain import building_staffing
+
+    building_staffing.construction_guard(ctx, slot_id, room_id, level, base=(state, versions, current))
     definition = _definition(source, slot_id, room_id, level, current, previous)
     capacity = source.capacity([row.slot_id for row in slots])
     value, progress = _advance(state.labor_value, state.labor_progress, ctx.now - state.last_observed_at,
@@ -478,6 +481,8 @@ def complete(ctx, slot_id, target_level):
 
 
 def inspect(ctx):
+    from terralocal.server.domain import building_staffing
+
     state, slots, versions, current = history(ctx)
     source = getattr(ctx.data, "construction_catalog", None)
     if state is None:
@@ -490,6 +495,7 @@ def inspect(ctx):
                   "capacity": source.capacity([slot.slot_id for slot in slots])},
         "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
         "diy": diy.inspect(ctx, current),
+        "staff": building_staffing.inspect(ctx, base=(state, versions, current)),
         "rooms": {slot: {"roomId": room.room_id, "level": room.level, "versionId": room.id} for slot, room in current.items()},
         "clearings": [{"id": row.id, "slotId": row.slot_id, "sequence": row.sequence,
             "clearedAt": row.cleared_at, "afterVersionSequence": row.after_version_sequence,

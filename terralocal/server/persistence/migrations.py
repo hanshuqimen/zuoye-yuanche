@@ -19,6 +19,7 @@ from terralocal.server.persistence.models import (
     BuildingDiyVersion,
     BuildingRoomVersion,
     BuildingSlotClearing,
+    BuildingStaffVersion,
     CampaignAccount,
     CampaignBreakClaim,
     CampaignMission,
@@ -175,7 +176,8 @@ BUILDING_TRAINING_REVISION = "0065_building_training"
 BUILDING_CONSTRUCTION_REVISION = "0066_building_construction"
 BUILDING_CLEARING_REVISION = "0067_building_clearing"
 BUILDING_DIY_REVISION = "0068_building_diy"
-REVISION = BUILDING_DIY_REVISION
+BUILDING_STAFF_REVISION = "0069_building_staff"
+REVISION = BUILDING_STAFF_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -187,7 +189,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                      SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                      MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                     BUILDING_CLEARING_REVISION, REVISION)
+                     BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -207,7 +209,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                        SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                        MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                       BUILDING_CLEARING_REVISION, REVISION}
+                       BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -478,6 +480,7 @@ def upgrade(engine) -> None:
                         entity.__table__.create(connection, checkfirst=True)
                     BuildingSlotClearing.__table__.create(connection, checkfirst=True)
                     BuildingDiyVersion.__table__.create(connection, checkfirst=True)
+                    BuildingStaffVersion.__table__.create(connection, checkfirst=True)
                     for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
                         entity.__table__.create(connection, checkfirst=True)
                     for entity in (MainlineRecordClaim, MainlineRecordAvatar):
@@ -538,7 +541,7 @@ def upgrade(engine) -> None:
                                    MAIL_SUPPLY_REVISION, FRIEND_ASSIST_REVISION, ASSIST_OFFER_REVISION,
                                    SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                                    MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
-                                   BUILDING_CLEARING_REVISION):
+                                   BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

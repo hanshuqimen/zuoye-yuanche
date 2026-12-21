@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "schema": "0069_building_staff",
+  "distinct_passed": 43,
+  "new_placement_checks": 39,
+  "affected_shared_checks": 4,
+  "successful_check_executions": 43,
+  "historical_failed_executions_retained": 63,
+  "fixture_setup_failures": 62,
+  "restore_preflight_product_failures": 1,
+  "failure_scope": "Two rounds stopped in new synthetic acquisition setup (certificates then voice defaults). One real restore omission reached the file-SHA fail hook, no hash computed; preflight added before candidate initialization/safety backup and only failed selector repeated.",
+  "ruff_python_files_passed": 9,
+  "runs": [
+    {
+      "label": "staff-positions-checks-v1",
+      "passed": 0,
+      "failed": 31,
+      "exit_code": 1
+    },
+    {
+      "label": "staff-positions-failed-v2",
+      "passed": 0,
+      "failed": 31,
+      "exit_code": 1
+    },
+    {
+      "label": "staff-positions-representative-v3",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "label": "staff-positions-remainder-v3",
+      "passed": 29,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "label": "staff-positions-restore-failed-v4",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "label": "staff-positions-edges-v1",
+      "passed": 7,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "label": "staff-positions-shared-v1",
+      "passed": 4,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "label": "staff-positions-admin-v1",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0069_building_staff",
+    "tables": 135,
+    "startup_old_rows_unchanged_except_stamp": true,
+    "all_old_rows_preserved_except_stamp": true,
+    "source_rows_unchanged": true,
+    "domain_calls": 12,
+    "normal_successes": 8,
+    "expected_409": 2,
+    "expected_404": 1,
+    "isolated_replays": 1,
+    "game_http_requests": 0,
+    "management_http_requests": 3,
+    "staff_versions": 4,
+    "training_release_versions": 1,
+    "room_versions": 7,
+    "cross_room_movement_and_training_round_trip": true,
+    "no_duplicate_worker_positions": true,
+    "upgrade_preserves_assignment_history": true,
+    "exact_materials_and_drones": true,
+    "all_successful_deltas_consistent": true,
+    "cold_and_new_local_sql_copy_all_rows_and_user_equal": true,
+    "qa_prepared_roster_rooms_materials_and_drones": true,
+    "clock_advanced": false,
+    "native_assignment_route_enabled": false,
+    "morale_implemented": false,
+    "buff_effects_implemented": false,
+    "natural_initialization": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "protected_method_decode": false,
+    "new_file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "new_android_training_or_battle_commands": 0,
+    "domain_training_assignment_transitions": 2,
+    "new_mastery_jobs": 0
+  },
+  "actual_metadata_note": "Original verification retained; new_android_training_or_battle_commands disambiguates its inherited name. Actual domain training enter/leave is two transitions, no mastery job or battle started.",
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "staff_layout_transactions_implemented": true,
+  "native_assignment_route_enabled": false,
+  "morale_implemented": false,
+  "buff_effects_implemented": false,
+  "natural_initialization": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "protected_method_decode": false,
+  "new_file_sha": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "3e6275d48a9e7009c71a4e04661bb7aeffc64543",
+  "old_exe_schema": "0042_squad_templates"
+}
