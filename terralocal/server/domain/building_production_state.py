@@ -1,0 +1,149 @@
+"""Canonical joint state and replayable queue commands for AP trajectory v2."""
+import copy
+from dataclasses import dataclass
+
+from terralocal.server.domain import building_base_simulation as simulation
+from terralocal.server.domain import building_manufacture_math as factory
+from terralocal.server.domain import building_morale_math as morale
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.json_values import same_json_value
+
+SCHEMA = 'building-manufacture-state-v1'
+TRAJECTORY_SCHEMA = 'building-production-morale-v2'
+POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
+          'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
+
+
+def is_joint(definition):
+    return type(definition) is dict and definition.get('schema') == TRAJECTORY_SCHEMA
+
+
+def _bad():
+    return DomainError('BUILDING_PRODUCTION_STATE_INVALID', '制造队列、联合来源或命令不匹配', 503)
+
+
+def source(data):
+    result = getattr(data, 'building_manufacture_catalog', None)
+    if result is None:
+        raise DomainError('BUILDING_MANUFACTURE_UNAVAILABLE', '当前版本没有完整制造目录', 501)
+    return result
+
+
+def _slots(frame):
+    return {slot for slot, room in frame['rooms'].items() if room['kind'] == 'MANUFACTURE'}
+
+
+def pack(data, queues, enabled):
+    catalog = source(data)
+    return {'schema': SCHEMA, 'catalog_hash': catalog.hash,
+        'queues': {slot: factory.pack(catalog, q) if q is not None else None for slot, q in sorted(queues.items())},
+        'enabled': dict(sorted(enabled.items()))}
+
+
+def unpack(data, state):
+    catalog = source(data)
+    if (type(state) is not dict or set(state) != {'schema', 'catalog_hash', 'queues', 'enabled'}
+            or state['schema'] != SCHEMA or state['catalog_hash'] != catalog.hash
+            or type(state['queues']) is not dict or type(state['enabled']) is not dict
+            or set(state['queues']) != set(state['enabled'])
+            or any(type(k) is not str or not k or len(k) > 32 for k in state['queues'])
+            or any(type(v) is not bool for v in state['enabled'].values())):
+        raise _bad()
+    queues = {slot: factory.unpack(catalog, q) if q is not None else None for slot, q in state['queues'].items()}
+    if not same_json_value(pack(data, queues, state['enabled']), state):
+        raise _bad()
+    return queues, copy.deepcopy(state['enabled'])
+
+
+@dataclass(frozen=True)
+class Projection:
+    frame: dict
+    rates: dict
+    production: dict
+
+
+def forecast(data, frame, state, seconds):
+    queues, enabled = unpack(data, state)
+    rules = data.building_morale_rules
+    result = simulation.advance(rules, source(data), frame, queues, seconds, enabled=enabled)
+    return Projection(result.frame, morale.base_rates(rules, result.frame), pack(data, result.queues, enabled))
+
+
+def empty(data, frame):
+    slots = _slots(frame)
+    return pack(data, {slot: None for slot in slots}, {slot: False for slot in slots})
+
+
+def rebind(data, frame, state):
+    """New rooms are explicitly inactive; occupied outgoing factories cannot disappear."""
+    queues, enabled = unpack(data, state)
+    slots = _slots(frame)
+    for slot in set(queues) - slots:
+        q = queues[slot]
+        if q is not None and (q.remaining or q.output or q.progress):
+            raise DomainError('BUILDING_MANUFACTURE_ROOM_BUSY', '制造站需处理方案、预留原料和产物后再变更房间', 409)
+    return pack(data, {slot: queues.get(slot) for slot in slots}, {slot: enabled.get(slot, False) for slot in slots})
+
+
+def normalize(data, frame, state):
+    """Derive physical running status, with explicit enable flags and no elapsed time."""
+    return forecast(data, frame, rebind(data, frame, state), 0)
+
+
+def activity(data, frame, state, changes):
+    queues, enabled = unpack(data, state)
+    for slot, status in changes.items():
+        if slot in enabled:
+            if status not in {'WORKING', 'STOPPED'}:
+                raise _bad()
+            enabled[slot] = status == 'WORKING'
+    return normalize(data, frame, pack(data, queues, enabled))
+
+
+def transition(data, frame, state, action):
+    """Compute the inventory delta; actual wallet changes share the enclosing DB transaction."""
+    if type(action) is not dict or type(action.get('op')) is not str:
+        raise _bad()
+    if action['op'] == 'ADOPT':
+        if (state is not None or set(action) != {'op', 'reason'} or type(action['reason']) is not str
+                or not action['reason'].strip() or len(action['reason']) > 500):
+            raise _bad()
+        return normalize(data, frame, empty(data, frame)), {}
+    queues, enabled = unpack(data, state)
+    catalog, delta = source(data), {}
+
+    def merge(changes):
+        for ident, count in changes.items():
+            delta[ident] = delta.get(ident, 0) + count
+
+    if action['op'] == 'PLAN':
+        if set(action) != {'op', 'slot_id', 'formula_id', 'remaining', 'enabled'} or type(action['enabled']) is not bool:
+            raise _bad()
+        slot = action['slot_id']
+        if type(slot) is not str or slot not in queues:
+            raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
+        previous = queues[slot]
+        if previous is None:
+            change = factory.create(catalog, action['formula_id'], action['remaining'])
+        else:
+            collected = factory.collect(catalog, previous)
+            merge(collected.inventory_delta)
+            change = (factory.resize(catalog, collected.queue, action['remaining'])
+                if previous.formula_id == action['formula_id']
+                else factory.switch(catalog, collected.queue, action['formula_id'], action['remaining']))
+        merge(change.inventory_delta)
+        queues[slot], enabled[slot] = change.queue, action['enabled']
+    elif action['op'] == 'COLLECT':
+        if (set(action) != {'op', 'slots', 'auto_replenish'} or type(action['auto_replenish']) is not bool
+                or type(action['slots']) is not list or not action['slots']
+                or any(type(s) is not str or s not in queues for s in action['slots'])
+                or len(set(action['slots'])) != len(action['slots'])):
+            raise _bad()
+        for slot in sorted(action['slots']):
+            if queues[slot] is not None:
+                change = factory.collect(catalog, queues[slot], auto_replenish=action['auto_replenish'])
+                queues[slot] = change.queue
+                merge(change.inventory_delta)
+    else:
+        raise _bad()
+    return normalize(data, frame, pack(data, queues, enabled)), {k: v for k, v in sorted(delta.items()) if v}

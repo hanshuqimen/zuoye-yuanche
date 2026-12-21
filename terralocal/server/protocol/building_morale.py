@@ -22,7 +22,7 @@ def snapshot(ctx):
         return None
     point, frame = cursor.read(ctx, last, root)
     at = max(ctx.now, point.observed_at)
-    forecast = maths.advance(morale._source(ctx.data), frame, at - point.observed_at)
+    forecast = cursor.project(ctx.data, last, frame, at - point.observed_at, point.production)
     owned = {str(row.id): row for row in ctx.read_rows(m.Operator)}
     if set(owned) != set(forecast.frame['workers']):
         raise DomainError('BUILDING_CHARACTER_SOURCE_INVALID', '基建心情干员与持有名单不匹配', 503)

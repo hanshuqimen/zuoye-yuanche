@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from sqlalchemy import select
 
 from terralocal.server.domain import building_morale_math as maths
+from terralocal.server.domain import building_production_state as production_state
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.json_values import same_json_value
@@ -134,9 +135,14 @@ def _payload(row):
             'origin': row.origin, 'definition_hash': row.definition_hash}
 
 
-def _definition(bindings, frame, members, reason, command=None):
-    return {'schema': SCHEMA, 'policy': dict(POLICY), 'reason': reason, 'bindings': copy.deepcopy(bindings),
-            'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
+def _definition(bindings, frame, members, reason, command=None, *, data=None, production=None):
+    value = {'schema': SCHEMA, 'policy': dict(POLICY), 'reason': reason, 'bindings': copy.deepcopy(bindings),
+             'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
+    if production is not None:
+        result = production_state.normalize(data, frame, production)
+        value.update(schema=production_state.TRAJECTORY_SCHEMA, policy=dict(production_state.POLICY),
+                     frame=_pack(result.frame), production=result.production)
+    return value
 
 
 def validate(data, base, rooms, staff, diy, records, get):
@@ -152,17 +158,21 @@ def validate(data, base, rooms, staff, diy, records, get):
     previous, previous_frame, references = None, None, set()
     for row in ordered:
         value = row.definition
+        joint = production_state.is_joint(value)
         if (str(uuid.UUID(row.id)) != row.id or row.account_id != base.account_id or row.uid != base.uid
                 or row.data_hash != base.data_hash or row.catalog_hash != rules.hash
                 or row.previous_id != (previous.id if previous else None)
-                or type(value) is not dict or set(value) != {'schema', 'policy', 'reason', 'bindings', 'frame', 'members', 'command'}
-                or value['schema'] != SCHEMA or not same_json_value(value['policy'], POLICY)
+                or type(value) is not dict or set(value) != {'schema', 'policy', 'reason', 'bindings', 'frame', 'members', 'command'} | ({'production'} if joint else set())
+                or value['schema'] != (production_state.TRAJECTORY_SCHEMA if joint else SCHEMA)
+                or not same_json_value(value['policy'], production_state.POLICY if joint else POLICY)
                 or type(value['reason']) is not str or not value['reason'].strip() or len(value['reason']) > 500
                 or type(value['members']) is not dict or type(value['command']) is not dict
                 or row.definition_hash != fingerprint(value)):
             raise _bad()
         _int(row.observed_at, previous.observed_at if previous else base.created_at)
         frame = _unpack(rules, value['frame'])
+        if joint and not same_json_value(_pack(production_state.forecast(data, frame, value['production'], 0).frame), value['frame']):
+            raise _bad()
         for ident, member in value['members'].items():
             if ident not in frame['workers']:
                 raise _bad()
@@ -186,13 +196,19 @@ def validate(data, base, rooms, staff, diy, records, get):
             if previous and row.origin == 'INPUTS' and any(getattr(item, at) != row.observed_at for item in entries[minimum:cut]):
                 raise _bad()
         if previous is None:
-            if row.origin != 'PREPARE' or value['command']:
+            if row.origin != 'PREPARE' or value['command'] or joint:
                 raise _bad()
         else:
             old = previous.definition
             if value['reason'] != old['reason'] or row.origin == 'PREPARE':
                 raise _bad()
-            if row.origin == 'OBSERVE':
+            if joint:
+                from terralocal.server.domain.building_production_validation import step
+
+                expected = step(data, previous, previous_frame, row, rooms, staff, diy)
+            elif production_state.is_joint(old):
+                raise _bad()
+            elif row.origin == 'OBSERVE':
                 expected = maths.advance(rules, previous_frame, row.observed_at - previous.observed_at).frame
                 if (row.observed_at == previous.observed_at or value['command']
                         or not same_json_value(bindings, old['bindings'])
@@ -280,7 +296,8 @@ def history(ctx, *, check_current=True):
             raise _bad()
         if check_current:
             _, bindings, current, members = _capture(ctx, last.definition)
-            candidate = _definition(bindings, current, members, last.definition['reason'], last.definition['command'])
+            candidate = _definition(bindings, current, members, last.definition['reason'], last.definition['command'],
+                data=ctx.data, production=last.definition.get('production'))
             if not same_json_value(candidate, last.definition):
                 raise _bad()
         return last, frame
@@ -349,13 +366,23 @@ def _freeze_observation(ctx, last, point, frame):
         return last
     value = copy.deepcopy(last.definition)
     value['frame'], value['command'] = _pack(frame), {}
+    if production_state.is_joint(value):
+        value['production'] = copy.deepcopy(point.production)
     return _append(ctx, last, 'OBSERVE', value)
 
 
 def _inputs(value):
-    return {**{key: item for key, item in value.items() if key not in {'frame', 'command'}},
+    result = {**{key: item for key, item in value.items() if key not in {'frame', 'command'}},
         'frame': {'rooms': value['frame']['rooms'], 'workers': {ident: {
             key: item for key, item in worker.items() if key != 'ap'} for ident, worker in value['frame']['workers'].items()}}}
+    if production_state.is_joint(value):
+        result = copy.deepcopy(result)
+        result['production'] = {k: v for k, v in value['production'].items() if k != 'queues'}
+        result['production']['slots'] = sorted(value['production']['queues'])
+        for room in result['frame']['rooms'].values():
+            if room['kind'] == 'MANUFACTURE':
+                room['status'] = 'DERIVED'
+    return result
 
 
 def reconcile(ctx):
@@ -377,7 +404,8 @@ def refresh(ctx):
     point, current_frame = read(ctx, last, frame)
     balances = {ident: worker['ap'] for ident, worker in current_frame['workers'].items()}
     _, bindings, after, members = _capture(ctx, last.definition, balances=balances, allow_new_zero=True)
-    definition = _definition(bindings, after, members, last.definition['reason'])
+    definition = _definition(bindings, after, members, last.definition['reason'],
+        data=ctx.data, production=point.production)
     if same_json_value(_inputs(definition), _inputs(last.definition)):
         return observed
     last = _freeze_observation(ctx, last, point, current_frame)
@@ -400,18 +428,24 @@ def set_activity(ctx, states):
     for slot, state in states.items():
         after['rooms'][slot]['status'] = state
     maths.normalise(_source(ctx.data), after)
-    if same_json_value(_pack(after), _pack(frame)):
+    production = point.production
+    if production_state.is_joint(last.definition):
+        projected = production_state.activity(ctx.data, after, production, states)
+        after, production = projected.frame, projected.production
+    if same_json_value(_pack(after), _pack(frame)) and same_json_value(production, point.production):
         return {}
     last = _freeze_observation(ctx, last, point, frame)
     value = copy.deepcopy(last.definition)
     value['frame'], value['command'] = _pack(after), {'states': dict(states)}
+    if production_state.is_joint(value):
+        value['production'] = production
     _append(ctx, last, 'ACTIVITY', value)
     history(ctx)
     return {}
 
 
 def inspect(ctx):
-    from terralocal.server.domain.building_morale_cursor import read
+    from terralocal.server.domain.building_morale_cursor import project, read
 
     last, root_frame = history(ctx)
     flags = {'prepared': last is not None, 'nativeAvailable': False, 'skillEffectsIncluded': False,
@@ -419,12 +453,13 @@ def inspect(ctx):
     if last is None:
         return flags
     point, frame = read(ctx, last, root_frame)
-    forecast = maths.advance(_source(ctx.data), frame, max(0, ctx.now - point.observed_at))
+    forecast = project(ctx.data, last, frame, max(0, ctx.now - point.observed_at), point.production)
     return {**flags, 'versionId': last.id, 'sequence': last.sequence, 'observedAt': point.observed_at,
         'wireProjectionAvailable': True, 'wireScope': 'explicit-base-only',
         'versionObservedAt': last.observed_at, 'observationStorage': 'cursor',
         'projectedAt': max(ctx.now, point.observed_at), 'clockBackwards': ctx.now < point.observed_at,
-        'policy': dict(POLICY), 'reason': last.definition['reason'], 'stored': copy.deepcopy(point.frame),
+        'policy': copy.deepcopy(last.definition['policy']), 'reason': last.definition['reason'], 'stored': copy.deepcopy(point.frame),
+        'production': copy.deepcopy(forecast.production),
         'projected': _pack(forecast.frame),
         'baseRates': {ident: maths.wire_rate_compat(rate) for ident, rate in forecast.rates.items()}}
 

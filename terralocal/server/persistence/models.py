@@ -890,6 +890,7 @@ class BuildingMoraleCursor(Base):
     version_id: Mapped[str] = mapped_column(ForeignKey("building_morale_versions.id", ondelete="RESTRICT"))
     observed_at: Mapped[int] = mapped_column(Integer)
     frame: Mapped[dict] = mapped_column(JSON)
+    production: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     state_hash: Mapped[str] = mapped_column(String(64))
 
 

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `1aacbf4`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `bb5084d`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1068,3 +1068,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-manufacture-clock-2026-12-21.md) · [验证摘要](validation/building-manufacture-clock-20261221.json)。
 
 [源码历史增量](history/source-updates-1aacbf4.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 制造与心情联合领域存档
+
+联合存档0072：旧v1历史/hash保持，明确ADOPT和队列/AP同观察、原料预留/退款/领取同事务、输入边界/有界观察及启动恢复预检已接。97不同检查（30新40受影响旧AP27受影响旧观察）全过/97成功0测试失败、10Python Ruff过；2实际辅助脚本缺导入失败保留，v3完成。V077仍137表、只加nullable production，14领域事务含10正常4预期DomainError，12芯片2免费产物/10AP版本，满仓和完成后AP闭式、全库拒绝回滚/空领取无写、cold及新本地SQL副本137表和联合AP/队列/库存视图一致，源SQL保持。明确QA4人600万AP/设施/原料、候选全局时钟6017秒，非自然来源。0HTTP/Android；联合账号原版房间暂明确501，不能空投影掩盖库存；制造路由/新请求收据/全量增量尚未验，不称原版可玩或完整user恢复。全部技能/贸易/自然初始化/新EXE及完整目标未完ACTIVE，旧EXE0042保持，无受保护解码、文件SHA或下载验收。
+
+[阶段范围](docs/building-manufacture-persistence-2026-12-21.md) · [验证摘要](validation/building-manufacture-save-20261221.json)。
+
+[源码历史增量](history/source-updates-bb5084d.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

@@ -1,0 +1,68 @@
+"""Replay v2 boundaries while leaving the v1 trajectory validator unchanged."""
+from fractions import Fraction
+
+from terralocal.server.domain import building_production_state as production
+from terralocal.server.json_values import same_json_value
+
+
+def step(data, previous, previous_frame, row, rooms, staff, diy):
+    from terralocal.server.domain import building_morale as morale
+
+    old, value = previous.definition, row.definition
+    prior_joint = production.is_joint(old)
+    if row.origin == 'OBSERVE':
+        if (not prior_joint or row.observed_at <= previous.observed_at or value['command']
+                or not same_json_value(value['bindings'], old['bindings'])
+                or not same_json_value(value['members'], old['members'])):
+            raise morale._bad()
+        expected = production.forecast(data, previous_frame, old['production'], row.observed_at - previous.observed_at)
+    elif row.origin in {'INPUTS', 'ACTIVITY'}:
+        if row.observed_at != previous.observed_at or not set(old['members']) <= set(value['members']):
+            raise morale._bad()
+        balances = {ident: previous_frame['workers'][ident]['ap'] if ident in previous_frame['workers'] else Fraction(0)
+                    for ident in value['members']}
+        statuses = {slot: previous_frame['rooms'][slot]['status']
+            if slot in previous_frame['rooms'] and current['kind'] == previous_frame['rooms'][slot]['kind']
+            else morale._inactive(current['kind']) for slot, current in morale._unpack(data.building_morale_rules, value['frame'])['rooms'].items()}
+        command = value['command']
+        if row.origin == 'ACTIVITY':
+            changes = command.get('states')
+            if (not prior_joint or set(command) != {'states'} or type(changes) is not dict or not changes
+                    or not set(changes) <= set(statuses) or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            statuses.update(changes)
+        frame = morale._frame(data.building_morale_rules, rooms, staff, diy, value['bindings'], statuses,
+                              value['members'], balances)
+        if row.origin == 'ACTIVITY':
+            expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'manufacture' in command:
+            if (set(command) != {'manufacture', 'inventory_delta'}
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            action = command['manufacture']
+            if type(action) is not dict or (action.get('op') == 'ADOPT') == prior_joint:
+                raise morale._bad()
+            expected, delta = production.transition(data, frame, old['production'] if prior_joint else None, action)
+            if not same_json_value(command['inventory_delta'], delta):
+                raise morale._bad()
+            if action.get('op') == 'PLAN':
+                recipe = production.source(data).recipe(action['formula_id'])
+                history = [{'slot_id': r.slot_id, 'room_id': r.room_id, 'level': r.level}
+                           for r in rooms[:value['bindings']['room_cut']]]
+                # All matched V077 manufacture recipes have no stage prerequisites.
+                # A future staged recipe needs a separately frozen qualification source.
+                if recipe.stage_requirements or not production.source(data).unlocked(recipe.formula_id, history, set()):
+                    raise morale._bad()
+        elif command or not prior_joint:
+            raise morale._bad()
+        else:
+            expected = production.normalize(data, frame, old['production'])
+        if row.origin == 'INPUTS' and same_json_value(value, old):
+            raise morale._bad()
+    else:
+        raise morale._bad()
+    if not same_json_value(expected.production, value['production']):
+        raise morale._bad()
+    return expected.frame

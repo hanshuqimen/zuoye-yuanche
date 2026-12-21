@@ -66,6 +66,10 @@ def empty_node(source, kind, level, at):
 
 
 def snapshot(ctx):
+    observation = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id)
+    if observation is not None and observation.production is not None:
+        raise DomainError('BUILDING_MANUFACTURE_PROJECTION_UNVERIFIED',
+            '制造联合存档的原版房间投影尚未核实，不能用空房间掩盖已有生产', 501)
     state, slots, versions, current = construction.history(ctx)
     training = training_snapshot(ctx)
     if state is None:

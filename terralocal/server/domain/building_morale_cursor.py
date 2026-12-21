@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 from terralocal.server.domain import building_morale as morale
 from terralocal.server.domain import building_morale_math as maths
+from terralocal.server.domain import building_production_state as production_state
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.json_values import same_json_value
@@ -21,10 +22,13 @@ def _bad():
 
 
 def _hash(values):
-    return fingerprint({'schema': SCHEMA, **{key: values[key] for key in FIELDS}})
+    body = {'schema': SCHEMA, **{key: values[key] for key in FIELDS}}
+    if values.get('production') is not None:
+        body['schema'], body['production'] = 'building-production-observation-v2', values['production']
+    return fingerprint(body)
 
 
-def adoption_values(version, base, *, observed_at=None, frame=None):
+def adoption_values(version, base, *, observed_at=None, frame=None, production=None):
     """Clone a verified trajectory endpoint; never infer balances from caps or elapsed wall time."""
     if (base is None or version.account_id != base.account_id or version.uid != base.uid
             or version.data_hash != base.data_hash):
@@ -34,7 +38,19 @@ def adoption_values(version, base, *, observed_at=None, frame=None):
     values = {'account_id': version.account_id, 'uid': version.uid, 'data_hash': version.data_hash,
         'catalog_hash': version.catalog_hash, 'version_id': version.id, 'observed_at': at,
         'frame': copy.deepcopy(version.definition['frame'] if frame is None else frame)}
+    if production_state.is_joint(version.definition):
+        values['production'] = copy.deepcopy(version.definition['production'] if production is None else production)
+    elif production is not None:
+        raise _bad()
     return {**values, 'state_hash': _hash(values)}
+
+
+def project(data, version, frame, seconds, production=None):
+    if production_state.is_joint(version.definition):
+        return production_state.forecast(data, frame,
+            version.definition['production'] if production is None else production, seconds)
+    result = maths.advance(morale._source(data), frame, seconds)
+    return SimpleNamespace(frame=result.frame, rates=result.rates, production=None)
 
 
 def validate(data, base, version, row, root_frame=None):
@@ -44,9 +60,15 @@ def validate(data, base, version, row, root_frame=None):
     if root_frame is None:
         root_frame = morale._unpack(rules, version.definition['frame'])
     morale._int(row.observed_at, version.observed_at, base.last_observed_at if base else -1)
-    expected_frame = maths.advance(rules, root_frame, row.observed_at - version.observed_at).frame
-    expected = adoption_values(version, base, observed_at=row.observed_at, frame=morale._pack(expected_frame))
+    projected = project(data, version, root_frame, row.observed_at - version.observed_at)
+    expected_frame = projected.frame
+    expected = adoption_values(version, base, observed_at=row.observed_at, frame=morale._pack(expected_frame),
+                               production=projected.production)
     actual = {key: getattr(row, key) for key in (*FIELDS, 'state_hash')}
+    if production_state.is_joint(version.definition):
+        actual['production'] = getattr(row, 'production', None)
+    elif getattr(row, 'production', None) is not None:
+        raise _bad()
     if row.catalog_hash != rules.hash or not same_json_value(actual, expected):
         raise _bad()
     # Keep canonical rational encoding even when a corrupt row supplies a recomputed checksum.
@@ -94,9 +116,9 @@ def observe(ctx, version, root_frame):
         raise DomainError('BUILDING_MORALE_CLOCK_BACKWARDS', '服务器时间早于已观察心情，不能重复计算', 409)
     if ctx.now == row.observed_at:
         return False
-    after = maths.advance(morale._source(ctx.data), frame, ctx.now - row.observed_at).frame
+    after = project(ctx.data, version, frame, ctx.now - row.observed_at, row.production)
     values = adoption_values(version, ctx.session.get(m.NativeBuildingAccount, ctx.account_id),
-                             observed_at=ctx.now, frame=morale._pack(after))
+                             observed_at=ctx.now, frame=morale._pack(after.frame), production=after.production)
     _write(ctx, row, values)
     return True
 
@@ -105,20 +127,28 @@ def preflight(data, path):
     """Run after immutable-morale preflight and before any startup/restore migration."""
     if not path.is_file():
         return
-    from terralocal.server.persistence.migrations import BUILDING_MORALE_CURSOR_REVISION, revision_at_least
+    from terralocal.server.persistence.migrations import (
+        BUILDING_MORALE_CURSOR_REVISION,
+        BUILDING_PRODUCTION_REVISION,
+        revision_at_least,
+    )
 
     with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         db.row_factory = sqlite3.Row
         tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         stamp = db.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
         declared = stamp is not None and revision_at_least(stamp[0], BUILDING_MORALE_CURSOR_REVISION)
+        joint_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_PRODUCTION_REVISION)
         entity = m.BuildingMoraleCursor
         present = entity.__tablename__ in tables
         if not present and declared:
             raise ValueError('基建心情观察缺少已声明的状态表')
         if present:
             columns = {row[1] for row in db.execute('PRAGMA table_info(building_morale_cursors)')}
-            if not {column.name for column in entity.__table__.columns} <= columns:
+            required = {column.name for column in entity.__table__.columns}
+            if not joint_declared:
+                required.discard('production')
+            if not required <= columns:
                 raise ValueError('基建心情观察表缺少声明字段')
 
         def convert(model, raw):
@@ -126,14 +156,17 @@ def preflight(data, path):
                 return None
             values = dict(raw)
             for column in model.__table__.columns:
-                if column.type.__class__.__name__ == 'JSON' and values[column.name] is not None:
+                if column.type.__class__.__name__ == 'JSON' and values.get(column.name) is not None:
                     values[column.name] = json.loads(values[column.name])
+            values.setdefault('production', None)
             return SimpleNamespace(**values)
 
         try:
             records = [convert(m.BuildingMoraleVersion, row) for row in db.execute(
                 'SELECT * FROM building_morale_versions ORDER BY sequence')] if 'building_morale_versions' in tables else []
             latest = {row.account_id: row for row in records}
+            if not joint_declared and any(production_state.is_joint(row.definition) for row in records):
+                raise _bad()
             heads = {row['account_id']: convert(entity, row) for row in db.execute('SELECT * FROM building_morale_cursors')} if present else {}
             if (heads and not declared or not set(heads) <= set(latest)
                     or declared and set(heads) != set(latest)):

@@ -1,0 +1,599 @@
+{
+  "passed": true,
+  "distinct_passed": 97,
+  "new_persistence_checks": 30,
+  "affected_legacy_morale_checks": 40,
+  "affected_legacy_cursor_checks": 27,
+  "successful_check_executions": 97,
+  "historical_failed_check_executions": 0,
+  "actual_helper_failures_retained": 2,
+  "actual_helper_failure_scope": "Missing shutil then Runtime imports before scenario; v1/v2 retained",
+  "ruff_files": 10,
+  "ruff_passed": true,
+  "initial_lint_diagnostics_resolved": 4,
+  "runs": {
+    "manufacture-persistence-smoke-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_persistence.test_adoption_preserves_old_balances_and_versions_but_explicitly_stops_empty_factory",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_plan_reserves_raw_materials_then_collects_only_completed_products",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_observations_stay_bounded_and_full_factory_stops_charging_ap",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_native_room_projection_is_explicitly_closed_instead_of_showing_empty_stock",
+          "status": "passed"
+        }
+      ],
+      "passed": 4,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-persistence-contracts-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_persistence.test_same_recipe_change_collects_stock_refunds_only_unused_materials_and_keeps_progress",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_changing_recipe_returns_unconsumed_reservation_and_resets_partial_work",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_auto_replenishment_is_only_for_free_recipes_after_actual_collection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_activity_pause_and_resume_preserves_progress_and_does_not_charge_idle_ap",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_staff_move_freezes_old_joint_inputs_before_unmanned_factory_stops",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_new_factory_is_added_inactive_without_initial_plan_or_stock",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_failed_inventory_changes_roll_back_observation_versions_events_and_wallet[shortage]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_failed_inventory_changes_roll_back_observation_versions_events_and_wallet[overflow]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_failure_after_inventory_debit_cannot_leave_unlinked_queue_or_lost_materials",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_concurrent_collection_grants_completed_outputs_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_restart_replays_joint_queue_ap_and_ledger_without_changing_rows",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_new_local_sql_copy_keeps_joint_observation_and_reserved_inventory",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_corrupt_joint_observation_is_rejected_before_cold_start_writes[queue]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_corrupt_joint_observation_is_rejected_before_cold_start_writes[missing-production]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_corrupt_joint_observation_is_rejected_before_cold_start_writes[undeclared-v2]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_corrupt_joint_observation_is_rejected_before_cold_start_writes[missing-column]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_legacy_0071_migration_only_adds_nullable_state_and_preserves_v1_hash",
+          "status": "passed"
+        }
+      ],
+      "passed": 17,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-persistence-negative-v2": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[unknown-room]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[duplicate-room]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[integer-auto]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[bool-quantity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[integer-enabled]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_rejected_commands_roll_back_old_observation_and_every_other_table[repeat-adopt]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_recomputed_definition_and_event_checksums_do_not_authorize_forged_inventory_delta",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_invalid_joint_restore_is_refused_before_safety_backup_or_live_save_change",
+          "status": "passed"
+        }
+      ],
+      "passed": 8,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-persistence-character-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_persistence.test_character_projection_uses_joint_stop_rates_without_writing_observation",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    "manufacture-persistence-legacy-v1": {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_morale.test_no_profile_is_implicitly_created_by_sync_assignment_or_cold_start",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_preparation_freezes_explicit_balances_inputs_and_policy_with_wire_projection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[missing-balance]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[unknown-balance]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[int-key]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[negative]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[over-cap]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[bool]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[float]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[missing-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[unknown-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_preparation_never_fills_missing_values_or_leaves_partial_rows[bad-state]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_move_settles_old_dorm_inputs_before_switching_to_work",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_dorm_upgrade_changes_future_recovery_without_rewriting_old_inputs",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_diy_change_settles_previous_ambience_and_only_changes_future_recovery",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_fractional_remainder_survives_restart_and_split_observations",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_cached_receipt_does_not_reapply_time_or_placement",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_clock_rollback_refuses_without_rewriting_any_trajectory_or_other_rows",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_activity_transition_charges_only_the_previous_active_interval",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_training_transition_releases_dorm_and_keeps_trainee_base_ap_constant",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_concurrent_duplicate_move_has_one_input_transition_and_one_elapsed_interval",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_failure_after_old_ap_observation_rolls_back_staff_labor_events_and_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_0069_migration_adds_an_empty_trajectory_table_without_initializing_balances",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[ap-with-recomputed-hash]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[noncanonical-fraction]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[event]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[members]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[cuts]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[denominator]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[orphan-event]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[old-stamp]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[missing-table]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_bad_history_fails_cold_before_any_migration_or_repair[empty-table-missing-column]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_invalid_restore_cannot_trigger_safety_backup_or_replace_live_database",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_management_projects_ap_without_changing_rows_or_claiming_native_support",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_new_operator_uses_explicit_zero_policy_without_reinitializing_existing_workers",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_changed_qualification_is_frozen_at_transition_and_never_rewrites_previous_members",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_unrecorded_external_assignment_is_rejected_instead_of_retroactively_rebasing",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_new_facility_and_placement_do_not_silently_claim_production_has_started",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale.test_identical_request_keys_and_operator_balances_are_isolated_between_accounts",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_polling_updates_one_cursor_without_appending_immutable_versions_or_events",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_query_count_does_not_grow_with_observation_count",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_input_change_freezes_one_old_endpoint_after_many_polls_then_starts_new_rate",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_same_activity_state_after_polling_does_not_create_an_input_boundary",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_0070_adoption_copies_verified_endpoint_and_preserves_every_old_row",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_legacy_future_endpoint_refuses_before_creating_cursor_or_changing_any_row",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_observed_fraction_and_watermark_survive_cold_start_without_new_versions",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[balance]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[hash]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[noncanonical]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[denominator]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[uid]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[data]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[catalog]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[old-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[future-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[wrong-version]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[missing-row]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[missing-table]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_corrupt_cursor_fails_cold_readonly_without_rebuilding_or_reinitializing[old-stamp]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_missing_declared_empty_cursor_table_is_not_treated_as_legacy",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_orphan_cursor_after_deleting_all_trajectory_evidence_is_rejected",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_restore_refuses_missing_cursor_before_any_safety_backup_or_live_change",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_cursor_updates_and_new_boundary_both_roll_back_if_input_event_fails",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_concurrent_same_time_syncs_advance_one_cursor_once_without_versions",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_fatigue_boundaries_are_exact_across_cursor_observations_without_history_growth",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_morale_cursor.test_empty_declared_cursor_table_missing_fields_is_rejected_readonly",
+          "status": "passed"
+        }
+      ],
+      "passed": 67,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  },
+  "actual_data": {
+    "passed": true,
+    "schema": "0072_building_production",
+    "tables": 137,
+    "version": "V077/77.6.0 Change123576/2026-09-17/client2.7.71",
+    "owned_operators": 4,
+    "selected_workers": 1,
+    "domain_calls": 14,
+    "calls": [
+      {
+        "name": "adopt-explicit-empty-joint-source",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "reserve-two-paid-solutions",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "observe-two-paid-solutions",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "collect-two-paid-solutions",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "repeat-empty-collection",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "reserve-paid-queue-to-fill-storage",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "observe-full-storage-and-idle-heart",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "switch-collects-paid-stock-and-refunds-unused-inputs",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "observe-free-completion-and-idle-heart",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "collect-free-stock",
+        "surface": "domain transaction",
+        "expected_status": 200
+      },
+      {
+        "name": "reject-unknown-factory",
+        "surface": "domain transaction",
+        "expected_status": 404,
+        "rollback": true
+      },
+      {
+        "name": "reject-overlarge-reservation",
+        "surface": "domain transaction",
+        "expected_status": 409,
+        "rollback": true
+      },
+      {
+        "name": "reject-overwriting-adoption",
+        "surface": "domain transaction",
+        "expected_status": 409,
+        "rollback": true
+      },
+      {
+        "name": "reject-unverified-original-room-projection",
+        "surface": "domain transaction",
+        "expected_status": 501,
+        "rollback": true
+      }
+    ],
+    "http_calls": 0,
+    "android_inputs": 0,
+    "new_ap_versions": 10,
+    "bounded_joint_cursor": true,
+    "paid_outputs": 12,
+    "free_outputs": 2,
+    "reserved_unused_inputs_refunded": true,
+    "full_storage_idle_ap_verified": true,
+    "completed_idle_ap_verified": true,
+    "expected_final_AP": {
+      "n": 551880000,
+      "d": 101
+    },
+    "repeat_empty_collection_no_writes": true,
+    "four_rejected_calls_all_137_tables_rollback": true,
+    "cold_all_137_tables_and_joint_view": true,
+    "new_local_sql_copy_all_137_tables_and_joint_view": true,
+    "old_rows_preserved_except_candidate_clock_and_schema_stamp": true,
+    "migration_adds_only_nullable_production": true,
+    "source_sql_unchanged": true,
+    "clock_advance_seconds": 6017,
+    "natural_initialization": false,
+    "skill_effects_included": false,
+    "native_client_acceptance": false,
+    "native_room_projection_closed": true,
+    "native_manufacture_routes_implemented": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "schema_delta": {
+    "passed": true,
+    "tables": 137,
+    "only_changed_table": "building_morale_cursors",
+    "only_added_column": {
+      "name": "production",
+      "type": "JSON",
+      "nullable": true
+    },
+    "other_columns_identical": true,
+    "repeated_domain_calls": 0,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "schema": "0072_building_production",
+  "joint_persistence_implemented": true,
+  "domain_inventory_transactions_implemented": true,
+  "native_room_projection_closed": true,
+  "native_manufacture_routes_implemented": false,
+  "native_request_receipt_acceptance_verified": false,
+  "native_client_acceptance": false,
+  "skill_effects_implemented": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "bb5084d2e325073c6c4bd232207f1edffc9dbf9e",
+  "old_exe_schema": "0042_squad_templates"
+}
