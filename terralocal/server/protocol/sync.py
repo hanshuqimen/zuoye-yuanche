@@ -151,7 +151,7 @@ class SyncDataAssembler:
         from terralocal.server.protocol.building_state import snapshot as building_snapshot
 
         building = building_snapshot(ctx) or {}
-        if furniture:
+        if furniture and "furniture" not in building:
             building["furniture"] = {row.item_id: {"count": row.count, "inUse": 0} for row in furniture}
         return {"status": status, "equipment":module_mission_snapshot(ctx, operators),
                 **({"social": social} if social is not None else {}),

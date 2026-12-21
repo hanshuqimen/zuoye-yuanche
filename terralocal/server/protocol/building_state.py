@@ -4,10 +4,14 @@ No workers, morale, production jobs, orders, clues or recruitment refreshes are
 invented. Empty nodes follow clear DTOs and public wire shapes; their native UI
 consumption remains a separate acceptance gate.
 """
+import copy
+
 from terralocal.server.domain import building_construction as construction
+from terralocal.server.domain import building_diy as diy
 from terralocal.server.domain.building_training import snapshot as training_snapshot
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.building_state import TRANSPORT
+from terralocal.server.persistence import models as m
 
 
 def _diy():
@@ -92,4 +96,15 @@ def snapshot(ctx):
         result["roomSlots"].update(training["roomSlots"])
         for kind, nodes in training["rooms"].items():
             result["rooms"].setdefault(kind, {}).update(nodes)
+    layouts = diy.latest(ctx.read_rows(m.BuildingDiyVersion))
+    if layouts:
+        diy_source = ctx.data.building_diy_catalog
+        for slot_id, layout in layouts.items():
+            node = result["rooms"]["DORMITORY"][slot_id]
+            node["diySolution"] = copy.deepcopy(layout.definition["solution"])
+            node["comfort"] = min(diy_source.global_limit, diy_source.limits[current[slot_id].level],
+                                  layout.definition["comfort_raw"])
+        occupied = diy.in_use(layouts)
+        result["furniture"] = {row.item_id: {"count": row.count, "inUse": occupied[row.item_id]}
+                               for row in ctx.read_rows(m.OwnedFurniture)}
     return result

@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 from sqlalchemy import select
 
+from terralocal.server.domain import building_diy as diy
 from terralocal.server.domain import building_initial_furniture as initial_furniture
 from terralocal.server.domain.building_clearing import CLEARED
 from terralocal.server.domain.errors import DomainError
@@ -22,7 +23,7 @@ from terralocal.server.persistence import models as m
 PREPARED = "BuildingBaselinePrepared"
 STARTED = "BuildingRoomConstructionStarted"
 COMPLETED = "BuildingRoomConstructionCompleted"
-EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED} | initial_furniture.EVENTS
+EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED} | initial_furniture.EVENTS | diy.EVENTS
 MAX_TIME = 253_402_300_799
 
 
@@ -121,9 +122,9 @@ def _definition(source, slot_id, room_id, level, current, previous, *, automatic
     return definition
 
 
-def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=()):
+def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=(), diy_versions=()):
     if state is None:
-        if slots or versions or clearings or furniture_events:
+        if slots or versions or clearings or furniture_events or diy_versions:
             raise _bad()
         return {}, set()
     source = _source(data)
@@ -167,6 +168,7 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
     if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
         raise _bad()
     furniture_markers, furniture_refs = initial_furniture.validate(data, state, versions, furniture_events)
+    _, diy_refs = diy.validate(data, state, versions, diy_versions, get)
     clean_order = sorted(clearings, key=lambda row: _int(row.sequence, 1))
     if [row.sequence for row in clean_order] != list(range(1, len(clean_order) + 1)):
         raise _bad()
@@ -244,6 +246,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
                                      automatic=automatic)
             if version.id in furniture_markers:
                 definition[initial_furniture.MARKER] = furniture_markers[version.id]
+            if 'default_diy_rule' in version.definition:
+                definition['default_diy_rule'] = diy._source(data).default_marker()
             value, progress = _advance(value, progress, version.started_at - at, capacity, source.labor_recover_time)
             if value < definition["labor"]:
                 raise _bad()
@@ -265,7 +269,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
     if pending is not None or seed_count != len(seeds) or source.control_slot_id not in current:
         raise _bad()
     references.update(furniture_refs)
-    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings) + len(furniture_refs):
+    references.update(diy_refs)
+    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings) + len(furniture_refs) + len(diy_refs):
         raise _bad()
     if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
             or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
@@ -305,9 +310,11 @@ def history(ctx):
     clearings = ctx.rows(m.BuildingSlotClearing)
     furniture_events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
         m.DomainEvent.event_type.in_(initial_furniture.EVENTS))).all()
+    diy_versions = ctx.rows(m.BuildingDiyVersion)
     try:
         current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
-                                      _conflict(ctx, include_training=False) if state else False, clearings, furniture_events)
+                                      _conflict(ctx, include_training=False) if state else False,
+                                      clearings, furniture_events, diy_versions)
         actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
             m.DomainEvent.event_type.in_(EVENTS))))
         if actual != expected:
@@ -428,6 +435,8 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
                         if room_id == "DORMITORY" and origin == "BUILD" else None)
     if furniture_marker is not None:
         definition[initial_furniture.MARKER] = furniture_marker
+        if furniture_marker['eligible'] and getattr(ctx.data, 'building_diy_catalog', None) is not None:
+            definition['default_diy_rule'] = ctx.data.building_diy_catalog.default_marker()
     ctx.consume(definition["items"])
     version = m.BuildingRoomVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=state.uid,
         data_hash=state.data_hash, sequence=len(versions) + 1, slot_id=slot_id, room_id=room_id, level=level,
@@ -442,6 +451,8 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
     ctx.session.flush()
     if furniture_marker is not None:
         initial_furniture.finish(ctx, version, furniture_marker)
+    if 'default_diy_rule' in definition:
+        diy.install_default(ctx, state, [*versions, version], version)
     if room_id == "TRAINING":
         from terralocal.server.domain.building_training import link_constructed
 
@@ -478,6 +489,7 @@ def inspect(ctx):
         "labor": {"stored": state.labor_value, "projected": value, "progressSeconds": progress,
                   "capacity": source.capacity([slot.slot_id for slot in slots])},
         "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
+        "diy": diy.inspect(ctx, current),
         "rooms": {slot: {"roomId": room.room_id, "level": room.level, "versionId": room.id} for slot, room in current.items()},
         "clearings": [{"id": row.id, "slotId": row.slot_id, "sequence": row.sequence,
             "clearedAt": row.cleared_at, "afterVersionSequence": row.after_version_sequence,
@@ -509,8 +521,13 @@ def preflight(data, path):
 
             orphan = (db.execute("SELECT 1 FROM domain_events WHERE event_type IN (" + placeholders + ") LIMIT 1", names).fetchone()
                       if "domain_events" in tables else None)
+            diy_orphan = False
+            if m.BuildingDiyVersion.__tablename__ in tables:
+                columns = {r[1] for r in db.execute('PRAGMA table_info(building_diy_versions)')}
+                diy_orphan = (not {c.name for c in m.BuildingDiyVersion.__table__.columns} <= columns
+                    or db.execute('SELECT 1 FROM building_diy_versions LIMIT 1').fetchone() is not None)
             if (managed & tables or m.BuildingSlotClearing.__tablename__ in tables or orphan
-                    or version and revision_at_least(version[0], BUILDING_CONSTRUCTION_REVISION)):
+                    or diy_orphan or version and revision_at_least(version[0], BUILDING_CONSTRUCTION_REVISION)):
                 raise ValueError("基建版本保存缺少已声明的账户、舱位或版本表")
             return
         if m.BuildingSlotClearing.__tablename__ in tables:
@@ -520,6 +537,15 @@ def preflight(data, path):
 
             if revision_at_least(version[0], BUILDING_CLEARING_REVISION):
                 raise ValueError("基建清理保存缺少已声明的清理来源表")
+        from terralocal.server.persistence.migrations import BUILDING_DIY_REVISION, revision_at_least
+
+        if m.BuildingDiyVersion.__tablename__ in tables:
+            models += (m.BuildingDiyVersion,)
+            if (version and not revision_at_least(version[0], BUILDING_DIY_REVISION)
+                    and db.execute('SELECT 1 FROM building_diy_versions LIMIT 1').fetchone() is not None):
+                raise ValueError('宿舍布置记录与较旧数据库版本戳不匹配')
+        elif version and revision_at_least(version[0], BUILDING_DIY_REVISION):
+            raise ValueError('宿舍布置保存缺少已声明的版本表')
         for model in models:
             columns = {r[1] for r in db.execute('PRAGMA table_info("' + model.__tablename__ + '")')}
             if not {column.name for column in model.__table__.columns} <= columns:
@@ -535,6 +561,8 @@ def preflight(data, path):
         def rows(model, account=None):
             if model is m.BuildingSlotClearing and model.__tablename__ not in tables:
                 return []  # A pre-0067 save has no clearing ledger; migration only adds it empty.
+            if model is m.BuildingDiyVersion and model.__tablename__ not in tables:
+                return []
             query = 'SELECT * FROM "' + model.__tablename__ + '"'
             args = () if account is None else (account,)
             if args:
@@ -554,7 +582,8 @@ def preflight(data, path):
         clearings = rows(m.BuildingSlotClearing)
         furniture_events = [convert(m.DomainEvent, row) for row in db.execute(
             'SELECT * FROM domain_events WHERE event_type IN (?,?)', tuple(sorted(initial_furniture.EVENTS)))]
-        accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events}
+        diy_versions = rows(m.BuildingDiyVersion)
+        accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events + diy_versions}
         expected = set()
         try:
             for account in accounts:
@@ -563,7 +592,8 @@ def preflight(data, path):
                 _, references = _validated(data, next((row for row in states if row.account_id == account), None),
                     [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
                     get, conflict, [row for row in clearings if row.account_id == account],
-                    [row for row in furniture_events if row.account_id == account])
+                    [row for row in furniture_events if row.account_id == account],
+                    [row for row in diy_versions if row.account_id == account])
                 expected |= references
         except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError("基建房间版本、来源或无人机账本不匹配") from error

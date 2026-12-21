@@ -880,6 +880,28 @@ class BuildingRoomVersion(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class BuildingDiyVersion(Base):
+    __tablename__ = "building_diy_versions"
+    __table_args__ = (UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("sequence > 0 AND after_version_sequence > 0 AND saved_at >= 0"),
+        CheckConstraint("origin IN ('AUTO', 'SAVE')"))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    slot_id: Mapped[str] = mapped_column(String(128))
+    sequence: Mapped[int] = mapped_column(Integer)
+    after_version_sequence: Mapped[int] = mapped_column(Integer)
+    room_version_id: Mapped[str] = mapped_column(ForeignKey("building_room_versions.id", ondelete="RESTRICT"))
+    previous_id: Mapped[str | None] = mapped_column(ForeignKey("building_diy_versions.id", ondelete="RESTRICT"), nullable=True)
+    origin: Mapped[str] = mapped_column(String(8))
+    saved_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class BuildingSlotClearing(Base):
     __tablename__ = "building_slot_clearings"
     __table_args__ = (UniqueConstraint("account_id", "sequence"), UniqueConstraint("account_id", "slot_id"),
