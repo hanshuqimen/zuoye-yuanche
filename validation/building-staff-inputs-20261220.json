@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "schema": "0068_building_diy",
+  "distinct_passed": 36,
+  "new_staff_input_checks": 35,
+  "affected_optional_startup_checks": 1,
+  "successful_check_executions": 36,
+  "historical_pytest_failures": 0,
+  "historical_actual_catalog_failures_retained": 1,
+  "actual_failure_scope": "Initial source wrongly rejected 104 explicit empty skill-group lists; corrected to accept empty lists, not missing/non-list data.",
+  "ruff_python_files_passed": 4,
+  "historical_ruff_diagnostics_corrected": 1,
+  "runs": [
+    {
+      "label": "staff-catalog-checks-v1",
+      "passed": 34,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "label": "staff-edges-v1",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "catalog": {
+    "passed": true,
+    "version": "V077/77.6.0 Change123576/2026-09-17",
+    "characters": 429,
+    "buffs": 755,
+    "groups": 858,
+    "unlock_conditions": 921,
+    "maximum_stage_active_by_room": {
+      "CONTROL": 91,
+      "DORMITORY": 88,
+      "WORKSHOP": 112,
+      "MEETING": 74,
+      "POWER": 41,
+      "TRAINING": 93,
+      "TRADING": 92,
+      "HIRE": 37,
+      "MANUFACTURE": 126
+    },
+    "room_capacities": {
+      "CONTROL": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "DORMITORY": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "HIRE": [
+        1,
+        1,
+        1
+      ],
+      "MANUFACTURE": [
+        1,
+        2,
+        3
+      ],
+      "MEETING": [
+        2,
+        2,
+        2
+      ],
+      "POWER": [
+        1,
+        1,
+        1
+      ],
+      "TRADING": [
+        1,
+        2,
+        3
+      ],
+      "TRAINING": [
+        2,
+        2,
+        2
+      ],
+      "WORKSHOP": [
+        1,
+        1,
+        1
+      ]
+    },
+    "display_factor": 360000,
+    "comfort_factor": 25,
+    "control_cost": -5,
+    "dorm_recovery": [
+      160,
+      170,
+      180,
+      190,
+      200
+    ],
+    "team_cost": {
+      "MANUFACTURE": [
+        0,
+        0,
+        -5,
+        -10
+      ],
+      "TRADING": [
+        0,
+        0,
+        -5,
+        -10
+      ]
+    },
+    "tired_threshold": 100,
+    "all_characters_queried_at_actual_maximum": true,
+    "staff_assignment_implemented": false,
+    "buff_effects_implemented": false,
+    "natural_initialization": false,
+    "native_acceptance": false,
+    "file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_data": {
+    "passed": true,
+    "schema": "0068_building_diy",
+    "tables": 134,
+    "all_existing_rows_identical": true,
+    "source_rows_unchanged": true,
+    "cold_and_new_local_sql_copy_all_rows_equal": true,
+    "characters": 429,
+    "buffs": 755,
+    "queried_owned_operators": 364,
+    "unmatched_owned_operators": 0,
+    "invalid_owned_progression_states_refused": 0,
+    "queried_current_room_versions": 48,
+    "excluded_transport_or_unmatched_rooms": 3,
+    "all_current_ordinary_capacities_match_room_projection": true,
+    "http_requests": 0,
+    "new_staff_or_morale_rows": 0,
+    "staff_assignment_implemented": false,
+    "buff_effects_implemented": false,
+    "natural_initialization": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "new_training_or_battle_commands": 0,
+    "protected_method_decode": false,
+    "new_file_sha": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "staff_assignment_implemented": false,
+  "buff_effects_implemented": false,
+  "morale_settlement_implemented": false,
+  "natural_initialization": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "protected_method_decode": false,
+  "new_file_sha": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "5d1d698432ea76259677a31e65292bed93ad8183",
+  "old_exe_schema": "0042_squad_templates"
+}

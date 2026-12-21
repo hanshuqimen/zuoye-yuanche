@@ -227,6 +227,7 @@ class StartupInputs:
         self.building_access_catalog = self.data.building_access_catalog if self.data else None
         self.initial_furniture_catalog = self.data.initial_furniture_catalog if self.data else None
         self.building_diy_catalog = self.data.building_diy_catalog if self.data else None
+        self.building_staff_catalog = self.data.building_staff_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog
 
