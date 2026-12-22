@@ -66,11 +66,6 @@ def empty_node(source, kind, level, at):
 
 
 def snapshot(ctx):
-    from terralocal.server.domain import building_production_state as production
-
-    head = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id)
-    if head is not None and production.is_trading(head.production):
-        raise DomainError('BUILDING_TRADING_PROJECTION_UNVERIFIED', '贸易联合存档的原版房间投影尚未接验', 501)
     state, slots, versions, current = construction.history(ctx)
     training = training_snapshot(ctx)
     if state is None:
@@ -128,4 +123,11 @@ def snapshot(ctx):
         if set(manufacturing) != set(result['rooms'].get('MANUFACTURE', {})):
             raise DomainError('BUILDING_MANUFACTURE_SOURCE_INVALID', '制造房间与联合保存来源不匹配', 503)
         result['rooms']['MANUFACTURE'].update(manufacturing)
+    from terralocal.server.protocol.building_trading import snapshot as trading_snapshot
+
+    trading = trading_snapshot(ctx)
+    if trading is not None:
+        if set(trading) != set(result['rooms'].get('TRADING', {})):
+            raise DomainError('BUILDING_TRADING_SOURCE_INVALID', '贸易房间与联合保存来源不匹配', 503)
+        result['rooms'].setdefault('TRADING', {}).update(trading)
     return result

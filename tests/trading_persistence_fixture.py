@@ -52,8 +52,8 @@ def command(runtime, action, *, account=1):
         return action(Context(session, runtime.data, account))
 
 
-def make_runtime(tmp_path):
-    runtime = start(tmp_path, tables())
+def make_runtime(tmp_path, *, values=None):
+    runtime = start(tmp_path, tables() if values is None else values)
     runtime._trading_reference = runtime.data._accepted_snapshot
 
     def prepare(ctx):

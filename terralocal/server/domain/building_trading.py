@@ -96,6 +96,14 @@ def delete(ctx, slot_id, order_id):
 
 def batch(ctx, slots):
     last, point, frame = _point(ctx)
+    if (type(slots) is not list or not slots or any(type(slot) is not str for slot in slots)
+            or len(set(slots)) != len(slots)):
+        raise DomainError('BUILDING_TRADING_BATCH_INVALID', '贸易批量交付需要不重复的房间', 409)
+    stations = point.production['stations']
+    if not set(slots) <= set(stations):
+        raise DomainError('BUILDING_TRADING_ROOM', '当前账号没有匹配的贸易站', 404)
+    if any(stations[slot] is None for slot in slots):
+        raise DomainError('BUILDING_TRADING_INITIALIZATION_REQUIRED', '贸易站需要明确初始化订单来源', 409)
     identifiers = trading.batch_inputs(ctx.data, point.production, slots)
     balances = {ident: ctx.balance(ident) for ident in sorted(identifiers)}
     selected = trading.batch_selection(ctx.data, point.production, slots, balances)
@@ -113,9 +121,10 @@ def accelerate(ctx, slot_id, order_id, cost):
 def inspect(ctx):
     last, root = morale.history(ctx)
     if last is None or not production.is_trading(last.definition.get('production')):
-        return {'adopted': False, 'nativeAvailable': False}
+        return {'adopted': False, 'nativeAvailable': False,
+            'nativeProtocolAvailable': getattr(ctx.data, 'building_trading_catalog', None) is not None}
     point, frame = cursor.read(ctx, last, root)
     result = cursor.project(ctx.data, last, frame, max(0, ctx.now - point.observed_at), point.production)
-    return {'adopted': True, 'nativeAvailable': False, 'policy': dict(trading.POLICY),
+    return {'adopted': True, 'nativeAvailable': False, 'nativeProtocolAvailable': True, 'policy': dict(trading.POLICY),
         'observedAt': point.observed_at, 'projectedAt': max(ctx.now, point.observed_at),
         'frame': morale._pack(result.frame), 'production': result.production}

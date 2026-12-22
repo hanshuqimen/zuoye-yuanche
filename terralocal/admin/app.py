@@ -4,7 +4,7 @@ import secrets
 import time
 from pathlib import Path
 from threading import Lock
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from argon2.exceptions import VerificationError
@@ -13,7 +13,7 @@ from fastapi import Path as RequestPath
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import Field, StrictInt, model_validator
+from pydantic import Field, StrictBool, StrictInt, model_validator
 from sqlalchemy import select
 
 from terralocal.server.api import schemas as s
@@ -22,6 +22,7 @@ from terralocal.server.domain import (
     building_construction,
     building_manufacture,
     building_morale,
+    building_trading,
     building_training,
     mail,
     mail_collection,
@@ -43,6 +44,21 @@ class PrepareBuildingMorale(s.Command):
 
 class AdoptBuildingManufacture(s.Command):
     reason: str = Field(min_length=1, max_length=500)
+
+
+class TradingDeclaration(s.Command):
+    strategy: Literal['O_GOLD', 'O_DIAMOND']
+    enabled: StrictBool
+
+
+class AdoptBuildingTrading(s.Command):
+    stations: dict[Annotated[str, Field(strict=True, min_length=1, max_length=32)], TradingDeclaration] = Field(
+        min_length=1, max_length=128)
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r'\S')
+
+
+class InitializeBuildingTrading(TradingDeclaration):
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r'\S')
 
 
 class GM(s.Command):
@@ -200,6 +216,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
                     "training": building_training.inspect(ctx),
                     "construction": building_construction.inspect(ctx),
                     "manufacture": building_manufacture.inspect(ctx),
+                    "trading": building_trading.inspect(ctx),
                     "battles": [{"id": r.id, "stageId": r.stage_id, "state": r.state,
                                  "startedAt": r.started_at} for r in ctx.rows(m.BattleSession)]}
 
@@ -258,6 +275,29 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
 
             audit(session, 'adopt-manufacture-joint', account_id, reason=payload.reason, policy=dict(POLICY))
             return {'ok': True, 'manufacture': building_manufacture.inspect(ctx)}
+
+    @app.post('/api/accounts/{account_id}/construction/trading/adopt', dependencies=[Depends(authorize)])
+    def adopt_building_trading(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingTrading):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            plans = {slot: value.model_dump() for slot, value in payload.stations.items()}
+            building_trading.adopt(ctx, plans, reason=payload.reason)
+            ctx.profile.revision += 1
+            from terralocal.server.domain.building_trading_state import POLICY
+
+            audit(session, 'adopt-trading-joint', account_id, stations=plans, reason=payload.reason, policy=dict(POLICY))
+            return {'ok': True, 'trading': building_trading.inspect(ctx)}
+
+    @app.post('/api/accounts/{account_id}/construction/trading/{slot_id}/initialize', dependencies=[Depends(authorize)])
+    def initialize_building_trading(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)],
+            slot_id: Annotated[str, RequestPath(min_length=1, max_length=32)], payload: InitializeBuildingTrading):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_trading.initialize(ctx, slot_id, payload.strategy, enabled=payload.enabled, reason=payload.reason)
+            ctx.profile.revision += 1
+            audit(session, 'initialize-trading-station', account_id, slot_id=slot_id,
+                  strategy=payload.strategy, enabled=payload.enabled, reason=payload.reason)
+            return {'ok': True, 'trading': building_trading.inspect(ctx)}
 
     @app.post("/api/gm", dependencies=[Depends(authorize)])
     def gm(payload: GM):

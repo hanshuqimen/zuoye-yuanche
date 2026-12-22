@@ -288,9 +288,14 @@ def test_batch_follows_declared_room_order_and_frozen_affordable_selection(runti
     assert rows(runtime) == frozen
 
 
-def test_v3_native_projection_is_explicitly_unavailable_instead_of_empty_stock(runtime):
-    fill(runtime)
-    rejected(runtime, snapshot, status=501)
+def test_v3_room_projection_exposes_saved_stock_without_private_choice_state(runtime):
+    current = fill(runtime)
+    frozen = rows(runtime)
+    projected = command(runtime, snapshot)['rooms']['TRADING']['output_c']
+    assert [row['instId'] for row in projected['stock']] == [
+        row['inst_id'] for row in station(current)['queue']['stock']]
+    assert projected['next'] is None and projected['state'] == 0
+    assert rows(runtime) == frozen
 
 
 def test_v3_drone_use_interleaves_with_old_and_new_manufacturing_in_one_global_sequence(runtime):

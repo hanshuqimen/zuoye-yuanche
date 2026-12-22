@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "distinct_passed": 45,
+  "new_distinct_passed": 36,
+  "affected_old_passed": 9,
+  "successful_executions": 46,
+  "historical_failed_executions": 3,
+  "failures_preserved": {
+    "authored_response_envelope_assumption": 2,
+    "authored_nested_audit_lookup": 1
+  },
+  "runs": [
+    {
+      "run": "wire-smoke-v1",
+      "passed": 2,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "wire-smoke-v2",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "wire-smoke-v3",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "wire-transactions-v1",
+      "passed": 30,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "wire-boundaries-v1",
+      "passed": 3,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "wire-related-v1",
+      "passed": 8,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "audit-affected-v2",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "elapsed-delta-v1",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "ruff_paths": [
+    "terralocal/server/protocol/building_trading.py",
+    "terralocal/server/protocol/building_state.py",
+    "terralocal/server/protocol/building_manufacture.py",
+    "terralocal/server/main.py",
+    "terralocal/admin/app.py",
+    "terralocal/server/domain/building_trading.py",
+    "tests/test_building_trading_wire.py",
+    "tests/test_building_trading_persistence.py",
+    "tests/trading_persistence_fixture.py"
+  ],
+  "ruff_passed": true,
+  "actual_data": {
+    "passed": true,
+    "schema": "0073_building_trading unchanged",
+    "tables": 137,
+    "asgi_requests": 32,
+    "game_requests": 28,
+    "admin_requests": 4,
+    "status_counts": {
+      "200": 27,
+      "409": 3,
+      "422": 1,
+      "404": 1
+    },
+    "expected_rejections": [
+      {
+        "sequence": 4,
+        "label": "reject-repeat-adoption",
+        "path": "/api/accounts/73/construction/trading/adopt",
+        "expected_status": 409,
+        "status": 409,
+        "surface": "admin"
+      },
+      {
+        "sequence": 5,
+        "label": "reject-undeclared-station",
+        "path": "/building/deliveryBatchOrder",
+        "expected_status": 409,
+        "status": 409,
+        "surface": "game"
+      },
+      {
+        "sequence": 22,
+        "label": "reject-boolean-id",
+        "path": "/building/deliveryOrder",
+        "expected_status": 422,
+        "status": 422,
+        "surface": "game"
+      },
+      {
+        "sequence": 23,
+        "label": "reject-removed-order",
+        "path": "/building/deliveryOrder",
+        "expected_status": 404,
+        "status": 404,
+        "surface": "game"
+      },
+      {
+        "sequence": 24,
+        "label": "reject-short-drones",
+        "path": "/building/accelerateOrder",
+        "expected_status": 409,
+        "status": 409,
+        "surface": "game"
+      }
+    ],
+    "prepared_rooms": 6,
+    "prepared_workers": 4,
+    "natural_initialization": false,
+    "two_strategies_seven_day_forecast_and_saved_delivery": true,
+    "elapsed_delivery_delta_without_intermediate_full_sync": true,
+    "shared_drone_sequence": [
+      1,
+      2,
+      3
+    ],
+    "shared_drone_cost": 3,
+    "audit_count": 2,
+    "cached_request_calls": 5,
+    "cold_and_new_local_sql_all_137_tables_full_user_and_receipt_equal": true,
+    "source_sql_unchanged": true,
+    "old_rows_preserved_except_candidate_global_clock": true,
+    "all_rejections_all_137_tables_rollback": true,
+    "all_current_mutations_full_delta_equal": true,
+    "native_route_handlers_implemented": true,
+    "native_client_acceptance": false,
+    "field_policy": "Explicit remaining-work/string-strategy/stopped-speed-zero/ordinary-tag/ack-zero compatibility policies",
+    "all_skills_or_special_orders_implemented": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "protected_method_decode": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "native_route_handlers_implemented": true,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "full_goal_complete": false,
+  "source_commit": "666e4ae6c9786c133e74b401ae7b2e6c772b6048",
+  "schema": "0073_building_trading unchanged",
+  "old_exe_schema": "0042_squad_templates"
+}

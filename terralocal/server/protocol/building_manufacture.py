@@ -49,7 +49,7 @@ class AccelerateManufacture(BaseModel):
         return value
 
 
-def _deadlines(data, frame, queues, enabled):
+def _deadlines(data, frame, queues, enabled, trading_state=None):
     source = production.source(data)
     running = [slot for slot in queues if frame['rooms'][slot]['status'] == 'WORKING']
     if not running:
@@ -61,12 +61,21 @@ def _deadlines(data, frame, queues, enabled):
         capacity, speed, _ = source.phase(frame['rooms'][slot]['level'])
         count = min(queue.remaining, capacity // recipe.weight - queue.output)
         upper = max(upper, (count * recipe.cost_point - queue.progress) / speed)
-    projected = simulation.advance(data.building_morale_rules, source, frame, queues, upper, enabled=enabled)
+    if production.is_trading(trading_state):
+        from terralocal.server.domain import building_trade_simulation as joint
+        from terralocal.server.domain import building_trading_state as trading
+
+        _, stations, trading_enabled = trading.unpack(data, trading_state)
+        projected = joint.advance(data.building_morale_rules, source, trading.source(data), frame,
+            queues, stations, upper, enabled=enabled, trading_enabled=trading_enabled)
+    else:
+        projected = simulation.advance(data.building_morale_rules, source, frame, queues, upper, enabled=enabled)
     deadlines, elapsed = {}, Fraction(0)
     for boundary in projected.boundaries:
         elapsed += boundary.duration
         for slot in boundary.stopped_rooms:
-            deadlines[slot] = math.ceil(elapsed)
+            if slot in running:
+                deadlines[slot] = math.ceil(elapsed)
     return deadlines
 
 
@@ -80,7 +89,7 @@ def snapshot(ctx):
     frame = projected.frame
     queues, enabled = production.unpack(ctx.data, projected.production)
     source, rules = production.source(ctx.data), ctx.data.building_morale_rules
-    deadlines = _deadlines(ctx.data, frame, queues, enabled)
+    deadlines = _deadlines(ctx.data, frame, queues, enabled, projected.production)
     result = {}
     for slot, queue in sorted(queues.items()):
         room = frame['rooms'][slot]

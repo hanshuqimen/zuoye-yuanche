@@ -253,6 +253,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
         building_construction,
         building_diy,
         building_manufacture,
+        building_trading,
         building_training,
     )
 
@@ -260,6 +261,7 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(building_diy.router(runtime))
     app.include_router(building_training.router(runtime))
     app.include_router(building_manufacture.router(runtime))
+    app.include_router(building_trading.router(runtime))
     app.include_router(roguelike.router(runtime))
     from terralocal.server.protocol import crisis_v2
 
