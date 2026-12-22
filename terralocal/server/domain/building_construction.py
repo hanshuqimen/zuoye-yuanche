@@ -607,8 +607,9 @@ def preflight(data, path):
         furniture_events = [convert(m.DomainEvent, row) for row in db.execute(
             'SELECT * FROM domain_events WHERE event_type IN (?,?)', tuple(sorted(initial_furniture.EVENTS)))]
         diy_versions = rows(m.BuildingDiyVersion)
+        labor_names = tuple(sorted(manufacture_labor.EVENTS))
         labor_events = [convert(m.DomainEvent, row) for row in db.execute(
-            'SELECT * FROM domain_events WHERE event_type=?', (manufacture_labor.USED,))]
+            'SELECT * FROM domain_events WHERE event_type IN (' + ','.join('?' for _ in labor_names) + ')', labor_names)]
         morale_versions = (rows(m.BuildingMoraleVersion) if m.BuildingMoraleVersion.__tablename__ in tables else [])
         accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events
                     + diy_versions + labor_events + [r for r in morale_versions if manufacture_labor.is_acceleration(r)]}

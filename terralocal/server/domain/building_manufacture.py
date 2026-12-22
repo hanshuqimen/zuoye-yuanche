@@ -79,21 +79,21 @@ def collect(ctx, slots, *, auto_replenish=False):
     if (type(slots) is not list or not slots or any(type(slot) is not str for slot in slots)
             or len(set(slots)) != len(slots) or type(auto_replenish) is not bool):
         raise DomainError('BUILDING_MANUFACTURE_COLLECTION_INVALID', '制造领取需要不重复的房间及明确补货设置', 409)
-    if not set(slots) <= set(point.production['queues']):
+    if not set(slots) <= set(production.unpack(ctx.data, point.production)[0]):
         raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
     return _commit(ctx, last, point, frame, {'op': 'COLLECT', 'slots': slots, 'auto_replenish': auto_replenish})
 
 
 def cancel(ctx, slot_id):
     last, point, frame = _point(ctx)
-    if type(slot_id) is not str or slot_id not in point.production['queues']:
+    if type(slot_id) is not str or slot_id not in production.unpack(ctx.data, point.production)[0]:
         raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
     return _commit(ctx, last, point, frame, {'op': 'CLEAR', 'slot_id': slot_id})
 
 
 def accelerate(ctx, slot_id, cost):
     last, point, frame = _point(ctx)
-    if type(slot_id) is not str or slot_id not in point.production['queues']:
+    if type(slot_id) is not str or slot_id not in production.unpack(ctx.data, point.production)[0]:
         raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
     quote = labor.quote(ctx, slot_id, cost)
     return _commit(ctx, last, point, frame, {'op': 'ACCELERATE', 'slot_id': slot_id, 'cost': cost}, labor_quote=quote)
@@ -107,6 +107,6 @@ def inspect(ctx):
     point, frame = cursor.read(ctx, last, root)
     projected = cursor.project(ctx.data, last, frame, max(0, ctx.now - point.observed_at), point.production)
     return {'adopted': True, 'nativeAvailable': False, 'nativeProtocolAvailable': True,
-        'nativeAcceptanceVerified': False, 'policy': dict(production.POLICY),
+        'nativeAcceptanceVerified': False, 'policy': dict(production.descriptor(last.definition['production'])[1]),
         'observedAt': point.observed_at, 'projectedAt': max(ctx.now, point.observed_at),
         'production': projected.production, 'frame': morale._pack(projected.frame)}

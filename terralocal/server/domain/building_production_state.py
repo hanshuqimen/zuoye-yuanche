@@ -10,12 +10,38 @@ from terralocal.server.json_values import same_json_value
 
 SCHEMA = 'building-manufacture-state-v1'
 TRAJECTORY_SCHEMA = 'building-production-morale-v2'
+TRADING_TRAJECTORY_SCHEMA = 'building-production-morale-v3'
+TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
 
 
 def is_joint(definition):
-    return type(definition) is dict and definition.get('schema') == TRAJECTORY_SCHEMA
+    return type(definition) is dict and definition.get('schema') in {TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA}
+
+
+def is_trading(state):
+    return type(state) is dict and state.get('schema') == TRADING_STATE_SCHEMA
+
+
+def descriptor(state):
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import POLICY as trading_policy
+
+        return TRADING_TRAJECTORY_SCHEMA, trading_policy
+    if type(state) is dict and state.get('schema') == SCHEMA:
+        return TRAJECTORY_SCHEMA, POLICY
+    raise _bad()
+
+
+def input_signature(state):
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import input_signature as trading_inputs
+
+        return trading_inputs(state)
+    result = {key: copy.deepcopy(value) for key, value in state.items() if key != 'queues'}
+    result['slots'] = sorted(state['queues'])
+    return result
 
 
 def _bad():
@@ -41,6 +67,11 @@ def pack(data, queues, enabled):
 
 
 def unpack(data, state):
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import unpack as trading_unpack
+
+        manufacturing, _, _ = trading_unpack(data, state)
+        return unpack(data, manufacturing)
     catalog = source(data)
     if (type(state) is not dict or set(state) != {'schema', 'catalog_hash', 'queues', 'enabled'}
             or state['schema'] != SCHEMA or state['catalog_hash'] != catalog.hash
@@ -63,6 +94,10 @@ class Projection:
 
 
 def forecast(data, frame, state, seconds):
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import forecast as trading_forecast
+
+        return trading_forecast(data, frame, state, seconds)
     queues, enabled = unpack(data, state)
     rules = data.building_morale_rules
     result = simulation.advance(rules, source(data), frame, queues, seconds, enabled=enabled)
@@ -76,6 +111,10 @@ def empty(data, frame):
 
 def rebind(data, frame, state):
     """New rooms are explicitly inactive; occupied outgoing factories cannot disappear."""
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import rebind as trading_rebind
+
+        return trading_rebind(data, frame, state)
     queues, enabled = unpack(data, state)
     slots = _slots(frame)
     for slot in set(queues) - slots:
@@ -91,6 +130,10 @@ def normalize(data, frame, state):
 
 
 def activity(data, frame, state, changes):
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import activity as trading_activity
+
+        return trading_activity(data, frame, state, changes)
     queues, enabled = unpack(data, state)
     for slot, status in changes.items():
         if slot in enabled:
@@ -104,6 +147,10 @@ def transition(data, frame, state, action):
     """Compute the inventory delta; actual wallet changes share the enclosing DB transaction."""
     if type(action) is not dict or type(action.get('op')) is not str:
         raise _bad()
+    if is_trading(state):
+        from terralocal.server.domain.building_trading_state import manufacture_action
+
+        return manufacture_action(data, frame, state, action)
     if action['op'] == 'ADOPT':
         if (state is not None or set(action) != {'op', 'reason'} or type(action['reason']) is not str
                 or not action['reason'].strip() or len(action['reason']) > 500):

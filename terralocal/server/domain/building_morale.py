@@ -140,7 +140,8 @@ def _definition(bindings, frame, members, reason, command=None, *, data=None, pr
              'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
     if production is not None:
         result = production_state.normalize(data, frame, production)
-        value.update(schema=production_state.TRAJECTORY_SCHEMA, policy=dict(production_state.POLICY),
+        trajectory, policy = production_state.descriptor(result.production)
+        value.update(schema=trajectory, policy=dict(policy),
                      frame=_pack(result.frame), production=result.production)
     return value
 
@@ -163,16 +164,19 @@ def validate(data, base, rooms, staff, diy, records, get):
                 or row.data_hash != base.data_hash or row.catalog_hash != rules.hash
                 or row.previous_id != (previous.id if previous else None)
                 or type(value) is not dict or set(value) != {'schema', 'policy', 'reason', 'bindings', 'frame', 'members', 'command'} | ({'production'} if joint else set())
-                or value['schema'] != (production_state.TRAJECTORY_SCHEMA if joint else SCHEMA)
-                or not same_json_value(value['policy'], production_state.POLICY if joint else POLICY)
+                or value['schema'] != (production_state.descriptor(value['production'])[0] if joint else SCHEMA)
+                or not same_json_value(value['policy'], production_state.descriptor(value['production'])[1] if joint else POLICY)
                 or type(value['reason']) is not str or not value['reason'].strip() or len(value['reason']) > 500
                 or type(value['members']) is not dict or type(value['command']) is not dict
                 or row.definition_hash != fingerprint(value)):
             raise _bad()
         _int(row.observed_at, previous.observed_at if previous else base.created_at)
         frame = _unpack(rules, value['frame'])
-        if joint and not same_json_value(_pack(production_state.forecast(data, frame, value['production'], 0).frame), value['frame']):
-            raise _bad()
+        if joint:
+            normalized = production_state.forecast(data, frame, value['production'], 0)
+            if (not same_json_value(_pack(normalized.frame), value['frame'])
+                    or not same_json_value(normalized.production, value['production'])):
+                raise _bad()
         for ident, member in value['members'].items():
             if ident not in frame['workers']:
                 raise _bad()
@@ -377,10 +381,9 @@ def _inputs(value):
             key: item for key, item in worker.items() if key != 'ap'} for ident, worker in value['frame']['workers'].items()}}}
     if production_state.is_joint(value):
         result = copy.deepcopy(result)
-        result['production'] = {k: v for k, v in value['production'].items() if k != 'queues'}
-        result['production']['slots'] = sorted(value['production']['queues'])
+        result['production'] = production_state.input_signature(value['production'])
         for room in result['frame']['rooms'].values():
-            if room['kind'] == 'MANUFACTURE':
+            if room['kind'] == 'MANUFACTURE' or production_state.is_trading(value['production']) and room['kind'] == 'TRADING':
                 room['status'] = 'DERIVED'
     return result
 
@@ -468,7 +471,11 @@ def preflight(data, path):
     """Check the complete trajectory read-only before startup/restore can migrate anything."""
     if not path.is_file():
         return
-    from terralocal.server.persistence.migrations import BUILDING_MORALE_REVISION, revision_at_least
+    from terralocal.server.persistence.migrations import (
+        BUILDING_MORALE_REVISION,
+        BUILDING_TRADING_REVISION,
+        revision_at_least,
+    )
 
     with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -512,6 +519,10 @@ def preflight(data, path):
         records = rows(model)
         if records and (version is None or not revision_at_least(version[0], BUILDING_MORALE_REVISION)):
             raise ValueError('基建心情轨迹与较旧数据库版本戳不匹配')
+        if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.TRADING_TRAJECTORY_SCHEMA
+                for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_TRADING_REVISION))):
+            raise ValueError('贸易联合轨迹尚未由数据库版本声明')
         try:
             for account in {row.account_id for row in records} | {row['account_id'] for row in events}:
                 owned = [row for row in records if row.account_id == account]

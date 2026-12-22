@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "distinct_passed": 54,
+  "new_distinct_passed": 40,
+  "affected_old_passed": 14,
+  "successful_executions": 57,
+  "historical_failed_executions": 7,
+  "failures_preserved": {
+    "authored_uuid_order_assumption": 1,
+    "authored_build_as_upgrade": 2,
+    "startup_missing_trade_drone_events": 2,
+    "malformed_definition_uncontrolled_attribute_error": 2
+  },
+  "runs": [
+    {
+      "run": "save-smoke-v1",
+      "passed": 1,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "save-transactions-v1",
+      "passed": 28,
+      "failed": 4,
+      "exit_code": 1
+    },
+    {
+      "run": "save-affected-v2",
+      "passed": 5,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "save-extra-v1",
+      "passed": 5,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "related-v1",
+      "passed": 14,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "initialize-affected-v2",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "malformed-preflight-v1",
+      "passed": 0,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "malformed-preflight-v2",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "ruff_paths": [
+    "terralocal/server/domain/building_trading.py",
+    "terralocal/server/domain/building_trading_state.py",
+    "terralocal/server/domain/building_production_state.py",
+    "terralocal/server/domain/building_production_validation.py",
+    "terralocal/server/domain/building_morale.py",
+    "terralocal/server/domain/building_morale_cursor.py",
+    "terralocal/server/domain/building_manufacture.py",
+    "terralocal/server/domain/building_manufacture_labor.py",
+    "terralocal/server/domain/building_construction.py",
+    "terralocal/server/persistence/migrations.py",
+    "terralocal/server/protocol/building_state.py",
+    "tests/trading_persistence_fixture.py",
+    "tests/test_building_trading_persistence.py"
+  ],
+  "ruff_passed": true,
+  "actual_v077": "actual-save-v2/verification.json",
+  "actual_v1_failed_expected_status": "INVENTORY_LIMIT is 400; script expected 409; preserved and continued in a new copy",
+  "native_trading_routes_enabled": false,
+  "http_calls": 0,
+  "android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "205eb4aba171fde09bc66f433d18cea65f710aa0",
+  "schema": "0073_building_trading",
+  "old_exe_schema": "0042_squad_templates",
+  "native_client_acceptance": false
+}

@@ -2610,3 +2610,16 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 2026-12-21：贸易/制造/AP联合纯时钟与每站独立可重放选择状态工作区已验；标准库本地游戏序列、结构编码不pickle，开始订单才前移、反复观察不重抽，统一涣散/制造满仓结束/贸易完成满单、同刻边界和停工AP，旧v2纯函数抽共享辅助保持行为。56不同检查（35新21受影响：旧20时钟+1冷恢复）通过/56成功，1自编RESTING错状态失败保留改REST后仅补失败；5Python Ruff过。V077两策略各7天、五段与整段/站点编码一致，4人6室明确QA，v2控制AP=实际阈值100+1；10准备领域调用后所有联合预估不写137表、旧v2冷启全表保持、源/失败SQL和更早core旧行保持；0HTTP/Android。v1控制AP1已低于真实阈值100，首个跨阈值事件预期失败；保留其10准备调用和SQL，v2在新副本新账号用101验证因果场景，未放宽产品检查。新随机算法是本地策略，非官方恢复；新贸易状态尚未接玩家存档/库存无人机事务/原版接口。schema0072不变，全技能/特殊单/自然初始化/原版/新EXE及完整目标未完ACTIVE，无受保护解码/文件SHA/下载验收。
 证据.cache/building-trade-clock-20261221/validation-summary-v1.json、四独立检查summary、actual-clock-v1失败/actual-clock-v2/verification.json及ruff-final-v1.txt；db5858/fe074b/96870c/375a4a；真实12919终态748c18/exit0，阈值依据86b6ac。共享辅助抽取初稿的slots局部引用在执行前检查纠正，未计作已运行失败。
+
+
+2026-12-21 实际上传：贸易/制造/AP联合纯时钟与独立可重放选择来源源码fff16e9/schema0072已上传Public MIT main7c42dd4，treeac6604f/父2f915bc；27上传对象/1513自有文件/556开发提交、5263907字节历史包，28新Git对象/19新blob审查过。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-trade-clock-20261221/public-checkpoint-trade-clock-v1。开始新单才前移、重复观察不重抽、共同涣散/制造满仓结束/贸易完成满单/停工AP与同刻边界已接；56不同检查（35新21相关）通过/56成功，1宿舍RESTING夹具错误改REST并保留失败，5Python Ruff过。V077两策略各7天和五段一致，4人6室QA/三人600万AP与控制101=阈值100+1，10准备调用后预估137表无写、现有v2冷启保持、源/失败SQL及更早core旧行保持，0HTTP/Android。v1控制AP1已经涣散的首事件预期失败和10准备调用保持；v2新副本新账号用101验证新因果场景。本地随机策略非官方算法，贸易玩家存档/库存无人机事务/接口尚未接；全技能/特殊单/自然初始化/原版/新EXE和完整目标未完ACTIVE。无受保护解码/文件SHA/下载验收，只据上传回执，不冒称下载恢复。
+
+
+2026-12-21：贸易联合玩家存档实施中，未标完成。新轨迹/状态版本嵌套保留旧制造状态、明确采用和每站本地种子来源，正常与启动重放/观察游标/账号库存与共享无人机事务一起接；计划0073仅版本登记，不重写旧来源。批领冻结交易前余额及实际选单为明示本地策略，原版投影/接口未验前不空投影真实库存。完整目标ACTIVE，原版停止保持，无受保护解码/文件SHA/下载验收。
+报告docs/building-trade-persistence-2026-12-21.md，检查及私有证据.cache/building-trade-save-20261221。
+
+
+- 2026-12-22 状态总结只读证据：git status/log实际HEAD fff16e9；building_trading.py/building_trading_state.py存在，migrations.py有0073声明，protocol/building_state.py明确BUILDING_TRADING_PROJECTION_UNVERIFIED；upload-latest.json为uploaded=true/public7c42dd4/readback_verified=false；旧EXE实物14,407,533字节。工具终态c2240b、a5f577、9964a1及源码清单f6078c均exit0。只证明本次文件/记录实况，不是新功能测试或迁移通过；无下载校验/文件SHA。总结见../function-summary-2026-12-22.md。
+
+
+- 2026-12-22 贸易存档：.cache/building-trade-save-20261221/validation-summary-v1.json聚合54不同（40新14相关）具通过/57成功7历史失败、13Ruff，真实终态195820/0。实际v1 45208/30cfa1/1误预期库存上限409而400，v2新副本47124/6bd29f/0仅续验，actual-save-v2/verification.json含137表拒绝回滚/cold/新本地SQL领域一致、源失败及祖先保持。原版投影501、0HTTP/Android，不宣称完整user/请求收据/原版可玩/新EXE通过；无文件SHA或下载验收。详情与每个失败分类见贸易存档报告，私有输出及旧现场全保持。

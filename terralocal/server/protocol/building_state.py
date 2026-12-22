@@ -66,6 +66,11 @@ def empty_node(source, kind, level, at):
 
 
 def snapshot(ctx):
+    from terralocal.server.domain import building_production_state as production
+
+    head = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id)
+    if head is not None and production.is_trading(head.production):
+        raise DomainError('BUILDING_TRADING_PROJECTION_UNVERIFIED', '贸易联合存档的原版房间投影尚未接验', 501)
     state, slots, versions, current = construction.history(ctx)
     training = training_snapshot(ctx)
     if state is None:

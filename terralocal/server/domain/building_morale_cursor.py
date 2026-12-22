@@ -25,6 +25,8 @@ def _hash(values):
     body = {'schema': SCHEMA, **{key: values[key] for key in FIELDS}}
     if values.get('production') is not None:
         body['schema'], body['production'] = 'building-production-observation-v2', values['production']
+        if production_state.is_trading(values['production']):
+            body['schema'] = 'building-production-observation-v3'
     return fingerprint(body)
 
 
@@ -130,6 +132,7 @@ def preflight(data, path):
     from terralocal.server.persistence.migrations import (
         BUILDING_MORALE_CURSOR_REVISION,
         BUILDING_PRODUCTION_REVISION,
+        BUILDING_TRADING_REVISION,
         revision_at_least,
     )
 
@@ -139,6 +142,7 @@ def preflight(data, path):
         stamp = db.execute('SELECT version_num FROM alembic_version').fetchone() if 'alembic_version' in tables else None
         declared = stamp is not None and revision_at_least(stamp[0], BUILDING_MORALE_CURSOR_REVISION)
         joint_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_PRODUCTION_REVISION)
+        trading_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_TRADING_REVISION)
         entity = m.BuildingMoraleCursor
         present = entity.__tablename__ in tables
         if not present and declared:
@@ -166,6 +170,8 @@ def preflight(data, path):
                 'SELECT * FROM building_morale_versions ORDER BY sequence')] if 'building_morale_versions' in tables else []
             latest = {row.account_id: row for row in records}
             if not joint_declared and any(production_state.is_joint(row.definition) for row in records):
+                raise _bad()
+            if not trading_declared and any(row.definition.get('schema') == production_state.TRADING_TRAJECTORY_SCHEMA for row in records):
                 raise _bad()
             heads = {row['account_id']: convert(entity, row) for row in db.execute('SELECT * FROM building_morale_cursors')} if present else {}
             if (heads and not declared or not set(heads) <= set(latest)

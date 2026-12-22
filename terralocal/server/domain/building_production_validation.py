@@ -55,6 +55,20 @@ def step(data, previous, previous_frame, row, rooms, staff, diy):
                 # A future staged recipe needs a separately frozen qualification source.
                 if recipe.stage_requirements or not production.source(data).unlocked(recipe.formula_id, history, set()):
                     raise morale._bad()
+        elif 'trading' in command:
+            if (set(command) != {'trading', 'inventory_delta'} or not prior_joint
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain import building_trading_state as trading
+
+            action = command['trading']
+            if (type(action) is not dict or (action.get('op') == 'ADOPT') == production.is_trading(old['production'])
+                    or value['schema'] != production.TRADING_TRAJECTORY_SCHEMA):
+                raise morale._bad()
+            expected, delta, _ = trading.transition(data, frame, old['production'], action)
+            if not same_json_value(command['inventory_delta'], delta):
+                raise morale._bad()
         elif command or not prior_joint:
             raise morale._bad()
         else:
