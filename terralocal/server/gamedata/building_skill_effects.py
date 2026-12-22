@@ -21,7 +21,8 @@ SOURCES = {
 POLICY = {'scope': 'fixed-stationing-modifiers', 'unknown': 'explicitly-unsupported-whole-skill',
     'efficiency': 'not-an-execution-parameter', 'ordinary_modifiers': 'additive',
     'same_kind_dorm_all': 'highest', 'control_global_output': 'highest-per-output-kind',
-    'saved_trajectories_enabled': False, 'native_consumption_verified': False}
+    'default_saved_trajectories_enabled': False, 'training_trainee': 'no-instructor-skill',
+    'native_consumption_verified': False}
 PREFIX = {'MANUFACTURE': '进驻制造站时，', 'TRADING': '进驻贸易站时，', 'POWER': '进驻发电站时，',
     'DORMITORY': '进驻宿舍时，', 'CONTROL': '进驻控制中枢时，', 'HIRE': '进驻人力办公室时，',
     'MEETING': '进驻会客室时，'}
@@ -135,7 +136,7 @@ class SkillEffectCatalog:
         return {'catalog_hash': self.hash, 'total': len(self.staff.buffs), 'supported': len(self.supported),
             'unsupported': len(self.unsupported),
             'supported_by_room': dict(Counter(self.staff.buffs[ident]['roomType'] for ident in self.supported)),
-            'saved_trajectories_enabled': False, 'native_consumption_verified': False}
+            'default_saved_trajectories_enabled': False, 'native_consumption_verified': False}
 
 
 def catalog(data):

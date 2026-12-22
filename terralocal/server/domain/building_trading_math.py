@@ -145,9 +145,10 @@ def _capacity(source, level, bonus):
     return _int(limit + _int(bonus, -MAX_CAPACITY, MAX_CAPACITY), 1, MAX_CAPACITY), speed, staff
 
 
-def advance(source, queue, level, intervals, *, draws):
+def advance(source, queue, level, intervals, *, draws, defer_endpoint_start=False):
+    """Optionally let a joint clock apply endpoint AP/capacity changes before a new draw."""
     validate(source, queue)
-    if type(intervals) not in (list, tuple):
+    if type(intervals) not in (list, tuple) or type(defer_endpoint_start) is not bool:
         raise _bad()
     choices, started, completed, working = _Choices(draws), [], [], Fraction(0)
     current = queue
@@ -174,7 +175,8 @@ def advance(source, queue, level, intervals, *, draws):
             if progress == source.rule(pending.order.rule_id).work:
                 completed.append(pending.order)
                 current = replace(current, stock=current.stock + (pending.order,), pending=None)
-                current = _begin(source, current, level, capacity, choices, started)
+                if not defer_endpoint_start or duration:
+                    current = _begin(source, current, level, capacity, choices, started)
             else:
                 current = replace(current, pending=replace(pending, progress=progress))
             validate(source, current)

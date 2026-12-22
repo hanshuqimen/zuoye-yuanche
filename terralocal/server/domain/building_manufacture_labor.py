@@ -107,7 +107,7 @@ class Replay:
                     or type(action['cost']) is not int or not 1 <= action['cost'] <= factory.MAX_VALUE):
                 raise _bad()
             if ((event.event_type == TRADING_USED) != (kind == 'TRADING')
-                    or kind == 'TRADING' and (row.definition['schema'] != production.TRADING_TRAJECTORY_SCHEMA
+                    or kind == 'TRADING' and (row.definition['schema'] != production.descriptor(row.definition['production'])[0]
                         or type(action['order_id']) is not int or not 1 <= action['order_id'] <= 9_223_372_036_854_775_807)):
                 raise _bad()
             catalog = _catalog(data, kind)

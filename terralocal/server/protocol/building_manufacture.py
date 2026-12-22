@@ -50,6 +50,10 @@ class AccelerateManufacture(BaseModel):
 
 
 def _deadlines(data, frame, queues, enabled, trading_state=None):
+    if production.is_skilled(trading_state):
+        from terralocal.server.domain.building_skill_state import deadlines
+
+        return deadlines(data, frame, trading_state)
     source = production.source(data)
     running = [slot for slot in queues if frame['rooms'][slot]['status'] == 'WORKING']
     if not running:
@@ -90,16 +94,24 @@ def snapshot(ctx):
     queues, enabled = production.unpack(ctx.data, projected.production)
     source, rules = production.source(ctx.data), ctx.data.building_morale_rules
     deadlines = _deadlines(ctx.data, frame, queues, enabled, projected.production)
+    skill_bonuses = None
+    if production.is_skilled(projected.production):
+        from terralocal.server.domain.building_skill_state import bonuses
+
+        skill_bonuses = bonuses(ctx.data, frame, projected.production)
     result = {}
     for slot, queue in sorted(queues.items()):
         room = frame['rooms'][slot]
         capacity, _, _ = source.phase(room['level'])
+        skill_speed = skill_bonuses.rooms[slot].manufacture_speed if skill_bonuses else 0
+        skill_capacity = skill_bonuses.rooms[slot].manufacture_capacity if skill_bonuses else 0
+        capacity += skill_capacity
         workers = [ident for ident, worker in frame['workers'].items() if worker['slot_id'] == slot]
         active = sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers)
         running = room['status'] == 'WORKING'
         ap_cost = maths.wire_rate_compat(projected.rates[workers[0]]) if running and workers else 0
         base = -(rules.display_factor // 3600) if running else 0
-        result[slot] = {'buff': {'speed': float(active * source.worker_speed), 'capacity': 0},
+        result[slot] = {'buff': {'speed': float(active * source.worker_speed + skill_speed), 'capacity': skill_capacity},
             'state': WIRE_POLICY['run'] if running else WIRE_POLICY['stop'],
             'formulaId': queue.formula_id if queue is not None else '',
             'remainSolutionCnt': queue.remaining if queue is not None else 0,

@@ -36,6 +36,14 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'skills' in command:
+            if (set(command) != {'skills'} or not prior_joint or production.is_skilled(old['production'])
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain.building_skill_state import adopt
+
+            expected = adopt(data, frame, old['production'], value['members'], command['skills'])
         elif 'natural_ap' in command:
             if (not prior_joint or set(command) != {'natural_ap'}
                     or not same_json_value(value['bindings'], old['bindings'])
@@ -72,7 +80,7 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
 
             action = command['trading']
             if (type(action) is not dict or (action.get('op') == 'ADOPT') == production.is_trading(old['production'])
-                    or value['schema'] != production.TRADING_TRAJECTORY_SCHEMA):
+                    or value['schema'] != production.descriptor(value['production'])[0]):
                 raise morale._bad()
             expected, delta, _ = trading.transition(data, frame, old['production'], action)
             if not same_json_value(command['inventory_delta'], delta):
@@ -80,7 +88,12 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
         elif command or not prior_joint:
             raise morale._bad()
         else:
-            expected = production.normalize(data, frame, old['production'])
+            prior = old['production']
+            if production.is_skilled(prior):
+                from terralocal.server.domain.building_skill_state import with_members
+
+                prior = with_members(data, prior, value['members'])
+            expected = production.normalize(data, frame, prior)
         if row.origin == 'INPUTS' and same_json_value(value, old):
             raise morale._bad()
     else:

@@ -67,10 +67,18 @@ def snapshot(ctx):
     projected = cursor.project(ctx.data, last, frame, at - point.observed_at, point.production)
     _, stations, _ = state.unpack(ctx.data, projected.production)
     catalog, rules = state.source(ctx.data), ctx.data.building_morale_rules
+    skill_bonuses = None
+    if production.is_skilled(projected.production):
+        from terralocal.server.domain.building_skill_state import bonuses
+
+        skill_bonuses = bonuses(ctx.data, projected.frame, projected.production)
     result = {}
     for slot, station in sorted(stations.items()):
         room = projected.frame['rooms'][slot]
         limit, _, base_speed, _ = catalog.phase(room['level'])
+        skill_speed = skill_bonuses.rooms[slot].trading_speed if skill_bonuses else 0
+        skill_limit = skill_bonuses.rooms[slot].trading_limit if skill_bonuses else 0
+        limit += skill_limit
         workers = [ident for ident, worker in projected.frame['workers'].items() if worker['slot_id'] == slot]
         active = sum(projected.frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers)
         running = room['status'] == 'WORKING'
@@ -81,10 +89,12 @@ def snapshot(ctx):
         next_order = None
         if pending is not None:
             work = catalog.rule(pending.order.rule_id).work
+            speed = (base_speed + active * catalog.worker_speed + skill_speed if skill_bonuses
+                else base_speed * (1 + active * catalog.worker_speed))
             next_order = {'order': pending.order.inst_id, 'processPoint': float(work - pending.progress),
-                'speed': float(base_speed * (1 + active * catalog.worker_speed)) if running else 0.0,
+                'speed': float(speed) if running else 0.0,
                 'maxPoint': work}
-        result[slot] = {'buff': {'speed': float(active * catalog.worker_speed), 'limit': 0},
+        result[slot] = {'buff': {'speed': float(active * catalog.worker_speed + skill_speed), 'limit': skill_limit},
             'state': WIRE_POLICY['run'] if running else WIRE_POLICY['stop'], 'lastUpdateTime': at,
             'strategy': queue.strategy if queue is not None else 'O_GOLD', 'stockLimit': limit,
             'apCost': ap_cost, 'stock': [_order(catalog, order) for order in queue.stock] if queue is not None else [],

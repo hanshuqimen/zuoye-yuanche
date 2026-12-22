@@ -69,6 +69,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         if not slot:
             continue
         room = frame['rooms'][slot]
+        if room['kind'] == 'TRAINING' and worker['index'] == 1:
+            continue  # The trainee does not provide an instructor's base skill.
         for buff in buffs:
             if buff['roomType'] != room['kind']:
                 continue

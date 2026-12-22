@@ -1,0 +1,111 @@
+{
+  "distinct_passed": 259,
+  "new_distinct_passed": 41,
+  "related_old_distinct_passed": 218,
+  "successful_executions": 276,
+  "historical_failed_executions": 2,
+  "unresolved_failed_ids": [],
+  "runs": [
+    {
+      "run": "affected-old-clock-v1",
+      "passed": 56,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "affected-v2-v3-and-drone-v1",
+      "passed": 148,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "consumer-fixture-v2",
+      "passed": 31,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "fixed-clock-v1",
+      "passed": 17,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "natural-v4-and-trainee-v1",
+      "passed": 3,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "old-row-identity-and-v4-batch-v2",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "v4-smoke-v1",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "v4-transactions-v1",
+      "passed": 17,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0075_building_skills",
+    "tables": 138,
+    "asgi_requests": 20,
+    "status_counts": {
+      "200": 15,
+      "403": 1,
+      "409": 2,
+      "501": 1,
+      "404": 1
+    },
+    "game_requests": 17,
+    "admin_requests": 3,
+    "adoption_audit": 1,
+    "exact_skill_room_buffs": true,
+    "control_fatigue_recomputes_future_bonus": true,
+    "old_and_new_shared_drone_events": 3,
+    "six_hour_production_to_trade_delivery": true,
+    "full_delta_equal": true,
+    "expected_rejections_all_138_tables_rollback": true,
+    "cold_and_new_local_sql_all_138_tables_full_user_equal": true,
+    "old_rows_preserved_except_candidate_global_clock_and_stamp": true,
+    "source_sql_unchanged": true,
+    "rooms_and_qualifications_and_ap_are_qa_preconditions": true,
+    "no_natural_initialization_claim": true,
+    "compiled_fixed_rules": 216,
+    "remaining_unsupported_rules": 539,
+    "unbound_other_room_consumers_rejected": true,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "latest_work_committed": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "passed": true,
+  "player_clock_integration": true,
+  "ruff_passed": true,
+  "ruff_current_changed_files_passed": 2,
+  "ruff_current_changed_files_result": "e2c148 exit0",
+  "ruff_earlier_integration_files_passed": 21,
+  "ruff_earlier_result": "77726e exit0",
+  "latest_work_uploaded": false,
+  "source_commit": "a34d0917d776d8a52c4348bb7faaf0c679773e05",
+  "schema": "0075_building_skills",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -90,7 +90,9 @@ def test_adoption_preserves_old_balances_and_versions_but_explicitly_stops_empty
     assert after['frame']['rooms']['output_b']['status'] == 'STOPPED'
     assert after['production']['queues'] == {'output_b': None}
     assert after['production']['enabled'] == {'output_b': False}
-    assert rows(runtime)['building_morale_versions'][:len(before['building_morale_versions'])] == before['building_morale_versions']
+    expected = {row[0]: row for row in before['building_morale_versions']}
+    actual = {row[0]: row for row in rows(runtime)['building_morale_versions']}
+    assert {ident: actual[ident] for ident in expected} == expected
     assert after['balances'] == initial['balances'] and after['versions'] == initial['versions'] + 1
 
 

@@ -168,7 +168,7 @@ def pack(source, queue):
         'saved_time': {'numerator': queue.saved_time.numerator, 'denominator': queue.saved_time.denominator}}
 
 
-def accelerate(source, queue, level, cost):
+def accelerate(source, queue, level, cost, *, capacity_bonus=0):
     """Instant base work only; never advance wall time, AP, or credit overflow work.
 
     Exact positive cost is required. Requests beyond the useful ceiling are an
@@ -180,6 +180,7 @@ def accelerate(source, queue, level, cost):
     if cost % unit:
         raise _bad('无人机消耗必须符合当前版本的计量单位')
     capacity, base_speed, _ = source.phase(level)
+    capacity = _int(capacity + _int(capacity_bonus, -MAX_VALUE), 1)
     possible = min(queue.remaining, max(0, capacity // recipe.weight - queue.output))
     if not possible:
         raise DomainError('BUILDING_MANUFACTURE_ACCEL_BLOCKED', '没有可加速的制造空间或剩余方案', 409)

@@ -44,6 +44,10 @@ def pack(data, manufacturing, stations, enabled):
 
 
 def unpack(data, value):
+    if production.is_skilled(value):
+        from terralocal.server.domain.building_skill_state import unpack as skill_unpack
+
+        return unpack(data, skill_unpack(data, value)[0])
     catalog = source(data)
     if (type(value) is not dict or set(value) != {'schema', 'manufacture', 'catalog_hash', 'stations', 'enabled'}
             or value['schema'] != SCHEMA or value['catalog_hash'] != catalog.hash
@@ -96,10 +100,15 @@ def activity(data, frame, value, changes):
     return normalize(data, changed.frame, pack(data, changed.production, stations, enabled))
 
 
-def manufacture_action(data, frame, value, action):
+def manufacture_action(data, frame, value, action, *, normalizer=None, capacity_bonus=0):
     manufacturing, stations, enabled = unpack(data, value)
-    changed, delta = production.transition(data, frame, manufacturing, action)
-    return normalize(data, changed.frame, pack(data, changed.production, stations, enabled)), delta
+    if normalizer is None:
+        changed, delta = production.transition(data, frame, manufacturing, action, capacity_bonus=capacity_bonus)
+    else:
+        from terralocal.server.domain.building_skill_state import unchanged
+
+        changed, delta = production.transition(data, frame, manufacturing, action, normalizer=unchanged, capacity_bonus=capacity_bonus)
+    return (normalize if normalizer is None else normalizer)(data, changed.frame, pack(data, changed.production, stations, enabled)), delta
 
 
 def input_signature(value):
@@ -148,9 +157,13 @@ def batch_selection(data, value, requested_slots, balances):
     return selected
 
 
-def transition(data, frame, value, action):
+def transition(data, frame, value, action, *, normalizer=None, capacity_bonus=0):
     if type(action) is not dict or type(action.get('op')) is not str:
         raise _bad()
+    if production.is_skilled(value):
+        from terralocal.server.domain.building_skill_state import trading_action
+
+        return trading_action(data, frame, value, action)
     catalog, delta, delivered = source(data), {}, {}
     if action['op'] == 'ADOPT':
         if (is_state(value) or set(action) != {'op', 'reason', 'declarations'}
@@ -163,7 +176,7 @@ def transition(data, frame, value, action):
                     if slot in action['declarations'] else None for slot in slots(frame)}
         enabled = {slot: action['declarations'][slot]['enabled'] if slot in action['declarations'] else False
                    for slot in stations}
-        return normalize(data, frame, pack(data, value, stations, enabled)), {}, {}
+        return (normalize if normalizer is None else normalizer)(data, frame, pack(data, value, stations, enabled)), {}, {}
     manufacturing, stations, enabled = unpack(data, value)
 
     def merge(changes):
@@ -220,9 +233,9 @@ def transition(data, frame, value, action):
 
                 result = trade.accelerate(catalog, station.queue, frame['rooms'][slot]['level'],
                     action['order_id'], action['cost'], running=frame['rooms'][slot]['status'] == 'WORKING',
-                    draws=choices.peek(station.choices, 1))
+                    draws=choices.peek(station.choices, 1), capacity_bonus=capacity_bonus)
                 stations[slot] = joint.Station(result.queue, choices.consume(station.choices, result.draws_used))
             else:
                 raise _bad()
-    result = normalize(data, frame, pack(data, manufacturing, stations, enabled))
+    result = (normalize if normalizer is None else normalizer)(data, frame, pack(data, manufacturing, stations, enabled))
     return result, {key: count for key, count in sorted(delta.items()) if count}, delivered

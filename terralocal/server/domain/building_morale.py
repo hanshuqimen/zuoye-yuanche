@@ -143,6 +143,10 @@ def _definition(bindings, frame, members, reason, command=None, *, data=None, pr
     value = {'schema': SCHEMA, 'policy': dict(POLICY), 'reason': reason, 'bindings': copy.deepcopy(bindings),
              'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
     if production is not None:
+        if production_state.is_skilled(production):
+            from terralocal.server.domain.building_skill_state import with_members
+
+            production = with_members(data, production, members)
         result = production_state.normalize(data, frame, production)
         trajectory, policy = production_state.descriptor(result.production)
         value.update(schema=trajectory, policy=dict(policy),
@@ -177,6 +181,11 @@ def validate(data, base, rooms, staff, diy, records, get):
         _int(row.observed_at, previous.observed_at if previous else base.created_at)
         frame = _unpack(rules, value['frame'])
         if joint:
+            if production_state.is_skilled(value['production']):
+                from terralocal.server.domain.building_skill_state import context
+
+                if not same_json_value(value['production']['skill_context'], context(data, value['members'])):
+                    raise _bad()
             normalized = production_state.forecast(data, frame, value['production'], 0)
             if (not same_json_value(_pack(normalized.frame), value['frame'])
                     or not same_json_value(normalized.production, value['production'])):
@@ -455,7 +464,8 @@ def inspect(ctx):
     from terralocal.server.domain.building_morale_cursor import project, read
 
     last, root_frame = history(ctx)
-    flags = {'prepared': last is not None, 'nativeAvailable': False, 'skillEffectsIncluded': False,
+    flags = {'prepared': last is not None, 'nativeAvailable': False,
+             'skillEffectsIncluded': last is not None and production_state.is_skilled(last.definition.get('production')),
              'naturalInitializationVerified': False}
     if last is None:
         return flags
@@ -478,6 +488,7 @@ def preflight(data, path):
     from terralocal.server.persistence.migrations import (
         BUILDING_MORALE_REVISION,
         BUILDING_NATURAL_REVISION,
+        BUILDING_SKILL_REVISION,
         BUILDING_TRADING_REVISION,
         revision_at_least,
     )
@@ -522,6 +533,9 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.SKILL_TRAJECTORY_SCHEMA for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_SKILL_REVISION))):
+            raise ValueError('技能联合轨迹尚未由数据库版本声明')
         if (any(type(row.definition) is dict and type(row.definition.get('command')) is dict
                 and 'natural_ap' in row.definition['command'] for row in records)
                 and (version is None or not revision_at_least(version[0], BUILDING_NATURAL_REVISION))):

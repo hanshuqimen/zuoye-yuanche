@@ -12,6 +12,7 @@ from terralocal.server.gamedata.building_manufacture import ManufactureCatalog
 from terralocal.server.gamedata.building_morale import MoraleRules
 from terralocal.server.gamedata.building_skill_effects import SkillEffectCatalog, compile_buff
 from terralocal.server.gamedata.building_staff import StaffCatalog
+from terralocal.server.gamedata.building_trading import TradingCatalog
 
 CHARS = ('char_synthetic', 'char_other', 'char_staff_third')
 
@@ -21,7 +22,7 @@ def buff(kind, description, targets=(), *, ident='authored-skill'):
         'description': description, 'efficiency': 0, 'targets': list(targets)}
 
 
-def data(assignments):
+def data(assignments, *, edit=None):
     values = tables()
     building = values['building_data']
     building['rooms']['CONTROL']['phases'][2]['maxStationedNum'] = 3  # Explicit multi-provider authored room.
@@ -34,11 +35,14 @@ def data(assignments):
             building['buffs'][key] = buff(kind, description, targets, ident=key)
             building['chars'][char]['buffChar'].append({'buffData': [
                 {'buffId': key, 'cond': {'phase': 0, 'level': 1}}]})
+    if edit is not None:
+        edit(values)
     staff = StaffCatalog(building, values['character_table'], data_hash='authored-fixed-effects')
-    return SimpleNamespace(building_staff_catalog=staff, building_morale_rules=MoraleRules(building, staff),
+    return SimpleNamespace(raw_tables=values, building_staff_catalog=staff, building_morale_rules=MoraleRules(building, staff),
         building_skill_effects_catalog=SkillEffectCatalog(staff),
         building_manufacture_catalog=ManufactureCatalog(building, values['item_table']['items'],
-            values['stage_table']['stages'], data_hash='authored-fixed-effects'))
+            values['stage_table']['stages'], data_hash='authored-fixed-effects'),
+        building_trading_catalog=TradingCatalog(building, values['item_table']['items'], data_hash='authored-fixed-effects'))
 
 
 def room(kind, *, level=1, status='WORKING'):
@@ -173,6 +177,14 @@ def test_unknown_active_skill_is_explicit_and_never_authorizes_partial_settlemen
     inspection = compose(source, state, QUALIFICATIONS, {'factory': 'made-gold'}, require_complete=False)
     assert inspection.unsupported == (('1', 'authored-0-0'),)
     assert inspection.rooms['factory'].manufacture_speed == 0
+
+
+def test_trainee_never_contributes_an_instructors_unimplemented_training_skill():
+    source = data([[('TRAINING', '进驻训练室协助位时，先锋干员的专精技能训练速度+30%', [])], [], []])
+    state = frame({'training': room('TRAINING', status='TRAINEE')}, ['training', '', ''])
+    state['workers']['1']['index'] = 1
+    result = compose(source, state, QUALIFICATIONS)
+    assert result.unsupported == () and result.ap_rate_delta == {'1': 0, '2': 0, '3': 0}
 
 
 @pytest.mark.parametrize('damage', ['missing-member', 'invalid-level', 'formula-slot', 'wrong-room', 'boolean-complete'])

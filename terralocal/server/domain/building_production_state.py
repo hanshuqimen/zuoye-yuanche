@@ -11,20 +11,33 @@ from terralocal.server.json_values import same_json_value
 SCHEMA = 'building-manufacture-state-v1'
 TRAJECTORY_SCHEMA = 'building-production-morale-v2'
 TRADING_TRAJECTORY_SCHEMA = 'building-production-morale-v3'
+SKILL_TRAJECTORY_SCHEMA = 'building-production-morale-v4'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
 
 
 def is_joint(definition):
-    return type(definition) is dict and definition.get('schema') in {TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA}
+    return type(definition) is dict and definition.get('schema') in {TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA}
+
+
+def is_skilled(state):
+    from terralocal.server.domain.building_skill_state import is_state
+
+    return is_state(state)
 
 
 def is_trading(state):
-    return type(state) is dict and state.get('schema') == TRADING_STATE_SCHEMA
+    from terralocal.server.domain.building_skill_state import TRADING_SCHEMA as skilled_trading
+
+    return type(state) is dict and state.get('schema') in {TRADING_STATE_SCHEMA, skilled_trading}
 
 
 def descriptor(state):
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import POLICY as skill_policy
+
+        return SKILL_TRAJECTORY_SCHEMA, skill_policy
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import POLICY as trading_policy
 
@@ -35,6 +48,10 @@ def descriptor(state):
 
 
 def input_signature(state):
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import input_signature as skill_inputs
+
+        return skill_inputs(state)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import input_signature as trading_inputs
 
@@ -67,6 +84,10 @@ def pack(data, queues, enabled):
 
 
 def unpack(data, state):
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import unpack as skill_unpack
+
+        return unpack(data, skill_unpack(data, state)[0])
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import unpack as trading_unpack
 
@@ -94,6 +115,10 @@ class Projection:
 
 
 def forecast(data, frame, state, seconds):
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import forecast as skill_forecast
+
+        return skill_forecast(data, frame, state, seconds)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import forecast as trading_forecast
 
@@ -111,6 +136,10 @@ def empty(data, frame):
 
 def rebind(data, frame, state):
     """New rooms are explicitly inactive; occupied outgoing factories cannot disappear."""
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import rebind as skill_rebind
+
+        return skill_rebind(data, frame, state)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import rebind as trading_rebind
 
@@ -130,6 +159,10 @@ def normalize(data, frame, state):
 
 
 def activity(data, frame, state, changes):
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import activity as skill_activity
+
+        return skill_activity(data, frame, state, changes)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import activity as trading_activity
 
@@ -143,14 +176,18 @@ def activity(data, frame, state, changes):
     return normalize(data, frame, pack(data, queues, enabled))
 
 
-def transition(data, frame, state, action):
+def transition(data, frame, state, action, *, normalizer=None, capacity_bonus=0):
     """Compute the inventory delta; actual wallet changes share the enclosing DB transaction."""
     if type(action) is not dict or type(action.get('op')) is not str:
         raise _bad()
+    if is_skilled(state):
+        from terralocal.server.domain.building_skill_state import manufacture_action
+
+        return manufacture_action(data, frame, state, action)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import manufacture_action
 
-        return manufacture_action(data, frame, state, action)
+        return manufacture_action(data, frame, state, action, normalizer=normalizer, capacity_bonus=capacity_bonus)
     if action['op'] == 'ADOPT':
         if (state is not None or set(action) != {'op', 'reason'} or type(action['reason']) is not str
                 or not action['reason'].strip() or len(action['reason']) > 500):
@@ -187,7 +224,8 @@ def transition(data, frame, state, action):
         slot = action['slot_id']
         if queues[slot] is None or not enabled[slot] or frame['rooms'][slot]['status'] != 'WORKING':
             raise DomainError('BUILDING_MANUFACTURE_ACCEL_BLOCKED', '制造站未运行，不能加速', 409)
-        queues[slot] = factory.accelerate(catalog, queues[slot], frame['rooms'][slot]['level'], action['cost']).queue
+        queues[slot] = factory.accelerate(catalog, queues[slot], frame['rooms'][slot]['level'], action['cost'],
+            capacity_bonus=capacity_bonus).queue
     elif action['op'] == 'CLEAR':
         if set(action) != {'op', 'slot_id'} or type(action['slot_id']) is not str or action['slot_id'] not in queues:
             raise _bad()
@@ -210,4 +248,4 @@ def transition(data, frame, state, action):
                 merge(change.inventory_delta)
     else:
         raise _bad()
-    return normalize(data, frame, pack(data, queues, enabled)), {k: v for k, v in sorted(delta.items()) if v}
+    return (normalize if normalizer is None else normalizer)(data, frame, pack(data, queues, enabled)), {k: v for k, v in sorted(delta.items()) if v}
