@@ -35,3 +35,7 @@
 ## 2026-12-22 v4静态收尾与公开检查点准备
 
 上一目标回合已修正过期STATE并保存全系统实物总结，属于记录状态进展；本回合继续实质源码检查点。最后改动的tests/test_building_skills_persistence.py和tests/test_building_manufacture_persistence.py通过Ruff（e2c148/exit0），前次21文件检查77726e/exit0仍适用，未重跑259项检查或原版游玩。validation-summary-v1.json汇总41新/218关联旧不同通过、276成功/2历史失败及V07720 ASGI/138表一致证据。公开仓库元数据为Public MIT，main仍a9faa52；准备只提交自有源码/测试/文档，官方内容/保存/缓存不入Git，后续仅据上传回执记完成，无文件SHA/下载验收。其他技能消费者、539规则及全部模式/原版/新EXE和最终目标保持未完ACTIVE。
+
+## 实际上传回执
+
+固定技能联合计时/保存源码a34d091/schema0075已据实际回执上传Public MIT mainf5f6a8f，tree66a4381/父a9faa52；44上传对象/1557自有文件/561历史提交、4028378字节增量历史包，49新Git对象/36新blob审查过，单次非强制CAS成功。259不同检查（41新218关联旧）具通过、276成功/2历史失败及筛选扩大重复记录保留；前次21文件与最终2改动测试Ruff过。V077隔离20 ASGI、六小时制造→贸易交付、3跨版本无人机、完整delta/拒绝全138表回滚/cold及新本地SQL完整user一致有据，房间/养成/AP为QA前置；0 Android，原版消费未验。216是固定规则组合覆盖非全部可用，539及其他房间消费者/正工作AP/训练协助/特殊规则仍未完。旧EXE0042保持，全部模式及最终成熟目标ACTIVE。回执.cache/building-skill-clock-20261222/public-checkpoint-skill-clock-v1，无文件SHA/下载校验或下载恢复，仅据上传回执，不冒称原版或远程恢复通过。

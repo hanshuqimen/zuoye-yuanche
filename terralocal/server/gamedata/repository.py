@@ -114,6 +114,9 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.building_trading import validate_table as validate_trading
 
         validate_trading(tables["building_data"], items)
+        from terralocal.server.gamedata.building_power import validate_table as validate_power
+
+        validate_power(tables["building_data"])
     if "retro_table" in tables:
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
@@ -575,6 +578,12 @@ class GameData:
     @cached_property
     def building_skill_effects_catalog(self):
         from terralocal.server.gamedata.building_skill_effects import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_power_rules(self):
+        from terralocal.server.gamedata.building_power import catalog
 
         return catalog(self)
 

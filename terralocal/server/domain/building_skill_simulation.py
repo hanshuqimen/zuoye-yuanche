@@ -10,6 +10,7 @@ from fractions import Fraction
 from terralocal.server.domain import building_base_simulation as base
 from terralocal.server.domain import building_manufacture_math as factory
 from terralocal.server.domain import building_morale_math as morale
+from terralocal.server.domain import building_power_math as power
 from terralocal.server.domain import building_skill_effects as effects
 from terralocal.server.domain import building_trade_simulation as joint
 from terralocal.server.domain import building_trading_choices as choices
@@ -17,6 +18,7 @@ from terralocal.server.domain import building_trading_math as trade
 from terralocal.server.domain.errors import DomainError
 
 POLICY = 'fixed-skills-manufacture-trading-ap-clock-v1'
+POWER_POLICY = 'fixed-skills-manufacture-trading-power-ap-clock-v1'
 
 
 @dataclass(frozen=True)
@@ -32,12 +34,14 @@ class Forecast:
     effects: effects.Effects
     policy: str = POLICY
     skill_effects_included: bool = True
+    labor: power.Projection | None = None
 
 
-def _scope(data, frame, qualifications, queues):
+def _scope(data, frame, qualifications, queues, *, power_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas)
-    if any(room.drone_speed or room.hire_speed or room.meeting_speed for room in result.rooms.values()):
+    if any((room.drone_speed and not power_enabled) or room.hire_speed or room.meeting_speed
+           for room in result.rooms.values()):
         raise DomainError('BUILDING_SKILL_CONSUMER_UNAVAILABLE', '发电、人力或线索技能尚缺对应结算来源，不能忽略其效果', 501)
     return result
 
@@ -52,7 +56,7 @@ def _rates(rules, frame, bonuses):
     return result
 
 
-def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled):
+def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -70,10 +74,19 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if stations[slot] is not None:
             joint.validate_station(trading, stations[slot])
     remaining = factory._fraction(seconds)
+    power_rules = getattr(data, 'building_power_rules', None) if labor is not None else None
+    if labor is not None:
+        if power_rules is None:
+            raise DomainError('BUILDING_POWER_SOURCE', '充能消费者缺少匹配数据，不能按默认速度替代', 503)
+        labor = power.validate(power_rules, labor)
+    generated = stored = overflow = 0
+
+    def scope():
+        return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None)
 
     def normalize():
         # Capacity skills depend on stationing/AP, not on the stale queue status.
-        bonuses = _scope(data, frame, qualifications, queues)
+        bonuses = scope()
         for slot in factory_workers:
             queue = queues[slot]
             capacity = factory._int(manufacture.phase(frame['rooms'][slot]['level'])[0]
@@ -89,7 +102,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             running = (trading_enabled[slot] and stations[slot] is not None and trade_workers[slot]
                 and len(stations[slot].queue.stock) < capacity)
             frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
-        return _scope(data, frame, qualifications, queues)
+        return scope()
 
     def move_trade(slot, duration, active, bonuses):
         station = stations[slot]
@@ -107,6 +120,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 move_trade(slot, Fraction(0), active, bonuses)
 
     bonuses = normalize()
+    if power_rules is not None:
+        power.speed(power_rules, rules, frame, bonuses)
     begin_ready(bonuses)
     boundaries, completed, consumed, orders = [], Counter(), Counter(), defaultdict(list)
     # Fixed work rates are nonpositive. Each worker can become tired once; the
@@ -152,6 +167,12 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 duration = min(duration, needed / speed)
         if duration <= 0 or len(boundaries) >= maximum:
             raise DomainError('BUILDING_SKILL_CLOCK_NO_PROGRESS', '技能联合计时没有取得有界时间进展', 503)
+        if power_rules is not None:
+            charge = power.advance(power_rules, labor, duration, power.speed(power_rules, rules, frame, bonuses))
+            labor = charge.battery
+            generated += charge.generated
+            stored += charge.stored
+            overflow += charge.overflow
         tired = base.advance_morale(rules, frame, duration, rates)
         for slot in factory_running:
             room = bonuses.rooms[slot]
@@ -171,6 +192,9 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         stopped = (factory_running | trade_running) - running_after
         boundaries.append(joint.Boundary(duration, tuple(sorted(tired, key=int)), tuple(sorted(stopped)), tuple(finished)))
         remaining -= duration
+    labor_projection = (power.Projection(labor, power.speed(power_rules, rules, frame, bonuses), generated, stored, overflow)
+        if power_rules is not None else None)
     return Forecast(morale.normalise(rules, frame), _rates(rules, frame, bonuses), queues, stations,
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
-        {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses)
+        {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
+        policy=POWER_POLICY if power_rules is not None else POLICY, labor=labor_projection)

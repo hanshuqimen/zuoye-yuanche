@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "distinct_passed": 28,
+  "new_distinct_passed": 25,
+  "related_old_distinct_passed": 3,
+  "successful_executions": 28,
+  "historical_failed_executions": 3,
+  "unresolved_failed_ids": [],
+  "runs": [
+    {
+      "run": "power-clock-v1",
+      "passed": 18,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "power-gamedata-admission-v1",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "power-gamedata-fixture-v2",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "power-other-consumers-and-zero-rate-v1",
+      "passed": 4,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "station-fixture-and-legacy-v2",
+      "passed": 5,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "ruff_initial_result": "d08422 exit0",
+  "ruff_final_test_result": "1ab042 exit0",
+  "actual_data": {
+    "passed": true,
+    "schema_unchanged": "0075_building_skills",
+    "tables": 138,
+    "matched_three_power_levels": true,
+    "two_hour_forecast_with_exact_fatigue_boundary": true,
+    "three_partition_forecast_equal": true,
+    "full_cap_overflow_keeps_phase_and_work_ap": true,
+    "original_frames_unchanged": true,
+    "all_138_tables_and_source_sql_unchanged": true,
+    "clear_rea_field_basis_recorded": true,
+    "player_wallet_integration": false,
+    "v4_routes_still_require_bound_consumer": true,
+    "native_client_acceptance": false,
+    "continued_after_script_cleanup_error": true,
+    "prior_script_failure": "Runtime.close does not exist; completed pure forecasts retained, tail SQL check continued only",
+    "prior_completed_assertions_reused_without_rerunning": true,
+    "asgi_requests": 0,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "player_wallet_integration": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "96f5178e519092ad129e6779f2cd947709b6909c",
+  "schema": "0075_building_skills unchanged",
+  "old_exe_schema": "0042_squad_templates"
+}
