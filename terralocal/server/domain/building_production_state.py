@@ -133,6 +133,14 @@ def transition(data, frame, state, action):
                 else factory.switch(catalog, collected.queue, action['formula_id'], action['remaining']))
         merge(change.inventory_delta)
         queues[slot], enabled[slot] = change.queue, action['enabled']
+    elif action['op'] == 'ACCELERATE':
+        if (set(action) != {'op', 'slot_id', 'cost'} or type(action['slot_id']) is not str
+                or action['slot_id'] not in queues):
+            raise _bad()
+        slot = action['slot_id']
+        if queues[slot] is None or not enabled[slot] or frame['rooms'][slot]['status'] != 'WORKING':
+            raise DomainError('BUILDING_MANUFACTURE_ACCEL_BLOCKED', '制造站未运行，不能加速', 409)
+        queues[slot] = factory.accelerate(catalog, queues[slot], frame['rooms'][slot]['level'], action['cost']).queue
     elif action['op'] == 'CLEAR':
         if set(action) != {'op', 'slot_id'} or type(action['slot_id']) is not str or action['slot_id'] not in queues:
             raise _bad()

@@ -735,3 +735,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 联合领域存档源码bb5084d/schema0072已上传Public MIT mainc7c3f14，treeec67942/父c4dffde；32上传对象/1484自有文件/552开发提交、5156220字节历史包，35新Git对象/24新blob审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-production-20261221/public-checkpoint-manufacture-save-v1。97不同检查（30新40受影响旧AP27受影响旧观察）全过、97成功0测试失败/10Python Ruff过；2实际辅助脚本缺导入失败保留，v3完成。V077137表只增nullable production，14领域事务/10正常4预期拒绝，12芯片2免费产物/10AP版本，停工AP/全库回滚/空领取无写/cold及新本地SQL副本137表与联合AP/队列/库存视图一致；旧行除戳/候选时钟6017秒保持，源SQL保持。0HTTP/Android，联合账号原版房间暂明确501、制造路由/新请求收据/全量增量未验，不称原版可玩或完整user恢复。全部技能/贸易/自然初始化/原版/新EXE及完整目标未完ACTIVE，旧EXE0042；无文件SHA或下载验收，仅据上传回执，不冒称恢复通过。 [报告](../building-manufacture-persistence-2026-12-21.md)。
+
+
+2026-12-21 实际上传：制造协议源码6853036/schema0072已上传Public MIT main0dd90d5，treeee034cf/父c7c3f14；32上传对象/1492自有文件/553开发提交、4910792字节历史包，35新Git对象/24新blob路径及凭据样式审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-wire-20261221/public-checkpoint-manufacture-wire-v1。制造房间501已解除、两原版URL/13字段/账号防重/取消退料/全量增量和管理采用登录CSRF审计已接；38不同检查（34新4相关）通过/38成功、1审计夹具错误修正保留，8Python Ruff过；V077明确AP/设施/原料两厂两人QA24ASGI含18前缀6继续、18正常6拒绝、6收据/10AP版本/1审计，无中间全量收取delta、跨登录重试无写、全137表拒绝回滚/cold及新本地SQL副本137表完整user有据；v1登录初始化缺口失败现场保持。计时/补货等为明示兼容策略，原版消费未验。无人机加速/全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。0Android/受保护解码，无文件SHA或下载验收，仅据上传回执，不冒称下载恢复通过。

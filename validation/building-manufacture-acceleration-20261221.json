@@ -1,0 +1,555 @@
+{
+  "passed": true,
+  "distinct_passed": 44,
+  "new_acceleration_checks": 41,
+  "affected_previous_checks": 3,
+  "successful_check_executions": 44,
+  "historical_failed_check_executions": 3,
+  "research_fixture_failures_retained": 1,
+  "actual_fixture_failures_retained": 1,
+  "runs": [
+    {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_instant_base_work_consumes_real_drones_without_time_ap_or_inventory_grant",
+          "status": "error"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_original_route_delta_and_retry_bind_one_debit_to_joint_version",
+          "status": "error"
+        }
+      ],
+      "passed": 0,
+      "failed": 2,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_instant_base_work_consumes_real_drones_without_time_ap_or_inventory_grant",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_original_route_delta_and_retry_bind_one_debit_to_joint_version",
+          "status": "passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_last_drone_discards_excess_work_and_output_requires_separate_collection",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body0]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body1]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body2]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body3]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body4]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body5]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body6]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body7]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body8]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body9]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body10]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_strict_acceleration_body_rejects_without_writes[body11]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_missing_unlock_definition_is_not_guessed_and_old_catalog_identity_is_preserved",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_cost_unit_and_base_speed_are_exact_and_do_not_multiply_staff_buffs",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_public_slot_alias_cross_login_receipt_and_payload_conflict",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_concurrent_duplicate_acceleration_spends_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_current_control_gate_or_missing_source_does_not_spend[4-409]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_current_control_gate_or_missing_source_does_not_spend[None-501]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[empty]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[paused]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[unstaffed]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[full]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[excess]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[insufficient]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[foreign]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_acceleration_business_rejections_rollback_all_rows[rewind]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_elapsed_recovery_and_same_second_upgrade_keep_two_distinct_room_cuts",
+          "status": "failed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_post_debit_insert_failure_rolls_back_wallet_queue_cursor_events_and_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_cold_start_and_new_local_sql_copy_keep_full_user_wallet_and_replay_receipt",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[missing-debit]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[amount]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[duplicate]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[room-cut]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[clearing-cut]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_bad_drone_backlink_or_replay_cut_is_rejected_without_startup_writes[time]",
+          "status": "passed"
+        }
+      ],
+      "passed": 35,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_elapsed_recovery_and_same_second_upgrade_keep_two_distinct_room_cuts",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_construction_transactions.test_drone_recovery_at_capacity_discards_whole_overflow_and_keeps_fraction",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_clearing.test_native_clearing_then_build_interleaves_in_the_same_second_and_preserves_baseline",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_clearing.test_capacity_increase_preserves_recovery_fraction_and_uses_the_old_cap_before_clearing",
+          "status": "passed"
+        }
+      ],
+      "passed": 4,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_paid_output_finishes_in_storage_and_uses_reserved_materials_only_once",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_foreign_account_cannot_use_same_slot_or_receipt_to_spend_owner_drones",
+          "status": "passed"
+        }
+      ],
+      "passed": 2,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_manufacture_acceleration.test_two_same_second_debits_surround_clearing_capacity_change_without_reordering",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "actual_data": {
+    "passed": true,
+    "schema": "0072_building_production",
+    "tables": 137,
+    "recipe_math_cases": [
+      {
+        "formula": "1",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "10",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "11",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "12",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "13",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "14",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "2",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "3",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "4",
+        "completed": 0,
+        "cost": 1
+      },
+      {
+        "formula": "5",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "6",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "7",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "8",
+        "completed": 2,
+        "cost": 1
+      },
+      {
+        "formula": "9",
+        "completed": 2,
+        "cost": 1
+      }
+    ],
+    "actual_protocol_recipes": [
+      "10",
+      "4"
+    ],
+    "http_calls": 30,
+    "calls": [
+      {
+        "name": "initial",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "paid-plan",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "paid-plan-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "paid-accelerate",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "paid-accelerate-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "paid-full-block",
+        "kind": "operation",
+        "status": 409
+      },
+      {
+        "name": "paid-collect",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "paid-collect-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "free-plan",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "free-plan-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "free-partial",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "free-partial-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "free-complete",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "free-complete-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "free-collect",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "free-collect-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "after-recovery-plan",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "after-recovery-plan-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "after-recovery",
+        "kind": "operation",
+        "status": 200
+      },
+      {
+        "name": "after-recovery-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "same-retry",
+        "kind": "receipt",
+        "status": 200
+      },
+      {
+        "name": "login-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "cross-login-retry",
+        "kind": "receipt",
+        "status": 200
+      },
+      {
+        "name": "invalid-bool",
+        "kind": "operation",
+        "status": 422
+      },
+      {
+        "name": "invalid-alias",
+        "kind": "operation",
+        "status": 422
+      },
+      {
+        "name": "foreign-slot",
+        "kind": "operation",
+        "status": 404
+      },
+      {
+        "name": "insufficient",
+        "kind": "operation",
+        "status": 409
+      },
+      {
+        "name": "final",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "cold-full",
+        "kind": "full-sync",
+        "status": 200
+      },
+      {
+        "name": "copy-full",
+        "kind": "full-sync",
+        "status": 200
+      }
+    ],
+    "expected_rejections": [
+      "paid-full-block",
+      "invalid-bool",
+      "invalid-alias",
+      "foreign-slot",
+      "insufficient"
+    ],
+    "wallet_before": 200,
+    "wallet_after": 150,
+    "drone_cost": 51,
+    "recovery_drones": 1,
+    "labor_events": 4,
+    "full_delta_matched": true,
+    "no_instant_wall_time_or_ap_charge": true,
+    "outputs_stay_in_factory_until_collection": true,
+    "receipt_replay_and_relogin_no_writes": true,
+    "rejected_calls_all_137_tables_rollback": true,
+    "cold_all_137_tables_and_full_user": true,
+    "new_local_sql_copy_all_137_tables_and_full_user": true,
+    "source_unchanged": true,
+    "old_rows_preserved_except_explicit_candidate_clock": true,
+    "android_inputs": 0,
+    "native_client_acceptance": false,
+    "wire_alias_and_excess_officially_verified": false,
+    "all_skill_effects_included": false,
+    "natural_initialization": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_http_kinds": {
+    "full-sync": 14,
+    "operation": 14,
+    "receipt": 2
+  },
+  "actual_http_status": {
+    "200": 25,
+    "409": 2,
+    "422": 2,
+    "404": 1
+  },
+  "schema": "0072_building_production unchanged",
+  "new_tables": 0,
+  "native_protocol_enabled": true,
+  "manufacture_acceleration_implemented": true,
+  "wallet_and_joint_version_crosslinked": true,
+  "no_instant_time_or_ap_charge": true,
+  "wire_alias_and_excess_officially_verified": false,
+  "native_client_acceptance": false,
+  "all_skill_effects_included": false,
+  "natural_initialization": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "49664910abe8365a317e1c3db1eb50389b8f4c84",
+  "old_exe_schema": "0042_squad_templates"
+}

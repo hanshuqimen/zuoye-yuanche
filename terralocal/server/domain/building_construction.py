@@ -14,6 +14,7 @@ from sqlalchemy import select
 
 from terralocal.server.domain import building_diy as diy
 from terralocal.server.domain import building_initial_furniture as initial_furniture
+from terralocal.server.domain import building_manufacture_labor as manufacture_labor
 from terralocal.server.domain.building_clearing import CLEARED
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.repository import fingerprint
@@ -23,7 +24,7 @@ from terralocal.server.persistence import models as m
 PREPARED = "BuildingBaselinePrepared"
 STARTED = "BuildingRoomConstructionStarted"
 COMPLETED = "BuildingRoomConstructionCompleted"
-EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED} | initial_furniture.EVENTS | diy.EVENTS
+EVENTS = {PREPARED, STARTED, COMPLETED, CLEARED} | initial_furniture.EVENTS | diy.EVENTS | manufacture_labor.EVENTS
 MAX_TIME = 253_402_300_799
 
 
@@ -122,9 +123,11 @@ def _definition(source, slot_id, room_id, level, current, previous, *, automatic
     return definition
 
 
-def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=(), diy_versions=()):
+def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=(), diy_versions=(),
+               labor_events=(), morale_versions=()):
     if state is None:
-        if slots or versions or clearings or furniture_events or diy_versions:
+        if (slots or versions or clearings or furniture_events or diy_versions or labor_events
+                or any(manufacture_labor.is_acceleration(row) for row in morale_versions)):
             raise _bad()
         return {}, set()
     source = _source(data)
@@ -177,8 +180,13 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
         raise _bad()
     operations = [(row.sequence - 1, 1, 0, row) for row in ordered]
     operations.extend((row.after_version_sequence, 0, row.sequence, row) for row in clean_order)
+    labor_replay = manufacture_labor.Replay(data, state, ordered, clean_order, labor_events, morale_versions)
     current, at, seed_count, version_count, pending = {}, state.created_at, 0, 0, None
+    clearing_count = 0
     for _, kind, _, item in sorted(operations, key=lambda operation: operation[:3]):
+        next_at = item.cleared_at if kind == 0 else item.started_at
+        value, progress, at = labor_replay.before(value, progress, at, capacity, version_count, clearing_count,
+            next_at, current, source.labor_recover_time)
         if kind == 0:
             from terralocal.server.domain import building_clearing
 
@@ -202,6 +210,7 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
             cleaned_times[row.slot_id] = row.cleared_at
             references.add(row.event_id)
             at, pending = row.cleared_at, row if row.automatic_version_id is not None else None
+            clearing_count += 1
             continue
         version = item
         version_count += 1
@@ -268,9 +277,14 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
                 _floor(source, ident, current)
     if pending is not None or seed_count != len(seeds) or source.control_slot_id not in current:
         raise _bad()
+    value, progress, at = labor_replay.before(value, progress, at, capacity, version_count, clearing_count,
+        state.last_observed_at, current, source.labor_recover_time)
+    labor_replay.finish()
     references.update(furniture_refs)
     references.update(diy_refs)
-    if len(references) != 1 + 2 * (len(versions) - seed_count) + len(clearings) + len(furniture_refs) + len(diy_refs):
+    references.update(labor_replay.references)
+    if len(references) != (1 + 2 * (len(versions) - seed_count) + len(clearings) + len(furniture_refs)
+                           + len(diy_refs) + len(labor_events)):
         raise _bad()
     if (len(slots) != len(cleared) or {row.slot_id for row in slots} != set(cleared)
             or any(row.account_id != state.account_id or type(row.cleaned_at) is not int
@@ -311,10 +325,13 @@ def history(ctx):
     furniture_events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
         m.DomainEvent.event_type.in_(initial_furniture.EVENTS))).all()
     diy_versions = ctx.rows(m.BuildingDiyVersion)
+    labor_events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type.in_(manufacture_labor.EVENTS))).all()
     try:
         current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
                                       _conflict(ctx, include_training=False) if state else False,
-                                      clearings, furniture_events, diy_versions)
+                                      clearings, furniture_events, diy_versions, labor_events,
+                                      ctx.rows(m.BuildingMoraleVersion))
         actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
             m.DomainEvent.event_type.in_(EVENTS))))
         if actual != expected:
@@ -590,7 +607,11 @@ def preflight(data, path):
         furniture_events = [convert(m.DomainEvent, row) for row in db.execute(
             'SELECT * FROM domain_events WHERE event_type IN (?,?)', tuple(sorted(initial_furniture.EVENTS)))]
         diy_versions = rows(m.BuildingDiyVersion)
-        accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events + diy_versions}
+        labor_events = [convert(m.DomainEvent, row) for row in db.execute(
+            'SELECT * FROM domain_events WHERE event_type=?', (manufacture_labor.USED,))]
+        morale_versions = (rows(m.BuildingMoraleVersion) if m.BuildingMoraleVersion.__tablename__ in tables else [])
+        accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events
+                    + diy_versions + labor_events + [r for r in morale_versions if manufacture_labor.is_acceleration(r)]}
         expected = set()
         try:
             for account in accounts:
@@ -600,7 +621,9 @@ def preflight(data, path):
                     [row for row in slots if row.account_id == account], [row for row in versions if row.account_id == account],
                     get, conflict, [row for row in clearings if row.account_id == account],
                     [row for row in furniture_events if row.account_id == account],
-                    [row for row in diy_versions if row.account_id == account])
+                    [row for row in diy_versions if row.account_id == account],
+                    [row for row in labor_events if row.account_id == account],
+                    [row for row in morale_versions if row.account_id == account])
                 expected |= references
         except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError("基建房间版本、来源或无人机账本不匹配") from error

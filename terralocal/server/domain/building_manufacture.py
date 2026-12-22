@@ -1,10 +1,11 @@
 """Manufacturing transactions on explicit v2 joint AP/queue boundaries.
 
-No native handler is registered until its room projection/response semantics
-are established. Callers must use the normal enclosing account transaction.
+Callers use the enclosing account transaction; original client consumption of
+the documented wire compatibility policies remains independently unverified.
 """
 import copy
 
+from terralocal.server.domain import building_manufacture_labor as labor
 from terralocal.server.domain import building_morale as morale
 from terralocal.server.domain import building_morale_cursor as cursor
 from terralocal.server.domain import building_production_state as production
@@ -24,7 +25,7 @@ def _point(ctx, *, require_joint=True):
     return last, point, frame
 
 
-def _commit(ctx, last, point, frame, action):
+def _commit(ctx, last, point, frame, action, *, labor_quote=None):
     prior = point.production if production.is_joint(last.definition) else None
     result, delta = production.transition(ctx.data, frame, prior, action)
     if prior is not None and not delta and same_json_value(result.production, prior) and same_json_value(
@@ -41,7 +42,9 @@ def _commit(ctx, last, point, frame, action):
     value = morale._definition(last.definition['bindings'], result.frame, last.definition['members'],
         last.definition['reason'], {'manufacture': copy.deepcopy(action), 'inventory_delta': delta},
         data=ctx.data, production=result.production)
-    morale._append(ctx, last, 'INPUTS', value)
+    version = morale._append(ctx, last, 'INPUTS', value)
+    if labor_quote is not None:
+        labor.commit(ctx, labor_quote, version)
     morale.history(ctx)
     return {}
 
@@ -86,6 +89,14 @@ def cancel(ctx, slot_id):
     if type(slot_id) is not str or slot_id not in point.production['queues']:
         raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
     return _commit(ctx, last, point, frame, {'op': 'CLEAR', 'slot_id': slot_id})
+
+
+def accelerate(ctx, slot_id, cost):
+    last, point, frame = _point(ctx)
+    if type(slot_id) is not str or slot_id not in point.production['queues']:
+        raise DomainError('BUILDING_MANUFACTURE_ROOM', '当前账号没有匹配的制造站', 404)
+    quote = labor.quote(ctx, slot_id, cost)
+    return _commit(ctx, last, point, frame, {'op': 'ACCELERATE', 'slot_id': slot_id, 'cost': cost}, labor_quote=quote)
 
 
 def inspect(ctx):

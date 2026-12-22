@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `6853036`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `4966491`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1084,3 +1084,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-manufacture-wire-2026-12-21.md) · [验证摘要](validation/building-manufacture-wire-20261221.json)。
 
 [源码历史增量](history/source-updates-6853036.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 制造无人机加速与来源账本
+
+制造无人机accelerateSolution及与联合AP版本一一绑定的扣款事件/房间清理切点重放已接，schema0072/137表不变。按基础工点加速，产物留厂后独立收取，瞬时不推进时钟或额外扣AP；队列/原料/无人机/收据同事务。44不同检查（41新3相关）通过/44成功，3自编夹具失败保留修正，8Python Ruff过；同刻升级/清理夹两次扣款、缺失/重复/金额/时间/切点坏档拒绝、并发/跨登录/全库回滚有据。V07714配方新加速纯计算、两配方30 ASGI含9业务/14全量/2收据/5预期拒绝；4扣款/51架消耗和360秒恢复1架，cold及新本地SQL副本137表完整user一致，源SQL保持。实际v1缺shutil在Runtime/HTTP前失败，保留后v2新副本通过；旧行比较在执行前纠正为列和真实行Counter。slotId/roomSlotId单选、过量/不足拒绝是明示兼容边界，原版未验。0Android/受保护解码/文件SHA/下载验收，全部技能/贸易/自然初始化/新EXE及完整目标未完ACTIVE。
+
+[阶段范围](docs/building-manufacture-acceleration-2026-12-21.md) · [验证摘要](validation/building-manufacture-acceleration-20261221.json)。
+
+[源码历史增量](history/source-updates-4966491.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

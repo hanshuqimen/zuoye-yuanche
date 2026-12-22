@@ -168,6 +168,36 @@ def pack(source, queue):
         'saved_time': {'numerator': queue.saved_time.numerator, 'denominator': queue.saved_time.denominator}}
 
 
+def accelerate(source, queue, level, cost):
+    """Instant base work only; never advance wall time, AP, or credit overflow work.
+
+    Exact positive cost is required. Requests beyond the useful ceiling are an
+    explicit rejection policy until the original client's boundary is verified.
+    """
+    recipe = validate(source, queue)
+    cost = _int(cost, 1)
+    unit = source.labor_cost_unit
+    if cost % unit:
+        raise _bad('无人机消耗必须符合当前版本的计量单位')
+    capacity, base_speed, _ = source.phase(level)
+    possible = min(queue.remaining, max(0, capacity // recipe.weight - queue.output))
+    if not possible:
+        raise DomainError('BUILDING_MANUFACTURE_ACCEL_BLOCKED', '没有可加速的制造空间或剩余方案', 409)
+    needed = recipe.cost_point * possible - queue.progress
+    points_per_unit = base_speed * source.labor_reduce_time
+    ceiling = -(-needed // points_per_unit)
+    if cost // unit > ceiling:
+        raise DomainError('BUILDING_MANUFACTURE_ACCEL_EXCESS', '无人机请求超过当前方案可用上限', 409)
+    added = min(points_per_unit * (cost // unit), needed)
+    total = queue.progress + added
+    completed = min(possible, total // recipe.cost_point)
+    changed = replace(queue, remaining=queue.remaining - completed, output=queue.output + completed,
+        progress=total - completed * recipe.cost_point, saved_time=queue.saved_time + added / base_speed)
+    validate(source, changed)
+    return Production(changed, completed,
+        {row.item_id: row.count * completed for row in recipe.costs if completed}, Fraction(0))
+
+
 def unpack(source, raw):
     if type(raw) is not dict or set(raw) != {'catalog_hash', 'formula_id', 'remaining', 'output', 'progress', 'saved_time'}:
         raise _bad()

@@ -4,7 +4,7 @@ from fractions import Fraction
 from typing import Annotated
 
 from fastapi import APIRouter, Request
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 from terralocal.server.domain import building_base_simulation as simulation
 from terralocal.server.domain import building_manufacture as manufacture
@@ -16,7 +16,10 @@ from terralocal.server.domain import building_production_state as production
 WIRE_POLICY = {'scope': 'explicit-base-only-joint-manufacture', 'stop': 0, 'run': 1,
     'process_point': 'work-points-towards-next-solution', 'save_time': 'nonnegative-floor-derived-saving',
     'complete_work_time': 'ceil-next-automatic-facility-stop', 'supplement_response': 'acknowledge-request-flag',
-    'change_response': 'successful-plan-application', 'native_consumption_verified': False}
+    'change_response': 'successful-plan-application', 'native_consumption_verified': False,
+    'drone_cost_boundary': 'exact-positive-cost-reject-excess-or-insufficient',
+    'drone_work': 'base-speed-only-no-wall-time-or-AP',
+    'drone_alias': 'indexed-slotId-or-public-reference-roomSlotId-reject-both'}
 Slot = Annotated[str, Field(strict=True, min_length=1, max_length=32)]
 
 
@@ -31,6 +34,19 @@ class SettleManufacture(BaseModel):
     model_config = ConfigDict(extra='forbid')
     roomSlotIdList: list[Slot] = Field(min_length=1)
     supplement: StrictInt = Field(ge=0, le=1)
+
+
+class AccelerateManufacture(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    slotId: Slot = Field(validation_alias=AliasChoices('slotId', 'roomSlotId'))
+    cost: StrictInt = Field(ge=1, le=2_147_483_647)
+
+    @model_validator(mode='before')
+    @classmethod
+    def one_slot_name(cls, value):
+        if type(value) is dict and 'slotId' in value and 'roomSlotId' in value:
+            raise ValueError('无人机加速只能提交一种房间字段')
+        return value
 
 
 def _deadlines(data, frame, queues, enabled):
@@ -127,5 +143,10 @@ def router(runtime):
             return {'supplement': payload.supplement}
 
         return mutate(request, 'manufacture-collect', payload.model_dump(), action)
+
+    @api.post('/building/accelerateSolution')
+    def accelerate(payload: AccelerateManufacture, request: Request):
+        return mutate(request, 'manufacture-accelerate', payload.model_dump(),
+            lambda ctx: manufacture.accelerate(ctx, payload.slotId, payload.cost))
 
     return api

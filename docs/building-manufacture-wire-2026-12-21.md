@@ -31,3 +31,8 @@ v1顺序完成18请求后，取消后的客户端影子比较失败：只差push
 继续明确无人机`building/accelerateSolution`（已定位，但未实现）、完整后勤技能/贸易/自然初始化和管理页面；复核计时/补货/空目标等兼容策略的原版消费。完整高级模式/活动、原版Golden/断网/两小时/完整性能/HarmonyOS及新EXE未完，旧EXE仍0042。原生Esc停止未归还，不操作Android或被阻止页面。
 
 证据：`.cache/building-manufacture-wire-20261221/validation-summary-v1.json`、plain-contract/routes/display-v1.json、各独立检查目录、actual-http-v1/shadow-diff-paths-v1.json、actual-http-v2/verification.json、ruff-final-v1.txt。数据/存档/收据/凭据/私有响应及第三方工具仅本地；只提交自有代码、检查和文档，不计算文件SHA或做任何下载验收。
+
+
+## 上传回执
+
+制造协议源码6853036/schema0072已上传Public MIT main0dd90d5，treeee034cf/父c7c3f14；32上传对象/1492自有文件/553开发提交、4910792字节历史包，35新Git对象/24新blob路径及凭据样式审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-wire-20261221/public-checkpoint-manufacture-wire-v1。制造房间501已解除、两原版URL/13字段/账号防重/取消退料/全量增量和管理采用登录CSRF审计已接；38不同检查（34新4相关）通过/38成功、1审计夹具错误修正保留，8Python Ruff过；V077明确AP/设施/原料两厂两人QA24ASGI含18前缀6继续、18正常6拒绝、6收据/10AP版本/1审计，无中间全量收取delta、跨登录重试无写、全137表拒绝回滚/cold及新本地SQL副本137表完整user有据；v1登录初始化缺口失败现场保持。计时/补货等为明示兼容策略，原版消费未验。无人机加速/全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。0Android/受保护解码，无文件SHA或下载验收，仅据上传回执，不冒称下载恢复通过。

@@ -2493,3 +2493,14 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 用户要求总结已实现和未实现功能。本次先读账本入口/当前需求/STATE，核对本地Git HEAD bb5084d及差异、制造协议validation-summary-v1.json、上传指针c7c3f14和12-06旧EXE实物。纠正FEATURES当前表格和function-summary首段/基建/发行项中的旧制造501、路由未接及0071上限表述：当前工作区已有两制造URL/节点/取消/防重/全量增量和管理采用API；38不同检查、24ASGI证据来自既有阶段，本次不重跑。不把后台验证当原版验收；制造计时/补货策略、完整技能/贸易/自然初始化、其他高级模式及最终交付仍未完成。旧EXE0042、最新制造工作区尚未提交上传均如实列明。修订前总结与STATE保存在state-archive/*before-current*20261221.md；未操作Android/浏览器、未计算文件SHA或下载验收，未新建项目外文件。
 
 本次记录追加初次diff --check因PowerShell追加CRLF而报告3处行尾空白（dec2b4/exit2）；仅将新增末段换行改回LF后复核，不涉及业务变更或业务测试。
+
+
+2026-12-21 实际上传：制造协议源码6853036/schema0072已上传Public MIT main0dd90d5，treeee034cf/父c7c3f14；32上传对象/1492自有文件/553开发提交、4910792字节历史包，35新Git对象/24新blob路径及凭据样式审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-wire-20261221/public-checkpoint-manufacture-wire-v1。制造房间501已解除、两原版URL/13字段/账号防重/取消退料/全量增量和管理采用登录CSRF审计已接；38不同检查（34新4相关）通过/38成功、1审计夹具错误修正保留，8Python Ruff过；V077明确AP/设施/原料两厂两人QA24ASGI含18前缀6继续、18正常6拒绝、6收据/10AP版本/1审计，无中间全量收取delta、跨登录重试无写、全137表拒绝回滚/cold及新本地SQL副本137表完整user有据；v1登录初始化缺口失败现场保持。计时/补货等为明示兼容策略，原版消费未验。无人机加速/全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。0Android/受保护解码，无文件SHA或下载验收，仅据上传回执，不冒称下载恢复通过。
+
+
+2026-12-21：制造无人机加速研究/实施中，未标完成。已核对V077明文route/slotId与cost DTO、laborAssistUnlockLevel3/每架180秒基础耗时和14配方；公开参考字段别名与本地过量边界不称官方证明。发现无人机不能只改余额，须将扣款与制造AP版本一一绑定并纳入正常/启动历史重放，保持队列/原料/产物/无人机同事务。明文脚本v1错列名失败保留，v2按实际PRAGMA修正通过；0Android/受保护解码/文件SHA/下载验收。
+报告docs/building-manufacture-acceleration-2026-12-21.md，证据.cache/building-manufacture-accel-20261221/plain-data-contract-v2.json。
+
+
+2026-12-21：制造无人机加速工作区已验：accelerateSolution、基础工点/体积/最后一架余量丢弃、3级中枢门槛、无人机与制造AP版本一一绑定的DomainEvent账本及正常/启动重放已接；先结算实时时间，瞬时不推进时钟或额外扣AP，产物留厂后独立领取，队列/预留/无人机/收据同事务。44不同检查（41新3相关）通过/44成功，3失败是自编AP初值超上限2次及自编恢复周期错用360秒1次，保留现场只补失败/受影响；8Python Ruff过。V07714配方新加速纯计算、两配方30ASGI（9业务/14全量/2收据/5预期拒绝，25正常5拒绝）、4扣款版本/51无人机/恢复1架/全137表回滚、cold及新本地SQL副本137表完整user有据；原保存及旧行除候选全局QA时钟保持。实际脚本v1缺shutil发生在Runtime/HTTP之前，失败目录保持，v2新副本通过；旧行核对在v2执行前改为列相等及真实行Counter，未用字典键比较冒称保留。明文字段slotId与公开参考roomSlotId只做拒绝双字段的明示兼容，过量/不足准确请求拒绝属边界策略，原版未验。schema0072/137表不变；0Android/受保护解码/文件SHA/下载验收，无人机工作区待提交上传；全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。
+报告docs/building-manufacture-acceleration-2026-12-21.md；证据.cache/building-manufacture-accel-20261221/validation-summary-v1.json、plain-data-contract-v2.json、各独立检查目录、actual-http-v1失败/actual-http-v2/verification.json及ruff-final-v1.txt。

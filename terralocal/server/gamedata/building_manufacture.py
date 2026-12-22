@@ -68,6 +68,10 @@ class ManufactureCatalog:
             self.input_capacity = _int(table['manufactInputCapacity'], 1, 10_000)
             self.labor_cost_unit = _int(table['manufactLaborCostUnit'], 1)
             self.labor_reduce_time = _int(table['manufactReduceTimeUnit'], 1)
+            # Old authored/accepted catalogs remain usable without guessing a new gate.
+            # The full accepted data identity already binds this optional table field.
+            self.labor_assist_unlock_level = (_int(table['laborAssistUnlockLevel'], 1)
+                if 'laborAssistUnlockLevel' in table else None)
             self.recipes = {}
             definitions = table['manufactFormulas']
             if type(definitions) is not dict or not definitions:
