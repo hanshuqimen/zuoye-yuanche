@@ -1,0 +1,370 @@
+{
+  "passed": true,
+  "distinct_passed": 56,
+  "new_clock_choice_checks": 35,
+  "affected_previous_checks": 21,
+  "successful_check_executions": 56,
+  "historical_failed_check_executions": 1,
+  "actual_fixture_failures_retained": 1,
+  "old_actual_preparation_calls_retained": 10,
+  "runs": [
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_trade_simulation.test_full_trade_stops_charging_heart_at_exact_boundary_not_observation_end",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_trade_fatigue_changes_future_speed_before_order_completion",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_control_fatigue_recomputes_trade_heart_cost",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_full_capacity_stops_heart_consumption_at_exact_fraction_not_observation_end",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_finished_queue_stops_heart_before_capacity_and_respects_paid_reservations",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_fatigue_boundary_removes_only_worker_bonus_and_base_work_continues",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_large_observation_equals_partitioned_observations_without_idle_time_credit",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[explicit-pause]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[empty-plan]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[zero-quantity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_nonrunning_factory_does_not_charge_heart_or_produce[unmanned]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_control_fatigue_recomputes_global_heart_rate_before_factory_finishes",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_two_factories_stop_independently_while_dorm_recovers",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_inputs_remain_unchanged_and_zero_time_only_derives_explicit_idle_status",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_fatigue_and_full_storage_at_same_fraction_share_one_boundary",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_simultaneous_factory_completion_is_deterministic_and_does_not_double_consume",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[source]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[capacity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[missing-queue]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[missing-enable]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[bool-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[float-time]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_base_simulation.test_unmatched_or_ambiguous_joint_inputs_are_rejected[bad-queue]",
+          "status": "passed"
+        }
+      ],
+      "passed": 23,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_trading_choices.test_peeking_and_zero_consumption_do_not_change_choices_and_segments_match",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_structural_round_trip_preserves_future_choices_without_pickle",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[None]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[1]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[True]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[00]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_seed_must_be_explicit_canonical_local_provenance[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[schema]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[length]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[alphabet]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[count-bool]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[count-negative]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_malformed_state_is_rejected[extra]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_choices.test_invalid_state_preview_limit_and_counter_exhaustion_fail_explicitly",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_simultaneous_factory_and_trade_completion_share_one_ap_boundary",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_partitioned_observations_keep_the_same_orders_choices_ap_and_factory_outputs",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_zero_time_observation_only_starts_once_and_station_codec_retains_choices",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_nonrunning_trade_does_not_draw_produce_or_consume_ap[unprepared]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_nonrunning_trade_does_not_draw_produce_or_consume_ap[paused]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_nonrunning_trade_does_not_draw_produce_or_consume_ap[unstaffed]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_facility_streams_are_independent_of_dictionary_iteration_order",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_long_offline_horizon_has_bounded_events_instead_of_per_second_ticks",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_wrong_version_capacity_map_or_choice_source_is_rejected[source]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_wrong_version_capacity_map_or_choice_source_is_rejected[capacity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_wrong_version_capacity_map_or_choice_source_is_rejected[missing-slot]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_wrong_version_capacity_map_or_choice_source_is_rejected[bad-flag]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_wrong_version_capacity_map_or_choice_source_is_rejected[draw-counter]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_restart_replays_joint_queue_ap_and_ledger_without_changing_rows",
+          "status": "passed"
+        }
+      ],
+      "passed": 30,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 1,
+      "tests": [
+        {
+          "id": "tests.test_building_trade_simulation.test_pausing_partway_preserves_pending_identity_progress_stream_and_ap",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_other_station_completion_boundaries_do_not_change_this_stations_choices",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trade_simulation.test_full_trade_can_rest_other_operators_without_new_orders_or_draws",
+          "status": "failed"
+        }
+      ],
+      "passed": 2,
+      "failed": 1,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_trade_simulation.test_full_trade_can_rest_other_operators_without_new_orders_or_draws",
+          "status": "passed"
+        }
+      ],
+      "passed": 1,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "actual_data": {
+    "passed": true,
+    "schema": "0072_building_production unchanged",
+    "tables": 137,
+    "preparation_domain_calls": 10,
+    "prepared_workers": 4,
+    "prepared_rooms": 6,
+    "qa_ap": "Three workers six-million AP; control one unit above matched fatigue threshold",
+    "tired_threshold": 100,
+    "cases": [
+      {
+        "strategy": "O_GOLD",
+        "stock": 10,
+        "draws": 10,
+        "rules": {
+          "GOLD_4": 1,
+          "GOLD_3": 5,
+          "GOLD_2": 4
+        },
+        "boundaries": 15,
+        "factory_outputs": [
+          2,
+          2
+        ],
+        "partitioned_equal": true,
+        "station_codec_equal": true
+      },
+      {
+        "strategy": "O_DIAMOND",
+        "stock": 10,
+        "draws": 10,
+        "rules": {
+          "DIAMOND_2": 10
+        },
+        "boundaries": 15,
+        "factory_outputs": [
+          2,
+          2
+        ],
+        "partitioned_equal": true,
+        "station_codec_equal": true
+      }
+    ],
+    "horizon_seconds": 604800,
+    "partition_seconds": [
+      1,
+      137,
+      5000,
+      60000,
+      539662
+    ],
+    "source_sql_unchanged": true,
+    "failed_v1_source_unchanged": true,
+    "old_rows_preserved": true,
+    "pre_v1_core_rows_preserved": true,
+    "joint_forecast_all_137_tables_unchanged": true,
+    "existing_v2_cold_start_tables_unchanged": true,
+    "trading_player_persistence_implemented": false,
+    "natural_initialization": false,
+    "native_trading_routes_enabled": false,
+    "native_client_acceptance": false,
+    "http_calls": 0,
+    "android_inputs": 0,
+    "all_skill_effects_included": false,
+    "protected_method_decode": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "new_exe": false,
+    "full_goal_complete": false
+  },
+  "schema": "0072_building_production unchanged",
+  "new_tables": 0,
+  "replayable_local_choice_state_implemented": true,
+  "joint_trade_manufacture_ap_clock_implemented": true,
+  "trading_player_persistence_implemented": false,
+  "native_trading_routes_enabled": false,
+  "native_client_acceptance": false,
+  "official_random_algorithm_recovered": false,
+  "all_skill_effects_included": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "protected_method_decode": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "source_commit": "fff16e9ebad05275bfe27ac4c505a79b11d20f3b",
+  "old_exe_schema": "0042_squad_templates"
+}

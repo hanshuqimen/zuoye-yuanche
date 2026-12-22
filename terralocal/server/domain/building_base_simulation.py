@@ -30,7 +30,8 @@ class Forecast:
     skill_effects_included: bool = False
 
 
-def advance(rules, source, frame, queues, seconds, *, enabled):
+def prepare(rules, source, frame, queues, enabled):
+    """Shared validated copy; no input dictionaries are modified."""
     if source.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SIMULATION_SOURCE', '制造与心情必须来自同一导入版本', 503)
     frame = morale.normalise(rules, frame)
@@ -38,7 +39,6 @@ def advance(rules, source, frame, queues, seconds, *, enabled):
     if (type(queues) is not dict or set(queues) != slots or type(enabled) is not dict
             or set(enabled) != slots or any(type(value) is not bool for value in enabled.values())):
         raise DomainError('BUILDING_SIMULATION_INPUT', '制造队列及明确启用状态必须完整匹配当前制造房间', 409)
-    remaining = factory._fraction(seconds)
     queues = dict(queues)
     workers = {slot: [ident for ident, worker in frame['workers'].items() if worker['slot_id'] == slot]
                for slot in slots}
@@ -50,54 +50,71 @@ def advance(rules, source, frame, queues, seconds, *, enabled):
         if queues[slot] is not None:
             factory.validate(source, queues[slot])
 
-    def statuses():
-        for slot in slots:
-            queue = queues[slot]
-            capacity, _, _ = source.phase(frame['rooms'][slot]['level'])
-            can_run = (enabled[slot] and queue is not None and queue.remaining and workers[slot]
-                       and (queue.output + 1) * source.recipe(queue.formula_id).weight <= capacity)
-            frame['rooms'][slot]['status'] = 'WORKING' if can_run else 'STOPPED'
+    return frame, queues, workers
 
-    statuses()
+
+def statuses(source, frame, queues, enabled, workers):
+    for slot in workers:
+        queue = queues[slot]
+        capacity, _, _ = source.phase(frame['rooms'][slot]['level'])
+        can_run = (enabled[slot] and queue is not None and queue.remaining and workers[slot]
+                   and (queue.output + 1) * source.recipe(queue.formula_id).weight <= capacity)
+        frame['rooms'][slot]['status'] = 'WORKING' if can_run else 'STOPPED'
+
+
+def next_boundary(rules, source, frame, queues, workers, remaining):
+    rates = morale.base_rates(rules, frame)
+    duration = remaining
+    for ident, worker in frame['workers'].items():
+        room = frame['rooms'].get(worker['slot_id'])
+        if (room is not None and room['status'] == 'WORKING'
+                and worker['ap'] > rules.tired_threshold and rates[ident] < 0):
+            duration = min(duration, (worker['ap'] - rules.tired_threshold) / -rates[ident])
+    active = {slot: sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers[slot])
+              for slot in workers}
+    running = {slot for slot in workers if frame['rooms'][slot]['status'] == 'WORKING'}
+    for slot in running:
+        queue = queues[slot]
+        recipe = source.recipe(queue.formula_id)
+        capacity, speed, _ = source.phase(frame['rooms'][slot]['level'])
+        speed += active[slot] * source.worker_speed
+        solutions = min(queue.remaining, capacity // recipe.weight - queue.output)
+        duration = min(duration, (solutions * recipe.cost_point - queue.progress) / speed)
+    return duration, rates, active, running
+
+
+def advance_morale(rules, frame, duration, rates):
+    tired = []
+    for ident, worker in frame['workers'].items():
+        before = worker['ap']
+        upper = rules.characters[worker['char_id']]['maximum_ap']
+        worker['ap'] = min(Fraction(upper), max(Fraction(0), before + duration * rates[ident]))
+        room = frame['rooms'].get(worker['slot_id'])
+        if (room is not None and room['status'] == 'WORKING'
+                and before > rules.tired_threshold and worker['ap'] <= rules.tired_threshold):
+            tired.append(ident)
+    return tired
+
+
+def advance(rules, source, frame, queues, seconds, *, enabled):
+    frame, queues, workers = prepare(rules, source, frame, queues, enabled)
+    remaining = factory._fraction(seconds)
+    statuses(source, frame, queues, enabled, workers)
     boundaries, completed, consumed = [], Counter(), Counter()
-    maximum = len(frame['workers']) + len(slots) + 1
+    maximum = len(frame['workers']) + len(workers) + 1
     while remaining:
-        rates = morale.base_rates(rules, frame)
-        duration = remaining
-        for ident, worker in frame['workers'].items():
-            room = frame['rooms'].get(worker['slot_id'])
-            if (room is not None and room['status'] == 'WORKING'
-                    and worker['ap'] > rules.tired_threshold and rates[ident] < 0):
-                duration = min(duration, (worker['ap'] - rules.tired_threshold) / -rates[ident])
-        active = {slot: sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers[slot])
-                  for slot in slots}
-        running = {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
-        for slot in running:
-            queue = queues[slot]
-            recipe = source.recipe(queue.formula_id)
-            capacity, speed, _ = source.phase(frame['rooms'][slot]['level'])
-            speed += active[slot] * source.worker_speed
-            solutions = min(queue.remaining, capacity // recipe.weight - queue.output)
-            duration = min(duration, (solutions * recipe.cost_point - queue.progress) / speed)
+        duration, rates, active, running = next_boundary(rules, source, frame, queues, workers, remaining)
         if duration <= 0 or len(boundaries) >= maximum:
             raise DomainError('BUILDING_SIMULATION_NO_PROGRESS', '制造与心情联合结算未取得有限时间进展', 503)
-        tired = []
-        for ident, worker in frame['workers'].items():
-            before = worker['ap']
-            upper = rules.characters[worker['char_id']]['maximum_ap']
-            worker['ap'] = min(Fraction(upper), max(Fraction(0), before + duration * rates[ident]))
-            room = frame['rooms'].get(worker['slot_id'])
-            if (room is not None and room['status'] == 'WORKING'
-                    and before > rules.tired_threshold and worker['ap'] <= rules.tired_threshold):
-                tired.append(ident)
+        tired = advance_morale(rules, frame, duration, rates)
         for slot in running:
             output = factory.advance(source, queues[slot], frame['rooms'][slot]['level'],
                 [factory.Interval(duration, len(workers[slot]), active[slot])])
             queues[slot] = output.queue
             completed[slot] += output.completed
             consumed.update(output.consumed_reservation)
-        statuses()
-        stopped = running - {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
+        statuses(source, frame, queues, enabled, workers)
+        stopped = running - {slot for slot in workers if frame['rooms'][slot]['status'] == 'WORKING'}
         boundaries.append(Boundary(duration, tuple(sorted(tired, key=int)), tuple(sorted(stopped))))
         remaining -= duration
     return Forecast(morale.normalise(rules, frame), queues,

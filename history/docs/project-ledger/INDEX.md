@@ -1768,3 +1768,14 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 2026-12-21：贸易基础目录/纯核心工作区已验：匹配阶段/唯一物品引用和4普通订单、等级概率/策略门槛、开始时确定订单/切策略不改当前单、精确进度/满单停工/不存空闲、独立交付扣发/删除、单笔无人机及规范身份序列已接；GameData准入和Runtime只读目录接入，订单选择需显式整数来源，不能把QA流当自然供给。38不同检查（37新1受影响）通过/38成功0失败、5Python Ruff过；V077四等级策略组合覆盖4普通规则，新目录/core载入与计算前后全137表及原SQL保持，0玩家领域事务/HTTP/Android。基础订单耗时/价格/概率来自PRTS独立版本化规则，非客户端表或官方函数恢复；具体V077物品合成玉4003/DIAMOND_SHD，公开Java参考的源石订单占位不采用。schema0072保持，玩家队列存档/随机来源/AP联合时钟/协议/无人机扣款尚未接。原版/全技能/特殊单/O_COMPOUND/自然初始化/新EXE和完整目标未完ACTIVE；无受保护解码/文件SHA/下载验收。
 证据.cache/building-trade-20261221/core-validation-v1.json、trade-core-contracts-v1/summary.json（8a8583/exit0）、trade-boundaries-v1/summary.json（d80695/exit0）、actual-core-v1/verification.json（41969终态bc4935/exit0）和ruff-core-final-v1.txt。97c729搜索误写不存在validation.py路径，后以repository.py真实入口fdba78定位，原错误保留；没有重跑全套旧检查。
+
+
+2026-12-21 实际上传：贸易基础目录/纯核心源码0c582a2/schema0072已上传Public MIT main2f915bc，treefb3b03f/父ef7a434；27上传对象/1505自有文件/555开发提交、5231051字节历史包，30新Git对象/19新blob审查过。实际blob/tree/commit/ref和单次非强制CAS回执在.cache/building-trade-20261221/public-checkpoint-trade-core-v1；28次blob含1终态Action failed保留后新回执重试成功，local写02会话4977已收exit0，成功对象未重复发，提交/ref各1次。4普通规则/匹配阶段物品、等级概率/策略保持当前单、精确进度/满单停工/独立交付quote/删除/单笔基础无人机及规范身份已接，GameData准入与Runtime目录有据。38不同检查（37新1相关）通过/38成功0失败、5Python Ruff过；V077四等级策略组合覆盖4规则，载入/纯core前后137表和源SQL全保持。0玩家领域事务/HTTP/Android，选择仍为显式QA流；玩家存档/自然随机来源/联合AP时钟/库存与无人机事务/协议尚未接，不是可玩贸易闭环。普通价格/时间/权重为PRTS独立规则，不称官方函数恢复；原版/全技能/特殊单/O_COMPOUND/自然初始化/新EXE和完整目标未完ACTIVE。无受保护解码/文件SHA/下载验收，只据上传回执，不冒称下载恢复。
+
+
+2026-12-21：贸易/制造/AP联合时钟与可重放选择来源实施中，未标完成。计划每贸易站独立标准库游戏随机状态、结构编码且不pickle，观察只复制，开始新订单才消费；共同处理涣散、制造满仓/结束、贸易完成/满单，保留旧v2来源及保存，玩家存档/领域事务/原版接口仍待接。无Android/受保护解码/文件SHA/下载验收，完整目标ACTIVE。
+报告docs/building-trade-clock-2026-12-21.md；证据与新检查在.cache/building-trade-clock-20261221。
+
+
+2026-12-21：贸易/制造/AP联合纯时钟与每站独立可重放选择状态工作区已验；标准库本地游戏序列、结构编码不pickle，开始订单才前移、反复观察不重抽，统一涣散/制造满仓结束/贸易完成满单、同刻边界和停工AP，旧v2纯函数抽共享辅助保持行为。56不同检查（35新21受影响：旧20时钟+1冷恢复）通过/56成功，1自编RESTING错状态失败保留改REST后仅补失败；5Python Ruff过。V077两策略各7天、五段与整段/站点编码一致，4人6室明确QA，v2控制AP=实际阈值100+1；10准备领域调用后所有联合预估不写137表、旧v2冷启全表保持、源/失败SQL和更早core旧行保持；0HTTP/Android。v1控制AP1已低于真实阈值100，首个跨阈值事件预期失败；保留其10准备调用和SQL，v2在新副本新账号用101验证因果场景，未放宽产品检查。新随机算法是本地策略，非官方恢复；新贸易状态尚未接玩家存档/库存无人机事务/原版接口。schema0072不变，全技能/特殊单/自然初始化/原版/新EXE及完整目标未完ACTIVE，无受保护解码/文件SHA/下载验收。
+证据.cache/building-trade-clock-20261221/validation-summary-v1.json、四独立检查summary、actual-clock-v1失败/actual-clock-v2/verification.json及ruff-final-v1.txt；db5858/fe074b/96870c/375a4a；真实12919终态748c18/exit0，阈值依据86b6ac。共享辅助抽取初稿的slots局部引用在执行前检查纠正，未计作已运行失败。
