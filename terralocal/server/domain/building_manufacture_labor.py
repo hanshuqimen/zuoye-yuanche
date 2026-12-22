@@ -77,8 +77,9 @@ def _payload(data, version, sequence, room_cut, clearing_cut):
 
 
 class Replay:
-    def __init__(self, data, state, rooms, clearings, events, versions):
+    def __init__(self, data, state, rooms, clearings, events, versions, *, charging=None):
         self.data, self.position, self.references = data, 0, set()
+        self.charging = charging
         accelerated = [row for row in versions if is_acceleration(row)]
         by_id = {row.id: row for row in accelerated}
         if len(by_id) != len(accelerated):
@@ -140,13 +141,17 @@ class Replay:
             if event.occurred_at < at:
                 raise _bad()
             _gate(self.data, current, payload['slot_id'], 'TRADING' if event.event_type == TRADING_USED else 'MANUFACTURE')
-            value, progress = _advance(value, progress, event.occurred_at - at, capacity, interval)
+            value, progress = (self.charging.advance(value, progress, at, event.occurred_at, capacity,
+                room_cut, clearing_cut, self.position) if self.charging is not None
+                else _advance(value, progress, event.occurred_at - at, capacity, interval))
             if value < payload['cost']:
                 raise _bad()
             value -= payload['cost']
             at = event.occurred_at
             self.references.add(event.id)
             self.position += 1
+            if self.charging is not None:
+                self.charging.checkpoint(value, progress, at, capacity, room_cut, clearing_cut, self.position)
         return value, progress, at
 
     def finish(self):
@@ -172,6 +177,7 @@ class Quote:
 
 def quote(ctx, slot_id, cost, *, kind='MANUFACTURE', order_id=None):
     from terralocal.server.domain import building_construction as construction
+    from terralocal.server.domain import building_power_ledger as power_ledger
 
     source, state, slots, rooms, current = construction._account(ctx)
     catalog = _gate(ctx.data, current, slot_id, kind)
@@ -181,8 +187,12 @@ def quote(ctx, slot_id, cost, *, kind='MANUFACTURE', order_id=None):
     factory._int(cost, 1)
     if cost % catalog.labor_cost_unit:
         raise DomainError('BUILDING_MANUFACTURE_ACCEL_COST', '无人机消耗不符合当前计量单位', 409)
-    value, progress = construction._advance(state.labor_value, state.labor_progress,
-        ctx.now - state.last_observed_at, source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
+    powered = power_ledger.current(ctx, observe=True)
+    if powered is not None:
+        value, progress = powered.battery.value, powered.battery.progress
+    else:
+        value, progress = construction._advance(state.labor_value, state.labor_progress,
+            ctx.now - state.last_observed_at, source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
     if value < cost:
         raise DomainError('INSUFFICIENT_LABOR', '无人机不足', 409)
     events = ctx.session.scalars(select(m.DomainEvent).where(
@@ -201,7 +211,19 @@ def commit(ctx, value, version):
             or (state.labor_value, state.labor_progress, state.last_observed_at) != value.before
             or kind != value.kind or not same_json_value(action, expected)):
         raise _bad()
-    state.labor_value, state.labor_progress, state.last_observed_at = value.value - value.cost, value.progress, value.at
+    if production.is_power(version.definition['production']):
+        from terralocal.server.domain.building_power_math import Battery
+        from terralocal.server.domain.building_power_state import unpack
+
+        context = version.definition['production']['power_context']
+        if (unpack(ctx.data, context) != Battery(value.value - value.cost, value.progress,
+                ctx.data.construction_catalog.capacity([row.slot_id for row in ctx.rows(m.NativeBuildingSlot)]))
+                or context['debit_cut'] != value.sequence):
+            raise _bad()
+        progress = value.progress.numerator // value.progress.denominator
+    else:
+        progress = value.progress
+    state.labor_value, state.labor_progress, state.last_observed_at = value.value - value.cost, progress, value.at
     payload = _payload(ctx.data, version, value.sequence, value.room_cut, value.clearing_cut)
     ctx.emit(TRADING_USED if kind == 'TRADING' else USED, **{key: item for key, item in payload.items() if key != 'value'})
     ctx.session.flush()

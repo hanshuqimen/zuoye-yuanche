@@ -3,6 +3,7 @@ import copy
 from fractions import Fraction
 from types import SimpleNamespace
 
+from terralocal.server.domain import building_power_state as power
 from terralocal.server.domain import building_production_state as production
 from terralocal.server.domain import building_skill_simulation as clock
 from terralocal.server.domain import building_trading_state as trading
@@ -12,15 +13,31 @@ from terralocal.server.json_values import same_json_value
 MANUFACTURE_SCHEMA = 'building-fixed-skill-manufacture-v1'
 TRADING_SCHEMA = 'building-fixed-skill-trade-v1'
 TRAJECTORY_SCHEMA = 'building-production-morale-v4'
+POWER_MANUFACTURE_SCHEMA = 'building-power-skill-manufacture-v1'
+POWER_TRADING_SCHEMA = 'building-power-skill-trade-v1'
+POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
 POLICY = {'scope': 'fixed-skills-joint-manufacture-trading-ap', 'new_operator_ap': 'explicit-zero',
     'new_facility': 'inactive-until-declared', 'choice_source': 'local-per-station-stdlib-v1',
     'skill_effects_included': True, 'all_catalog_skills_supported': False,
     'missing_consumers': 'reject', 'positive_work_ap_regime': 'unverified-reject',
     'coincident_order_start': 'after-endpoint-ap-and-capacity'}
+POWER_POLICY = {**POLICY, 'scope': 'fixed-skills-joint-manufacture-trading-power-ap',
+    'drone_wallet': 'shared-construction-ledger', 'charging_phase': 'exact-rational-always-running'}
 
 
 def is_state(value):
-    return type(value) is dict and value.get('schema') in {MANUFACTURE_SCHEMA, TRADING_SCHEMA}
+    return type(value) is dict and value.get('schema') in {
+        MANUFACTURE_SCHEMA, TRADING_SCHEMA, POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA}
+
+
+def is_power(value):
+    return type(value) is dict and value.get('schema') in {POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA}
+
+
+def _power(value):
+    if is_power(value) and 'power_context' not in value:
+        raise _bad()
+    return value['power_context'] if is_power(value) else None
 
 
 def _bad():
@@ -55,17 +72,21 @@ def _context(data, value):
                 or not 1 <= int(ident) <= 2_147_483_647 or type(qualification) is not dict
                 or set(qualification) != {'char_id', 'phase', 'level'}):
             raise _bad()
-        source.staff.active_buffs(qualification['char_id'], phase=qualification['phase'], level=qualification['level'])
+        source.staff.validate_qualification(qualification['char_id'], phase=qualification['phase'], level=qualification['level'])
     return copy.deepcopy(value)
 
 
-def pack(data, base, binding):
+def pack(data, base, binding, *, power_context=None):
     if type(base) is not dict or base.get('schema') not in {production.SCHEMA, trading.SCHEMA}:
         raise _bad()
     production.unpack(data, base)
     value = copy.deepcopy(base)
     value['schema'] = TRADING_SCHEMA if base['schema'] == trading.SCHEMA else MANUFACTURE_SCHEMA
     value['skill_context'] = _context(data, binding)
+    if power_context is not None:
+        power.unpack(data, power_context)
+        value['schema'] = POWER_TRADING_SCHEMA if base['schema'] == trading.SCHEMA else POWER_MANUFACTURE_SCHEMA
+        value['power_context'] = copy.deepcopy(power_context)
     return value
 
 
@@ -73,17 +94,17 @@ def unpack(data, value):
     if not is_state(value) or 'skill_context' not in value:
         raise _bad()
     binding = _context(data, value['skill_context'])
-    base = {key: copy.deepcopy(item) for key, item in value.items() if key != 'skill_context'}
-    base['schema'] = trading.SCHEMA if value['schema'] == TRADING_SCHEMA else production.SCHEMA
+    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context'}}
+    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA} else production.SCHEMA
     production.unpack(data, base)
-    if not same_json_value(pack(data, base, binding), value):
+    if not same_json_value(pack(data, base, binding, power_context=_power(value)), value):
         raise _bad()
     return base, binding
 
 
 def with_members(data, value, members):
     base, _ = unpack(data, value)
-    return pack(data, base, context(data, members))
+    return pack(data, base, context(data, members), power_context=_power(value))
 
 
 def _inputs(data, frame, value):
@@ -105,22 +126,25 @@ def _inputs(data, frame, value):
 def details(data, frame, value, seconds):
     _, _, qualified, queues, enabled, stations, trading_enabled = _inputs(data, frame, value)
     return clock.advance(data, frame, queues, stations, seconds, qualified,
-        enabled=enabled, trading_enabled=trading_enabled)
+        enabled=enabled, trading_enabled=trading_enabled,
+        labor=power.unpack(data, value['power_context']) if is_power(value) else None)
 
 
 def forecast(data, frame, value, seconds):
     base, binding, qualified, queues, enabled, stations, trading_enabled = _inputs(data, frame, value)
     result = clock.advance(data, frame, queues, stations, seconds, qualified,
-        enabled=enabled, trading_enabled=trading_enabled)
+        enabled=enabled, trading_enabled=trading_enabled,
+        labor=power.unpack(data, value['power_context']) if is_power(value) else None)
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
-    return production.Projection(result.frame, result.rates, pack(data, underlying, binding))
+    charging = power.replace(data, value['power_context'], result.labor.battery) if is_power(value) else None
+    return production.Projection(result.frame, result.rates, pack(data, underlying, binding, power_context=charging))
 
 
 def rebind(data, frame, value):
     base, binding = unpack(data, value)
-    return pack(data, production.rebind(data, frame, base), binding)
+    return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value))
 
 
 def normalize(data, frame, value):
@@ -128,10 +152,13 @@ def normalize(data, frame, value):
 
 
 def input_signature(value):
-    base = {key: copy.deepcopy(item) for key, item in value.items() if key != 'skill_context'}
-    base['schema'] = trading.SCHEMA if value['schema'] == TRADING_SCHEMA else production.SCHEMA
-    return {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
+    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context'}}
+    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA} else production.SCHEMA
+    result = {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
         'base': production.input_signature(base)}
+    if is_power(value):
+        result['power_context'] = power.inputs(value['power_context'])
+    return result
 
 
 def activity(data, frame, value, changes):
@@ -146,7 +173,7 @@ def activity(data, frame, value, changes):
             if status not in {'WORKING', 'STOPPED'}:
                 raise _bad()
             base['enabled'][slot] = status == 'WORKING'
-    return normalize(data, frame, pack(data, base, binding))
+    return normalize(data, frame, pack(data, base, binding, power_context=_power(value)))
 
 
 def adopt(data, frame, value, members, action):
@@ -158,6 +185,56 @@ def adopt(data, frame, value, members, action):
     return normalize(data, frame, pack(data, value, context(data, members)))
 
 
+def adopt_power(data, frame, value, members, action):
+    if (is_power(value) or not production.is_joint({'schema': production.descriptor(value)[0]})
+            or type(action) is not dict or set(action) != {'op', 'reason', 'context'} or action['op'] != 'ADOPT'
+            or type(action['reason']) is not str or not action['reason'].strip() or len(action['reason']) > 500):
+        raise _bad()
+    power.unpack(data, action['context'])
+    base, binding = unpack(data, value) if is_state(value) else (value, context(data, members))
+    if not same_json_value(binding, context(data, members)):
+        raise _bad()
+    return normalize(data, frame, pack(data, base, binding, power_context=action['context']))
+
+
+def labor_action(data, frame, value, action, *, get, account_id, at):
+    """Bind room/clearing debits to their existing immutable construction rows."""
+    from terralocal.server.domain.building_power_math import Battery
+    from terralocal.server.persistence import models as m
+
+    if (not is_power(value) or type(action) is not dict or set(action) != {'op', 'source_id'}
+            or action['op'] not in {'ROOM', 'CLEAR'} or type(action['source_id']) is not str):
+        raise _bad()
+    base, binding = unpack(data, value)
+    charging = value['power_context']
+    battery = power.unpack(data, charging)
+    model = m.BuildingRoomVersion if action['op'] == 'ROOM' else m.BuildingSlotClearing
+    row = get(model, action['source_id'])
+    if row is None or row.account_id != account_id or row.data_hash != data.building_morale_rules.data_hash:
+        raise _bad()
+    if action['op'] == 'ROOM':
+        if (row.started_at != at or row.sequence != charging['room_cut'] + 1 or row.origin not in {'BUILD', 'UPGRADE'}):
+            raise _bad()
+        cost, grant, capacity = row.definition['labor'], 0, battery.capacity
+        cuts = {'room_cut': row.sequence}
+    else:
+        if (row.cleared_at != at or row.sequence != charging['clearing_cut'] + 1
+                or row.after_version_sequence != charging['room_cut']
+                or row.definition['capacity_before'] != battery.capacity):
+            raise _bad()
+        cost, grant, capacity = row.definition['price']['labor'], row.definition['labor_grant'], row.definition['capacity_after']
+        cuts = {'room_cut': row.after_version_sequence + (row.automatic_version_id is not None), 'clearing_cut': row.sequence}
+        if row.automatic_version_id is not None:
+            automatic = get(m.BuildingRoomVersion, row.automatic_version_id)
+            if (automatic is None or automatic.account_id != account_id or automatic.sequence != cuts['room_cut']
+                    or automatic.started_at != at or automatic.slot_id != row.slot_id):
+                raise _bad()
+    if any(type(n) is not int or n < 0 for n in (cost, grant, capacity)) or battery.value < cost:
+        raise _bad()
+    after = power.replace(data, charging, Battery(battery.value - cost + grant, battery.progress, capacity), **cuts)
+    return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding, power_context=after))
+
+
 def manufacture_action(data, frame, value, action):
     base, binding = unpack(data, value)
     capacity = 0
@@ -166,8 +243,9 @@ def manufacture_action(data, frame, value, action):
         slot = action.get('slot_id')
         if slot in projected.effects.rooms:
             capacity = projected.effects.rooms[slot].manufacture_capacity
+    charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
-        return normalize(data, after, pack(data, underlying, binding))
+        return normalize(data, after, pack(data, underlying, binding, power_context=charging))
     return production.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -179,8 +257,9 @@ def trading_action(data, frame, value, action):
         slot = action.get('slot_id')
         if slot in projected.effects.rooms:
             capacity = projected.effects.rooms[slot].trading_limit
+    charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
-        return normalize(data, after, pack(data, underlying, binding))
+        return normalize(data, after, pack(data, underlying, binding, power_context=charging))
     return trading.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 

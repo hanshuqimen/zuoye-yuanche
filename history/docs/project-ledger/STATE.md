@@ -1,9 +1,9 @@
 # 当前状态与按需入口
 
-发电站充能纯核心已写入工作区：只读匹配输入、全局基础与各站加成、疲劳边界、满仓仍计时/整架溢出/保留精确相位，可与制造/贸易/AP用同一时钟；25新+3受影响旧不同检查通过，28成功/3历史夹具失败保留，5Python Ruff过。V077三个等级、三人明确QA蓝图、两小时预测/疲劳及三段一致、满仓继续扣AP、138表和源SQL保持有据。实际v1末尾错用Runtime.close失败，v2仅续SQL/回执尾段，不重跑预测；原失败保留。此处仍为纯计算，不接玩家钱包/账本或原版字段；旧0075/v4默认消费者拒绝保持，0HTTP/Android、新EXE未产出。发电核心尚待提交上传，已上传仍源码a34d091/Public MIT mainf5f6a8f；旧EXE0042。下一必须接有来源新轨迹及建造/清理/加速统一重放与原版投影，然后补其他技能与所有玩法；完整目标ACTIVE。
+0076/v5发电共享余额和原版URL/字段后台接线已验，工作区待提交上传。45新+41受影响旧不同检查具通过证据，共86；117成功执行/5历史失败保留并各有修复后通过，26个改动Python文件Ruff过。V077隔离24 ASGI、六小时制造贸易、建造清理/3笔跨版本无人机、完整delta、拒绝全138表回滚、cold及新本地SQL一致有据；验证缓存后的21业务/8旧路径和资格复制优化35相关检查均通过，未重跑无关检查或游玩。事务内逐字段/关联查询验证复用与纯资格校验减少重复轨迹/目录复制，优化后两轮各5读+5新QA加速有完整user、delta、相位及SQL证据。末轮同步中位295.231ms/样本P95 588.427ms，加速中位631.520ms/P95 958.283ms，仍未达到完整性能目标，不能称原版或性能验收。539技能/其他消费者/正工作AP/训练协助/特殊单、全部模式及原版/断网/两小时/HarmonyOS/新EXE仍未完成，完整目标ACTIVE。
 
-GameData新增发电输入准入和只读属性，来源为冻结V077明文表及REA明文字段和PRTS独立规则，非受保护方法恢复。原始数据/客户端/保存仅本地，不计算文件SHA、不下载验收。既有0075及v4账本、539未支持技能、其他房间消费者/正工作AP/训练协助/特殊规则、其他玩法及最终原版/断网/两小时游玩/性能/HarmonyOS目标均未缩减。
+当前无已知运行中的检查句柄：92123已无句柄且summary为21通过，75184e八项exit0、b815c0三十五项exit0、59779/20800测量均已收exit0。下一审查并提交本阶段源码，上传现有Public MIT仓库；最近已上传仍源码96f5178/Public main70dc9be，旧EXE0042保持。随后继续尚缺基建技能消费者和全部玩法，性能缺口保留，不能用此次局部后台通过缩减目标。
 
-[发电充能报告](../building-power-charging-2026-12-22.md) · [已上传技能存档报告](../building-skill-clock-2026-12-22.md) · [全系统功能清单](../function-summary-2026-12-22.md)。证据.cache/building-power-20261222/validation-summary-v1.json及actual-power-core-v1/verification.json；上次上传回执.cache/building-skill-clock-20261222/public-checkpoint-skill-clock-v1/publication-result.json。
+[本阶段报告](../building-power-ledger-2026-12-22.md) · [全部功能概况](../function-summary-2026-12-23.md)。证据.cache/building-power-ledger-20261222/validation-summary-v1.json及actual-wallet-v1、latency-memo-v1、latency-qualification-v2。
 
-当前没有运行命令会话，78371已收exit1，42d08e尾段收exit0；不得重启失败v1覆盖现场。Esc停止未归还，不控制Android/被阻止页面。所有新增限项目内，旧保存/失败/发行/Git历史保持。不重跑无关通过检查或恢复取消剿灭。
+Esc停止未归还，不控制Android/被阻止页面；所有新增限项目内，无文件SHA/下载校验或下载恢复；旧保存/失败/发行/Git历史保持，不恢复取消剿灭或重打旧关。

@@ -1,0 +1,313 @@
+{
+  "passed": true,
+  "schema": "0076_building_power",
+  "distinct_passed": 86,
+  "new_distinct_passed": 45,
+  "related_old_distinct_passed": 41,
+  "successful_executions": 117,
+  "historical_failed_executions": 5,
+  "all_failed_test_ids_have_later_passing_evidence": true,
+  "runs": [
+    {
+      "run": "affected-legacy-wallet-v1",
+      "exit_code": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "run": "cache-boolean-fixture-v2",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "run": "cache-invalidation-v1",
+      "exit_code": 1,
+      "passed": 4,
+      "failed": 1
+    },
+    {
+      "run": "memo-business-regression-v2",
+      "exit_code": 0,
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "run": "memo-legacy-regression-v2",
+      "exit_code": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "run": "qualification-perf-regression-v1",
+      "exit_code": 0,
+      "passed": 35,
+      "failed": 0
+    },
+    {
+      "run": "v5-source-v1",
+      "exit_code": 0,
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "run": "wallet-admission-v1",
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "run": "wallet-fixture-v2",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 2
+    },
+    {
+      "run": "wallet-observation-v3",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "run": "wallet-smoke-v1",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 2
+    },
+    {
+      "run": "wallet-transactions-v1",
+      "exit_code": 0,
+      "passed": 10,
+      "failed": 0
+    }
+  ],
+  "test_ids": [
+    "tests.test_building_construction_transactions.test_drone_recovery_at_capacity_discards_whole_overflow_and_keeps_fraction",
+    "tests.test_building_construction_transactions.test_same_second_dependencies_costs_and_append_only_room_versions",
+    "tests.test_building_manufacture_persistence.test_restart_replays_joint_queue_ap_and_ledger_without_changing_rows",
+    "tests.test_building_power_admission.test_0075_upgrade_changes_only_the_stamp_and_never_adopts_power",
+    "tests.test_building_power_admission.test_consistent_new_phase_checksums_cannot_replace_the_legacy_initial_drone_balance",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[catalog]",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[debit-cut]",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[fraction]",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[native-phase]",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[native-value]",
+    "tests.test_building_power_admission.test_invalid_power_save_is_refused_before_any_cold_start_write[old-stamp]",
+    "tests.test_building_power_admission.test_new_local_sql_copy_preserves_full_user_exact_phase_and_cached_receipts",
+    "tests.test_building_power_persistence.test_manufacture_debit_uses_the_projected_shared_wallet_and_keeps_its_exact_phase",
+    "tests.test_building_power_persistence.test_shared_wallet_preserves_fractional_charging_through_observation_and_cold_open",
+    "tests.test_building_power_state.test_charging_adoption_from_fixed_skills_keeps_its_existing_qualified_sources",
+    "tests.test_building_power_state.test_charging_adoption_preserves_explicit_balance_phase_and_old_source",
+    "tests.test_building_power_state.test_charging_mode_cannot_be_adopted_again_to_reset_its_phase_or_balance",
+    "tests.test_building_power_state.test_clearing_debit_grant_and_capacity_change_preserve_fractional_charge",
+    "tests.test_building_power_state.test_manufacture_drone_action_debits_the_shared_v5_balance_without_time_or_ap",
+    "tests.test_building_power_state.test_new_room_labor_is_bound_to_the_next_existing_room_version",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[boolean-cut]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[boolean-value]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[capacity]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[catalog]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[extra-field]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[fraction]",
+    "tests.test_building_power_state.test_noncanonical_charging_sources_are_rejected[missing-field]",
+    "tests.test_building_power_state.test_repeated_and_partitioned_v5_predictions_keep_charge_and_all_inputs_equal",
+    "tests.test_building_power_state.test_room_debits_cannot_borrow_another_account_version_or_reorder_sources[account]",
+    "tests.test_building_power_state.test_room_debits_cannot_borrow_another_account_version_or_reorder_sources[sequence]",
+    "tests.test_building_power_state.test_room_debits_cannot_borrow_another_account_version_or_reorder_sources[time]",
+    "tests.test_building_power_state.test_trading_drone_action_uses_the_same_v5_wallet_and_stable_order_identity",
+    "tests.test_building_power_state.test_v5_forecast_saves_fractional_charge_and_never_moves_the_source_in_place",
+    "tests.test_building_power_transactions.test_adoption_closes_legacy_recovery_before_enabling_future_skill_charge",
+    "tests.test_building_power_transactions.test_clearing_cost_grant_and_capacity_use_the_same_phase_and_one_new_source",
+    "tests.test_building_power_transactions.test_concurrent_adoption_same_key_has_one_source_and_one_cached_result",
+    "tests.test_building_power_transactions.test_failed_adoption_after_observation_rolls_back_all_rows_and_allows_retry",
+    "tests.test_building_power_transactions.test_insufficient_drones_roll_back_new_charging_observation_and_full_delta",
+    "tests.test_building_power_transactions.test_legacy_and_power_drone_events_at_the_same_timestamp_have_one_global_order",
+    "tests.test_building_power_transactions.test_management_power_adoption_requires_csrf_and_records_one_audit",
+    "tests.test_building_power_transactions.test_native_manufacture_and_trade_drones_share_charge_phase_and_exact_delta",
+    "tests.test_building_power_transactions.test_new_room_cost_preserves_fractional_phase_and_replays_the_room_cut",
+    "tests.test_building_power_transactions.test_tired_power_worker_removes_both_bonuses_but_full_storage_keeps_charge_phase",
+    "tests.test_building_skill_simulation.test_control_skill_changes_the_future_factory_rate_without_rewriting_prior_work",
+    "tests.test_building_skill_simulation.test_dorm_recovery_uses_highest_all_and_personal_deltas_in_the_same_clock",
+    "tests.test_building_skill_simulation.test_effects_without_a_progress_consumer_are_explicit_rejections[HIRE-\\u8fdb\\u9a7b\\u4eba\\u529b\\u529e\\u516c\\u5ba4\\u65f6\\uff0c\\u4eba\\u8109\\u8d44\\u6e90\\u7684\\u8054\\u7edc\\u901f\\u5ea6+20%]",
+    "tests.test_building_skill_simulation.test_effects_without_a_progress_consumer_are_explicit_rejections[MEETING-\\u8fdb\\u9a7b\\u4f1a\\u5ba2\\u5ba4\\u65f6\\uff0c\\u7ebf\\u7d22\\u641c\\u96c6\\u901f\\u5ea6\\u63d0\\u534720%]",
+    "tests.test_building_skill_simulation.test_effects_without_a_progress_consumer_are_explicit_rejections[POWER-\\u8fdb\\u9a7b\\u53d1\\u7535\\u7ad9\\u65f6\\uff0c\\u65e0\\u4eba\\u673a\\u5145\\u80fd\\u901f\\u5ea6+20%]",
+    "tests.test_building_skill_simulation.test_empty_enabled_factory_never_charges_ap_from_a_stale_working_status",
+    "tests.test_building_skill_simulation.test_multiple_capacity_skills_per_provider_bound_all_orders_without_a_false_no_progress_error",
+    "tests.test_building_skill_simulation.test_no_active_skill_matches_the_existing_joint_clock",
+    "tests.test_building_skill_simulation.test_partitioned_forecasts_preserve_exact_ap_queue_and_choices",
+    "tests.test_building_skill_simulation.test_positive_work_ap_is_not_clamped_or_silently_settled_as_an_unbound_regime",
+    "tests.test_building_skill_simulation.test_shrinking_capacity_keeps_existing_outputs_and_charges_no_stopped_time",
+    "tests.test_building_skill_simulation.test_simultaneous_order_completion_and_tired_capacity_loss_never_draws_the_next_order",
+    "tests.test_building_skill_simulation.test_skill_capacity_full_stops_ap_at_the_actual_fraction_and_never_banks_idle_time",
+    "tests.test_building_skill_simulation.test_speed_capacity_and_personal_cost_use_one_exact_interval",
+    "tests.test_building_skill_simulation.test_tired_worker_loses_both_skill_and_one_percent_from_the_boundary_onward",
+    "tests.test_building_skill_simulation.test_trade_bonus_limit_stops_after_three_orders_and_retains_only_three_draws",
+    "tests.test_building_skill_simulation.test_trade_skill_boosts_progress_and_preserves_the_start_choice_on_repeated_reads",
+    "tests.test_building_skill_simulation.test_zero_speed_does_not_divide_by_zero_and_starts_only_after_tired_bonus_disappears",
+    "tests.test_building_skills_persistence.test_0074_upgrade_changes_only_the_stamp_and_never_enables_skills",
+    "tests.test_building_skills_persistence.test_changed_qualification_closes_old_interval_and_freezes_new_skill_without_rewriting_history",
+    "tests.test_building_skills_persistence.test_invalid_skill_source_is_rejected_before_cold_migration_and_any_write[qualification]",
+    "tests.test_building_skills_persistence.test_new_unsupported_qualification_rejects_the_whole_mutation_and_old_observation",
+    "tests.test_building_skills_persistence.test_shared_drones_use_skill_capacity_and_one_global_journal_without_advancing_ap",
+    "tests.test_building_skills_persistence.test_without_explicit_adoption_new_schema_keeps_old_base_only_work",
+    "tests.test_building_staff.test_a_new_tier_that_changes_rooms_replaces_the_old_skill_before_room_filtering",
+    "tests.test_building_staff.test_absent_optional_source_does_not_claim_general_staffing_support",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[-1-1]",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[0-0]",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[0-4]",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[0-True]",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[2-1]",
+    "tests.test_building_staff.test_invalid_operator_state_cannot_unlock_a_skill[True-1]",
+    "tests.test_building_staff.test_one_skill_per_group_replaces_previous_unlock_and_survives_promotion_level_reset[0-1-early]",
+    "tests.test_building_staff.test_one_skill_per_group_replaces_previous_unlock_and_survives_promotion_level_reset[0-3-later]",
+    "tests.test_building_staff.test_one_skill_per_group_replaces_previous_unlock_and_survives_promotion_level_reset[1-1-promoted]",
+    "tests.test_building_staff.test_real_level_capacity_and_distinct_per_character_maximum_are_not_hardcoded",
+    "tests.test_building_staff.test_returned_quotes_and_source_mutation_do_not_change_the_catalog",
+    "tests.test_building_trading_persistence.test_v3_drone_use_interleaves_with_old_and_new_manufacturing_in_one_global_sequence",
+    "tests.test_building_validation_memo.test_validation_memo_rechecks_changed_rows_and_missing_dependencies_in_the_same_transaction[cursor-boolean]",
+    "tests.test_building_validation_memo.test_validation_memo_rechecks_changed_rows_and_missing_dependencies_in_the_same_transaction[inline-room]",
+    "tests.test_building_validation_memo.test_validation_memo_rechecks_changed_rows_and_missing_dependencies_in_the_same_transaction[new-training-row]",
+    "tests.test_building_validation_memo.test_validation_memo_rechecks_changed_rows_and_missing_dependencies_in_the_same_transaction[orphan-ap-event]",
+    "tests.test_building_validation_memo.test_validation_memo_rechecks_changed_rows_and_missing_dependencies_in_the_same_transaction[orphan-room-event]"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0076_building_power",
+    "tables": 138,
+    "asgi_requests": 24,
+    "status_counts": {
+      "200": 19,
+      "403": 1,
+      "409": 2,
+      "501": 1,
+      "404": 1
+    },
+    "game_requests": 21,
+    "admin_requests": 3,
+    "power_adoption_audit": 1,
+    "exact_phase_and_fatigue_source": true,
+    "legacy_and_power_shared_drone_events": 3,
+    "native_url_power_upgrade_and_clearing": true,
+    "six_hour_recovery_manufacture_to_trade": true,
+    "full_delta_equal": true,
+    "rejections_rollback_all_138_tables": true,
+    "cold_and_new_local_sql_full_user_and_138_tables_equal": true,
+    "old_rows_preserved_except_candidate_clock_and_stamp": true,
+    "source_sql_unchanged": true,
+    "qa_rooms_qualifications_materials_and_ap_not_natural_progression": true,
+    "asgi_latencies_ms": {
+      "sync": [
+        304.255,
+        649.201,
+        833.918,
+        985.365,
+        1323.902,
+        1324.4,
+        1496.049,
+        2052.722,
+        1914.128,
+        2085.934,
+        2145.878
+      ],
+      "game_operations": [
+        934.79,
+        1939.227,
+        2492.387,
+        2694.336,
+        3000.229,
+        2220.814,
+        4002.551,
+        4111.319,
+        7.997,
+        2414.101
+      ]
+    },
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "latency_before_qualification_copy_fix": {
+    "passed": true,
+    "sync": {
+      "samples_ms": [
+        348.125,
+        321.244,
+        297.96,
+        296.878,
+        614.792
+      ],
+      "median_ms": 321.244,
+      "sample_p95_ms": 614.792,
+      "count": 5
+    },
+    "operation": {
+      "samples_ms": [
+        664.154,
+        659.089,
+        686.703,
+        726.602,
+        1043.122
+      ],
+      "median_ms": 686.703,
+      "sample_p95_ms": 1043.122,
+      "count": 5
+    },
+    "read_sample_full_user_equal_and_all_138_tables_unchanged": true,
+    "five_new_qa_drone_debits_have_exact_delta_and_phase": true,
+    "source_sql_unchanged": true,
+    "sample_is_not_a_complete_performance_acceptance": true,
+    "new_android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "latency_after_qualification_copy_fix": {
+    "passed": true,
+    "sync": {
+      "samples_ms": [
+        334.699,
+        295.231,
+        293.216,
+        281.784,
+        588.427
+      ],
+      "median_ms": 295.231,
+      "sample_p95_ms": 588.427,
+      "count": 5
+    },
+    "operation": {
+      "samples_ms": [
+        614.048,
+        617.083,
+        631.52,
+        657.833,
+        958.283
+      ],
+      "median_ms": 631.52,
+      "sample_p95_ms": 958.283,
+      "count": 5
+    },
+    "read_sample_full_user_equal_and_all_138_tables_unchanged": true,
+    "five_new_qa_drone_debits_have_exact_delta_and_phase": true,
+    "source_sql_unchanged": true,
+    "sample_is_not_a_complete_performance_acceptance": true,
+    "new_android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 26,
+  "ruff_tool_receipt": "21787c exit0: All checks passed; 26 changed Python files",
+  "player_wallet_integration": true,
+  "native_client_acceptance": false,
+  "complete_performance_acceptance": false,
+  "new_exe": false,
+  "old_exe_schema": "0042_squad_templates",
+  "new_android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "7d5a142dfb9bbfadf86fd9d887eb30e2173fcb54"
+}

@@ -78,7 +78,13 @@ def advance(rules, battery, seconds, rate):
     duration, rate = _fraction(seconds), _fraction(rate)
     if duration > 253_402_300_799:
         raise _bad()
-    generated, progress = divmod(battery.progress + duration * rate, rules.recovery_seconds)
+    return apply_work(rules, battery, duration * rate)
+
+
+def apply_work(rules, battery, work):
+    """Apply an exact charging-work integral, not elapsed wall-clock seconds."""
+    battery = validate(rules, battery)
+    generated, progress = divmod(battery.progress + _fraction(work), rules.recovery_seconds)
     generated = int(generated)
     stored = min(battery.capacity - battery.value, generated)
     return Charge(Battery(battery.value + stored, progress, battery.capacity), generated, stored, generated - stored)

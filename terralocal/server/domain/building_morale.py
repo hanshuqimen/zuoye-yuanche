@@ -186,6 +186,9 @@ def validate(data, base, rooms, staff, diy, records, get):
 
                 if not same_json_value(value['production']['skill_context'], context(data, value['members'])):
                     raise _bad()
+                if (production_state.is_power(value['production'])
+                        and value['production']['power_context']['room_cut'] != value['bindings']['room_cut']):
+                    raise _bad()
             normalized = production_state.forecast(data, frame, value['production'], 0)
             if (not same_json_value(_pack(normalized.frame), value['frame'])
                     or not same_json_value(normalized.production, value['production'])):
@@ -297,6 +300,9 @@ def _capture(ctx, old, *, states=None, balances=None, allow_new_zero=False):
 
 
 def history(ctx, *, check_current=True):
+    from terralocal.server.domain import building_construction as construction
+    from terralocal.server.domain import validation_memo as memo
+
     records = ctx.rows(m.BuildingMoraleVersion)
     actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(
         m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == CHANGED)))
@@ -304,22 +310,36 @@ def history(ctx, *, check_current=True):
         if actual or ctx.session.get(m.BuildingMoraleCursor, ctx.account_id) is not None:
             raise _bad()
         return None, None
-    try:
-        frame, expected = validate(ctx.data, ctx.session.get(m.NativeBuildingAccount, ctx.account_id),
-            ctx.rows(m.BuildingRoomVersion), ctx.rows(m.BuildingStaffVersion), ctx.rows(m.BuildingDiyVersion),
-            records, ctx.session.get)
-        last = max(records, key=lambda r: r.sequence)
-        if actual != expected:
-            raise _bad()
-        if check_current:
-            _, bindings, current, members = _capture(ctx, last.definition)
-            candidate = _definition(bindings, current, members, last.definition['reason'], last.definition['command'],
-                data=ctx.data, production=last.definition.get('production'))
-            if not same_json_value(candidate, last.definition):
+    construction.history(ctx)
+    base, rooms = ctx.session.get(m.NativeBuildingAccount, ctx.account_id), ctx.rows(m.BuildingRoomVersion)
+    staff, diy = ctx.rows(m.BuildingStaffVersion), ctx.rows(m.BuildingDiyVersion)
+    proof = memo.value(ctx, 'construction')[4]
+    inputs = {'native': base, 'rooms': rooms, 'staff': staff, 'diy': diy, 'records': records,
+        'operators': ctx.rows(m.Operator), 'training': ctx.session.get(m.NativeTrainingRoom, ctx.account_id),
+        'cursor': ctx.session.get(m.BuildingMoraleCursor, ctx.account_id), 'events': sorted(actual),
+        'construction_witness': memo.witness(ctx, 'construction')}
+
+    def check(get):
+        try:
+            if proof and same_json_value(proof['morale_records'], memo.snapshot(records)):
+                frame, expected = copy.deepcopy(proof['root_frame']), set(proof['morale_references'])
+            else:
+                frame, expected = validate(ctx.data, base, rooms, staff, diy, records, get)
+            last = max(records, key=lambda r: r.sequence)
+            if actual != expected:
                 raise _bad()
-        return last, frame
-    except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
-        raise _bad() from error
+            if check_current:
+                _, bindings, current, members = _capture(ctx, last.definition)
+                candidate = _definition(bindings, current, members, last.definition['reason'], last.definition['command'],
+                    data=ctx.data, production=last.definition.get('production'))
+                if not same_json_value(candidate, last.definition):
+                    raise _bad()
+            return last, frame
+        except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
+            raise _bad() from error
+
+    checked = memo.evaluate(ctx, ('morale', check_current), inputs, check)
+    return checked[0], copy.deepcopy(checked[1])
 
 
 def _append(ctx, previous, origin, definition):
@@ -370,9 +390,11 @@ def _observe(ctx, last, frame):
     from terralocal.server.domain.building_morale_cursor import observe
 
     base = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
+    building_changed = False
     if base.last_observed_at < ctx.now:
-        building.reconcile(ctx)
-    return last, observe(ctx, last, frame)
+        building_changed = building.reconcile(ctx)
+    changed = observe(ctx, last, frame)
+    return last, changed or bool(building_changed and production_state.is_power(last.definition.get('production')))
 
 
 def _freeze_observation(ctx, last, point, frame):
@@ -488,6 +510,7 @@ def preflight(data, path):
     from terralocal.server.persistence.migrations import (
         BUILDING_MORALE_REVISION,
         BUILDING_NATURAL_REVISION,
+        BUILDING_POWER_REVISION,
         BUILDING_SKILL_REVISION,
         BUILDING_TRADING_REVISION,
         revision_at_least,
@@ -533,6 +556,9 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.POWER_TRAJECTORY_SCHEMA for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_POWER_REVISION))):
+            raise ValueError('充能联合轨迹尚未由数据库版本声明')
         if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.SKILL_TRAJECTORY_SCHEMA for row in records)
                 and (version is None or not revision_at_least(version[0], BUILDING_SKILL_REVISION))):
             raise ValueError('技能联合轨迹尚未由数据库版本声明')

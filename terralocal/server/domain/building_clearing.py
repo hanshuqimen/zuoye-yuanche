@@ -47,12 +47,14 @@ def definition(data, slot_id, cleared, current, *, sequence, after_version_seque
 
 def clear(ctx, slot_id):
     from terralocal.server.domain import building_construction as construction
+    from terralocal.server.domain import building_power_ledger as power_ledger
 
     source, state, slots, versions, current = construction._account(ctx)
     prior = ctx.rows(m.BuildingSlotClearing)
     automatic_id = str(uuid.uuid4()) if _source(ctx.data).automatic_kind(slot_id) is not None else None
     quote = definition(ctx.data, slot_id, [row.slot_id for row in slots], current,
         sequence=len(prior) + 1, after_version_sequence=len(versions), automatic_version_id=automatic_id)
+    power_change = power_ledger.prepare_change(ctx)
     value, progress = construction._advance(state.labor_value, state.labor_progress,
         ctx.now - state.last_observed_at, quote["capacity_before"], source.labor_recover_time)
     if value < quote["price"]["labor"]:
@@ -79,5 +81,6 @@ def clear(ctx, slot_id):
     state.labor_value = value - quote["price"]["labor"] + quote["labor_grant"]
     state.labor_progress, state.last_observed_at = progress, ctx.now
     ctx.session.flush()
+    power_ledger.finish_change(ctx, power_change, 'CLEAR', row.id)
     construction.history(ctx)
     return {}

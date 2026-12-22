@@ -23,6 +23,7 @@ from terralocal.server.domain import (
     building_manufacture,
     building_morale,
     building_natural,
+    building_power_ledger,
     building_skills,
     building_trading,
     building_training,
@@ -291,6 +292,20 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
     def inspect_building_skills(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
         with runtime.database.transaction(write=False) as session:
             return building_skills.inspect(Context(session, runtime.require_data(), account_id))
+
+    @app.post('/api/accounts/{account_id}/construction/power/adopt', dependencies=[Depends(authorize)])
+    def adopt_building_power(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingManufacture):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_power_ledger.adopt(ctx, reason=payload.reason)
+            ctx.profile.revision += 1
+            audit(session, 'adopt-building-power', account_id, reason=payload.reason)
+            return {'ok': True, 'power': building_power_ledger.inspect(ctx)}
+
+    @app.get('/api/accounts/{account_id}/construction/power', dependencies=[Depends(authorize)])
+    def inspect_building_power(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
+        with runtime.database.transaction(write=False) as session:
+            return building_power_ledger.inspect(Context(session, runtime.require_data(), account_id))
 
     @app.post('/api/accounts/{account_id}/construction/trading/adopt', dependencies=[Depends(authorize)])
     def adopt_building_trading(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingTrading):

@@ -36,6 +36,22 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'power' in command:
+            if (set(command) != {'power'} or not prior_joint or production.is_power(old['production'])
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain.building_skill_state import adopt_power
+
+            expected = adopt_power(data, frame, old['production'], value['members'], command['power'])
+        elif 'labor' in command:
+            if (set(command) != {'labor'} or not prior_joint or not production.is_power(old['production'])
+                    or not same_json_value(value['members'], old['members']) or get is None):
+                raise morale._bad()
+            from terralocal.server.domain.building_skill_state import labor_action
+
+            expected = labor_action(data, frame, old['production'], command['labor'], get=get,
+                                    account_id=row.account_id, at=row.observed_at)
         elif 'skills' in command:
             if (set(command) != {'skills'} or not prior_joint or production.is_skilled(old['production'])
                     or not same_json_value(value['bindings'], old['bindings'])

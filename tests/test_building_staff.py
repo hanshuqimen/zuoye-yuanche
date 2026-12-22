@@ -60,6 +60,7 @@ def test_real_level_capacity_and_distinct_per_character_maximum_are_not_hardcode
     assert source.character('char_synthetic')['maximum_ap'] == 86400
     assert source.character('char_other')['maximum_ap'] == 43200
     assert source.character('char_other')['groups'] == [[], []]
+    assert source.validate_qualification('char_other', phase=0, level=1) is None
     assert source.active_buffs('char_other', phase=0, level=1) == []
     assert source.display_factor == 7200 and source.comfort_factor == 11
     assert source.control_cost == -2 and source.dorm_recovery == [9, 17]
@@ -121,9 +122,11 @@ def test_every_consumed_rule_change_alters_its_domain_catalog_identity(change):
 
 @pytest.mark.parametrize(('phase', 'level'), [(True, 1), (0, True), (-1, 1), (2, 1), (0, 0), (0, 4)])
 def test_invalid_operator_state_cannot_unlock_a_skill(phase, level):
-    with pytest.raises(DomainError) as error:
-        compile_catalog().active_buffs('char_synthetic', phase=phase, level=level)
-    assert error.value.status == 409
+    source = compile_catalog()
+    for lookup in (source.active_buffs, source.validate_qualification):
+        with pytest.raises(DomainError) as error:
+            lookup('char_synthetic', phase=phase, level=level)
+        assert error.value.status == 409
 
 
 @pytest.mark.parametrize('room', ['PRIVATE', 'UNKNOWN', ['CONTROL']])
@@ -138,6 +141,9 @@ def test_absent_optional_source_does_not_claim_general_staffing_support():
     assert catalog(SimpleNamespace(construction_catalog=None)) is None
     with pytest.raises(DomainError) as error:
         compile_catalog().character('absent')
+    assert error.value.status == 501
+    with pytest.raises(DomainError) as error:
+        compile_catalog().validate_qualification('absent', phase=0, level=1)
     assert error.value.status == 501
 
 

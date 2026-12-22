@@ -4,6 +4,7 @@ Baseline preparation is explicit local provenance, not an inferred official new
 account. Clearing/connectivity and native room-node projections remain separate.
 Only the matched zero-duration construction phases are enabled here.
 """
+import copy
 import json
 import sqlite3
 import uuid
@@ -124,10 +125,12 @@ def _definition(source, slot_id, room_id, level, current, previous, *, automatic
 
 
 def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(), furniture_events=(), diy_versions=(),
-               labor_events=(), morale_versions=()):
+               labor_events=(), morale_versions=(), staff_versions=(), *, proof=None):
+    from terralocal.server.domain import building_power_ledger as power_ledger
+
     if state is None:
         if (slots or versions or clearings or furniture_events or diy_versions or labor_events
-                or any(manufacture_labor.is_acceleration(row) for row in morale_versions)):
+                or any(manufacture_labor.is_acceleration(row) or power_ledger.powered(row) for row in morale_versions)):
             raise _bad()
         return {}, set()
     source = _source(data)
@@ -180,9 +183,16 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
         raise _bad()
     operations = [(row.sequence - 1, 1, 0, row) for row in ordered]
     operations.extend((row.after_version_sequence, 0, row.sequence, row) for row in clean_order)
-    labor_replay = manufacture_labor.Replay(data, state, ordered, clean_order, labor_events, morale_versions)
+    charging = (power_ledger.Flow(data, state, ordered, staff_versions, diy_versions, morale_versions, get)
+        if any(power_ledger.powered(row) for row in morale_versions) else None)
+    labor_replay = manufacture_labor.Replay(data, state, ordered, clean_order, labor_events, morale_versions, charging=charging)
     current, at, seed_count, version_count, pending = {}, state.created_at, 0, 0, None
     clearing_count = 0
+
+    def advance(value, progress, start, end, capacity, room_cut, clearing_cut):
+        return (charging.advance(value, progress, start, end, capacity, room_cut, clearing_cut, labor_replay.position)
+            if charging is not None else _advance(value, progress, end - start, capacity, source.labor_recover_time))
+
     for _, kind, _, item in sorted(operations, key=lambda operation: operation[:3]):
         next_at = item.cleared_at if kind == 0 else item.started_at
         value, progress, at = labor_replay.before(value, progress, at, capacity, version_count, clearing_count,
@@ -201,7 +211,7 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
             if not same_json_value(row.definition, quote) or row.definition_hash != fingerprint(quote):
                 raise _bad()
             _event(get, row.event_id, CLEARED, state.account_id, row.cleared_at, building_clearing._payload(row))
-            value, progress = _advance(value, progress, row.cleared_at - at, capacity, source.labor_recover_time)
+            value, progress = advance(value, progress, at, row.cleared_at, capacity, version_count, clearing_count)
             if value < quote["price"]["labor"]:
                 raise _bad()
             value = value - quote["price"]["labor"] + quote["labor_grant"]
@@ -211,6 +221,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
             references.add(row.event_id)
             at, pending = row.cleared_at, row if row.automatic_version_id is not None else None
             clearing_count += 1
+            if charging is not None:
+                charging.checkpoint(value, progress, at, capacity, version_count, clearing_count, labor_replay.position)
             continue
         version = item
         version_count += 1
@@ -257,7 +269,7 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
                 definition[initial_furniture.MARKER] = furniture_markers[version.id]
             if 'default_diy_rule' in version.definition:
                 definition['default_diy_rule'] = diy._source(data).default_marker()
-            value, progress = _advance(value, progress, version.started_at - at, capacity, source.labor_recover_time)
+            value, progress = advance(value, progress, at, version.started_at, capacity, version_count - 1, clearing_count)
             if value < definition["labor"]:
                 raise _bad()
             value -= definition["labor"]
@@ -269,6 +281,8 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
         if not same_json_value(version.definition, definition) or version.definition_hash != fingerprint(definition):
             raise _bad()
         current[version.slot_id], at = version, version.started_at
+        if charging is not None:
+            charging.checkpoint(value, progress, at, capacity, version_count, clearing_count, labor_replay.position)
         pending = None
         if seed_count == len(seeds):
             if source.power(_placements(current))["available"] < 0:
@@ -306,9 +320,19 @@ def _validated(data, state, slots, versions, get, legacy_conflict, clearings=(),
         if (not same_json_value(training.definition, expected_training)
                 or training.definition_hash != fingerprint(expected_training)):
             raise _bad()
-    value, progress = _advance(value, progress, state.last_observed_at - at, capacity, source.labor_recover_time)
+    value, progress = advance(value, progress, at, state.last_observed_at, capacity, version_count, clearing_count)
+    if charging is not None:
+        charging.finish(value, progress, capacity, version_count, clearing_count, labor_replay.position)
+        progress = progress.numerator // progress.denominator
     if _int(state.labor_value, 0, capacity) != value or _int(state.labor_progress, 0, source.labor_recover_time - 1) != progress:
         raise _bad()
+    if proof is not None and charging is not None:
+        from terralocal.server.domain.validation_memo import snapshot
+
+        proof.update(morale_records=copy.deepcopy(snapshot(morale_versions)), root_frame=copy.deepcopy(charging.root_frame),
+            morale_references=set(charging.morale_references), cursor_frame=copy.deepcopy(charging.cursor_frame),
+            cursor=copy.deepcopy(snapshot(charging.cursor_row)), version=copy.deepcopy(snapshot(charging.ordered[-1])),
+            native=copy.deepcopy(snapshot(state)))
     return current, references
 
 
@@ -319,6 +343,8 @@ def _conflict(ctx, *, include_training=True):
 
 
 def history(ctx):
+    from terralocal.server.domain import validation_memo as memo
+
     state = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
     slots, versions = ctx.rows(m.NativeBuildingSlot), ctx.rows(m.BuildingRoomVersion)
     clearings = ctx.rows(m.BuildingSlotClearing)
@@ -327,18 +353,27 @@ def history(ctx):
     diy_versions = ctx.rows(m.BuildingDiyVersion)
     labor_events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
         m.DomainEvent.event_type.in_(manufacture_labor.EVENTS))).all()
-    try:
-        current, expected = _validated(ctx.data, state, slots, versions, ctx.session.get,
-                                      _conflict(ctx, include_training=False) if state else False,
-                                      clearings, furniture_events, diy_versions, labor_events,
-                                      ctx.rows(m.BuildingMoraleVersion))
-        actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
-            m.DomainEvent.event_type.in_(EVENTS))))
-        if actual != expected:
-            raise _bad()
-    except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
-        raise _bad() from error
-    return state, slots, versions, current
+    morale_versions, staff_versions = ctx.rows(m.BuildingMoraleVersion), ctx.rows(m.BuildingStaffVersion)
+    conflict = _conflict(ctx, include_training=False) if state else False
+    actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type.in_(EVENTS))))
+    inputs = {'state': state, 'slots': slots, 'rooms': versions, 'clearings': clearings,
+        'furniture': furniture_events, 'diy': diy_versions, 'labor': labor_events, 'morale': morale_versions,
+        'staff': staff_versions, 'conflict': conflict, 'actual_events': sorted(actual)}
+
+    def check(get):
+        proof = {}
+        try:
+            current, expected = _validated(ctx.data, state, slots, versions, get, conflict,
+                clearings, furniture_events, diy_versions, labor_events, morale_versions, staff_versions, proof=proof)
+            if actual != expected:
+                raise _bad()
+        except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
+            raise _bad() from error
+        return state, slots, versions, current, proof
+
+    checked = memo.evaluate(ctx, 'construction', inputs, check)
+    return checked[0], list(checked[1]), list(checked[2]), dict(checked[3])
 
 
 def prepare(ctx, cleared_slots, placements, *, labor_value, reason, labor_progress=0, actor="local-gm"):
@@ -412,6 +447,14 @@ def reconcile(ctx):
         return False
     source = _source(ctx.data)
     _int(ctx.now)
+    from terralocal.server.domain import building_power_ledger as power_ledger
+
+    if power_ledger.current(ctx) is not None:
+        from terralocal.server.domain import building_morale as morale
+        from terralocal.server.domain.building_morale_cursor import observe
+
+        last, root = morale.history(ctx)
+        return observe(ctx, last, root)
     state.labor_value, state.labor_progress = _advance(state.labor_value, state.labor_progress,
         ctx.now - state.last_observed_at, source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
     state.last_observed_at = ctx.now
@@ -446,6 +489,9 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
 
     building_staffing.construction_guard(ctx, slot_id, room_id, level, base=(state, versions, current))
     definition = _definition(source, slot_id, room_id, level, current, previous)
+    from terralocal.server.domain import building_power_ledger as power_ledger
+
+    power_change = power_ledger.prepare_change(ctx)
     capacity = source.capacity([row.slot_id for row in slots])
     value, progress = _advance(state.labor_value, state.labor_progress, ctx.now - state.last_observed_at,
                               capacity, source.labor_recover_time)
@@ -477,6 +523,7 @@ def construct(ctx, slot_id, room_id, *, target_level=None):
         from terralocal.server.domain.building_training import link_constructed
 
         link_constructed(ctx, version)
+    power_ledger.finish_change(ctx, power_change, 'ROOM', version.id)
     history(ctx)
     return {"room_slot_id": slot_id, "room_version_id": version.id, "level": level}
 
@@ -499,6 +546,7 @@ def complete(ctx, slot_id, target_level):
 
 def inspect(ctx):
     from terralocal.server.domain import building_morale, building_staffing
+    from terralocal.server.domain.building_power_ledger import current as power_current
 
     state, slots, versions, current = history(ctx)
     source = getattr(ctx.data, "construction_catalog", None)
@@ -506,9 +554,17 @@ def inspect(ctx):
         return {"available": source is not None, "prepared": False, "nativeInitializationVerified": False}
     value, progress = _advance(state.labor_value, state.labor_progress, max(0, ctx.now - state.last_observed_at),
         source.capacity([slot.slot_id for slot in slots]), source.labor_recover_time)
+    charging = power_current(ctx)
+    exact = None
+    if charging is not None:
+        value = charging.battery.value
+        phase = charging.battery.progress
+        progress = phase.numerator // phase.denominator
+        exact = {'numerator': phase.numerator, 'denominator': phase.denominator}
     return {"available": True, "prepared": True, "nativeInitializationVerified": False,
         "reason": state.definition["reason"], "preparedAt": state.created_at, "observedAt": state.last_observed_at,
         "labor": {"stored": state.labor_value, "projected": value, "progressSeconds": progress,
+                  **({'progressExact': exact} if exact is not None else {}),
                   "capacity": source.capacity([slot.slot_id for slot in slots])},
         "power": source.power(_placements(current)), "clearedSlots": sorted(slot.slot_id for slot in slots),
         "diy": diy.inspect(ctx, current),
@@ -611,8 +667,15 @@ def preflight(data, path):
         labor_events = [convert(m.DomainEvent, row) for row in db.execute(
             'SELECT * FROM domain_events WHERE event_type IN (' + ','.join('?' for _ in labor_names) + ')', labor_names)]
         morale_versions = (rows(m.BuildingMoraleVersion) if m.BuildingMoraleVersion.__tablename__ in tables else [])
+        staff_versions = rows(m.BuildingStaffVersion) if m.BuildingStaffVersion.__tablename__ in tables else []
+        from terralocal.server.domain import building_power_ledger as power_ledger
+        from terralocal.server.persistence.migrations import BUILDING_POWER_REVISION
+
+        if (any(power_ledger.powered(row) for row in morale_versions)
+                and (version is None or not revision_at_least(version[0], BUILDING_POWER_REVISION))):
+            raise ValueError('充能联合来源未由数据库版本声明')
         accounts = {row.account_id for row in states + slots + versions + clearings + furniture_events
-                    + diy_versions + labor_events + [r for r in morale_versions if manufacture_labor.is_acceleration(r)]}
+                    + diy_versions + labor_events + [r for r in morale_versions if manufacture_labor.is_acceleration(r) or power_ledger.powered(r)]}
         expected = set()
         try:
             for account in accounts:
@@ -624,7 +687,8 @@ def preflight(data, path):
                     [row for row in furniture_events if row.account_id == account],
                     [row for row in diy_versions if row.account_id == account],
                     [row for row in labor_events if row.account_id == account],
-                    [row for row in morale_versions if row.account_id == account])
+                    [row for row in morale_versions if row.account_id == account],
+                    [row for row in staff_versions if row.account_id == account])
                 expected |= references
         except (DomainError, KeyError, TypeError, ValueError, AttributeError) as error:
             raise ValueError("基建房间版本、来源或无人机账本不匹配") from error

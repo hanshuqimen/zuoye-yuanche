@@ -29,6 +29,8 @@ def _hash(values):
             body['schema'] = 'building-production-observation-v3'
         if production_state.is_skilled(values['production']):
             body['schema'] = 'building-production-observation-v4'
+        if production_state.is_power(values['production']):
+            body['schema'] = 'building-production-observation-v5'
     return fingerprint(body)
 
 
@@ -38,7 +40,8 @@ def adoption_values(version, base, *, observed_at=None, frame=None, production=N
             or version.data_hash != base.data_hash):
         raise _bad()
     at = version.observed_at if observed_at is None else observed_at
-    morale._int(at, version.observed_at, base.last_observed_at)
+    powered = production_state.is_power(version.definition.get('production'))
+    morale._int(at, version.observed_at, at if powered else base.last_observed_at)
     values = {'account_id': version.account_id, 'uid': version.uid, 'data_hash': version.data_hash,
         'catalog_hash': version.catalog_hash, 'version_id': version.id, 'observed_at': at,
         'frame': copy.deepcopy(version.definition['frame'] if frame is None else frame)}
@@ -81,15 +84,27 @@ def validate(data, base, version, row, root_frame=None):
 
 
 def read(ctx, version, root_frame=None):
+    from terralocal.server.domain import validation_memo as memo
+
     try:
         row = ctx.session.get(m.BuildingMoraleCursor, ctx.account_id)
-        frame = validate(ctx.data, ctx.session.get(m.NativeBuildingAccount, ctx.account_id), version, row, root_frame)
-        return row, frame
+        base = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
+        construction = memo.value(ctx, 'construction')
+        proof = construction[4] if construction is not None else None
+        def check(get):
+            if (proof and same_json_value(proof['cursor'], memo.snapshot(row))
+                    and same_json_value(proof['version'], memo.snapshot(version))
+                    and same_json_value(proof['native'], memo.snapshot(base))
+                    and (root_frame is None or same_json_value(proof['root_frame'], root_frame))):
+                return copy.deepcopy(proof['cursor_frame'])
+            return validate(ctx.data, base, version, row, root_frame)
+        frame = memo.evaluate(ctx, 'morale-cursor', {'row': row, 'base': base, 'version': version, 'root_frame': root_frame}, check)
+        return row, copy.deepcopy(frame)
     except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
         raise _bad() from error
 
 
-def _write(ctx, row, values):
+def _write(ctx, row, values, *, sync_wallet=True):
     if row is None:
         row = m.BuildingMoraleCursor(**values)
         ctx.session.add(row)
@@ -97,6 +112,11 @@ def _write(ctx, row, values):
         for key, value in values.items():
             setattr(row, key, value)
     ctx.session.flush()
+    if sync_wallet and production_state.is_power(row.production):
+        from terralocal.server.domain.building_power_ledger import sync_wallet as sync_power_wallet
+
+        sync_power_wallet(ctx, row)
+        ctx.session.flush()
     return row
 
 
@@ -111,7 +131,9 @@ def bind(ctx, version):
         if previous.version_id != version.previous_id or previous.observed_at > version.observed_at:
             raise _bad()
         validate(ctx.data, base, ctx.session.get(m.BuildingMoraleVersion, version.previous_id), previous)
-    return _write(ctx, previous, adoption_values(version, base))
+    from terralocal.server.domain.building_manufacture_labor import is_acceleration
+
+    return _write(ctx, previous, adoption_values(version, base), sync_wallet=not is_acceleration(version))
 
 
 def observe(ctx, version, root_frame):
@@ -133,6 +155,7 @@ def preflight(data, path):
         return
     from terralocal.server.persistence.migrations import (
         BUILDING_MORALE_CURSOR_REVISION,
+        BUILDING_POWER_REVISION,
         BUILDING_PRODUCTION_REVISION,
         BUILDING_SKILL_REVISION,
         BUILDING_TRADING_REVISION,
@@ -147,6 +170,7 @@ def preflight(data, path):
         joint_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_PRODUCTION_REVISION)
         trading_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_TRADING_REVISION)
         skill_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_SKILL_REVISION)
+        power_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_POWER_REVISION)
         entity = m.BuildingMoraleCursor
         present = entity.__tablename__ in tables
         if not present and declared:
@@ -173,6 +197,8 @@ def preflight(data, path):
             records = [convert(m.BuildingMoraleVersion, row) for row in db.execute(
                 'SELECT * FROM building_morale_versions ORDER BY sequence')] if 'building_morale_versions' in tables else []
             latest = {row.account_id: row for row in records}
+            if not power_declared and any(row.definition.get('schema') == production_state.POWER_TRAJECTORY_SCHEMA for row in records):
+                raise ValueError('充能联合观察来源未由数据库版本声明')
             if not skill_declared and any(row.definition.get('schema') == production_state.SKILL_TRAJECTORY_SCHEMA for row in records):
                 raise _bad()
             if not joint_declared and any(production_state.is_joint(row.definition) for row in records):

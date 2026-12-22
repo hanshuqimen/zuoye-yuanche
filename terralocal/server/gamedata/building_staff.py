@@ -106,10 +106,25 @@ class StaffCatalog:
         except (KeyError, TypeError, AttributeError, IndexError, OverflowError) as error:
             raise ValueError('基建进驻目录缺少匹配的干员、房间、技能或心情定义') from error
 
-    def character(self, char_id):
+    def _character(self, char_id):
         if type(char_id) is not str or char_id not in self.characters:
             raise DomainError('BUILDING_STAFF_CHARACTER_UNVERIFIED', '当前数据没有匹配的基建干员定义', 501)
-        return copy.deepcopy(self.characters[char_id])
+        return self.characters[char_id]
+
+    def character(self, char_id):
+        return copy.deepcopy(self._character(char_id))
+
+    def _qualified_character(self, char_id, *, phase, level):
+        character = self._character(char_id)
+        limits = self.level_limits[char_id]
+        if (type(phase) is not int or not 0 <= phase < len(limits)
+                or type(level) is not int or not 1 <= level <= limits[phase]):
+            raise DomainError('BUILDING_STAFF_OPERATOR_STATE', '干员养成状态不在匹配定义中', 409)
+        return character
+
+    def validate_qualification(self, char_id, *, phase, level):
+        """Check an immutable source qualification without materializing any buffs."""
+        self._qualified_character(char_id, phase=phase, level=level)
 
     def capacity(self, room_id, level):
         if type(room_id) is not str or room_id not in self.rooms:
@@ -119,11 +134,7 @@ class StaffCatalog:
         return self.rooms[room_id][level - 1]
 
     def active_buffs(self, char_id, *, phase, level, room_id=None):
-        character = self.character(char_id)
-        limits = self.level_limits[char_id]
-        if (type(phase) is not int or not 0 <= phase < len(limits)
-                or type(level) is not int or not 1 <= level <= limits[phase]):
-            raise DomainError('BUILDING_STAFF_OPERATOR_STATE', '干员养成状态不在匹配定义中', 409)
+        character = self._qualified_character(char_id, phase=phase, level=level)
         if room_id is not None and (type(room_id) is not str or room_id not in self.rooms):
             raise DomainError('BUILDING_STAFF_ROOM_UNVERIFIED', '当前房间类型没有匹配的进驻规则', 501)
         result = []

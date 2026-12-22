@@ -17,14 +17,14 @@ def tables():
     return value.raw_tables
 
 
-def make_runtime(tmp_path, values=None):
+def make_runtime(tmp_path, values=None, *, cleared_slots=None, labor_value=50):
     runtime = start(tmp_path, tables() if values is None else values)
     def prepare(ctx):
         ctx.acquire_operator('char_staff_third')
-        construction.prepare(ctx, list(runtime.construction_catalog.slot_ids), {
+        construction.prepare(ctx, list(runtime.construction_catalog.slot_ids) if cleared_slots is None else cleared_slots, {
             'central': {'room_id': 'CONTROL', 'level': 3}, 'output_a': {'room_id': 'POWER', 'level': 3},
             'output_b': {'room_id': 'MANUFACTURE', 'level': 1}, 'output_c': {'room_id': 'TRADING', 'level': 1}},
-            labor_value=50, reason='Explicit legacy base for fixed-skill transaction QA')
+            labor_value=labor_value, reason='Explicit legacy base for fixed-skill transaction QA')
         for slot, ident in [('output_b', 1), ('output_c', 2), ('central', 3)]:
             staffing.assign(ctx, slot, [ident])
         morale.prepare(ctx, {'1': 10000, '2': 20000, '3': 1000},

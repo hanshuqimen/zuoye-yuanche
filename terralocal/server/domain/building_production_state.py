@@ -12,13 +12,21 @@ SCHEMA = 'building-manufacture-state-v1'
 TRAJECTORY_SCHEMA = 'building-production-morale-v2'
 TRADING_TRAJECTORY_SCHEMA = 'building-production-morale-v3'
 SKILL_TRAJECTORY_SCHEMA = 'building-production-morale-v4'
+POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
 
 
 def is_joint(definition):
-    return type(definition) is dict and definition.get('schema') in {TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA}
+    return type(definition) is dict and definition.get('schema') in {
+        TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA}
+
+
+def is_power(state):
+    from terralocal.server.domain.building_skill_state import is_power as powered
+
+    return powered(state)
 
 
 def is_skilled(state):
@@ -28,12 +36,17 @@ def is_skilled(state):
 
 
 def is_trading(state):
+    from terralocal.server.domain.building_skill_state import POWER_TRADING_SCHEMA
     from terralocal.server.domain.building_skill_state import TRADING_SCHEMA as skilled_trading
 
-    return type(state) is dict and state.get('schema') in {TRADING_STATE_SCHEMA, skilled_trading}
+    return type(state) is dict and state.get('schema') in {TRADING_STATE_SCHEMA, skilled_trading, POWER_TRADING_SCHEMA}
 
 
 def descriptor(state):
+    if is_power(state):
+        from terralocal.server.domain.building_skill_state import POWER_POLICY
+
+        return POWER_TRAJECTORY_SCHEMA, POWER_POLICY
     if is_skilled(state):
         from terralocal.server.domain.building_skill_state import POLICY as skill_policy
 

@@ -34,7 +34,7 @@ def inspect(ctx):
         return {'adopted': False, 'catalog': source.inspect(), 'nativeAcceptanceVerified': False}
     point, frame = cursor.read(ctx, last, root)
     projected = cursor.project(ctx.data, last, frame, max(0, ctx.now - point.observed_at), point.production)
-    return {'adopted': True, 'catalog': source.inspect(), 'policy': dict(state.POLICY),
+    return {'adopted': True, 'catalog': source.inspect(), 'policy': dict(production.descriptor(projected.production)[1]),
         'observedAt': point.observed_at, 'projectedAt': max(ctx.now, point.observed_at),
         'production': projected.production, 'frame': morale._pack(projected.frame),
         'nativeAcceptanceVerified': False}

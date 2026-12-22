@@ -130,4 +130,12 @@ def snapshot(ctx):
         if set(trading) != set(result['rooms'].get('TRADING', {})):
             raise DomainError('BUILDING_TRADING_SOURCE_INVALID', '贸易房间与联合保存来源不匹配', 503)
         result['rooms'].setdefault('TRADING', {}).update(trading)
+    from terralocal.server.protocol.building_power import snapshot as power_snapshot
+
+    charging = power_snapshot(ctx)
+    if charging is not None:
+        if set(charging['rooms']) != set(result['rooms'].get('POWER', {})):
+            raise DomainError('BUILDING_POWER_SOURCE_INVALID', '发电房间与充能保存来源不匹配', 503)
+        result['status']['labor'] = charging['labor']
+        result['rooms'].setdefault('POWER', {}).update(charging['rooms'])
     return result
