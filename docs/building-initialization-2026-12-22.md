@@ -1,6 +1,6 @@
 # 新账号基建入口与初始化（2026-12-22）
 
-状态：源码及限定后台验证通过，待提交上传；原版消费和完整自然流程未验。上次源码666e4ae/Public81782b4；完整目标ACTIVE，原版输入停止保持。以下保留研究/失败过程，最新验证结果见末节。
+状态：源码2a794a7及限定后台验证通过，实际上传回执对应Public main0b139ed；原版消费和完整自然流程未验。上次源码666e4ae/Public81782b4；完整目标ACTIVE，原版输入停止保持。以下保留研究/失败过程，最新验证结果见末节。
 
 已核对实际V077/77.6.0 Change123576/client2.7.71：普通MAIN/NORMAL的main_00-11（0-11/突围）与FOUR_STAR的main_00-11#f#是不同来源，不用突袭替代普通门槛。现有StageProgress没有state列，PASS在现有服务中要求至少1星，须同时有实际通关次数；unlocked或start_count本身不足。当前正常主线以StageAccess所选定义核对，不能用归档或替换源冒充。
 
@@ -38,3 +38,8 @@ PRTS[基建](https://prts.wiki/w/%E5%9F%BA%E5%BB%BA)和[控制中枢](https://pr
 本批实际V077不是GM整套基建准备：原版URL执行普通入口、五次清理、三次正常建造、进驻、排产、12小时结算、领取制造产物并交付贸易，两个缓存响应与两个预期拒绝具全138表不变证据；初始四成员、32架无人机来自已绑定策略和数据。普通0-11通关计数、准确建材和后来一个新增成员为隔离QA前置，未宣称正常主线自然获得，也未检查原版画面。v1已完成cold及新本地SQL全138表/完整user一致，v2不重复这些调用。0新增Android、旧关、文件SHA或下载验收；旧EXE0042不含本批。
 
 证据：.cache/building-initialization-20261222/validation-summary-v1.json，各run的summary.json/私有results.xml；clear-diagnostic-v1/diagnosis.json；actual-natural-v1的42请求、私有响应和末尾失败；actual-natural-tail-v2/verification.json。关键终态：40a4fd诊断心情501，e835b7修正两原流程、162ce2交通扩展，63cb89新完整性21过2失败、a87526补3过、212416相关71过，3ab97d实际尾部续验，3e6d2a恢复漏检、68c52c句柄失败、42627c两恢复拒绝通过，ca3bb8/019e5d Ruff通过。
+
+
+## 上传回执
+
+新账号基建0074源码2a794a7已据实际上传回执发布到Public MIT main0b139ed，treeec8b569/父81782b4；37上传对象/1541自有文件/559开发提交，5081624字节增量历史包，43新Git对象/29新blob审查过，单次非强制CAS更新成功。109不同检查（37新72相关旧）通过，111成功/10历史失败保留，15Python Ruff；V077隔离42 ASGI（40正常200/两个预期拒绝）、5清理3建造、12小时制造至贸易交付、138表cold/新本地SQL一致。普通0-11计数/建材/新增干员获取为明示QA前置，原版消费未验；四项衔接问题已修，全部技能/特殊单/完整基建与所有高级模式及最终验收仍未完成ACTIVE，旧EXE0042保持。完整回执在.cache/building-initialization-20261222/public-checkpoint-natural-base-v1；无文件SHA、下载或下载恢复验收，不冒称远程恢复。

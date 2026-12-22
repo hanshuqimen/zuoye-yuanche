@@ -1,0 +1,121 @@
+"""Exact fixed-bonus composition for the next versioned joint-clock adapter.
+
+This pure layer does not change any saved trajectory or infer missing rules.
+"""
+from dataclasses import dataclass, field
+from fractions import Fraction
+
+from terralocal.server.domain import building_morale_math as morale
+from terralocal.server.domain.errors import DomainError
+
+
+@dataclass
+class RoomEffects:
+    manufacture_speed: Fraction = Fraction(0)
+    manufacture_capacity: int = 0
+    trading_speed: Fraction = Fraction(0)
+    trading_limit: int = 0
+    drone_speed: Fraction = Fraction(0)
+    hire_speed: Fraction = Fraction(0)
+    meeting_speed: Fraction = Fraction(0)
+
+
+@dataclass
+class Effects:
+    catalog_hash: str
+    rooms: dict[str, RoomEffects]
+    ap_rate_delta: dict[str, Fraction]
+    unsupported: tuple[tuple[str, str], ...] = ()
+    dorm_all_recovery: dict[str, Fraction] = field(default_factory=dict)
+
+
+def _bad():
+    return DomainError('BUILDING_SKILL_INPUT', '基建技能输入需要匹配房间、持有实例、养成阶段和配方', 409)
+
+
+def _highest(values, key, amount):
+    values[key] = max(values[key], amount) if key in values else amount
+
+
+def compose(data, frame, qualifications, formulas=None, *, require_complete=True):
+    source = getattr(data, 'building_skill_effects_catalog', None)
+    if source is None:
+        raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
+    if type(require_complete) is not bool or type(qualifications) is not dict:
+        raise _bad()
+    rules = data.building_morale_rules
+    frame = morale.normalise(rules, frame)
+    if set(qualifications) != set(frame['workers']):
+        raise _bad()
+    formulas = {} if formulas is None else formulas
+    if type(formulas) is not dict or not set(formulas) <= set(frame['rooms']):
+        raise _bad()
+    formula_types = {}
+    for slot, ident in formulas.items():
+        if frame['rooms'][slot]['kind'] != 'MANUFACTURE' or type(ident) is not str:
+            raise _bad()
+        formula_types[slot] = data.building_manufacture_catalog.recipe(ident).formula_type
+    result = Effects(source.hash, {slot: RoomEffects() for slot in frame['rooms']},
+        {ident: Fraction(0) for ident in frame['workers']})
+    unsupported, dorm_all, control_recovery, global_output = [], {}, {}, {}
+    hourly_unit = Fraction(rules.display_factor, 3600)
+    for ident, worker in frame['workers'].items():
+        qualification = qualifications[ident]
+        if type(qualification) is not dict or set(qualification) != {'phase', 'level'}:
+            raise _bad()
+        # Qualification validation also applies to unassigned operators.
+        buffs = source.staff.active_buffs(worker['char_id'], **qualification)
+        slot = worker['slot_id']
+        if not slot:
+            continue
+        room = frame['rooms'][slot]
+        for buff in buffs:
+            if buff['roomType'] != room['kind']:
+                continue
+            effects = source.effects(buff['buffId'])
+            if effects is None:
+                unsupported.append((ident, buff['buffId']))
+                continue
+            if room['kind'] != 'DORMITORY' and worker['ap'] <= rules.tired_threshold:
+                continue
+            for effect in effects:
+                metric, amount = effect.metric, effect.amount
+                if metric == 'manufacture_speed':
+                    if formula_types.get(slot) in effect.targets:
+                        result.rooms[slot].manufacture_speed += amount
+                elif metric in {'manufacture_capacity', 'trading_limit'}:
+                    setattr(result.rooms[slot], metric, getattr(result.rooms[slot], metric) + int(amount))
+                elif metric.startswith('global_'):
+                    if room['status'] == 'WORKING':
+                        _highest(global_output, metric, amount)
+                elif metric == 'dorm_all_recovery':
+                    _highest(dorm_all, slot, amount)
+                elif metric == 'control_room_recovery':
+                    if room['status'] == 'WORKING':
+                        control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount
+                elif metric == 'self_ap_recovery':
+                    result.ap_rate_delta[ident] += amount * hourly_unit
+                elif metric == 'self_ap_cost':
+                    if room['status'] == 'WORKING':
+                        result.ap_rate_delta[ident] -= amount * hourly_unit
+                else:
+                    setattr(result.rooms[slot], metric, getattr(result.rooms[slot], metric) + amount)
+    result.unsupported = tuple(sorted(unsupported, key=lambda pair: (int(pair[0]), pair[1])))
+    if result.unsupported and require_complete:
+        raise DomainError('BUILDING_SKILL_RULE_UNAVAILABLE', '当前进驻包含尚未实现的技能规则，不能按零效果结算', 501)
+    for ident, worker in frame['workers'].items():
+        slot = worker['slot_id']
+        if not slot:
+            continue
+        room = frame['rooms'][slot]
+        if room['kind'] == 'DORMITORY':
+            result.ap_rate_delta[ident] += dorm_all.get(slot, Fraction(0)) * hourly_unit
+        elif room['kind'] == 'CONTROL' and room['status'] == 'WORKING':
+            result.ap_rate_delta[ident] += control_recovery.get(slot, Fraction(0)) * hourly_unit
+    for slot, room in frame['rooms'].items():
+        if room['kind'] == 'MANUFACTURE':
+            result.rooms[slot].manufacture_speed += global_output.get('global_manufacture_speed', Fraction(0))
+        elif room['kind'] == 'TRADING':
+            result.rooms[slot].trading_speed += global_output.get('global_trading_speed', Fraction(0))
+    result.dorm_all_recovery = dorm_all
+    return result

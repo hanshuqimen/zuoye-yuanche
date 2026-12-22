@@ -573,6 +573,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_skill_effects_catalog(self):
+        from terralocal.server.gamedata.building_skill_effects import catalog
+
+        return catalog(self)
+
+    @cached_property
     def mainline_records(self):
         from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 

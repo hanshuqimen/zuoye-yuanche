@@ -224,6 +224,7 @@ class StartupInputs:
             self.data.roster_mission_catalog = self.roster_mission_catalog
         self.construction_catalog = self.data.construction_catalog if self.data else None
         self.building_natural_catalog = self.data.building_natural_catalog if self.data else None
+        self.building_skill_effects_catalog = self.data.building_skill_effects_catalog if self.data else None
         self.room_state_catalog = self.data.room_state_catalog if self.data else None
         self.building_access_catalog = self.data.building_access_catalog if self.data else None
         self.initial_furniture_catalog = self.data.initial_furniture_catalog if self.data else None
