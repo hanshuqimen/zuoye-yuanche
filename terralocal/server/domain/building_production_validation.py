@@ -5,7 +5,7 @@ from terralocal.server.domain import building_production_state as production
 from terralocal.server.json_values import same_json_value
 
 
-def step(data, previous, previous_frame, row, rooms, staff, diy):
+def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
     from terralocal.server.domain import building_morale as morale
 
     old, value = previous.definition, row.definition
@@ -36,6 +36,14 @@ def step(data, previous, previous_frame, row, rooms, staff, diy):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'natural_ap' in command:
+            if (not prior_joint or set(command) != {'natural_ap'}
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain.building_natural import grant_frame
+
+            expected = production.normalize(data, grant_frame(data, previous, frame, command, get), old['production'])
         elif 'manufacture' in command:
             if (set(command) != {'manufacture', 'inventory_delta'}
                     or not same_json_value(value['bindings'], old['bindings'])

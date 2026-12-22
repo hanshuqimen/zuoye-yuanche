@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "distinct_passed": 109,
+  "new_distinct_passed": 37,
+  "affected_old_passed": 72,
+  "successful_executions": 111,
+  "historical_failed_executions": 10,
+  "unresolved_failed_ids": [],
+  "runs": [
+    {
+      "run": "changed-fixture-and-related-v1",
+      "passed": 71,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "integrity-v1",
+      "passed": 21,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "live-source-account-v2",
+      "passed": 3,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "natural-flows-v1",
+      "passed": 6,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "natural-smoke-v1",
+      "passed": 0,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "natural-smoke-v2",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "restore-admin-migration-v1",
+      "passed": 1,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "restore-and-related-migrations-v2",
+      "passed": 2,
+      "failed": 2,
+      "exit_code": 1
+    },
+    {
+      "run": "restore-rejection-handles-v3",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "run": "traffic-and-failed-flows-v2",
+      "passed": 2,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "run": "traffic-material-precondition-v3",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "ruff_paths": 15,
+  "ruff_passed": true,
+  "ruff_evidence": [
+    "ca3bb8 exit0 fifteen paths",
+    "019e5d exit0 final natural/backups changes"
+  ],
+  "actual_data": {
+    "passed": true,
+    "tables": 138,
+    "schema": "0074_building_natural",
+    "asgi_requests": 42,
+    "status_counts": {
+      "200": 40,
+      "409": 1,
+      "404": 1
+    },
+    "coverage_parent": ".cache\\building-initialization-20261222\\actual-natural-v1",
+    "tail_only_no_repeated_http_or_qa_transactions": true,
+    "prior_final_check_failure": "server_clock_state literal did not match actual server_clock table; preserved",
+    "ordinary_pass_is_qa_precondition": true,
+    "build_materials_are_explicit_qa_precondition": true,
+    "root_control_level": 1,
+    "initial_drones": 32,
+    "initial_operators": 4,
+    "cleaned_via_original_route": 5,
+    "built_rooms": 3,
+    "twelve_hour_manufacture_to_trade_delivery": true,
+    "first_owned_acquisition_is_qa_domain_call": true,
+    "first_owned_grant_once": true,
+    "full_delta_equal": true,
+    "expected_rejections_all_tables_rollback": true,
+    "migration_only_adds_empty_source_table_and_stamp": true,
+    "cold_and_new_local_sql_all_tables_full_user_equal": true,
+    "source_sql_equal_prior_accepted_local_sql_baseline": true,
+    "old_rows_preserved_except_candidate_global_clock": true,
+    "native_client_acceptance": false,
+    "all_skills_implemented": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "2a794a78f2d6f517f05e346f0b641d39675d4406",
+  "schema": "0074_building_natural",
+  "old_exe_schema": "0042_squad_templates"
+}

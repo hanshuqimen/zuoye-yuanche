@@ -22,6 +22,7 @@ from terralocal.server.domain import (
     building_construction,
     building_manufacture,
     building_morale,
+    building_natural,
     building_trading,
     building_training,
     mail,
@@ -348,6 +349,7 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             else:
                 raise DomainError("NOT_IMPLEMENTED", "该 GM 操作尚未实现", 501)
             building_morale.refresh(ctx)
+            building_natural.refresh(ctx)
             ctx.profile.revision += 1
             audit(session, payload.action, ctx.account_id, id=payload.id, value=payload.value,
                   title=payload.title, rewards=[r.model_dump() for r in payload.rewards], outcome=outcome)

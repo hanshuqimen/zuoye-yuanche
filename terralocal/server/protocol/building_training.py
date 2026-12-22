@@ -60,7 +60,13 @@ def router(runtime):
 
             state, _, _, _ = history(ctx)
             if state is None:
-                training._room(ctx)
+                from terralocal.server.domain import building_natural
+                from terralocal.server.persistence import models as m
+
+                if ctx.session.get(m.NativeTrainingRoom, ctx.account_id) is not None:
+                    training._room(ctx)
+                else:
+                    return building_natural.enter(ctx)
             return {}
 
         return mutate(request, "training-sync", payload.model_dump(), action)

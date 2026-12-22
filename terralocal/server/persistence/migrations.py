@@ -19,6 +19,7 @@ from terralocal.server.persistence.models import (
     BuildingDiyVersion,
     BuildingMoraleCursor,
     BuildingMoraleVersion,
+    BuildingNaturalSource,
     BuildingRoomVersion,
     BuildingSlotClearing,
     BuildingStaffVersion,
@@ -183,7 +184,8 @@ BUILDING_MORALE_REVISION = "0070_building_morale"
 BUILDING_MORALE_CURSOR_REVISION = "0071_building_morale_cursor"
 BUILDING_PRODUCTION_REVISION = "0072_building_production"
 BUILDING_TRADING_REVISION = "0073_building_trading"
-REVISION = BUILDING_TRADING_REVISION
+BUILDING_NATURAL_REVISION = "0074_building_natural"
+REVISION = BUILDING_NATURAL_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -196,7 +198,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                      MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
                      BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
-                     BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, REVISION)
+                     BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -217,7 +219,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                        MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
                        BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
-                       BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, REVISION}
+                       BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -512,6 +514,7 @@ def upgrade(engine) -> None:
                     BuildingDiyVersion.__table__.create(connection, checkfirst=True)
                     BuildingStaffVersion.__table__.create(connection, checkfirst=True)
                     BuildingMoraleVersion.__table__.create(connection, checkfirst=True)
+                    BuildingNaturalSource.__table__.create(connection, checkfirst=True)
                     _morale_cursor_schema(connection, allow_adoption=bool(original and original[0] in
                         SUPPORTED_REVISIONS and not revision_at_least(original[0], BUILDING_MORALE_CURSOR_REVISION)))
                     for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
@@ -575,7 +578,7 @@ def upgrade(engine) -> None:
                                    SOCIAL_CREDIT_REVISION, SOCIAL_SHOP_REVISION, PERIODIC_MISSION_REVISION, PERIODIC_REWARD_REVISION,
                                    MISSION_GROUP_REVISION, BUILDING_TRAINING_REVISION, BUILDING_CONSTRUCTION_REVISION,
                                    BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
-                                   BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION):
+                                   BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

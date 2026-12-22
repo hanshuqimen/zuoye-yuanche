@@ -1932,6 +1932,20 @@ class AuditLog(Base):
     created_at: Mapped[int] = mapped_column(Integer)
 
 
+class BuildingNaturalSource(Base):
+    __tablename__ = 'building_natural_sources'
+    __table_args__ = (CheckConstraint('initialized_at >= 0'),)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), primary_key=True)
+    id: Mapped[str] = mapped_column(String(36), unique=True)
+    uid: Mapped[str] = mapped_column(String(64))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    initialized_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+    definition: Mapped[dict[str, Any]] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class Announcement(Base):
     __tablename__ = "announcements"
     id: Mapped[int] = mapped_column(primary_key=True)

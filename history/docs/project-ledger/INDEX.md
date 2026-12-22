@@ -1802,3 +1802,17 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 2026-12-22 贸易原版URL/房间同步工作区已接：五路由、十字段真实订单/next、账号范围收据/并发/跨登录重试、全量增量，管理采用/逐站初始化有登录/CSRF/审计。解除v3贸易投影501，制造ETA改用完整联合边界；非法批领在服务入口返回明确409/404。45不同检查（36新9受影响旧）具通过/46成功3历史夹具失败、9Python Ruff通过。V077隔离新账号六室四人明确QA，32 ASGI（28游戏4管理，27正常200/5预期拒绝）、两策略七天、无中间全量交付delta、三笔混合无人机/2审计/5缓存重试、137表拒绝回滚和cold及新本地SQL副本完整user/收据一致；源及祖先旧行保持。所有原版字段消费/剩余工点/枚举字符串/停工speed0/普通tag/加速ack0仍有明示兼容策略，不称原版已验。0Android/受保护解码/文件SHA/下载验收，新EXE0042未更；全技能/特殊单/自然初始化/全部模式及最终目标未完ACTIVE。当前待提交上传，上次源码205eb4a/Public87344f2。
 详细见docs/building-trade-wire-2026-12-22.md及.cache/building-trade-wire-20261222，两次通用封装断言/一次审计闭包定位失败全保留，未计作产品通过。
+
+
+2026-12-22 实际上传：贸易原版URL/房间同步源码666e4ae/schema0073已上传Public MIT main81782b4，treee70f8ef/父87344f2；33上传对象/1532自有文件/558开发提交、5251101字节历史包，36新Git对象/25新blob已审查。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-trade-wire-20261222/public-checkpoint-trade-wire-v1。五路由/十房间字段真实订单和next、账号范围收据/同键并发/跨登录防重、全量增量已接；v3贸易501解除，制造ETA用联合边界，管理采用/初始化有登录/CSRF/审计。45不同检查（36新9相关）通过/46成功3历史夹具失败、9Python Ruff；V077六室四人明确QA32 ASGI含28游戏4管理、27正常200/5预期拒绝，两策略七天、无中间全量交付delta、3混合无人机/2审计/5缓存重试，全137表拒绝回滚、cold和新本地SQL副本137表完整user/收据一致，源SQL及旧行保持。剩余工点/字符串枚举/停工speed0/普通tag/ack0为明示兼容策略，原版消费未验；0Android。自然初始化/全技能/特殊单/完整离线/新EXE及全部模式最终目标未完ACTIVE，旧EXE0042。无受保护解码/文件SHA/下载验收，仅据上传回执。
+
+## 2026-12-22 本次功能总结与自然初始化在途状态
+
+- 全系统当前范围及未完项：docs/function-summary-2026-12-22.md顶部表格；旧阶段记录保留且不覆盖顶部。
+- 自然基建0074未提交实现及6过2失败：docs/building-initialization-2026-12-22.md末节，证据.cache/building-initialization-20261222/natural-flows-v1/summary.json；下一定位两项失败，不重跑无关内容。
+- 本次更新前STATE：docs/project-ledger/state-archive/STATE-before-natural-status-user-summary-20261222.md。仅状态核对，未新增游戏或功能验收。
+
+
+## 2026-12-22 新账号基建入口0074
+
+源码与限定验证：docs/building-initialization-2026-12-22.md；证据.cache/building-initialization-20261222/validation-summary-v1.json、actual-natural-tail-v2/verification.json（覆盖父v1）。下一保存公开源码检查点后继续全技能/未完系统，原版和新EXE未完。

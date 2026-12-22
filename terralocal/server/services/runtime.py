@@ -223,6 +223,7 @@ class StartupInputs:
         if self.data:
             self.data.roster_mission_catalog = self.roster_mission_catalog
         self.construction_catalog = self.data.construction_catalog if self.data else None
+        self.building_natural_catalog = self.data.building_natural_catalog if self.data else None
         self.room_state_catalog = self.data.room_state_catalog if self.data else None
         self.building_access_catalog = self.data.building_access_catalog if self.data else None
         self.initial_furniture_catalog = self.data.initial_furniture_catalog if self.data else None
@@ -243,6 +244,9 @@ class StartupInputs:
         from terralocal.server.domain.building_staffing import preflight as staff_preflight
 
         staff_preflight(self.data, database_path)
+        from terralocal.server.domain.building_natural import preflight as natural_preflight
+
+        natural_preflight(self.data, database_path)
         from terralocal.server.domain.building_morale import preflight as morale_preflight
 
         morale_preflight(self.data, database_path)
@@ -473,6 +477,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.building_morale import refresh as refresh_morale
 
             refresh_morale(ctx)
+            from terralocal.server.domain.building_natural import refresh as refresh_natural
+
+            refresh_natural(ctx)
             if preserve_result_ts:
                 response_ts = result.get("ts")
                 if type(response_ts) is not int or not 0 <= response_ts < 2**63:
@@ -581,8 +588,10 @@ class Runtime(StartupInputs):
                 ctx.profile.revision += 1
             ctx.sanity()
             from terralocal.server.domain.building_morale import refresh as refresh_morale
+            from terralocal.server.domain.building_natural import refresh as refresh_natural
 
-            if refresh_morale(ctx):
+            refreshed_morale = refresh_morale(ctx)
+            if refresh_natural(ctx) or refreshed_morale:
                 ctx.profile.revision += 1
             return {"result": 0, "user": SyncDataAssembler(ctx).assemble(), "ts": ctx.now,
                     "revision": ctx.profile.revision}

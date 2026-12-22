@@ -12,12 +12,16 @@ from sqlalchemy import select
 from terralocal.server.domain import building_morale_math as maths
 from terralocal.server.domain import building_production_state as production_state
 from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.building_state import TRANSPORT
 from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.json_values import same_json_value
 from terralocal.server.persistence import models as m
 
 SCHEMA = 'building-base-morale-trajectory-v1'
 CHANGED = 'BuildingMoraleVersionAppended'
+# Traffic rooms remain in construction bindings but have no worker/AP state.
+# Preserve the older synthetic marker as well as the matched physical kinds.
+NON_STAFF_ROOMS = TRANSPORT | {'TRANSPORT'}
 # These are explicit preparation policies, not claims about a retail account.
 POLICY = {'scope': 'base-only', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -95,7 +99,7 @@ def _frame(rules, rooms, staff, diy, bindings, statuses, members, balances):
     if type(statuses) is not dict:
         raise _bad()
     for slot, room in current.items():
-        if room.room_id == 'TRANSPORT':
+        if room.room_id in NON_STAFF_ROOMS:
             continue
         if room.room_id not in rules.capacities:
             raise DomainError('BUILDING_MORALE_ROOM_UNVERIFIED', '当前设施缺少基础心情规则', 501)
@@ -209,7 +213,7 @@ def validate(data, base, rooms, staff, diy, records, get):
             if joint:
                 from terralocal.server.domain.building_production_validation import step
 
-                expected = step(data, previous, previous_frame, row, rooms, staff, diy)
+                expected = step(data, previous, previous_frame, row, rooms, staff, diy, get=get)
             elif production_state.is_joint(old):
                 raise _bad()
             elif row.origin == 'OBSERVE':
@@ -271,7 +275,7 @@ def _capture(ctx, old, *, states=None, balances=None, allow_new_zero=False):
     before = _unpack(rules, old['frame']) if old else {'rooms': {}, 'workers': {}}
     statuses = states if states is not None else {slot: before['rooms'][slot]['status']
         if slot in before['rooms'] and room.room_id == before['rooms'][slot]['kind'] else _inactive(room.room_id)
-        for slot, room in current.items() if room.room_id != 'TRANSPORT'}
+        for slot, room in current.items() if room.room_id not in NON_STAFF_ROOMS}
     if balances is None:
         balances = {ident: before['workers'][ident]['ap'] if ident in before['workers'] else Fraction(0) for ident in members}
     elif allow_new_zero:
@@ -473,6 +477,7 @@ def preflight(data, path):
         return
     from terralocal.server.persistence.migrations import (
         BUILDING_MORALE_REVISION,
+        BUILDING_NATURAL_REVISION,
         BUILDING_TRADING_REVISION,
         revision_at_least,
     )
@@ -517,6 +522,10 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and type(row.definition.get('command')) is dict
+                and 'natural_ap' in row.definition['command'] for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_NATURAL_REVISION))):
+            raise ValueError('首次心情来源尚未由数据库版本声明')
         if records and (version is None or not revision_at_least(version[0], BUILDING_MORALE_REVISION)):
             raise ValueError('基建心情轨迹与较旧数据库版本戳不匹配')
         if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.TRADING_TRAJECTORY_SCHEMA

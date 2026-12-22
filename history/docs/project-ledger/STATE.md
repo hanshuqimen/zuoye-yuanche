@@ -1,7 +1,9 @@
 # 当前状态与按需入口
 
-2026-12-22 贸易原版URL/房间同步工作区已接：五路由、十字段真实订单/next、账号范围收据/并发/跨登录重试、全量增量，管理采用/逐站初始化有登录/CSRF/审计。解除v3贸易投影501，制造ETA改用完整联合边界；非法批领在服务入口返回明确409/404。45不同检查（36新9受影响旧）具通过/46成功3历史夹具失败、9Python Ruff通过。V077隔离新账号六室四人明确QA，32 ASGI（28游戏4管理，27正常200/5预期拒绝）、两策略七天、无中间全量交付delta、三笔混合无人机/2审计/5缓存重试、137表拒绝回滚和cold及新本地SQL副本完整user/收据一致；源及祖先旧行保持。所有原版字段消费/剩余工点/枚举字符串/停工speed0/普通tag/加速ack0仍有明示兼容策略，不称原版已验。0Android/受保护解码/文件SHA/下载验收，新EXE0042未更；全技能/特殊单/自然初始化/全部模式及最终目标未完ACTIVE。当前待提交上传，上次源码205eb4a/Public87344f2。
+新账号基建0074源码及限定后台验证通过，待提交上传：普通0-11门槛、自动一级中枢、首次成员AP、空制造来源和新一级贸易站默认来源已接；修复交通房间误入心情、运行期孤儿来源漏检、恢复入口缺预检及只读SQLite句柄未关闭四处衔接问题。109不同检查（37新/72相关旧）有通过证据，111成功执行/10历史失败保留，15个Python文件Ruff通过。V077隔离42 ASGI（40正常200/409与404各1）、5清理/3建造、4人初始AP和32无人机、12小时制造到贸易交付及完整delta、138表cold/新本地SQL一致；普通0-11通关、材料和新增干员获取为明示QA前置，不称完整自然主线或原版消费已验。v1末尾时钟表名比较失败保留，v2只续验剩余旧行/源SQL比对，未重跑HTTP。全技能/特殊单/完整基建与全部高级模式、新EXE、原版Golden/断网/两小时/性能/HarmonyOS仍未完，完整目标ACTIVE。无Android/受保护解码/文件SHA或下载验收。
 
-[贸易接口报告](../building-trade-wire-2026-12-22.md)；[全部系统](../function-summary-2026-12-22.md)。证据.cache/building-trade-wire-20261222/validation-summary-v1.json、actual-wire-v1/verification.json，真实会话27320/96631e/0。上次上传.cache/building-trade-save-20261221/public-checkpoint-trade-save-v1，本批暂未提交上传。
+已提交/上传仍源码666e4ae/Public MIT main81782b4；当前0074及本阶段报告尚待提交上传，旧EXE0042保持。上次实际上传回执在.cache/building-trade-wire-20261222/public-checkpoint-trade-wire-v1/publication-result.json。
 
-下一先保存本阶段自有源码检查点，再审计新账号正常进入基建所需的初始来源/入口。自然初始化/全技能/特殊订单、全部高级模式、原版Golden/断网/两小时/性能/HarmonyOS和新EXE未完。Esc停止未归还，不操作Android或被阻止页面；不重跑未受影响已过内容。所有新增文件仅项目内，旧保存/失败/发行/Git历史保持。
+[初始化报告](../building-initialization-2026-12-22.md)；[全部功能](../function-summary-2026-12-22.md)。本阶段证据.cache/building-initialization-20261222/validation-summary-v1.json和actual-natural-tail-v2/verification.json（覆盖父v1）；早期失败不覆盖、不重做已过流程。
+
+下一先保存自有源码公开检查点，再推进未完成的基建技能/正常养成来源等完整目标；不用本阶段后台证据冒充原版验收。Esc停止未归还，不操作Android或被阻止页面，不重跑无关已过内容。所有新增文件限项目内，不计算文件SHA、不做下载验收；旧保存/失败/发行/Git历史保持。

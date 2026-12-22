@@ -465,12 +465,14 @@ class BackupService:
                 from terralocal.server.domain.building_morale_cursor import (
                     preflight as preflight_morale_cursor,
                 )
+                from terralocal.server.domain.building_natural import preflight as preflight_natural
                 from terralocal.server.domain.building_staffing import preflight as preflight_staff
                 from terralocal.server.domain.building_training import preflight as preflight_training
 
                 preflight_construction(self.runtime.data, candidate.path)
                 preflight_training(self.runtime.data, candidate.path)
                 preflight_staff(self.runtime.data, candidate.path)
+                preflight_natural(self.runtime.data, candidate.path)
                 preflight_morale(self.runtime.data, candidate.path)
                 preflight_morale_cursor(self.runtime.data, candidate.path)
                 candidate.initialize()

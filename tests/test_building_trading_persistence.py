@@ -21,7 +21,7 @@ from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.accepted_data import AcceptedDataSnapshot
 from terralocal.server.gamedata.repository import fingerprint
-from terralocal.server.persistence.migrations import BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION
+from terralocal.server.persistence.migrations import BUILDING_PRODUCTION_REVISION, REVISION
 from terralocal.server.protocol.building_state import snapshot
 from terralocal.server.services.runtime import Runtime
 
@@ -407,7 +407,7 @@ def test_0072_upgrade_changes_only_version_stamp_and_never_adopts_trading(runtim
     cold = Runtime(runtime.settings, accepted_snapshot=runtime._trading_reference)
     try:
         actual = rows(cold)
-        assert actual.pop('alembic_version') == [(BUILDING_TRADING_REVISION,)]
+        assert actual.pop('alembic_version') == [(REVISION,)]
         frozen.pop('alembic_version')
         assert actual == frozen and read(cold) == initial
     finally:

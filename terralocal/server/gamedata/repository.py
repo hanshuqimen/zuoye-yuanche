@@ -567,6 +567,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_natural_catalog(self):
+        from terralocal.server.gamedata.building_natural import catalog
+
+        return catalog(self)
+
+    @cached_property
     def mainline_records(self):
         from terralocal.server.gamedata.mainline_records import MainlineRecordCatalog
 
