@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `4966491`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `0c582a2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1092,3 +1092,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-manufacture-acceleration-2026-12-21.md) · [验证摘要](validation/building-manufacture-acceleration-20261221.json)。
 
 [源码历史增量](history/source-updates-4966491.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 普通贸易目录与精确订单核心
+
+贸易基础目录与纯核心：匹配阶段/唯一物品引用和4普通订单，等级概率/门槛、开始时选定/切策略保留当前单、精确进度/满单停工/不存空闲、交付quote/删除/单笔基础无人机及规范身份编码已接。GameData准入和Runtime只读目录接入，普通价格/时间/权重来自独立PRTS版本化基础规则，不冒称官方函数恢复；明确选择流不称自然随机供给。38不同检查（37新1受影响）全过/38成功0失败，5Python Ruff过；冻结V077四等级策略组合覆盖4规则及新加速计算，现有137表与源SQL全保持。0玩家领域事务/HTTP/Android；玩家队列/随机来源/贸易制造AP联合时钟、实际库存/无人机扣款及协议尚未接，不是可玩贸易闭环。schema0072/旧EXE0042保持，全技能/特殊订单/O_COMPOUND/自然初始化/原版和完整目标未完ACTIVE，无受保护解码/文件SHA/下载验收。
+
+[阶段范围](docs/building-trade-2026-12-21.md) · [验证摘要](validation/building-trade-core-20261221.json)。
+
+[源码历史增量](history/source-updates-0c582a2.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

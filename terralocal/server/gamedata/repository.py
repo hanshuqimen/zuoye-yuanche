@@ -111,6 +111,9 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.building_manufacture import validate_table as validate_manufacture
 
         validate_manufacture(tables["building_data"], items, stages)
+        from terralocal.server.gamedata.building_trading import validate_table as validate_trading
+
+        validate_trading(tables["building_data"], items)
     if "retro_table" in tables:
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
@@ -554,6 +557,12 @@ class GameData:
     @cached_property
     def building_manufacture_catalog(self):
         from terralocal.server.gamedata.building_manufacture import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_trading_catalog(self):
+        from terralocal.server.gamedata.building_trading import catalog
 
         return catalog(self)
 

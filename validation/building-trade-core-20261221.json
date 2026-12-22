@@ -1,0 +1,269 @@
+{
+  "passed": true,
+  "distinct_passed": 38,
+  "new_core_checks": 37,
+  "affected_previous_checks": 1,
+  "successful_check_executions": 38,
+  "historical_failed_check_executions": 0,
+  "ruff_files": 5,
+  "ruff_passed": true,
+  "runs": [
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_trading_math.test_rule_prices_use_shards_and_orundum_instead_of_premium_currency",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_every_integer_choice_has_exact_level_distribution_and_no_unsupported_rarity",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[missing-shard]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[wrong-shard-type]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[ambiguous-money]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[missing-orundum]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[wrong-item-key]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[unsupported-rarity]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[phase-mismatch]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_catalog_refuses_ambiguous_or_unsupported_sources[invalid-speed]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_partial_unrelated_input_does_not_advertise_trading",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unsupported_strategy_or_locked_level_is_not_enabled[O_DIAMOND-2]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unsupported_strategy_or_locked_level_is_not_enabled[O_COMPOUND-3]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unsupported_strategy_or_locked_level_is_not_enabled[unknown-3]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unsupported_strategy_or_locked_level_is_not_enabled[O_GOLD-True]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_strategy_change_keeps_current_order_and_applies_to_next_start",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acquisition_is_independent_of_wallet_and_delivery_quotes_exact_cost_and_gain",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_full_storage_discards_idle_time_and_resume_requires_new_explicit_choice",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unstaffed_paused_and_zero_rate_intervals_do_not_start_or_bank_work",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_exact_fractional_work_and_segmented_choices_are_identical",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_capacity_reduction_keeps_existing_orders_and_pending_progress",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_targets_one_order_uses_base_work_and_discards_last_drone_overflow",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[cost-bool]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[cost-zero]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[cost-float]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[paused]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[wrong-id]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_acceleration_invalid_cost_target_or_choice_is_rejected[no-choice]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_canonical_codec_preserves_int64_order_ids_and_exact_fractions",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_queue_identity_or_source_corruption_is_rejected[duplicate]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_queue_identity_or_source_corruption_is_rejected[unknown-rule]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_queue_identity_or_source_corruption_is_rejected[wrong-catalog]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_queue_identity_or_source_corruption_is_rejected[serial-bool]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_queue_identity_or_source_corruption_is_rejected[completed-progress]",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_manufacture_persistence.test_native_room_projection_reports_explicit_empty_queue_after_adoption",
+          "status": "passed"
+        }
+      ],
+      "passed": 35,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    },
+    {
+      "exit_code": 0,
+      "tests": [
+        {
+          "id": "tests.test_building_trading_math.test_zero_time_reads_and_exact_completion_do_not_resample_current_identity",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_tired_stationed_workers_keep_base_production_without_active_bonus",
+          "status": "passed"
+        },
+        {
+          "id": "tests.test_building_trading_math.test_unverified_negative_rate_is_rejected_without_reversing_work",
+          "status": "passed"
+        }
+      ],
+      "passed": 3,
+      "failed": 0,
+      "raw_diagnostics_exported": false,
+      "file_sha_computed": false,
+      "download_verification": false
+    }
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0072_building_production unchanged",
+    "tables": 137,
+    "catalog_available": true,
+    "cases": [
+      {
+        "level": 1,
+        "strategy": "O_GOLD",
+        "capacity": 6,
+        "rules": {
+          "GOLD_2": 6
+        },
+        "draws_used": 6,
+        "working_seconds": 51840
+      },
+      {
+        "level": 2,
+        "strategy": "O_GOLD",
+        "capacity": 8,
+        "rules": {
+          "GOLD_2": 4,
+          "GOLD_3": 4
+        },
+        "draws_used": 8,
+        "working_seconds": 84960
+      },
+      {
+        "level": 3,
+        "strategy": "O_GOLD",
+        "capacity": 10,
+        "rules": {
+          "GOLD_2": 3,
+          "GOLD_3": 3,
+          "GOLD_4": 4
+        },
+        "draws_used": 10,
+        "working_seconds": 129960
+      },
+      {
+        "level": 3,
+        "strategy": "O_DIAMOND",
+        "capacity": 10,
+        "rules": {
+          "DIAMOND_2": 10
+        },
+        "draws_used": 10,
+        "working_seconds": 72000
+      }
+    ],
+    "ordinary_rules": 4,
+    "instant_acceleration_base_work_checked": true,
+    "source_sql_unchanged": true,
+    "all_137_tables_unchanged": true,
+    "caller_choices": "Explicit authored integer draws, not official randomness",
+    "new_player_domain_calls": 0,
+    "http_calls": 0,
+    "android_inputs": 0,
+    "trade_persistence_implemented": false,
+    "native_trading_routes_enabled": false,
+    "native_client_acceptance": false,
+    "all_skill_effects_included": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "new_exe": false,
+    "full_goal_complete": false
+  },
+  "schema": "0072_building_production unchanged",
+  "new_tables": 0,
+  "trade_catalog_and_pure_core_implemented": true,
+  "trade_persistence_implemented": false,
+  "native_trading_routes_enabled": false,
+  "native_client_acceptance": false,
+  "ordinary_rule_source": "https://prts.wiki/w/%E8%B4%B8%E6%98%93%E7%AB%99",
+  "ordinary_rules_official_function_recovered": false,
+  "choice_source": "explicit caller stream, not official RNG",
+  "all_skill_effects_included": false,
+  "raw_assertions_exported": false,
+  "runtime_session_literals_exported": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "0c582a2c8e50875be4de52d068e0b6191abf7f82",
+  "old_exe_schema": "0042_squad_templates"
+}

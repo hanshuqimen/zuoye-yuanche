@@ -738,3 +738,6 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 
 
 2026-12-21 实际上传：制造协议源码6853036/schema0072已上传Public MIT main0dd90d5，treeee034cf/父c7c3f14；32上传对象/1492自有文件/553开发提交、4910792字节历史包，35新Git对象/24新blob路径及凭据样式审查过。原始blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-wire-20261221/public-checkpoint-manufacture-wire-v1。制造房间501已解除、两原版URL/13字段/账号防重/取消退料/全量增量和管理采用登录CSRF审计已接；38不同检查（34新4相关）通过/38成功、1审计夹具错误修正保留，8Python Ruff过；V077明确AP/设施/原料两厂两人QA24ASGI含18前缀6继续、18正常6拒绝、6收据/10AP版本/1审计，无中间全量收取delta、跨登录重试无写、全137表拒绝回滚/cold及新本地SQL副本137表完整user有据；v1登录初始化缺口失败现场保持。计时/补货等为明示兼容策略，原版消费未验。无人机加速/全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。0Android/受保护解码，无文件SHA或下载验收，仅据上传回执，不冒称下载恢复通过。
+
+
+2026-12-21 实际上传：制造无人机源码4966491/schema0072已上传Public MIT mainef7a434，tree969de41/父0dd90d5；30上传对象/1498自有文件/554开发提交、5109754字节历史包，33新Git对象/22新blob路径及凭据样式审查过。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-accel-20261221/public-checkpoint-manufacture-acceleration-v1。加速、基础工点/体积/余量丢弃、3级门槛、扣款与联合AP版本一一绑定、房间/清理切点重放及同事务收据已接。44不同检查（41新3相关）通过/44成功、3夹具错误保留修正，8Python Ruff过；V07714配方新加速计算、两配方30ASGI含9业务14全量2收据5拒绝、4扣款版本/51架消耗/恢复1架、全137表回滚及cold和新本地SQL副本137表完整user有据，源SQL保持。实际v1缺shutil在HTTP前失败，v2新副本过；原始旧行除候选全局QA时钟保持。字段别名/过量请求边界为明示兼容策略，原版未验；0Android/受保护解码/文件SHA/下载验收，不冒称下载恢复。全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。

@@ -1757,3 +1757,14 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 2026-12-21：制造无人机加速工作区已验：accelerateSolution、基础工点/体积/最后一架余量丢弃、3级中枢门槛、无人机与制造AP版本一一绑定的DomainEvent账本及正常/启动重放已接；先结算实时时间，瞬时不推进时钟或额外扣AP，产物留厂后独立领取，队列/预留/无人机/收据同事务。44不同检查（41新3相关）通过/44成功，3失败是自编AP初值超上限2次及自编恢复周期错用360秒1次，保留现场只补失败/受影响；8Python Ruff过。V07714配方新加速纯计算、两配方30ASGI（9业务/14全量/2收据/5预期拒绝，25正常5拒绝）、4扣款版本/51无人机/恢复1架/全137表回滚、cold及新本地SQL副本137表完整user有据；原保存及旧行除候选全局QA时钟保持。实际脚本v1缺shutil发生在Runtime/HTTP之前，失败目录保持，v2新副本通过；旧行核对在v2执行前改为列相等及真实行Counter，未用字典键比较冒称保留。明文字段slotId与公开参考roomSlotId只做拒绝双字段的明示兼容，过量/不足准确请求拒绝属边界策略，原版未验。schema0072/137表不变；0Android/受保护解码/文件SHA/下载验收，无人机工作区待提交上传；全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。
 报告docs/building-manufacture-acceleration-2026-12-21.md；证据.cache/building-manufacture-accel-20261221/validation-summary-v1.json、plain-data-contract-v2.json、各独立检查目录、actual-http-v1失败/actual-http-v2/verification.json及ruff-final-v1.txt。
+
+
+2026-12-21 实际上传：制造无人机源码4966491/schema0072已上传Public MIT mainef7a434，tree969de41/父0dd90d5；30上传对象/1498自有文件/554开发提交、5109754字节历史包，33新Git对象/22新blob路径及凭据样式审查过。实际blob/tree/commit/ref及单次非强制CAS回执在.cache/building-manufacture-accel-20261221/public-checkpoint-manufacture-acceleration-v1。加速、基础工点/体积/余量丢弃、3级门槛、扣款与联合AP版本一一绑定、房间/清理切点重放及同事务收据已接。44不同检查（41新3相关）通过/44成功、3夹具错误保留修正，8Python Ruff过；V07714配方新加速计算、两配方30ASGI含9业务14全量2收据5拒绝、4扣款版本/51架消耗/恢复1架、全137表回滚及cold和新本地SQL副本137表完整user有据，源SQL保持。实际v1缺shutil在HTTP前失败，v2新副本过；原始旧行除候选全局QA时钟保持。字段别名/过量请求边界为明示兼容策略，原版未验；0Android/受保护解码/文件SHA/下载验收，不冒称下载恢复。全部技能/贸易/自然初始化/新EXE和完整目标未完ACTIVE，旧EXE0042。
+
+
+2026-12-21：贸易站研究中，尚未实现。V077阶段订单容量6/8/10、稀有上限1/2/3、基础速度1、每架180秒及策略解锁3有表依据；明文确认deliveryOrder/changeStrategy/deleteOrder/accelerateOrder/deliveryBatchOrder和请求/响应类型。字段不证明每笔订单耗时/交付/收益/概率，result及O_COMPOUND实际资格未知，不补默认池。当前TRADING仍空stock/next投影；下一核具体基础订单来源并接不可变订单/联合AP/库存/无人机事务。0业务测试/HTTP/Android/受保护解码/文件SHA/下载验收；完整目标ACTIVE。
+报告docs/building-trade-2026-12-21.md，证据280c6b/93d748。Windows rg通配路径错误保留，已用-g改正。制造无人机上传前异步cell g2:280在新目标消息后缺失；实读内存无计划/无blob/ref尝试且目录仅有元数据，本地HEAD4966491与旧上传指针6853036确认后，只重新读取本地准备计划，随后单次上传/ref非强制更新；receipt-finalizer1fba78/exit0，最新指针4966491/Publicef7a434。晚到回执和本研究记录随下个实质检查点收录，不称已包含在4966491。
+
+
+2026-12-21：贸易基础目录/纯核心工作区已验：匹配阶段/唯一物品引用和4普通订单、等级概率/策略门槛、开始时确定订单/切策略不改当前单、精确进度/满单停工/不存空闲、独立交付扣发/删除、单笔无人机及规范身份序列已接；GameData准入和Runtime只读目录接入，订单选择需显式整数来源，不能把QA流当自然供给。38不同检查（37新1受影响）通过/38成功0失败、5Python Ruff过；V077四等级策略组合覆盖4普通规则，新目录/core载入与计算前后全137表及原SQL保持，0玩家领域事务/HTTP/Android。基础订单耗时/价格/概率来自PRTS独立版本化规则，非客户端表或官方函数恢复；具体V077物品合成玉4003/DIAMOND_SHD，公开Java参考的源石订单占位不采用。schema0072保持，玩家队列存档/随机来源/AP联合时钟/协议/无人机扣款尚未接。原版/全技能/特殊单/O_COMPOUND/自然初始化/新EXE和完整目标未完ACTIVE；无受保护解码/文件SHA/下载验收。
+证据.cache/building-trade-20261221/core-validation-v1.json、trade-core-contracts-v1/summary.json（8a8583/exit0）、trade-boundaries-v1/summary.json（d80695/exit0）、actual-core-v1/verification.json（41969终态bc4935/exit0）和ruff-core-final-v1.txt。97c729搜索误写不存在validation.py路径，后以repository.py真实入口fdba78定位，原错误保留；没有重跑全套旧检查。
