@@ -805,3 +805,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-23 会客室目录实际上传
 
 会客室不可变目录/可选clue_data校验及Runtime开库前加载源码2a601d5已据实际回执上传Public MIT maine95fe32，tree6c4f2a1/父3413991；28上传对象/1620自有文件/568源码历史提交、4152942字节历史包，30新Git对象/20新blob审查过，单次非强制CAS成功。45新+2受影响旧不同检查通过，共47成功/0失败，5Python Ruff终态a991a5/0，不为保存日志重跑。V077同一a550f5e明文候选49条/7类型全部保留，42条独立number不按类型展示号误删，三阶段和slot_36核对；当前23表配置及全部138表/源SQL保持无写，候选未注入Runtime能力或导入当前配置。REA明文已核11路由和请求字段，原资料/官方候选仅本地；0HTTP/Android/新EXE，玩家库存/领取/赠送/生产尚未接。其他539技能/全部模式及原版、性能、断网、两小时、HarmonyOS和成熟交付未完ACTIVE。回执.cache/building-meeting-20261223/public-checkpoint-meeting-catalog-v1；无文件SHA/下载比较或下载恢复验收，仅据实际上传回执。
+
+
+## 2026-12-23 会客室来源实际上传
+
+会客室显式版本来源加载源码5bf5fc8已据实际回执上传Public MIT maine0d8f60，treef0e99f7/父e95fe32；25上传对象/1626自有文件/569源码历史提交、4327720字节历史包，27新Git对象/17新blob审查过，单次非强制CAS成功。23新+2受影响旧不同检查通过，共25成功/0失败，3Python Ruff及晚改测试过，不为回执重跑。V077新本地副本实际加载49线索/7类型，四次直接sync、cold及新本地SQL来源/规则/完整user一致，旧23表manifest、全部138表和原源SQL/配置保持。仅来源可加载，玩家库存/领取/赠送/生产尚未实现，0ASGI/Android/新EXE。全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。回执.cache/building-meeting-source-20261223/public-checkpoint-meeting-source-v1，无文件SHA/下载校验或下载恢复，只记录实际上传，不称原版或恢复通过。

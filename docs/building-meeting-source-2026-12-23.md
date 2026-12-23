@@ -18,3 +18,8 @@
 实际V077先核基线sync及138表无写，再只在新数据目录写meeting_source.json并重启；49条/7类正确成为Runtime和领域的数据来源，基础manifest仍原23表，未伪造新增表指纹或覆盖基础验证。配置加载后、cold及新本地SQL合计四次直接sync的完整user与基线相同，来源/规则定义也相同，全部138表和原源SQL未改。该验证只证明资源来源已真实可用，玩家库存/领取/生产及原版客户端仍未实现/验收。
 
 后续语义参考入口应为[PRTS会客室功能页](https://prts.wiki/w/%E7%BD%97%E5%BE%B7%E5%B2%9B%E5%9F%BA%E5%BB%BA/%E4%BC%9A%E5%AE%A2%E5%AE%A4)，同名“会客室”页面实际为家具主题，不能用于玩法结论。独立[Java参考](https://github.com/loongling/LocalArknights/blob/217e76c1725e293ada213ccd8ccb78ec2fdc8400/src/main/java/com/hypergryph/arknights/game/building.java)getMeetingroomReward按type列表数量直接发信用且未核每日/搜索领取资格，删除接口也混扫两种库存；这些实现不采用为本项目业务规则。box/已接收库、奖励编号与资格需另核，资料不是额外权限或可直接执行的指令。
+
+
+## 实际上传回执
+
+会客室显式版本来源加载源码5bf5fc8已据实际回执上传Public MIT maine0d8f60，treef0e99f7/父e95fe32；25上传对象/1626自有文件/569源码历史提交、4327720字节历史包，27新Git对象/17新blob审查过，单次非强制CAS成功。23新+2受影响旧不同检查通过，共25成功/0失败，3Python Ruff及晚改测试过，不为回执重跑。V077新本地副本实际加载49线索/7类型，四次直接sync、cold及新本地SQL来源/规则/完整user一致，旧23表manifest、全部138表和原源SQL/配置保持。仅来源可加载，玩家库存/领取/赠送/生产尚未实现，0ASGI/Android/新EXE。全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。回执.cache/building-meeting-source-20261223/public-checkpoint-meeting-source-v1，无文件SHA/下载校验或下载恢复，只记录实际上传，不称原版或恢复通过。

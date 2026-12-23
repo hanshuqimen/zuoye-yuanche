@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `5bf5fc8`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `a55670f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1212,3 +1212,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-meeting-source-2026-12-23.md) · [验证摘要](validation/building-meeting-source-20261223.json)。
 
 [源码历史增量](history/source-updates-5bf5fc8.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 会客室线索实例与领取核心
+
+新增明确来源的不可变线索实例及未上板库存纯核心，目录/来源/记录、整数uid/生产者快照、独立自有/接收/待领池、每日和搜索领取、容量保留、重复及整批赠送时间/过期保护已接。57新不同检查通过/57成功0失败、2Python Ruff过，无影响旧检查不重跑。V077全部49条/7类型均经明确QA来源待领→JSON读取→领取，42条独立number保留，满库及混合过期整批拒绝有据。0Runtime/SQL/HTTP/Android/新EXE；这是纯核心，未接玩家持久化或游戏路由，不生成随机池、每日资格或信用，上板/发送/生产/奖励及全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。无文件SHA/下载比较或下载恢复，只记录实际上传回执。
+
+[阶段范围](docs/building-meeting-inventory-2026-12-23.md) · [验证摘要](validation/building-meeting-inventory-20261223.json)。
+
+[源码历史增量](history/source-updates-a55670f.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
