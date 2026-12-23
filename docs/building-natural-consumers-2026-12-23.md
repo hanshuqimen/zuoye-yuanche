@@ -18,3 +18,8 @@
 实际v1在选择两个一级可用功能舱处抛ValueError，保留入口已过三请求及SQL。只读核表记录layout-facts-v1/progression-facts-v2：WORKSHOP1要求TRADING1，HIRE1要求WORKSHOP1；CONTROL2要求五个一级功能设施，CONTROL3要求六个。v2正常建造POWER/MANUFACTURE/TRADING/WORKSHOP/DORMITORY，再升中枢2，建MEETING后升中枢3，才清理B2并建HIRE；交通及中枢不纳入FUNCTIONAL统计，按匹配目录查证，不把合成布局推广为官方楼层。材料/许可按明确报价补齐，真实无人机不足时只前推候选虚拟时间等基础充能，未修改无人机余额或准备整套基建/AP。
 
 普通首次公招干员发放匹配心情上限一次，办公室余额及既有工作者心情不重填；该自然来源与先前显式准备基线新增干员0AP契约分别保持。累计71请求、两次SQL冷开及全138表/完整user证据在actual-natural-office-v2。原版画面、全部模式及最终发行未验；下一保存检查点后接尚缺会客室消费者。
+
+
+## 实际上传回执
+
+普通新基建联合消费者源码6fcb1bb已据实际回执上传Public MIT main3413991，treef2c0663/父068fda2；24上传对象/1612自有文件/567源码历史提交、4129768字节历史包，25新Git对象/16新blob审查过，单次非强制CAS成功。9新+6受影响旧不同检查通过，共15成功执行/5历史夹具失败保留，2Python Ruff过。V077隔离累计71 ASGI、普通入口15清理/7建造/2中枢升级、一次基础充能虚拟等待、12小时联络及刷新保留216000积分、新公招首次AP上限发放一次、完整delta/拒绝和缓存138表不变、cold/新本地SQL完整user和138表一致有据，旧行除候选时钟保持，源SQL未改。v1误认一级中枢两个功能舱而停，v2依匹配B1/B2/B3中枢1/3/4和加工站/会客室前置续验，已过入口不重做。旧准备/旧自然基线及缺可选目录数据保留契约，新建三目录齐全才启用；QA仅主线计数和准确材料/许可，无GM基建/AP/采用，会客室仅建造前置不称线索玩法完成。0Android/新EXE，原版消费、539技能/其他消费者/全部模式和性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。回执.cache/building-natural-consumers-20261223/public-checkpoint-natural-consumers-v1；无文件SHA/下载校验或下载恢复，仅据实际上传回执。

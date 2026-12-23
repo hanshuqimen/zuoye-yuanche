@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "distinct_passed": 47,
+  "new_distinct_passed": 45,
+  "related_old_distinct_passed": 2,
+  "successful_executions": 47,
+  "historical_failed_executions": 0,
+  "passed_test_ids": [
+    "tests.test_building_construction.test_runtime_exposes_versioned_catalog_without_initializing_a_base",
+    "tests.test_building_hire.test_bad_declared_office_source_is_rejected_before_opening_existing_save",
+    "tests.test_building_meeting_catalog.test_bad_declared_table_is_rejected_before_opening_or_migrating_a_save",
+    "tests.test_building_meeting_catalog.test_catalog_is_immutable_and_input_or_returned_definition_changes_cannot_rewrite_it",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[bad-bonus]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[bad-credit-item]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[boolean-board]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[boolean-staff]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[duplicate-bonus]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[duplicate-id]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[duplicate-pair]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[duplicate-room-policy]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[duplicate-type-number]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[fold-infinite]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[missing-board-field]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[missing-credit-item]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[missing-point]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[missing-type-records]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[noncontiguous-type-number]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[phase-mismatch]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[point-bool]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[slot-category]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[slot-size]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-clue-field]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-number]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-phase-field]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-slot]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-table-field]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[unknown-type]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[worker-nan]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[zero-inventory]",
+    "tests.test_building_meeting_catalog.test_declared_bad_source_is_rejected_without_changing_input[zero-phase-speed]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[capacity]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[communication-duration]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[credit-bonus]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[receive-bonus]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[record-number]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[source]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[speed]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[type-number]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[variant-name]",
+    "tests.test_building_meeting_catalog.test_each_consumed_source_change_requires_a_new_rule_identity[visitor-text]",
+    "tests.test_building_meeting_catalog.test_missing_optional_table_never_advertises_a_clue_inventory",
+    "tests.test_building_meeting_catalog.test_record_variants_and_type_display_numbers_remain_independent",
+    "tests.test_building_meeting_catalog.test_runtime_exposes_the_declared_catalog_without_creating_a_base_or_clue_wallet",
+    "tests.test_building_meeting_catalog.test_source_validation_rejects_a_declared_clue_table_without_its_building_source",
+    "tests.test_building_meeting_catalog.test_unordered_records_have_stable_definitions_but_stage_order_is_preserved"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0077_building_hire unchanged",
+    "tables": 138,
+    "candidate_clues": 49,
+    "candidate_types": 7,
+    "variants": {
+      "RHINE": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 1
+      },
+      "PENGUIN": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 2
+      },
+      "BLACKSTEEL": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 3
+      },
+      "URSUS": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 4
+      },
+      "GLASGOW": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 5
+      },
+      "KJERAG": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 6
+      },
+      "RHODES": {
+        "records": 7,
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type_number": 7
+      }
+    },
+    "independent_nonmatching_record_numbers_preserved": 42,
+    "three_stages_and_slot_match": true,
+    "all_138_tables_unchanged": true,
+    "source_sql_unchanged": true,
+    "accepted_base_table_count": 23,
+    "candidate_imported_into_runtime": false,
+    "player_wallet_or_production_implemented": false,
+    "asgi_requests": 0,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 5,
+  "ruff_terminal_chunk": "a991a5",
+  "ruff_exit_code": 0,
+  "ruff_not_repeated_for_receipt": true,
+  "schema": "0077_building_hire unchanged",
+  "meeting_catalog_implemented": true,
+  "player_wallet_or_production_implemented": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "2a601d5ed9555698135fbc9cd3e5b24306536a0c",
+  "old_exe_schema": "0042_squad_templates"
+}
