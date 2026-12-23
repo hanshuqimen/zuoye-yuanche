@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `5af823f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `67e5ba3`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1244,3 +1244,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-meeting-exchange-2026-12-23.md) · [验证摘要](validation/building-meeting-exchange-20261223.json)。
 
 [源码历史增量](history/source-updates-5af823f.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 会客室交流任务
+
+真实已保存完整板交流开启事件接StartInfoShare任务，校验账号/当前时间/交流来源并保留GUIDE组、前置任务及关卡门槛；交流奖不混入限定信用商店的ReceiveSocialPoint次数/金额。12新+2受影响旧不同检查通过，14成功执行，3Python Ruff及晚改文件复核过。保留12夹具空奖励错误、5工具错误（缺seqnum及嵌套写锁）、1实际准备缺候选关卡来源409和1提取漏SUB假设失败，未放宽产品校验。V077 guide_53/guide_g_6/main_03-04、143表新本地副本，前置未满足不分配，明确QA准备前5组及具体候选关卡后12 ASGI（10正常200/2预期409）、第三次七类型交流计1、完整delta/防重/cold及原源SQL保持通过。schema0080未变，资格/来源明确QA，0Android/新EXE，真实访客/参与者、自然供给/发送/自动上板、旧非数字UID及全部模式/性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。无文件SHA/下载校验或下载恢复，仅实际上传回执。
+
+[阶段范围](docs/building-meeting-missions-2026-12-23.md) · [验证摘要](validation/building-meeting-missions-20261223.json)。
+
+[源码历史增量](history/source-updates-67e5ba3.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

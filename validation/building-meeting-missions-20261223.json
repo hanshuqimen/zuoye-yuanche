@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "distinct_passed": 14,
+  "new_distinct_passed": 12,
+  "related_old_distinct_passed": 2,
+  "successful_executions": 14,
+  "historical_failed_executions": 17,
+  "historical_fixture_setup_errors": 12,
+  "historical_test_harness_failures": 5,
+  "historical_actual_verifier_failures": 1,
+  "historical_target_inspection_failures": 1,
+  "passed_test_ids": [
+    "tests.test_building_meeting_exchange.test_reward_is_due_at_the_exact_deadline_and_is_not_the_reward_flag_value",
+    "tests.test_building_meeting_exchange.test_start_consumes_exact_board_instances_once_and_keeps_all_source_claim_receipts",
+    "tests.test_building_meeting_missions.test_a_fabricated_or_changed_start_event_cannot_advance_guide_progress[account]",
+    "tests.test_building_meeting_missions.test_a_fabricated_or_changed_start_event_cannot_advance_guide_progress[missing]",
+    "tests.test_building_meeting_missions.test_a_fabricated_or_changed_start_event_cannot_advance_guide_progress[payload]",
+    "tests.test_building_meeting_missions.test_a_fabricated_or_changed_start_event_cannot_advance_guide_progress[time]",
+    "tests.test_building_meeting_missions.test_cached_retries_and_rejected_new_keys_do_not_add_another_guide_count",
+    "tests.test_building_meeting_missions.test_claimed_predecessor_allows_only_a_later_real_exchange_to_count",
+    "tests.test_building_meeting_missions.test_complete_exchange_start_advances_one_guide_unit_and_the_complete_delta",
+    "tests.test_building_meeting_missions.test_concurrent_start_keys_produce_one_exchange_and_one_guide_count",
+    "tests.test_building_meeting_missions.test_exchange_rewards_do_not_increment_shop_credit_amount_or_receipt_counters",
+    "tests.test_building_meeting_missions.test_failure_after_guide_progress_rolls_back_consumption_and_every_table",
+    "tests.test_building_meeting_missions.test_guide_progress_and_exchange_source_survive_cold_without_replaying_the_event",
+    "tests.test_building_meeting_missions.test_start_does_not_allocate_future_groups_or_bypass_the_stage_gate"
+  ],
+  "actual_data": {
+    "passed": true,
+    "tables": 143,
+    "schema_unchanged": "0080_building_meeting_exchange",
+    "mission_id": "guide_53",
+    "group_id": "guide_g_6",
+    "target_stage": "main_03-04",
+    "explicit_qa_predecessor_groups": [
+      "guide_g_1",
+      "guide_g_2",
+      "guide_g_3",
+      "guide_g_4",
+      "guide_g_5"
+    ],
+    "asgi_requests": 12,
+    "requests": [
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 409,
+        "expected": 409
+      }
+    ],
+    "guide_increment": 1,
+    "third_distinct_exchange": true,
+    "complete_delta": true,
+    "retries_refusals_and_cold_preserve_count": true,
+    "source_sql_unchanged": true,
+    "explicit_qa_not_natural_progression": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 3,
+  "ruff_validation": {
+    "initial_three_files": "f6f0d3/0",
+    "late_changed_test": "169b39/0"
+  },
+  "schema": "0080_building_meeting_exchange unchanged",
+  "guide_exchange_mission_transactions_implemented": true,
+  "exchange_credit_does_not_count_as_shop_collection": true,
+  "natural_eligibility_or_production": false,
+  "visitor_sources_or_participant_claims": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "67e5ba38771471be27b8b4d4c0073f04df28909d",
+  "old_exe_schema": "0042_squad_templates"
+}

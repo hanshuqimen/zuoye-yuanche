@@ -138,7 +138,25 @@ def start(ctx):
     ctx.session.add(row)
     ctx.session.flush()
     meeting.history(ctx)
+    from terralocal.server.domain.guide_missions import record
+
+    record(ctx, ctx.session.get(m.DomainEvent, row.event_id))
     return {}
+
+
+def require_start_event(ctx, event):
+    """Only a persisted, current-account complete-board start can advance GUIDE."""
+    from terralocal.server.domain import building_meeting as meeting
+
+    state = meeting.history(ctx)
+    saved = ctx.session.get(m.DomainEvent, event.id)
+    if (state is None or saved is None or event.event_type != STARTED or saved.event_type != STARTED
+            or event.account_id != ctx.account_id or saved.account_id != ctx.account_id
+            or event.occurred_at != ctx.now or saved.occurred_at != event.occurred_at
+            or not same_json_value(saved.payload, event.payload)
+            or not any(row.event_id == event.id and row.started_at == event.occurred_at
+                for row in state.exchange.records)):
+        raise DomainError('BUILDING_MEETING_MISSION_SOURCE_INVALID', '交流任务缺少当前账号的真实开启来源', 503)
 
 
 def claim(ctx):

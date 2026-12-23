@@ -5,7 +5,7 @@ from terralocal.server.domain.errors import DomainError
 from terralocal.server.persistence import models as m
 
 EVENTS = {"OperatorSkillLeveled", "SquadRenamed", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived",
-          "SkillMasteryCompleted"}
+          "SkillMasteryCompleted", "BuildingMeetingExchangeStarted"}
 
 
 def configured(data):
@@ -98,6 +98,10 @@ def record(ctx, event):
     source = configured(ctx.data)
     if source is None or event.event_type not in EVENTS | {"BattleFinished", "StoryStageFinished"}:
         return
+    if event.event_type == "BuildingMeetingExchangeStarted":
+        from terralocal.server.domain.building_meeting_exchange import require_start_event
+
+        require_start_event(ctx, event)
     reconcile(ctx)
     if event.event_type not in EVENTS:
         return  # Existing battle subscribers update eligible GUIDE rows once.
@@ -130,5 +134,7 @@ def record(ctx, event):
             amount = event.payload.get("amount")
             if type(amount) is not int or not 1 <= amount <= 2_000_000_000:
                 raise DomainError("GUIDE_CREDIT_SOURCE", "见习信用任务缺少有效收取数量", 503)
+        elif event.event_type == "BuildingMeetingExchangeStarted" and template == "StartInfoShare":
+            amount = 1
         if amount:
             saved[ident].progress = min(2_000_000_000, saved[ident].progress + amount)
