@@ -810,3 +810,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-23 会客室来源实际上传
 
 会客室显式版本来源加载源码5bf5fc8已据实际回执上传Public MIT maine0d8f60，treef0e99f7/父e95fe32；25上传对象/1626自有文件/569源码历史提交、4327720字节历史包，27新Git对象/17新blob审查过，单次非强制CAS成功。23新+2受影响旧不同检查通过，共25成功/0失败，3Python Ruff及晚改测试过，不为回执重跑。V077新本地副本实际加载49线索/7类型，四次直接sync、cold及新本地SQL来源/规则/完整user一致，旧23表manifest、全部138表和原源SQL/配置保持。仅来源可加载，玩家库存/领取/赠送/生产尚未实现，0ASGI/Android/新EXE。全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。回执.cache/building-meeting-source-20261223/public-checkpoint-meeting-source-v1，无文件SHA/下载校验或下载恢复，只记录实际上传，不称原版或恢复通过。
+
+
+## 2026-12-23 会客室线索领取纯核心实际上传
+
+会客室线索实例/未上板库存领取纯核心源码a55670f已据实际回执上传Public MIT main7f9ccaa，tree52a9203/父e0d8f60；25上传对象/1634自有文件/570源码历史提交、4489679字节历史包，26新Git对象/17新blob审查过，单次非强制CAS成功。来源/规则/记录、整数uid/生产者快照、独立自有/接收/待领池、每日/搜索领取、容量满保留、重复实例/来源及整批赠送未来/过期保护已接。57新不同检查通过/57成功0失败、2Python Ruff过，不重复无影响旧项。V077全部49条/7类型经明确QA来源待领→JSON读取→领取、42条独立number及容量/过期整批保护有据。0Runtime/SQL/HTTP/Android/新EXE，尚未接玩家持久化/路由、上板/发送/生产、自然资格/随机池/信用。schema0077及旧EXE0042保持，539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。回执.cache/building-meeting-inventory-20261223/public-checkpoint-meeting-inventory-v1；无文件SHA/下载比较或下载恢复，只记录实际上传回执。

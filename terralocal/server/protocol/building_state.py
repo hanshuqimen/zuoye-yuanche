@@ -145,4 +145,12 @@ def snapshot(ctx):
         if set(hiring) != set(result['rooms'].get('HIRE', {})):
             raise DomainError('BUILDING_HIRE_STATE_INVALID', '办公室房间与联络来源不匹配', 503)
         result['rooms'].setdefault('HIRE', {}).update(hiring)
+    from terralocal.server.domain.building_meeting import snapshot as meeting_snapshot
+
+    clues = meeting_snapshot(ctx)
+    if clues is not None:
+        if set(clues) != set(result['rooms'].get('MEETING', {})):
+            raise DomainError('BUILDING_MEETING_STATE_INVALID', '会客室房间与线索来源不匹配', 503)
+        for slot, fields in clues.items():
+            result['rooms']['MEETING'][slot].update(fields)
     return result

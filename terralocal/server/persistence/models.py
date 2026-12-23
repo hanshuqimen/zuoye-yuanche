@@ -1932,6 +1932,39 @@ class AuditLog(Base):
     created_at: Mapped[int] = mapped_column(Integer)
 
 
+class BuildingClueGrant(Base):
+    __tablename__ = 'building_clue_grants'
+    __table_args__ = (UniqueConstraint('account_id', 'origin', 'source_ref'), UniqueConstraint('account_id', 'sequence'),
+        CheckConstraint("origin IN ('DAILY','SEARCH','GIFT')"), CheckConstraint('offered_at >= 0 AND sequence > 0'))
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), primary_key=True)
+    clue_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    owner_uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    source_identity: Mapped[str] = mapped_column(String(128))
+    origin: Mapped[str] = mapped_column(String(16))
+    source_ref: Mapped[str] = mapped_column(String(128))
+    room_version_id: Mapped[str] = mapped_column(ForeignKey('building_room_versions.id', ondelete='RESTRICT'))
+    offered_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+
+
+class BuildingClueClaim(Base):
+    __tablename__ = 'building_clue_claims'
+    __table_args__ = (ForeignKeyConstraint(['account_id', 'clue_id'],
+        ['building_clue_grants.account_id', 'building_clue_grants.clue_id'], ondelete='RESTRICT'),
+        UniqueConstraint('account_id', 'sequence'), CheckConstraint("pool IN ('OWN','RECEIVED')"),
+        CheckConstraint('claimed_at >= 0 AND sequence > 0'))
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), primary_key=True)
+    clue_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    pool: Mapped[str] = mapped_column(String(16))
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+
+
 class BuildingNaturalSource(Base):
     __tablename__ = 'building_natural_sources'
     __table_args__ = (CheckConstraint('initialized_at >= 0'),)

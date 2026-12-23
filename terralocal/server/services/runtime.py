@@ -268,6 +268,9 @@ class StartupInputs:
         from terralocal.server.domain.building_hire import preflight as hire_preflight
 
         hire_preflight(self.data, database_path)
+        from terralocal.server.domain.building_meeting import preflight as meeting_preflight
+
+        meeting_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

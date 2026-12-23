@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `a55670f`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `8b7fba2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1220,3 +1220,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-meeting-inventory-2026-12-23.md) · [验证摘要](validation/building-meeting-inventory-20261223.json)。
 
 [源码历史增量](history/source-updates-a55670f.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 会客室账号来源与领取事务
+
+新增0078线索来源/领取两表，账号/UID/目录/来源/房间/事件和序号绑定，接getClueBox/getDailyClue/receiveClueToStock、全量增量、跨登录幂等/并发及启动保护。53新+4受影响旧不同检查通过，共58成功执行/2历史失败保留，夹具注册修改后仅补1个受影响cold代表；11Python静态检查分批覆盖，F811修正单文件过。V077明确新QA账号/房间/5线索来源，12 ASGI（7正常200/3预期409/2预期422）、4领取含内部搜索、完整delta/只读箱无写/140表拒绝及失败回滚、cold和新本地SQL完整user/来源一致，旧138表除迁移版本戳保持，旧用户及源SQL未改。发现hex UID不兼容int，修复新区数字字符串分配及冲突重试；旧非数字UID不改号、线索身份兼容仍未完成并明确拒绝，不猜别名。准备来源留审计，不称自然每日/搜索/好友供给，信用、上板、到期完整生命周期/原版/新EXE及539技能/其他消费者/全部模式和性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。无文件SHA/下载校验或下载恢复，只记录上传回执。
+
+[阶段范围](docs/building-meeting-save-2026-12-23.md) · [验证摘要](validation/building-meeting-save-20261223.json)。
+
+[源码历史增量](history/source-updates-8b7fba2.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "distinct_passed": 57,
+  "new_distinct_passed": 53,
+  "related_old_distinct_passed": 4,
+  "successful_executions": 58,
+  "historical_failed_executions": 2,
+  "passed_test_ids": [
+    "tests.test_building_hire_transactions.test_refresh_receipt_is_account_scoped_across_a_new_login",
+    "tests.test_building_meeting_recovery.test_0077_migration_adds_only_empty_clue_tables_and_keeps_every_old_row",
+    "tests.test_building_meeting_recovery.test_a_saved_source_cannot_be_loaded_without_its_matching_catalog",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[claim-event]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[claim-pool]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[definition]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[grant-event]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[missing-table]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[orphan-event]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[room]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[sequence]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[source]",
+    "tests.test_building_meeting_recovery.test_bad_saved_sources_are_refused_before_migration_or_other_writes[version]",
+    "tests.test_building_meeting_recovery.test_cold_start_and_a_new_local_sql_copy_preserve_sources_claims_and_full_user",
+    "tests.test_building_meeting_recovery.test_full_own_stock_keeps_daily_source_and_received_gifts_use_their_own_pool",
+    "tests.test_building_meeting_recovery.test_legacy_hex_uid_keeps_login_and_base_progress_but_is_not_silently_renumbered",
+    "tests.test_building_meeting_recovery.test_new_accounts_use_unique_decimal_uids_without_changing_existing_identity",
+    "tests.test_building_meeting_recovery.test_new_table_failure_rolls_back_the_entire_migration",
+    "tests.test_building_meeting_recovery.test_self_source_requires_the_owners_uid_and_actual_producer_snapshot",
+    "tests.test_building_meeting_recovery.test_uid_allocation_retries_collisions_and_reports_exhaustion_without_writes",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[-1]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[0]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[123]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[2147483648]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[None]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[True]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[\\uff11\\uff12\\uff13]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[]",
+    "tests.test_building_meeting_recovery.test_unrepresentable_uid_never_gets_a_guessed_alias[aaaaaaaaaaaaaaaaaaaaaaaa]",
+    "tests.test_building_meeting_save.test_a_changed_event_is_rechecked_in_the_same_context_and_rolled_back",
+    "tests.test_building_meeting_save.test_a_later_failure_rolls_back_claim_event_receipt_and_every_other_write",
+    "tests.test_building_meeting_save.test_another_account_cannot_claim_or_inspect_the_owners_sources",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body0]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body1]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body2]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body3]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body4]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body5]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body6]",
+    "tests.test_building_meeting_save.test_bad_dto_never_enters_the_account_transaction[body7]",
+    "tests.test_building_meeting_save.test_box_and_received_pool_stay_separate_and_claims_keep_source_order",
+    "tests.test_building_meeting_save.test_concurrent_daily_requests_have_only_one_claim[False]",
+    "tests.test_building_meeting_save.test_concurrent_daily_requests_have_only_one_claim[True]",
+    "tests.test_building_meeting_save.test_daily_claim_projects_the_real_instance_and_full_delta_without_credit",
+    "tests.test_building_meeting_save.test_daily_receipt_survives_a_new_local_login",
+    "tests.test_building_meeting_save.test_daily_request_does_not_accept_a_client_selected_clue",
+    "tests.test_building_meeting_save.test_empty_box_is_read_only_and_no_daily_source_cannot_create_a_reward",
+    "tests.test_building_meeting_save.test_local_preparation_is_audited_and_a_source_cannot_be_reissued",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[duplicate]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[expired]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[future]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[missing]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[owned]",
+    "tests.test_building_meeting_save.test_overlapping_concurrent_gift_batches_do_not_partially_accept_the_loser",
+    "tests.test_building_meeting_source.test_empty_server_without_a_declared_source_keeps_its_data_preparation_entry",
+    "tests.test_building_meeting_source.test_source_is_an_explicit_startup_snapshot_and_preserves_old_database_rows",
+    "tests.test_building_natural_consumers.test_new_ordinary_entry_binds_empty_v6_once_without_gm_or_a_free_contact"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0078_building_meeting_clues",
+    "tables": 140,
+    "source_tables": 138,
+    "additive_migration_keeps_old_rows_except_stamp": true,
+    "prepared_clues": 5,
+    "claims": 4,
+    "asgi_requests": 12,
+    "requests": [
+      {
+        "path": "/building/getClueBox",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getDailyClue",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 422,
+        "expected": 422
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getClueBox",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getDailyClue",
+        "status": 422,
+        "expected": 422
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "internal_search_commands": 1,
+    "complete_delta_applied": true,
+    "read_box_no_sql_writes": true,
+    "no_credit_granted": true,
+    "relogin_receipt_reused": true,
+    "whole_140_table_rejection_and_rollback": true,
+    "cold_and_new_local_sql_keep_full_user_and_source": true,
+    "old_user_and_source_sql_unchanged": true,
+    "new_account_numeric_uid": true,
+    "natural_eligibility_or_production": false,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 11,
+  "ruff_validation": {
+    "initial_9_file_pass": "0ff245/0",
+    "final_11_file_scan": "df4e19/1",
+    "only_final_scan_diagnostics": "9 F811 diagnostics in test_building_meeting_recovery.py fixture import",
+    "remaining_10_files_without_diagnostics": true,
+    "corrected_test_file_pass": "a97777/0",
+    "unchanged_files_not_repeated": true
+  },
+  "schema": "0078_building_meeting_clues",
+  "meeting_player_claims_implemented": true,
+  "natural_eligibility_or_production": false,
+  "legacy_non_numeric_uid_not_renumbered": true,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "8b7fba2deff182e20952538fcdebfdfa8b093650",
+  "old_exe_schema": "0042_squad_templates"
+}

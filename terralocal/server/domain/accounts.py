@@ -17,6 +17,15 @@ from terralocal.server.persistence import models as m
 PASSWORDS = PasswordHasher()
 
 
+def _new_uid(session):
+    """Local allocation policy: decimal string also representable by client int fields."""
+    for _ in range(16):
+        value = str(10_000_000 + secrets.randbelow(2_147_483_647 - 10_000_000 + 1))
+        if session.scalar(select(m.Account.id).where(m.Account.uid == value)) is None:
+            return value
+    raise DomainError('UID_ALLOCATION_FAILED', '本地数字UID分配冲突，请重试', 503)
+
+
 def _full_roster_target(definition: dict) -> dict:
     """Compute valid GM targets from this character's actual upgrade conditions."""
     potential = definition.get("maxPotentialLevel")
@@ -123,7 +132,7 @@ def create_account(session, data, name: str, preset: str = "Vanilla", password: 
     if session.scalar(select(m.Account.id).where(m.Account.name == name)):
         raise DomainError("ACCOUNT_EXISTS", "账号名称已存在", 409)
     now = ServerClock(session.get(m.ServerClockState, 1)).now()
-    account = m.Account(uid=secrets.token_hex(12), name=name, preset=preset, created_at=now,
+    account = m.Account(uid=_new_uid(session), name=name, preset=preset, created_at=now,
                         password_hash=PASSWORDS.hash(password) if password else None)
     session.add(account)
     session.flush()
