@@ -1893,3 +1893,21 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 0076/v5发电共享余额和原版URL/字段后台接线已验，工作区待提交上传。45新+41受影响旧不同检查具通过证据，共86；117成功执行/5历史失败保留并各有修复后通过，26个改动Python文件Ruff过。V077隔离24 ASGI、六小时制造贸易、建造清理/3笔跨版本无人机、完整delta、拒绝全138表回滚、cold及新本地SQL一致有据；验证缓存后的21业务/8旧路径和资格复制优化35相关检查均通过，未重跑无关检查或游玩。事务内逐字段/关联查询验证复用与纯资格校验减少重复轨迹/目录复制，优化后两轮各5读+5新QA加速有完整user、delta、相位及SQL证据。末轮同步中位295.231ms/样本P95 588.427ms，加速中位631.520ms/P95 958.283ms，仍未达到完整性能目标，不能称原版或性能验收。539技能/其他消费者/正工作AP/训练协助/特殊单、全部模式及原版/断网/两小时/HarmonyOS/新EXE仍未完成，完整目标ACTIVE。
 
 实际证据：.cache/building-power-ledger-20261222/validation-summary-v1.json；memo-business-regression-v2=21/0、memo-legacy-regression-v2=8/0、qualification-perf-regression-v1=35/0；latency-memo-v1与latency-qualification-v2的latency-summary.json均passed，完整回滚/源SQL/相位断言有据。最终Ruff工具21787c exit0/26文件。详细范围见docs/building-power-ledger-2026-12-22.md。本次无Android/新战斗、无文件SHA/下载或下载恢复，未产生新EXE；STATE旧文归档STATE-before-power-ledger-verified-20261223.md。
+
+
+## 2026-12-23 发电共享账本实际上传
+
+发电共享无人机0076/v5及事务内验证复用源码7d5a142已据实际回执上传Public MIT mainad6ef4e，tree5b52767/父70dc9be；51上传对象/1580自有文件/563源码历史提交、4055548字节历史包，56新Git对象/43新blob审查过，单次非强制CAS成功。45新+41受影响旧不同检查具通过证据，共86；117成功执行/5历史失败保留，26Python Ruff过。V077隔离24 ASGI、六小时制造贸易、3混合无人机、全量增量/全138表回滚、cold及新本地SQL一致有据；验证复用21业务/8旧路径及资格优化35相关分支通过。末轮五样本同步中位295.231ms/P95 588.427ms，加速631.520ms/958.283ms，完整性能目标仍未达到。0 Android/新EXE，原版消费/539技能及其他消费者、全部模式和最终成熟目标未完ACTIVE。回执.cache/building-power-ledger-20261222/public-checkpoint-power-ledger-v1；无文件SHA/下载校验或下载恢复，仅据上传回执，不冒称原版或远程恢复通过。
+
+## 2026-12-23 办公室来源与新阶段
+
+当前转入办公室：冻结V077明文表humanResourceLimit=4320000、三阶段resSpeed100/refreshTimes3，明确公招锁定提示为办公室2/3级开放第3/4槽，现有实现只开前两槽。已核REA明文类型/字段与PRTS，参考Java的分级1/2/3容量和初始填满不符匹配表，不采用。工作区新增严格HireRules、精确联络积分纯核心，以及完成房间版本驱动的额外槽位联动；尚待检查，未上传。联络余额/刷新标签事务、联合AP与技能消费者/原版仍未接完，v4/v5缺消费者拒绝保持。
+
+报告docs/building-hire-2026-12-23.md；明文笔记.cache/building-hire-20261223/clear-source-notes-v1.json及contract-notes-v1.json。只读明文声明，不处理受保护方法；0Android/新战斗，无文件SHA/下载验收。上一实际上传仍7d5a142/Public ad6ef4e，旧EXE0042保持，完整目标ACTIVE。
+
+
+## 2026-12-23 办公室额外公招槽位验证
+
+办公室匹配规则/额外公招槽位和纯联络积分核心已在工作区验证，待提交上传。完成办公室2/3级分别开放第3/4槽；保持初始0-2门槛、既有标签/结果、已初始化来源及账号隔离，Runtime修改/全量和公招原版URL联动。38新+3受影响旧不同检查通过，共41成功；7历史夹具失败保留，8Python Ruff过。V077隔离18 ASGI（16正常200/两预期409）、办公室升级/第四槽开始加急领取/两个解锁事件、完整delta/138表拒绝回滚/cold及新本地SQL一致有据，全部旧行及源SQL保持、无时钟例外；房间、0-2、材料和许可为明确QA。三阶段联络上限均3、基础12小时的纯数学已核，未填满初值；联络钱包/标签刷新事务及联合AP技能消费者尚未接，原版消费/新EXE未验。完整目标ACTIVE，539技能/其他消费者/全部模式及性能、断网、两小时、HarmonyOS仍未完。
+
+证据.cache/building-hire-20261223/validation-summary-v1.json，actual-office-slots-v1/verification.json；source-v1=30过，slots-v1=2过6失败，fixture-v2只补6项=5过1失败，initial-v3只补1项过，related-legacy-v1=3过。非零建造的原错误预期ID已撤回并另记未支持，不冒充原测试通过；失败及SQL现场保留。Ruff50cc45首诊断、14d7b8最终8文件过；实际72967/643556 exit0。详细报告docs/building-hire-2026-12-23.md，旧STATE已归档STATE-before-office-verified-20261223.md。

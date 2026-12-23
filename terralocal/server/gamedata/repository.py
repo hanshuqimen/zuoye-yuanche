@@ -117,6 +117,9 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.building_power import validate_table as validate_power
 
         validate_power(tables["building_data"])
+        from terralocal.server.gamedata.building_hire import validate_table as validate_hire
+
+        validate_hire(tables["building_data"], constants=tables.get("gamedata_const"))
     if "retro_table" in tables:
         from terralocal.server.gamedata.retro import RetroCatalog
         from terralocal.server.gamedata.stage_selection import StageCatalog
@@ -584,6 +587,12 @@ class GameData:
     @cached_property
     def building_power_rules(self):
         from terralocal.server.gamedata.building_power import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_hire_rules(self):
+        from terralocal.server.gamedata.building_hire import catalog
 
         return catalog(self)
 

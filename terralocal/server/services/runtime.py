@@ -225,6 +225,7 @@ class StartupInputs:
         self.construction_catalog = self.data.construction_catalog if self.data else None
         self.building_natural_catalog = self.data.building_natural_catalog if self.data else None
         self.building_skill_effects_catalog = self.data.building_skill_effects_catalog if self.data else None
+        self.building_hire_rules = self.data.building_hire_rules if self.data else None
         self.room_state_catalog = self.data.room_state_catalog if self.data else None
         self.building_access_catalog = self.data.building_access_catalog if self.data else None
         self.initial_furniture_catalog = self.data.initial_furniture_catalog if self.data else None
@@ -481,6 +482,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.building_natural import refresh as refresh_natural
 
             refresh_natural(ctx)
+            from terralocal.server.domain.recruitment import reconcile_office
+
+            reconcile_office(ctx)
             if preserve_result_ts:
                 response_ts = result.get("ts")
                 if type(response_ts) is not int or not 0 <= response_ts < 2**63:
@@ -593,6 +597,10 @@ class Runtime(StartupInputs):
 
             refreshed_morale = refresh_morale(ctx)
             if refresh_natural(ctx) or refreshed_morale:
+                ctx.profile.revision += 1
+            from terralocal.server.domain.recruitment import reconcile_office
+
+            if reconcile_office(ctx):
                 ctx.profile.revision += 1
             return {"result": 0, "user": SyncDataAssembler(ctx).assemble(), "ts": ctx.now,
                     "revision": ctx.profile.revision}

@@ -21,11 +21,47 @@ def catalog(ctx):
     return ctx.data.recruitment
 
 
-def sync_slots(ctx) -> None:
-    config = catalog(ctx)
+def _initial_open(ctx):
     account = ctx.session.get(m.Account, ctx.account_id)
     stage = ctx.session.get(m.StageProgress, (ctx.account_id, "main_00-02"))
-    open_initial = account.preset != "Vanilla" or bool(stage and stage.stars >= 2)
+    return account.preset != "Vanilla" or bool(stage and stage.stars >= 2)
+
+
+def reconcile_office(ctx):
+    """Unlock initialized extra slots from completed, validated office versions."""
+    source = getattr(ctx.data, 'building_hire_rules', None)
+    if source is None or not source.slot_levels:
+        return False
+    locked = [row for row in ctx.rows(m.RecruitSlot)
+        if row.slot in source.slot_levels and row.state == 'LOCK' and row.available_tags]
+    if not locked or not _initial_open(ctx):
+        return False
+    if ctx.session.get(m.NativeBuildingAccount, ctx.account_id) is None:
+        return False
+    from terralocal.server.domain.building_construction import history
+
+    state, _, versions, _ = history(ctx)
+    if state is None:
+        return False
+    completed = [row for row in versions if row.room_id == 'HIRE' and row.state == 'COMPLETED'
+                 and row.completed_at is not None and row.completed_at <= ctx.now]
+    if not completed:
+        return False
+    office = max(completed, key=lambda row: (row.level, row.sequence))
+    changed = False
+    for slot in locked:
+        required = source.slot_levels[slot.slot]
+        if office.level >= required:
+            slot.state = 'IDLE'
+            ctx.emit('RecruitOfficeSlotUnlocked', slot_id=slot.slot, room_version_id=office.id,
+                office_level=office.level, required_level=required, rules_hash=source.hash)
+            changed = True
+    return changed
+
+
+def sync_slots(ctx) -> None:
+    config = catalog(ctx)
+    open_initial = _initial_open(ctx)
     for slot_id in range(4):
         slot = ctx.session.get(m.RecruitSlot, (ctx.account_id, slot_id))
         if slot is None:
@@ -39,6 +75,7 @@ def sync_slots(ctx) -> None:
             slot.state = "IDLE" if slot_id < 2 and open_initial else "LOCK"
         elif slot_id < 2 and open_initial and slot.state == "LOCK":
             slot.state = "IDLE"
+    reconcile_office(ctx)
     ctx.session.flush()
 
 
