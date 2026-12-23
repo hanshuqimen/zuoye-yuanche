@@ -1,5 +1,9 @@
 # 统一开发与决定记录
 
+## 2026-12-23 会客室显式版本来源接线开工
+
+目录2a601d5/maine95fe32上传后，检查既有crisis_v2_supplements/rogue_content_specs输入模式，采用独立meeting_source.json绑定当前基础data_hash/data_version及来源ID/revision和完整clue_data。基础manifest/表和原校验保持，基础已含线索表时不允许补充覆盖；坏配置不忽略降级，在开库前拒绝。来源声明是明确本地配置，不冒称官方认证或新文件校验；未计算文件SHA。当前代码未验、未新增玩家库存/路由/迁移，报告docs/building-meeting-source-2026-12-23.md，完整目标ACTIVE。
+
 ## 2026-12-23 会客室不可变目录接线开工
 
 从当前实物确认49条实际为7类型各7个number，clueTypes.clueNumber和clues.number独立，不按字段相似性过滤42条。开始MeetingRules：只在声明clue_data时提供能力，严格校验房间/舱位/阶段、类型和记录引用、信用与全部常量，冻结记录和目录；接可选表结构检查及Runtime开库前加载。当前代码未验，尚无玩家库存或游戏接口；资料和合成夹具分开，旧23表配置不自动增表或改变来源。详见docs/building-meeting-2026-12-23.md，完整目标ACTIVE。
@@ -2739,3 +2743,15 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 会客室MeetingRules不可变目录、可选clue_data导入结构校验及Runtime开库前加载在工作区已验证，待提交上传。类型展示号与记录number独立，全部声明字段/信用/房间舱位/阶段/类型和记录引用严格校验；缺可选表不生成能力。45新+2受影响旧不同检查通过，共47成功/0失败，5Python Ruff终态a991a5/0，不为保存回执重跑。V077基于同一a550f5e明文候选49条/7类型，42条异于类型展示号的记录完整保留，三阶段/slot_36核对，当前已接受23表及全部138表/源SQL保持无写；实际只是候选目录，未导入当前运行配置或覆盖目录属性。0HTTP/Android/新EXE，玩家库存/领取/赠送/计时未实现，不能称线索玩法完成。全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付目标未完ACTIVE。
 
 报告docs/building-meeting-2026-12-23.md；证据.cache/building-meeting-20261223/validation-summary-v1.json、actual-catalog-v1/verification.json。实际64889已按同一句柄收取终态754d4b/0，未因先打印结果仍在途而重启。
+
+
+## 2026-12-23 会客室目录实际上传
+
+会客室不可变目录/可选clue_data校验及Runtime开库前加载源码2a601d5已据实际回执上传Public MIT maine95fe32，tree6c4f2a1/父3413991；28上传对象/1620自有文件/568源码历史提交、4152942字节历史包，30新Git对象/20新blob审查过，单次非强制CAS成功。45新+2受影响旧不同检查通过，共47成功/0失败，5Python Ruff终态a991a5/0，不为保存日志重跑。V077同一a550f5e明文候选49条/7类型全部保留，42条独立number不按类型展示号误删，三阶段和slot_36核对；当前23表配置及全部138表/源SQL保持无写，候选未注入Runtime能力或导入当前配置。REA明文已核11路由和请求字段，原资料/官方候选仅本地；0HTTP/Android/新EXE，玩家库存/领取/赠送/生产尚未接。其他539技能/全部模式及原版、性能、断网、两小时、HarmonyOS和成熟交付未完ACTIVE。回执.cache/building-meeting-20261223/public-checkpoint-meeting-catalog-v1；无文件SHA/下载比较或下载恢复验收，仅据实际上传回执。
+
+
+## 2026-12-23 会客室显式版本来源验证
+
+会客室显式meeting_source.json版本来源加载在工作区已验证，待提交上传；绑定完整基础data_hash/data_version、来源ID/revision和完整clue_data，基础已含线索表时拒绝补充覆盖，坏配置/JSON/版本在开库前拒绝。23新+2受影响旧不同检查通过，共25成功/0失败，3Python Ruff及晚改测试复核过，不为回执重跑。V077新本地副本真实加载49线索/7类型并供Runtime/领域使用，来源和目录不可变；四次直接sync读、cold/新本地SQL来源/规则/完整user一致，旧23表manifest、全部138表和原源SQL/配置保持。0ASGI/Android/新EXE，仍未实现玩家线索库存、领取、赠送或生产。全部539技能/其他消费者/全部模式和原版、性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。
+
+报告docs/building-meeting-source-2026-12-23.md；25检查和actual-source-v1均有实际终态，74859沿原句柄收取1033e1/0，不重复启动。基础与实际来源文件只在新项目内副本准备；无网络运行依赖或文件SHA。

@@ -46,6 +46,15 @@ class StartupInputs:
                              accepted_snapshot=accepted_snapshot) if settings.gamedata_hash else None
         if self.data:
             self.data.verify()
+        self.meeting_source = None
+        meeting_source_path = settings.data_dir / 'meeting_source.json'
+        if meeting_source_path.exists() or meeting_source_path.is_symlink() or meeting_source_path.is_junction():
+            from terralocal.server.gamedata.building_meeting_source import read_source as read_meeting_source
+
+            self.meeting_source = read_meeting_source(meeting_source_path, self.data)
+            self.data.building_meeting_rules = self.meeting_source.rules
+        if self.data:
+            self.data.meeting_source = self.meeting_source
         crisis_source_path = settings.data_dir / "crisis_v2_sources.json"
         if crisis_source_path.exists() or crisis_source_path.is_symlink():
             from terralocal.server.gamedata.crisis_v2_supplements import read_catalog
