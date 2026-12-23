@@ -301,9 +301,13 @@ def _capture(ctx, old, *, states=None, balances=None, allow_new_zero=False):
 
 def history(ctx, *, check_current=True):
     from terralocal.server.domain import building_construction as construction
+    from terralocal.server.domain import building_hire as hire
     from terralocal.server.domain import validation_memo as memo
 
     records = ctx.rows(m.BuildingMoraleVersion)
+    office_events = set(ctx.session.scalars(select(m.DomainEvent.id).where(
+        m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == hire.EVENT)))
+    hire.validate_links(records, office_events)
     actual = set(ctx.session.scalars(select(m.DomainEvent.id).where(
         m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == CHANGED)))
     if not records:
@@ -317,6 +321,7 @@ def history(ctx, *, check_current=True):
     inputs = {'native': base, 'rooms': rooms, 'staff': staff, 'diy': diy, 'records': records,
         'operators': ctx.rows(m.Operator), 'training': ctx.session.get(m.NativeTrainingRoom, ctx.account_id),
         'cursor': ctx.session.get(m.BuildingMoraleCursor, ctx.account_id), 'events': sorted(actual),
+        'office_events': sorted(office_events),
         'construction_witness': memo.witness(ctx, 'construction')}
 
     def check(get):
@@ -418,7 +423,9 @@ def _inputs(value):
         result = copy.deepcopy(result)
         result['production'] = production_state.input_signature(value['production'])
         for room in result['frame']['rooms'].values():
-            if room['kind'] == 'MANUFACTURE' or production_state.is_trading(value['production']) and room['kind'] == 'TRADING':
+            if (room['kind'] == 'MANUFACTURE'
+                    or production_state.is_trading(value['production']) and room['kind'] == 'TRADING'
+                    or production_state.is_hire(value['production']) and room['kind'] == 'HIRE'):
                 room['status'] = 'DERIVED'
     return result
 

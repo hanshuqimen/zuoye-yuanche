@@ -41,6 +41,7 @@ class Forecast:
     hire_pools: dict | None = None
     contacts_completed: dict | None = None
     hire_rates: dict | None = None
+    contact_deadlines: dict | None = None
 
 
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False):
@@ -156,6 +157,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     begin_ready(bonuses)
     boundaries, completed, consumed, orders = [], Counter(), Counter(), defaultdict(list)
     contacts_completed = Counter()
+    contact_deadlines, elapsed = {}, Fraction(0)
     # Fixed work rates are nonpositive. Each worker can become tired once; the
     # positive parts of all active capacity bonuses bound all future order slots.
     maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers)
@@ -214,7 +216,10 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             overflow += charge.overflow
         tired = base.advance_morale(rules, frame, duration, rates)
         for slot in hire_running:
+            before = hire_pools[slot]
             result = hire.advance(hire_rules, frame['rooms'][slot]['level'], hire_pools[slot], duration, hire_rates[slot])
+            if result.completed and slot not in contact_deadlines:
+                contact_deadlines[slot] = elapsed + (hire_rules.required_points - before.progress) / hire_rates[slot]
             hire_pools[slot] = result.pool
             contacts_completed[slot] += result.completed
         for slot in factory_running:
@@ -235,6 +240,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         stopped = (factory_running | trade_running | hire_running) - running_after
         boundaries.append(joint.Boundary(duration, tuple(sorted(tired, key=int)), tuple(sorted(stopped)), tuple(finished)))
         remaining -= duration
+        elapsed += duration
     labor_projection = (power.Projection(labor, power.speed(power_rules, rules, frame, bonuses), generated, stored, overflow)
         if power_rules is not None else None)
     policy = (HIRE_POWER_POLICY if power_rules is not None else HIRE_POLICY) if hire_rules is not None else (
@@ -245,4 +251,5 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
         {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
         policy=policy, labor=labor_projection, hire_pools=hire_pools,
-        contacts_completed=dict(contacts_completed) if hire_rules is not None else None, hire_rates=hire_rates)
+        contacts_completed=dict(contacts_completed) if hire_rules is not None else None, hire_rates=hire_rates,
+        contact_deadlines=contact_deadlines if hire_rules is not None else None)

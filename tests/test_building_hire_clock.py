@@ -178,3 +178,15 @@ def test_flags_without_a_contact_pool_and_positive_work_ap_are_still_explicit_re
     with pytest.raises(DomainError) as error:
         run(value, office_frame(), 1)
     assert error.value.code == 'BUILDING_SKILL_POSITIVE_WORK_AP_UNVERIFIED'
+
+
+def test_first_contact_deadline_is_distinct_from_the_full_pool_stop():
+    result = run(source(), office_frame(), 100)
+    assert result.contact_deadlines == {'office': F(100, 13)}
+    assert result.boundaries[0].duration == F(200, 13)
+
+
+def test_first_contact_deadline_accounts_for_a_prior_fatigue_speed_change():
+    result = run(source(), office_frame(ap=1), 100)
+    assert result.contact_deadlines == {'office': F(97, 10)}
+    assert result.boundaries[0].duration == 1

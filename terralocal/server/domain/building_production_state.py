@@ -13,6 +13,7 @@ TRAJECTORY_SCHEMA = 'building-production-morale-v2'
 TRADING_TRAJECTORY_SCHEMA = 'building-production-morale-v3'
 SKILL_TRAJECTORY_SCHEMA = 'building-production-morale-v4'
 POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
+HIRE_TRAJECTORY_SCHEMA = 'building-production-morale-v6'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -20,7 +21,13 @@ POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-z
 
 def is_joint(definition):
     return type(definition) is dict and definition.get('schema') in {
-        TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA}
+        TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA, HIRE_TRAJECTORY_SCHEMA}
+
+
+def is_hire(state):
+    from terralocal.server.domain.building_skill_state import is_hire as office
+
+    return office(state)
 
 
 def is_power(state):
@@ -36,13 +43,18 @@ def is_skilled(state):
 
 
 def is_trading(state):
-    from terralocal.server.domain.building_skill_state import POWER_TRADING_SCHEMA
+    from terralocal.server.domain.building_skill_state import HIRE_TRADING_SCHEMA, POWER_TRADING_SCHEMA
     from terralocal.server.domain.building_skill_state import TRADING_SCHEMA as skilled_trading
 
-    return type(state) is dict and state.get('schema') in {TRADING_STATE_SCHEMA, skilled_trading, POWER_TRADING_SCHEMA}
+    return type(state) is dict and state.get('schema') in {
+        TRADING_STATE_SCHEMA, skilled_trading, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA}
 
 
 def descriptor(state):
+    if is_hire(state):
+        from terralocal.server.domain.building_skill_state import HIRE_POLICY
+
+        return HIRE_TRAJECTORY_SCHEMA, HIRE_POLICY
     if is_power(state):
         from terralocal.server.domain.building_skill_state import POWER_POLICY
 

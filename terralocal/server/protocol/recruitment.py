@@ -25,14 +25,19 @@ class BoostRequest(SlotRequest):
     buy: int = Field(ge=0, le=2)
 
 
+class RefreshRequest(Command):
+    slotId: int = Field(strict=True, ge=0, le=3)
+
+
 def router(runtime):
     api = APIRouter()
 
-    def mutate(request, payload, operation, action):
+    def mutate(request, payload, operation, action, *, account_scoped=False):
         from terralocal.server.main import credentials
 
         key = request.headers.get("idempotency-key") or request.headers.get("seqnum", "")
-        return runtime.mutate(*credentials(request), key, operation, payload.model_dump(), action)
+        return runtime.mutate(*credentials(request), key, operation, payload.model_dump(), action,
+                              account_scoped=account_scoped)
 
     @api.post("/gacha/syncNormalGacha")
     def sync_recruit(payload: Command, request: Request):
@@ -66,5 +71,11 @@ def router(runtime):
     @api.post("/gacha/finishNormalGacha")
     def finish(payload: SlotRequest, request: Request):
         return mutate(request, payload, "recruit-finish", lambda ctx: recruitment.finish(ctx, payload.slotId))
+
+    @api.post('/gacha/refreshTags')
+    def refresh_tags(payload: RefreshRequest, request: Request):
+        from terralocal.server.domain.building_hire import refresh_tags as refresh
+
+        return mutate(request, payload, 'recruit-refresh-tags', lambda ctx: refresh(ctx, payload.slotId), account_scoped=True)
 
     return api

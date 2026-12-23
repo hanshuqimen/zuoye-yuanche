@@ -168,6 +168,18 @@ def _choose(config, duration: int, selected: list[int], seed: int) -> tuple[str,
     return rng.choice(by_rarity[level]), kept
 
 
+def fresh_tags(config, seed):
+    if type(seed) is not int or not 0 <= seed < 2**63:
+        raise DomainError('INVALID_RECRUIT_TAG_SOURCE', '标签随机来源无效', 503)
+    rng, possible, fresh = random.Random(seed), sorted(config.tags), []
+    while len(fresh) < 5:
+        choice = rng.choices(possible, weights=[1 if tag == 11 else 5 if tag == 14 else 1000
+                                               for tag in possible], k=1)[0]
+        fresh.append(choice)
+        possible.remove(choice)
+    return fresh
+
+
 def start(ctx, slot_id: int, tags: list[int], duration: int, special_tag_id: int = -1) -> dict:
     slot = slot_for(ctx, slot_id, {"IDLE"})
     if special_tag_id != -1:
@@ -233,15 +245,5 @@ def finish(ctx, slot_id: int) -> dict:
                                     is_new=result["isNew"], drawn_at=ctx.now))
     ctx.emit("RecruitCompleted")
     _clear(slot)
-    rng = random.Random(secrets.randbits(63))
-    possible = sorted(config.tags)
-    # Versioned local tag distribution; rare tags are less frequent. This is
-    # intentionally separate from headhunting rates and is not official data.
-    fresh = []
-    while len(fresh) < 5:
-        choice = rng.choices(possible, weights=[1 if tag == 11 else 5 if tag == 14 else 1000
-                                               for tag in possible], k=1)[0]
-        fresh.append(choice)
-        possible.remove(choice)
-    slot.available_tags = fresh
+    slot.available_tags = fresh_tags(config, secrets.randbits(63))
     return {"charGet": result}

@@ -1,5 +1,9 @@
 # 验证证据登记
 
+## 2026-12-23 功能总结与办公室保存摘要回读
+
+证据入口`.cache/building-hire-save-20261223/{office-save-smoke-v1,office-observation-fix-v2,office-state-v1,office-transactions-v1,office-admission-v1,office-admission-fixture-v2}/summary.json`：按检查ID去重47个通过、48次成功执行、3次历史失败对应后续通过。最后fixture-v2实际exit0/2通过。未重新运行或把合成夹具/TestClient算作匹配V077完整事务或原版验收。Git实际HEAD93ee549、0077/v6仍dirty；`.cache/github-checkpoints/upload-latest.json`指向source93ee549/public3cc6bf0上传回执；旧EXE实际14,407,533字节，路径及范围见[当前总结](../function-summary-2026-12-23-office-save.md)。无文件SHA/下载校验/新游玩/构建/上传。
+
 - 2026-12-21 功能总结核对：[报告](../function-summary-2026-12-21.md)。只读Git当前3e6275d及工作区、既有上传回执、功能表与现有检查输出。心情计算证据`.cache/building-morale-20261220/morale-base-checks-v1/{output.txt,summary.json,results.xml}`为39新检查通过；`actual-base-v1.json`为冻结V077定义9类房间/13人显式QA帧passed、0 Runtime/数据库/HTTP/原版输入，心情持久化/技能/原版验收false。代码未提交/上传，不算Public01099a2内容。未重跑旧检查，无文件SHA或下载校验。
 
 ## 本次功能汇总续核：当前Git、路由和发行物
@@ -2760,3 +2764,21 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 办公室联络纯联合时钟在工作区已验，尚待提交上传：显式联络池/开关才启用，满次精确停工与AP、疲劳后速度变化、无人员/关闭/未初始化、制造贸易发电共享边界及独立选择流已接；旧v4/v5默认调用仍拒绝未绑定HIRE技能。19新+44受影响旧不同检查通过，共63成功/5历史夹具失败保留，2Python Ruff过。V077三名不同明确资格QA、正常/先疲劳两场14小时预测及6+8分段一致、满次AP边界、138表与源SQL无写有据。初始2次联络、房间/AP均为纯预测QA，0 HTTP/Android/新EXE，未接玩家联络钱包/刷新扣次或新保存轨迹，不称技能已在玩家存档生效。完整目标ACTIVE，539技能/其他消费者/全部模式及原版、性能、断网、两小时、HarmonyOS仍未完。
 
 报告docs/building-hire-clock-2026-12-23.md；证据.cache/building-hire-clock-20261223/validation-summary-v1.json与actual-office-clock-v1/verification.json。63不同检查/63成功/5夹具失败保留，首轮13过不重跑，只补5及新增边界；44旧检查仅因公共时钟变化复验。旧STATE归档STATE-before-office-clock-verified-20261223.md；下一玩家钱包与刷新事务，当前未提交上传。
+
+
+## 2026-12-23 联络纯时钟实际上传
+
+办公室联络纯联合时钟源码93ee549已据实际回执上传Public MIT main3cc6bf0，tree4f671b8/父ab07cd2；23上传对象/1593自有文件/565源码历史提交、3977410字节历史包，24新Git对象/15新blob审查过，单次非强制CAS成功。19新+44受影响旧不同检查通过，共63成功/5历史夹具失败保留，2Python Ruff过。V077三名不同明确资格QA，正常/先疲劳两场14小时纯预测及6+8分段一致、满次AP边界、138表和源SQL无写有据。显式联络池/开关才启用，满次停工/AP和疲劳变速、制造贸易发电共享边界已接；初始联络2/3和房间/AP为纯预测QA，0HTTP/Android/新EXE，未接玩家联络钱包、标签刷新扣次或新保存轨迹，旧v4/v5仍拒绝未绑定HIRE技能，不称玩家技能或原版已生效。全部539技能/其他消费者/全部模式及原版、性能、断网、两小时、HarmonyOS和成熟交付目标未完ACTIVE。回执.cache/building-hire-clock-20261223/public-checkpoint-office-clock-v1；无文件SHA/下载校验或下载恢复，仅据实际上传回执。
+
+## 2026-12-23 办公室玩家联络保存在途
+
+当前接办公室玩家保存：0077/v6规范联络上下文、0初值显式采用/混合首充能源、房间初始化、刷新事件/扣次/本地标签结果及原版/gacha/refreshTags、管理认证/CSRF/审计接线在工作区，尚未验证或上传。REA明文确认RefreshTagsGachaRequest.slotId:int与继承Delta响应；路径由独立Java参考交叉核，索引没有刷新路径或枚举数值，0/1状态、inactive buff、recruitSlotId=0仍为明示兼容策略，原版未验。下一先验证规范源及实际存档/异常回滚/冷恢复，不把代码存在当完成。
+
+报告docs/building-hire-persistence-2026-12-23.md；证据及失败仅本地.cache/building-hire-save-20261223。最近实际上传仍93ee549/Public main3cc6bf0，旧EXE0042；完整目标ACTIVE，0Android/受保护处理，无文件SHA/下载验收。
+
+
+## 2026-12-23 办公室玩家保存后台验证
+
+办公室玩家联络0077/v6保存及刷新事务在工作区已验证，待提交上传。显式采用从0次开始、精确积分/疲劳/满次停工与AP、房间初始化/升级、刷新扣1次和本地标签结果、跨登录幂等/并发/异常回滚、管理认证CSRF审计、全量增量及启动来源校验已接。50新+73受影响旧不同检查有通过记录，共123，124成功执行/4历史失败保留，21Python Ruff过。V077隔离41 ASGI（37正常200/一403/两409/一404预期拒绝）、虚拟48/54/60小时联络、办公室2/3级开槽、新干员0AP、3笔旧/新共享无人机及制造领取贸易交付、完整delta/138表拒绝回滚、cold和新本地SQL完整user/138表一致有据，旧行除候选时钟/版本戳保留，源SQL未改。QA房间/养成/心情/材料/许可/0-2为明确前置，0Android/新EXE；完整自然采用和原版消费未验，部分显示字段仍属兼容策略，不称官方标签概率或完整逆向。全部539技能/其他消费者/全部模式及原版、性能、断网、两小时、HarmonyOS和成熟交付未完ACTIVE。
+
+报告docs/building-hire-persistence-2026-12-23.md；证据.cache/building-hire-save-20261223/validation-summary-v1.json，actual-office-save-v1失败现场/路径诊断与actual-office-save-v2续验均保留。51旧事务和22旧状态/字段检查仅因共享代码变化复验，未重跑无关检查。

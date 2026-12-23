@@ -255,6 +255,9 @@ class StartupInputs:
         from terralocal.server.domain.building_morale_cursor import preflight as morale_cursor_preflight
 
         morale_cursor_preflight(self.data, database_path)
+        from terralocal.server.domain.building_hire import preflight as hire_preflight
+
+        hire_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -482,6 +485,9 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.building_natural import refresh as refresh_natural
 
             refresh_natural(ctx)
+            from terralocal.server.domain.building_hire import initialize_new as initialize_office
+
+            initialize_office(ctx)
             from terralocal.server.domain.recruitment import reconcile_office
 
             reconcile_office(ctx)
@@ -597,6 +603,10 @@ class Runtime(StartupInputs):
 
             refreshed_morale = refresh_morale(ctx)
             if refresh_natural(ctx) or refreshed_morale:
+                ctx.profile.revision += 1
+            from terralocal.server.domain.building_hire import initialize_new as initialize_office
+
+            if initialize_office(ctx):
                 ctx.profile.revision += 1
             from terralocal.server.domain.recruitment import reconcile_office
 

@@ -3,6 +3,7 @@ import copy
 from fractions import Fraction
 from types import SimpleNamespace
 
+from terralocal.server.domain import building_hire_state as hire
 from terralocal.server.domain import building_power_state as power
 from terralocal.server.domain import building_production_state as production
 from terralocal.server.domain import building_skill_simulation as clock
@@ -16,6 +17,9 @@ TRAJECTORY_SCHEMA = 'building-production-morale-v4'
 POWER_MANUFACTURE_SCHEMA = 'building-power-skill-manufacture-v1'
 POWER_TRADING_SCHEMA = 'building-power-skill-trade-v1'
 POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
+HIRE_MANUFACTURE_SCHEMA = 'building-office-skill-manufacture-v1'
+HIRE_TRADING_SCHEMA = 'building-office-skill-trade-v1'
+HIRE_TRAJECTORY_SCHEMA = 'building-production-morale-v6'
 POLICY = {'scope': 'fixed-skills-joint-manufacture-trading-ap', 'new_operator_ap': 'explicit-zero',
     'new_facility': 'inactive-until-declared', 'choice_source': 'local-per-station-stdlib-v1',
     'skill_effects_included': True, 'all_catalog_skills_supported': False,
@@ -23,15 +27,29 @@ POLICY = {'scope': 'fixed-skills-joint-manufacture-trading-ap', 'new_operator_ap
     'coincident_order_start': 'after-endpoint-ap-and-capacity'}
 POWER_POLICY = {**POLICY, 'scope': 'fixed-skills-joint-manufacture-trading-power-ap',
     'drone_wallet': 'shared-construction-ledger', 'charging_phase': 'exact-rational-always-running'}
+HIRE_POLICY = {**POWER_POLICY, 'scope': 'fixed-skills-joint-manufacture-trading-power-office-ap',
+    'office_initial_balance': 'zero-at-explicit-adoption', 'office_full': 'stop-work-and-ap-without-banked-time'}
 
 
 def is_state(value):
     return type(value) is dict and value.get('schema') in {
-        MANUFACTURE_SCHEMA, TRADING_SCHEMA, POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA}
+        MANUFACTURE_SCHEMA, TRADING_SCHEMA, POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA,
+        HIRE_MANUFACTURE_SCHEMA, HIRE_TRADING_SCHEMA}
 
 
 def is_power(value):
-    return type(value) is dict and value.get('schema') in {POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA}
+    return type(value) is dict and value.get('schema') in {
+        POWER_MANUFACTURE_SCHEMA, POWER_TRADING_SCHEMA, HIRE_MANUFACTURE_SCHEMA, HIRE_TRADING_SCHEMA}
+
+
+def is_hire(value):
+    return type(value) is dict and value.get('schema') in {HIRE_MANUFACTURE_SCHEMA, HIRE_TRADING_SCHEMA}
+
+
+def _hire(value):
+    if is_hire(value) and 'hire_context' not in value:
+        raise _bad()
+    return value['hire_context'] if is_hire(value) else None
 
 
 def _power(value):
@@ -76,7 +94,7 @@ def _context(data, value):
     return copy.deepcopy(value)
 
 
-def pack(data, base, binding, *, power_context=None):
+def pack(data, base, binding, *, power_context=None, hire_context=None):
     if type(base) is not dict or base.get('schema') not in {production.SCHEMA, trading.SCHEMA}:
         raise _bad()
     production.unpack(data, base)
@@ -87,6 +105,12 @@ def pack(data, base, binding, *, power_context=None):
         power.unpack(data, power_context)
         value['schema'] = POWER_TRADING_SCHEMA if base['schema'] == trading.SCHEMA else POWER_MANUFACTURE_SCHEMA
         value['power_context'] = copy.deepcopy(power_context)
+    if hire_context is not None:
+        if power_context is None:
+            raise _bad()
+        hire.unpack(data, hire_context)
+        value['schema'] = HIRE_TRADING_SCHEMA if base['schema'] == trading.SCHEMA else HIRE_MANUFACTURE_SCHEMA
+        value['hire_context'] = copy.deepcopy(hire_context)
     return value
 
 
@@ -94,17 +118,17 @@ def unpack(data, value):
     if not is_state(value) or 'skill_context' not in value:
         raise _bad()
     binding = _context(data, value['skill_context'])
-    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context'}}
-    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA} else production.SCHEMA
+    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context', 'hire_context'}}
+    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA} else production.SCHEMA
     production.unpack(data, base)
-    if not same_json_value(pack(data, base, binding, power_context=_power(value)), value):
+    if not same_json_value(pack(data, base, binding, power_context=_power(value), hire_context=_hire(value)), value):
         raise _bad()
     return base, binding
 
 
 def with_members(data, value, members):
     base, _ = unpack(data, value)
-    return pack(data, base, context(data, members), power_context=_power(value))
+    return pack(data, base, context(data, members), power_context=_power(value), hire_context=_hire(value))
 
 
 def _inputs(data, frame, value):
@@ -127,24 +151,29 @@ def details(data, frame, value, seconds):
     _, _, qualified, queues, enabled, stations, trading_enabled = _inputs(data, frame, value)
     return clock.advance(data, frame, queues, stations, seconds, qualified,
         enabled=enabled, trading_enabled=trading_enabled,
-        labor=power.unpack(data, value['power_context']) if is_power(value) else None)
+        labor=power.unpack(data, value['power_context']) if is_power(value) else None,
+        **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}))
 
 
 def forecast(data, frame, value, seconds):
     base, binding, qualified, queues, enabled, stations, trading_enabled = _inputs(data, frame, value)
     result = clock.advance(data, frame, queues, stations, seconds, qualified,
         enabled=enabled, trading_enabled=trading_enabled,
-        labor=power.unpack(data, value['power_context']) if is_power(value) else None)
+        labor=power.unpack(data, value['power_context']) if is_power(value) else None,
+        **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
     charging = power.replace(data, value['power_context'], result.labor.battery) if is_power(value) else None
-    return production.Projection(result.frame, result.rates, pack(data, underlying, binding, power_context=charging))
+    office = hire.projected(data, _hire(value), result.hire_pools) if is_hire(value) else None
+    return production.Projection(result.frame, result.rates,
+        pack(data, underlying, binding, power_context=charging, hire_context=office))
 
 
 def rebind(data, frame, value):
     base, binding = unpack(data, value)
-    return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value))
+    office = hire.rebind(data, _hire(value), frame) if is_hire(value) else None
+    return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value), hire_context=office)
 
 
 def normalize(data, frame, value):
@@ -152,12 +181,14 @@ def normalize(data, frame, value):
 
 
 def input_signature(value):
-    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context'}}
-    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA} else production.SCHEMA
+    base = {key: copy.deepcopy(item) for key, item in value.items() if key not in {'skill_context', 'power_context', 'hire_context'}}
+    base['schema'] = trading.SCHEMA if value['schema'] in {TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA} else production.SCHEMA
     result = {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
         'base': production.input_signature(base)}
     if is_power(value):
         result['power_context'] = power.inputs(value['power_context'])
+    if is_hire(value):
+        result['hire_context'] = hire.inputs(value['hire_context'])
     return result
 
 
@@ -173,7 +204,8 @@ def activity(data, frame, value, changes):
             if status not in {'WORKING', 'STOPPED'}:
                 raise _bad()
             base['enabled'][slot] = status == 'WORKING'
-    return normalize(data, frame, pack(data, base, binding, power_context=_power(value)))
+    office = hire.activity(data, _hire(value), changes) if is_hire(value) else None
+    return normalize(data, frame, pack(data, base, binding, power_context=_power(value), hire_context=office))
 
 
 def adopt(data, frame, value, members, action):
@@ -186,15 +218,47 @@ def adopt(data, frame, value, members, action):
 
 
 def adopt_power(data, frame, value, members, action):
+    office = type(action) is dict and action.get('op') == 'ADOPT_OFFICE'
+    keys = {'op', 'reason', 'context'} | ({'office_catalog_hash'} if office else set())
     if (is_power(value) or not production.is_joint({'schema': production.descriptor(value)[0]})
-            or type(action) is not dict or set(action) != {'op', 'reason', 'context'} or action['op'] != 'ADOPT'
+            or type(action) is not dict or set(action) != keys or action['op'] not in {'ADOPT', 'ADOPT_OFFICE'}
             or type(action['reason']) is not str or not action['reason'].strip() or len(action['reason']) > 500):
+        raise _bad()
+    if office and action['office_catalog_hash'] != hire.source(data).hash:
         raise _bad()
     power.unpack(data, action['context'])
     base, binding = unpack(data, value) if is_state(value) else (value, context(data, members))
     if not same_json_value(binding, context(data, members)):
         raise _bad()
-    return normalize(data, frame, pack(data, base, binding, power_context=action['context']))
+    return normalize(data, frame, pack(data, base, binding, power_context=action['context'],
+        hire_context=hire.initial(data, frame) if office else None))
+
+
+def hire_action(data, frame, value, action, *, get=None, account_id=None, at=None):
+    if type(action) is not dict or type(action.get('op')) is not str:
+        raise _bad()
+    base, binding = unpack(data, value)
+    if action['op'] == 'ADOPT':
+        if (not is_power(value) or is_hire(value) or set(action) != {'op', 'reason', 'catalog_hash'}
+                or type(action['reason']) is not str or not action['reason'].strip() or len(action['reason']) > 500
+                or action['catalog_hash'] != hire.source(data).hash):
+            raise _bad()
+        office = hire.initial(data, frame)
+    else:
+        if not is_hire(value) or get is None or account_id is None or at is None:
+            raise _bad()
+        if action['op'] == 'INITIALIZE':
+            office = hire.initialize(data, _hire(value), frame, action, get=get, account_id=account_id, at=at)
+        elif action['op'] == 'REFRESH':
+            if set(action) != {'op', 'event_id'}:
+                raise _bad()
+            from terralocal.server.domain.building_hire import refresh_event
+
+            event = refresh_event(data, action['event_id'], get=get, account_id=account_id, at=at)
+            office = hire.debit(data, _hire(value), event['office_slot'])
+        else:
+            raise _bad()
+    return normalize(data, frame, pack(data, base, binding, power_context=_power(value), hire_context=office))
 
 
 def labor_action(data, frame, value, action, *, get, account_id, at):
@@ -232,7 +296,8 @@ def labor_action(data, frame, value, action, *, get, account_id, at):
     if any(type(n) is not int or n < 0 for n in (cost, grant, capacity)) or battery.value < cost:
         raise _bad()
     after = power.replace(data, charging, Battery(battery.value - cost + grant, battery.progress, capacity), **cuts)
-    return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding, power_context=after))
+    return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding,
+        power_context=after, hire_context=_hire(value)))
 
 
 def manufacture_action(data, frame, value, action):
@@ -245,7 +310,7 @@ def manufacture_action(data, frame, value, action):
             capacity = projected.effects.rooms[slot].manufacture_capacity
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
-        return normalize(data, after, pack(data, underlying, binding, power_context=charging))
+        return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value)))
     return production.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -259,7 +324,7 @@ def trading_action(data, frame, value, action):
             capacity = projected.effects.rooms[slot].trading_limit
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
-        return normalize(data, after, pack(data, underlying, binding, power_context=charging))
+        return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value)))
     return trading.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 

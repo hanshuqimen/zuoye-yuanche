@@ -138,4 +138,11 @@ def snapshot(ctx):
             raise DomainError('BUILDING_POWER_SOURCE_INVALID', '发电房间与充能保存来源不匹配', 503)
         result['status']['labor'] = charging['labor']
         result['rooms'].setdefault('POWER', {}).update(charging['rooms'])
+    from terralocal.server.protocol.building_hire import snapshot as hire_snapshot
+
+    hiring = hire_snapshot(ctx)
+    if hiring is not None:
+        if set(hiring) != set(result['rooms'].get('HIRE', {})):
+            raise DomainError('BUILDING_HIRE_STATE_INVALID', '办公室房间与联络来源不匹配', 503)
+        result['rooms'].setdefault('HIRE', {}).update(hiring)
     return result

@@ -307,6 +307,24 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
         with runtime.database.transaction(write=False) as session:
             return building_power_ledger.inspect(Context(session, runtime.require_data(), account_id))
 
+    @app.post('/api/accounts/{account_id}/construction/hire/adopt', dependencies=[Depends(authorize)])
+    def adopt_building_hire(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingManufacture):
+        from terralocal.server.domain import building_hire
+
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_hire.adopt(ctx, reason=payload.reason)
+            ctx.profile.revision += 1
+            audit(session, 'adopt-building-hire', account_id, reason=payload.reason)
+            return {'ok': True, 'hire': building_hire.inspect(ctx)}
+
+    @app.get('/api/accounts/{account_id}/construction/hire', dependencies=[Depends(authorize)])
+    def inspect_building_hire(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
+        from terralocal.server.domain import building_hire
+
+        with runtime.database.transaction(write=False) as session:
+            return building_hire.inspect(Context(session, runtime.require_data(), account_id))
+
     @app.post('/api/accounts/{account_id}/construction/trading/adopt', dependencies=[Depends(authorize)])
     def adopt_building_trading(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingTrading):
         with runtime.maintenance, runtime.database.transaction() as session:
