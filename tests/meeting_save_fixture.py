@@ -29,7 +29,7 @@ def clue(runtime, ident='daily-a', *, account=1, origin='DAILY', record='AUTH_A2
         owner = ctx.session.get(m.Account, account)
         actor = int(owner.uid) if uid is None else uid
         if origin == 'GIFT' and uid is None:
-            actor += 100
+            actor = 10000001 if actor != 10000001 else 10000002
         expiry = at + 3600 if origin == 'GIFT' and expires_at is None else expires_at
         return Clue(rules, identity, ident, record, origin, source_ref or 'original-source-' + ident,
             actor, '0042', 'Original clue QA', chars, at, expiry)

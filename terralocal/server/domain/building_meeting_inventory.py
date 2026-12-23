@@ -85,11 +85,13 @@ class Clue:
                 'catalog_hash': rules.hash, 'type': definition.type, 'number': definition.number}.items():
             object.__setattr__(self, key, value)
 
-    def wire(self):
-        # This phase contains unplaced clues only. No board state is fabricated.
+    def wire(self, *, in_use=False):
+        if type(in_use) is not bool:
+            raise ValueError('线索占用投影需要明确的布尔状态')
+        # A validated board history supplies use state; the stock never loses the instance.
         return {'id': self.id, 'type': self.type, 'number': self.number, 'uid': self.uid,
             'nickNum': self.nick_num, 'name': self.name, 'chars': [row.wire() for row in self.chars],
-            'inUse': 0, 'ts': self.created_at}
+            'inUse': int(in_use), 'ts': self.created_at}
 
     def definition(self):
         return {key: getattr(self, key) for key in ('data_hash', 'catalog_hash', 'source_identity',

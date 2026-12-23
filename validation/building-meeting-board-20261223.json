@@ -1,0 +1,178 @@
+{
+  "passed": true,
+  "distinct_passed": 50,
+  "new_distinct_passed": 44,
+  "related_old_distinct_passed": 6,
+  "successful_executions": 50,
+  "historical_failed_executions": 0,
+  "passed_test_ids": [
+    "tests.test_building_meeting_board.test_another_account_with_its_own_room_cannot_borrow_the_owners_clue_id",
+    "tests.test_building_meeting_board.test_boarded_self_clues_still_count_toward_the_same_own_capacity",
+    "tests.test_building_meeting_board.test_clock_rewind_cannot_add_or_remove_a_board_record",
+    "tests.test_building_meeting_board.test_concurrent_put_requests_only_reserve_one_type_once[False]",
+    "tests.test_building_meeting_board.test_concurrent_put_requests_only_reserve_one_type_once[True]",
+    "tests.test_building_meeting_board.test_concurrent_takes_only_release_the_existing_record_once",
+    "tests.test_building_meeting_board.test_expired_gift_stops_occupying_a_visible_type_without_issuing_a_new_clue",
+    "tests.test_building_meeting_board.test_explicit_retry_remains_account_scoped_across_login",
+    "tests.test_building_meeting_board.test_failure_after_put_rolls_back_board_event_receipt_and_all_tables",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/putClueToTheBoard-body0]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/putClueToTheBoard-body1]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/putClueToTheBoard-body2]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/putClueToTheBoard-body3]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/putClueToTheBoard-body4]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/takeClueFromBoard-body5]",
+    "tests.test_building_meeting_board.test_malformed_board_requests_never_enter_a_transaction[/building/takeClueFromBoard-body6]",
+    "tests.test_building_meeting_board.test_native_sequence_reset_also_allows_a_later_distinct_daily_source",
+    "tests.test_building_meeting_board.test_native_sequence_reset_on_login_does_not_replay_an_old_put_after_take",
+    "tests.test_building_meeting_board.test_occupied_type_rejects_same_or_other_record_without_replacing_or_losing_stock",
+    "tests.test_building_meeting_board.test_own_clue_put_and_take_keep_the_same_instance_and_apply_complete_deltas",
+    "tests.test_building_meeting_board.test_pending_or_unknown_instances_cannot_be_put_on_the_board[DAILY]",
+    "tests.test_building_meeting_board.test_pending_or_unknown_instances_cannot_be_put_on_the_board[GIFT]",
+    "tests.test_building_meeting_board.test_pending_or_unknown_instances_cannot_be_put_on_the_board[unknown]",
+    "tests.test_building_meeting_board.test_received_clue_never_moves_to_own_stock_or_gets_reissued_on_take",
+    "tests.test_building_meeting_board.test_unknown_type_and_empty_board_take_fail_without_any_write",
+    "tests.test_building_meeting_board.test_use_state_cannot_be_coerced_from_an_unverified_ordinal[0]",
+    "tests.test_building_meeting_board.test_use_state_cannot_be_coerced_from_an_unverified_ordinal[1]",
+    "tests.test_building_meeting_board.test_use_state_cannot_be_coerced_from_an_unverified_ordinal[None]",
+    "tests.test_building_meeting_board.test_use_state_cannot_be_coerced_from_an_unverified_ordinal[true]",
+    "tests.test_building_meeting_board_recovery.test_0078_additive_migration_preserves_all_existing_sources_and_claims",
+    "tests.test_building_meeting_board_recovery.test_an_event_changed_after_validation_is_not_hidden_by_an_old_context",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[event-time]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[event-value]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[invalid-transition]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[missing-event]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[missing-table]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[orphan-event]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[room]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[sequence]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[type]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[unclaimed]",
+    "tests.test_building_meeting_board_recovery.test_bad_board_history_is_rejected_before_migration_or_any_other_write[version]",
+    "tests.test_building_meeting_board_recovery.test_board_table_creation_failure_does_not_advance_version_or_modify_old_rows",
+    "tests.test_building_meeting_board_recovery.test_two_types_and_two_stock_origins_survive_cold_and_a_new_local_sql_copy",
+    "tests.test_building_meeting_inventory.test_input_characters_and_returned_objects_cannot_change_the_grant_or_stock",
+    "tests.test_building_meeting_inventory.test_wire_uses_the_declared_record_number_and_integer_uid",
+    "tests.test_building_meeting_recovery.test_0077_migration_adds_only_empty_clue_tables_and_keeps_every_old_row",
+    "tests.test_building_meeting_save.test_box_and_received_pool_stay_separate_and_claims_keep_source_order",
+    "tests.test_building_meeting_save.test_daily_receipt_survives_a_new_local_login",
+    "tests.test_building_meeting_source.test_source_and_rules_survive_a_new_local_sql_copy_without_changing_the_manifest"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0079_building_meeting_board",
+    "tables": 141,
+    "source_tables": 140,
+    "all_old_rows_unchanged_on_migration_except_stamp": true,
+    "board_types": 7,
+    "stock_instances": 10,
+    "asgi_requests": 12,
+    "requests": [
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "session-sequence"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "session-sequence"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 409,
+        "expected": 409,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/takeClueFromBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "session-sequence"
+      },
+      {
+        "path": "/building/takeClueFromBoard",
+        "status": 409,
+        "expected": 409,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "session-sequence"
+      },
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 422,
+        "expected": 422,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/takeClueFromBoard",
+        "status": 404,
+        "expected": 404,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/takeClueFromBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "explicit-account-key"
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200,
+        "retry_scope": "explicit-account-key"
+      }
+    ],
+    "internal_other_type_fill_commands": 5,
+    "complete_delta_and_deleted_board_applied": true,
+    "native_sequence_relogin_reexecutes": true,
+    "source_and_claim_instances_not_removed_or_reissued": true,
+    "whole_141_table_failures_and_rollback": true,
+    "cold_and_new_local_sql_keep_full_user_and_source": true,
+    "old_user_and_source_sql_unchanged": true,
+    "explicit_qa_sources_not_natural_supply": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 9,
+  "ruff_validation": {
+    "initial_8_file_pass": "9258d2/0",
+    "new_recovery_file_pass": "9e650e/0",
+    "late_changed_test_file_pass": "bf0508/0",
+    "unchanged_files_not_repeated": true
+  },
+  "schema": "0079_building_meeting_board",
+  "manual_board_player_transactions_implemented": true,
+  "natural_eligibility_or_production": false,
+  "auto_board_or_communication": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "1cb2bba23cc136889b64567d0860f69e33ca2847",
+  "old_exe_schema": "0042_squad_templates"
+}

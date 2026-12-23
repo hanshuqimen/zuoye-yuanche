@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `8b7fba2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1cb2bba`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1228,3 +1228,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-meeting-save-2026-12-23.md) · [验证摘要](validation/building-meeting-save-20261223.json)。
 
 [源码历史增量](history/source-updates-8b7fba2.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 会客室手动线索板
+
+新增0079连续线索板记录及已领取实例/房间/事件引用，接手动上板/取回、board和原库inUse同步，上板不出库/取回不发新线索，拒绝类型占用/未领/跨账号/过期并原子回滚。会客室显式幂等键保持账号范围，原生seqnum绑定当前会话，修复新登录重置后重放旧上板/每日领取；旧回执不改写。44新+6受影响旧不同检查通过，共50成功0失败、9Python Ruff分批/晚改复核过，无影响项不重跑。V077明确QA来源七类型/十库存实例、12 ASGI（8正常200/2预期409/1预期422/1预期404）、5其余类型内部填板、完整delta及删除/141表拒绝和失败回滚/cold及新本地SQL完整user一致；旧140表迁移除版本戳保持，旧user及原源SQL未改。0Android/新EXE，inUse和deleted原版消费未验；自然供给、自动选取、发送/交流/信用/到期完整生命周期、旧非数字UID、539技能/其他消费者/全部模式和性能、断网、两小时、HarmonyOS及成熟交付未完ACTIVE。无文件SHA/下载校验或下载恢复，仅实际上传回执。
+
+[阶段范围](docs/building-meeting-board-2026-12-23.md) · [验证摘要](validation/building-meeting-board-20261223.json)。
+
+[源码历史增量](history/source-updates-1cb2bba.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

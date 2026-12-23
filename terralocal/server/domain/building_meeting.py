@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from sqlalchemy import select
 
 from terralocal.server.domain import building_construction as construction
+from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain.building_meeting_inventory import Clue, Stock
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
@@ -64,7 +65,7 @@ def _room(ctx):
     return rules, identity, room
 
 
-def _validate(data, account_id, owner_uid, grants, claims, get, event_ids):
+def _validate(data, account_id, owner_uid, grants, claims, get, event_ids, changes=(), board_event_ids=()):
     try:
         rules, identity = source(data)
         owner_number = numeric_uid(owner_uid)
@@ -129,21 +130,27 @@ def _validate(data, account_id, owner_uid, grants, claims, get, event_ids):
                 stock = stock.offer(entries[row.clue_id])
         if expected != set(event_ids):
             raise _bad()
-        return SimpleNamespace(stock=stock, grants={row.clue_id: row for row in grants}, claims=claimed, at=last_at)
+        result = SimpleNamespace(stock=stock, grants={row.clue_id: row for row in grants}, claims=claimed, at=last_at)
+        result.board = board.validated(data, account_id, owner_uid, result, changes, get, board_event_ids)
+        result.at = max(result.at, result.board.at)
+        return result
     except (DomainError, ValueError, KeyError, TypeError, AttributeError, StopIteration) as error:
         raise _bad() from error
 
 
 def history(ctx):
     grants, claims = ctx.read_rows(m.BuildingClueGrant), ctx.read_rows(m.BuildingClueClaim)
-    event_ids = ctx.session.scalars(select(m.DomainEvent.id).where(
-        m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type.in_(EVENTS))).all()
-    if not grants and not claims and not event_ids:
+    changes = ctx.read_rows(m.BuildingClueBoardChange)
+    events = ctx.session.execute(select(m.DomainEvent.id, m.DomainEvent.event_type).where(
+        m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type.in_((*EVENTS, board.EVENT)))).all()
+    if not grants and not claims and not changes and not events:
         return None
     owner = ctx.session.get(m.Account, ctx.account_id)
     if owner is None:
         raise _bad()
-    return _validate(ctx.data, ctx.account_id, owner.uid, grants, claims, ctx.session.get, event_ids)
+    return _validate(ctx.data, ctx.account_id, owner.uid, grants, claims, ctx.session.get,
+        [row.id for row in events if row.event_type in EVENTS], changes,
+        [row.id for row in events if row.event_type == board.EVENT])
 
 
 def _emit(ctx, event_type, at, payload):
@@ -252,15 +259,22 @@ def snapshot(ctx):
         return None
     _, _, room = _room(ctx)
     at, stock = max(ctx.now, current.at), current.stock
-    return {room.slot_id: {'ownStock': [item.wire() for item in stock.own],
-        'receiveStock': [item.wire() for item in stock.received if _visible(item, at)],
+    values = board.visible(current.board.values, current.board.entries, at)
+    occupied = set(values.values())
+    return {room.slot_id: {'board': values,
+        'ownStock': [item.wire(in_use=item.id in occupied) for item in stock.own],
+        'receiveStock': [item.wire(in_use=item.id in occupied) for item in stock.received if _visible(item, at)],
         'dailyReward': stock.daily.wire() if stock.daily is not None and _visible(stock.daily, at) else None}}
 
 
 def preflight(data, path):
     if not path.is_file():
         return
-    from terralocal.server.persistence.migrations import BUILDING_MEETING_REVISION, revision_at_least
+    from terralocal.server.persistence.migrations import (
+        BUILDING_MEETING_BOARD_REVISION,
+        BUILDING_MEETING_REVISION,
+        revision_at_least,
+    )
 
     with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -270,6 +284,9 @@ def preflight(data, path):
         entities = (m.BuildingClueGrant, m.BuildingClueClaim)
         if declared and any(entity.__tablename__ not in tables for entity in entities):
             raise ValueError('线索来源数据库版本缺少声明的表')
+        board_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_MEETING_BOARD_REVISION)
+        if board_declared and m.BuildingClueBoardChange.__tablename__ not in tables:
+            raise ValueError('线索板数据库版本缺少声明的表')
 
         def rows(entity):
             if entity.__tablename__ not in tables:
@@ -277,7 +294,7 @@ def preflight(data, path):
             json_fields = {column.name for column in entity.__table__.columns if isinstance(column.type, m.JSON)}
             result = []
             columns = 'id,uid' if entity is m.Account else '*'
-            where, parameters = (' WHERE event_type IN (?,?)', (GRANTED, CLAIMED)) if entity is m.DomainEvent else ('', ())
+            where, parameters = (' WHERE event_type IN (?,?,?)', (GRANTED, CLAIMED, board.EVENT)) if entity is m.DomainEvent else ('', ())
             for row in db.execute('SELECT ' + columns + ' FROM ' + entity.__tablename__ + where, parameters):
                 value = dict(row)
                 for key in json_fields:
@@ -287,20 +304,27 @@ def preflight(data, path):
 
         try:
             grants, claims = rows(m.BuildingClueGrant), rows(m.BuildingClueClaim)
-            events = [row for row in rows(m.DomainEvent) if row.event_type in EVENTS]
-            if not grants and not claims and not events:
+            changes = rows(m.BuildingClueBoardChange)
+            all_events = rows(m.DomainEvent)
+            events = [row for row in all_events if row.event_type in EVENTS]
+            board_events = [row for row in all_events if row.event_type == board.EVENT]
+            if not grants and not claims and not changes and not all_events:
                 return
             if not declared:
                 raise _bad()
+            if (changes or board_events) and not board_declared:
+                raise _bad()
             accounts = {row.id: row for row in rows(m.Account)}
-            lookups = {m.DomainEvent: {row.id: row for row in events},
+            lookups = {m.DomainEvent: {row.id: row for row in all_events},
                 m.BuildingRoomVersion: {row.id: row for row in rows(m.BuildingRoomVersion)}}
-            for account in {row.account_id for row in grants + claims + events}:
+            for account in {row.account_id for row in grants + claims + changes + all_events}:
                 owner = accounts.get(account)
                 if owner is None:
                     raise _bad()
                 _validate(data, account, owner.uid, [row for row in grants if row.account_id == account],
                     [row for row in claims if row.account_id == account], lambda entity, key: lookups[entity].get(key),
-                    [row.id for row in events if row.account_id == account])
+                    [row.id for row in events if row.account_id == account],
+                    [row for row in changes if row.account_id == account],
+                    [row.id for row in board_events if row.account_id == account])
         except (DomainError, ValueError, TypeError, KeyError, AttributeError, sqlite3.Error) as error:
             raise ValueError('线索来源或领取记录不匹配；启动未修改保存') from error

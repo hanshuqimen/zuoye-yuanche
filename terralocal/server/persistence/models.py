@@ -1965,6 +1965,23 @@ class BuildingClueClaim(Base):
     event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
 
 
+class BuildingClueBoardChange(Base):
+    __tablename__ = 'building_clue_board_changes'
+    __table_args__ = (ForeignKeyConstraint(['account_id', 'clue_id'],
+        ['building_clue_claims.account_id', 'building_clue_claims.clue_id'], ondelete='RESTRICT'),
+        UniqueConstraint('account_id', 'sequence'), CheckConstraint("action IN ('PUT','TAKE')"),
+        CheckConstraint('sequence > 0 AND changed_at >= 0'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    action: Mapped[str] = mapped_column(String(8))
+    clue_type: Mapped[str] = mapped_column(String(96))
+    clue_id: Mapped[str] = mapped_column(String(128))
+    room_version_id: Mapped[str] = mapped_column(ForeignKey('building_room_versions.id', ondelete='RESTRICT'))
+    changed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+
+
 class BuildingNaturalSource(Base):
     __tablename__ = 'building_natural_sources'
     __table_args__ = (CheckConstraint('initialized_at >= 0'),)

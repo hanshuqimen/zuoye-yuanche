@@ -6,6 +6,7 @@ from pydantic import Field, StrictStr
 
 from terralocal.server.api.schemas import Command
 from terralocal.server.domain import building_meeting as meeting
+from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.sessions import authenticate_session
 
@@ -15,14 +16,26 @@ class ReceiveClues(Command):
     clues: list[Annotated[StrictStr, Field(min_length=1, max_length=128)]] = Field(min_length=1, max_length=4096)
 
 
+class PutClue(Command):
+    clueId: StrictStr = Field(min_length=1, max_length=128)
+
+
+class TakeClue(Command):
+    type: StrictStr = Field(min_length=1, max_length=96)
+
+
 def router(runtime):
     api = APIRouter()
 
     def mutate(request, operation, payload, action):
         from terralocal.server.main import credentials
 
-        key = request.headers.get('idempotency-key') or request.headers.get('seqnum', '')
-        return runtime.mutate(*credentials(request), key, operation, payload.model_dump(), action, account_scoped=True)
+        explicit = request.headers.get('idempotency-key')
+        key = explicit or request.headers.get('seqnum', '')
+        # Native sequence counters may restart on login. Explicit keys remain
+        # account-scoped; a sequence number only identifies its own session.
+        return runtime.mutate(*credentials(request), key, operation, payload.model_dump(), action,
+            account_scoped=bool(explicit))
 
     @api.post('/building/getClueBox')
     def box(payload: Command, request: Request):
@@ -40,5 +53,13 @@ def router(runtime):
     @api.post('/building/receiveClueToStock')
     def receive(payload: ReceiveClues, request: Request):
         return mutate(request, 'building-clue-receive', payload, lambda ctx: meeting.claim_gifts(ctx, payload.clues))
+
+    @api.post('/building/putClueToTheBoard')
+    def put(payload: PutClue, request: Request):
+        return mutate(request, 'building-clue-put', payload, lambda ctx: board.put(ctx, payload.clueId))
+
+    @api.post('/building/takeClueFromBoard')
+    def take(payload: TakeClue, request: Request):
+        return mutate(request, 'building-clue-take', payload, lambda ctx: board.take(ctx, payload.type))
 
     return api
