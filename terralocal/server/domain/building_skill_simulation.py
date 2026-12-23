@@ -1,4 +1,4 @@
-"""Exact fixed-skill manufacture/trade/AP clock, independent of saved v1-v3 clocks.
+"""Exact fixed-skill joint production/AP clock with explicitly bound consumers.
 
 Only effects with actual consumers are admitted. Positive work-AP regimes and
 other room jobs need their own bound rules before they can enter this clock.
@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from terralocal.server.domain import building_base_simulation as base
+from terralocal.server.domain import building_hire_math as hire
 from terralocal.server.domain import building_manufacture_math as factory
 from terralocal.server.domain import building_morale_math as morale
 from terralocal.server.domain import building_power_math as power
@@ -19,6 +20,8 @@ from terralocal.server.domain.errors import DomainError
 
 POLICY = 'fixed-skills-manufacture-trading-ap-clock-v1'
 POWER_POLICY = 'fixed-skills-manufacture-trading-power-ap-clock-v1'
+HIRE_POLICY = 'fixed-skills-manufacture-trading-office-ap-clock-v1'
+HIRE_POWER_POLICY = 'fixed-skills-manufacture-trading-power-office-ap-clock-v1'
 
 
 @dataclass(frozen=True)
@@ -35,12 +38,15 @@ class Forecast:
     policy: str = POLICY
     skill_effects_included: bool = True
     labor: power.Projection | None = None
+    hire_pools: dict | None = None
+    contacts_completed: dict | None = None
+    hire_rates: dict | None = None
 
 
-def _scope(data, frame, qualifications, queues, *, power_enabled=False):
+def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas)
-    if any((room.drone_speed and not power_enabled) or room.hire_speed or room.meeting_speed
+    if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled) or room.meeting_speed
            for room in result.rooms.values()):
         raise DomainError('BUILDING_SKILL_CONSUMER_UNAVAILABLE', '发电、人力或线索技能尚缺对应结算来源，不能忽略其效果', 501)
     return result
@@ -56,7 +62,8 @@ def _rates(rules, frame, bonuses):
     return result
 
 
-def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None):
+def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None,
+            hire_pools=None, hire_enabled=None):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -79,10 +86,29 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if power_rules is None:
             raise DomainError('BUILDING_POWER_SOURCE', '充能消费者缺少匹配数据，不能按默认速度替代', 503)
         labor = power.validate(power_rules, labor)
+    hire_rules = getattr(data, 'building_hire_rules', None) if hire_pools is not None else None
+    if hire_pools is None:
+        if hire_enabled is not None:
+            raise DomainError('BUILDING_HIRE_INPUT', '办公室启用状态缺少明确联络池', 409)
+        hire_workers = {}
+    else:
+        if hire_rules is None:
+            raise DomainError('BUILDING_HIRE_SOURCE', '联络消费者缺少匹配的办公室规则', 503)
+        if hire_rules.data_hash != rules.data_hash:
+            raise DomainError('BUILDING_HIRE_SOURCE', '联络与心情计时必须使用同一版本来源', 503)
+        hire_slots = {slot for slot, room in frame['rooms'].items() if room['kind'] == 'HIRE'}
+        if (type(hire_pools) is not dict or set(hire_pools) != hire_slots or type(hire_enabled) is not dict
+                or set(hire_enabled) != hire_slots or any(type(flag) is not bool for flag in hire_enabled.values())):
+            raise DomainError('BUILDING_HIRE_INPUT', '联络池和启用状态需要匹配全部办公室', 409)
+        hire_pools = {slot: hire.validate(hire_rules, frame['rooms'][slot]['level'], pool) if pool is not None else None
+                      for slot, pool in hire_pools.items()}
+        hire_workers = {slot: [ident for ident, worker in frame['workers'].items() if worker['slot_id'] == slot]
+                        for slot in hire_slots}
     generated = stored = overflow = 0
 
     def scope():
-        return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None)
+        return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None,
+                      hire_enabled=hire_rules is not None)
 
     def normalize():
         # Capacity skills depend on stationing/AP, not on the stale queue status.
@@ -101,6 +127,11 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             capacity = trade._capacity(trading, frame['rooms'][slot]['level'], bonuses.rooms[slot].trading_limit)[0]
             running = (trading_enabled[slot] and stations[slot] is not None and trade_workers[slot]
                 and len(stations[slot].queue.stock) < capacity)
+            frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
+        for slot, workers in hire_workers.items():
+            pool = hire_pools[slot]
+            capacity = hire_rules.phase(frame['rooms'][slot]['level'])[1]
+            running = hire_enabled[slot] and pool is not None and pool.count < capacity and workers
             frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
         return scope()
 
@@ -124,9 +155,10 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         power.speed(power_rules, rules, frame, bonuses)
     begin_ready(bonuses)
     boundaries, completed, consumed, orders = [], Counter(), Counter(), defaultdict(list)
+    contacts_completed = Counter()
     # Fixed work rates are nonpositive. Each worker can become tired once; the
     # positive parts of all active capacity bonuses bound all future order slots.
-    maximum = 1 + len(frame['workers']) + len(factory_workers)
+    maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers)
     for slot in slots:
         source = data.building_skill_effects_catalog
         positive = sum(int(effect.amount) for ident in trade_workers[slot]
@@ -143,6 +175,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 duration = min(duration, (worker['ap'] - rules.tired_threshold) / -rates[ident])
         factory_running = {slot for slot in factory_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         trade_running = {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
+        hire_running = {slot for slot in hire_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         active = {slot: sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in members)
             for slot, members in {**factory_workers, **trade_workers}.items()}
         for slot in factory_running:
@@ -165,6 +198,12 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                     raise joint._bad()
                 needed = trading.rule(station.queue.pending.order.rule_id).work - station.queue.pending.progress
                 duration = min(duration, needed / speed)
+        hire_rates = {slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_running}
+        for slot, rate in hire_rates.items():
+            if rate:
+                pool = hire_pools[slot]
+                needed = (hire_rules.phase(frame['rooms'][slot]['level'])[1] - pool.count) * hire_rules.required_points - pool.progress
+                duration = min(duration, needed / rate)
         if duration <= 0 or len(boundaries) >= maximum:
             raise DomainError('BUILDING_SKILL_CLOCK_NO_PROGRESS', '技能联合计时没有取得有界时间进展', 503)
         if power_rules is not None:
@@ -174,6 +213,10 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             stored += charge.stored
             overflow += charge.overflow
         tired = base.advance_morale(rules, frame, duration, rates)
+        for slot in hire_running:
+            result = hire.advance(hire_rules, frame['rooms'][slot]['level'], hire_pools[slot], duration, hire_rates[slot])
+            hire_pools[slot] = result.pool
+            contacts_completed[slot] += result.completed
         for slot in factory_running:
             room = bonuses.rooms[slot]
             result = factory.advance(manufacture, queues[slot], frame['rooms'][slot]['level'],
@@ -188,13 +231,18 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             finished.extend((slot, order.inst_id) for order in result.completed)
         bonuses = normalize()
         begin_ready(bonuses)
-        running_after = {slot for slot in set(factory_workers) | slots if frame['rooms'][slot]['status'] == 'WORKING'}
-        stopped = (factory_running | trade_running) - running_after
+        running_after = {slot for slot in set(factory_workers) | slots | set(hire_workers) if frame['rooms'][slot]['status'] == 'WORKING'}
+        stopped = (factory_running | trade_running | hire_running) - running_after
         boundaries.append(joint.Boundary(duration, tuple(sorted(tired, key=int)), tuple(sorted(stopped)), tuple(finished)))
         remaining -= duration
     labor_projection = (power.Projection(labor, power.speed(power_rules, rules, frame, bonuses), generated, stored, overflow)
         if power_rules is not None else None)
+    policy = (HIRE_POWER_POLICY if power_rules is not None else HIRE_POLICY) if hire_rules is not None else (
+        POWER_POLICY if power_rules is not None else POLICY)
+    hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
+                  if hire_rules is not None else None)
     return Forecast(morale.normalise(rules, frame), _rates(rules, frame, bonuses), queues, stations,
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
         {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
-        policy=POWER_POLICY if power_rules is not None else POLICY, labor=labor_projection)
+        policy=policy, labor=labor_projection, hire_pools=hire_pools,
+        contacts_completed=dict(contacts_completed) if hire_rules is not None else None, hire_rates=hire_rates)
