@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "distinct_passed": 49,
+  "new_distinct_passed": 41,
+  "related_old_distinct_passed": 8,
+  "successful_executions": 50,
+  "historical_failed_test_executions": 1,
+  "historical_actual_verifier_failures": 1,
+  "passed_test_ids": [
+    "tests.test_building_meeting_board.test_boarded_self_clues_still_count_toward_the_same_own_capacity",
+    "tests.test_building_meeting_board.test_own_clue_put_and_take_keep_the_same_instance_and_apply_complete_deltas",
+    "tests.test_building_meeting_board_recovery.test_0078_additive_migration_preserves_all_existing_sources_and_claims",
+    "tests.test_building_meeting_board_recovery.test_board_table_creation_failure_does_not_advance_version_or_modify_old_rows",
+    "tests.test_building_meeting_board_recovery.test_two_types_and_two_stock_origins_survive_cold_and_a_new_local_sql_copy",
+    "tests.test_building_meeting_exchange.test_a_second_full_set_claimed_before_the_first_exchange_can_be_used_later",
+    "tests.test_building_meeting_exchange.test_an_error_after_consumption_or_payment_rolls_back_every_table[reward]",
+    "tests.test_building_meeting_exchange.test_an_error_after_consumption_or_payment_rolls_back_every_table[start]",
+    "tests.test_building_meeting_exchange.test_concurrent_due_reward_requests_make_only_one_payment[False]",
+    "tests.test_building_meeting_exchange.test_concurrent_due_reward_requests_make_only_one_payment[True]",
+    "tests.test_building_meeting_exchange.test_concurrent_start_requests_consume_one_full_board_once[False]",
+    "tests.test_building_meeting_exchange.test_concurrent_start_requests_consume_one_full_board_once[True]",
+    "tests.test_building_meeting_exchange.test_exchange_requests_cannot_select_an_amount_or_source[/building/getInfoShareReward]",
+    "tests.test_building_meeting_exchange.test_exchange_requests_cannot_select_an_amount_or_source[/building/getInfoShareVisitorsNum]",
+    "tests.test_building_meeting_exchange.test_exchange_requests_cannot_select_an_amount_or_source[/building/startInfoShare]",
+    "tests.test_building_meeting_exchange.test_incomplete_or_missing_board_never_starts_or_grants_credit",
+    "tests.test_building_meeting_exchange.test_new_claims_can_fill_capacity_again_and_a_second_exchange_keeps_permanent_history",
+    "tests.test_building_meeting_exchange.test_no_registered_visits_are_fabricated_from_assist_candidates",
+    "tests.test_building_meeting_exchange.test_reward_is_due_at_the_exact_deadline_and_is_not_the_reward_flag_value",
+    "tests.test_building_meeting_exchange.test_reward_retry_remains_account_scoped_across_a_new_login",
+    "tests.test_building_meeting_exchange.test_start_consumes_exact_board_instances_once_and_keeps_all_source_claim_receipts",
+    "tests.test_building_meeting_exchange_recovery.test_0079_migration_keeps_all_old_rows_and_adds_two_empty_exchange_tables",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[board-cut]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[claim-cut]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[deadline]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[event-value]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[mapping]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[missing-event]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[missing-exchange-table]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[missing-reward-table]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[orphan-event]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[orphan-reward]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[owner]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[reward-amount]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[reward-early]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[reward-owner]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[room]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[sequence]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[source]",
+    "tests.test_building_meeting_exchange_recovery.test_bad_exchange_history_is_rejected_before_startup_migration_or_any_other_write[version]",
+    "tests.test_building_meeting_exchange_recovery.test_changed_exchange_event_is_not_hidden_by_a_prior_history_read",
+    "tests.test_building_meeting_exchange_recovery.test_exchange_and_next_board_survive_cold_and_a_new_local_sql_copy[active]",
+    "tests.test_building_meeting_exchange_recovery.test_exchange_and_next_board_survive_cold_and_a_new_local_sql_copy[due]",
+    "tests.test_building_meeting_exchange_recovery.test_exchange_and_next_board_survive_cold_and_a_new_local_sql_copy[paid]",
+    "tests.test_building_meeting_exchange_recovery.test_rewound_clock_cannot_claim_or_change_the_next_board",
+    "tests.test_building_meeting_exchange_recovery.test_second_exchange_table_creation_failure_rolls_back_both_tables_and_the_stamp",
+    "tests.test_building_meeting_save.test_box_and_received_pool_stay_separate_and_claims_keep_source_order",
+    "tests.test_building_meeting_save.test_daily_claim_projects_the_real_instance_and_full_delta_without_credit",
+    "tests.test_building_meeting_save.test_local_preparation_is_audited_and_a_source_cannot_be_reissued"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0080_building_meeting_exchange",
+    "tables": 143,
+    "source_tables": 141,
+    "all_old_rows_unchanged_on_migration_except_stamp": true,
+    "board_types": 7,
+    "exchanges": 2,
+    "permanent_sources": 18,
+    "permanent_claims": 17,
+    "unclaimed_sources_preserved": 1,
+    "consumed_instances": 14,
+    "unique_credit_claims": 2,
+    "credit_each": 210,
+    "equal_claim_cuts_with_distinct_full_boards": true,
+    "asgi_requests": 22,
+    "status_counts": {
+      "200": 15,
+      "409": 5,
+      "422": 1,
+      "501": 1
+    },
+    "requests": [
+      {
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 422,
+        "expected": 422
+      },
+      {
+        "path": "/building/getInfoShareVisitorsNum",
+        "status": 501,
+        "expected": 501
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/putClueToTheBoard",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/startInfoShare",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/getInfoShareReward",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "prior_passed_flow_assertions_preserved_not_repeated": true,
+    "verifier_grant_claim_count_failure_retained": true,
+    "complete_delta_and_deleted_board_applied": true,
+    "whole_143_table_refusals_and_rollback": true,
+    "cold_and_new_local_sql_keep_full_user_and_source": true,
+    "other_accounts_and_source_sql_unchanged": true,
+    "explicit_qa_sources_not_natural_supply": true,
+    "visitor_count_returns_explicit_501": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_passed": true,
+  "ruff_files": 8,
+  "ruff_validation": "f2d658/0",
+  "schema": "0080_building_meeting_exchange",
+  "exchange_and_initiator_claim_transactions_implemented": true,
+  "natural_eligibility_or_production": false,
+  "visitor_sources_or_participant_claims": false,
+  "mission_progress_hooks": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "5af823fa9c046c33e9adc8719317cef3d6cb279c",
+  "old_exe_schema": "0042_squad_templates"
+}

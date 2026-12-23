@@ -20,6 +20,8 @@ from terralocal.server.persistence.models import (
     BuildingClueClaim,
     BuildingClueGrant,
     BuildingDiyVersion,
+    BuildingMeetingExchange,
+    BuildingMeetingExchangeClaim,
     BuildingMoraleCursor,
     BuildingMoraleVersion,
     BuildingNaturalSource,
@@ -193,7 +195,8 @@ BUILDING_POWER_REVISION = "0076_building_power"
 BUILDING_HIRE_REVISION = "0077_building_hire"
 BUILDING_MEETING_REVISION = "0078_building_meeting_clues"
 BUILDING_MEETING_BOARD_REVISION = "0079_building_meeting_board"
-REVISION = BUILDING_MEETING_BOARD_REVISION
+BUILDING_MEETING_EXCHANGE_REVISION = "0080_building_meeting_exchange"
+REVISION = BUILDING_MEETING_EXCHANGE_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -208,7 +211,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
                      BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION,
                      BUILDING_NATURAL_REVISION, BUILDING_SKILL_REVISION, BUILDING_POWER_REVISION,
-                     BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, REVISION)
+                     BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -231,7 +234,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
                        BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION,
                        BUILDING_NATURAL_REVISION, BUILDING_SKILL_REVISION, BUILDING_POWER_REVISION,
-                       BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, REVISION}
+                       BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -530,6 +533,8 @@ def upgrade(engine) -> None:
                     BuildingClueGrant.__table__.create(connection, checkfirst=True)
                     BuildingClueClaim.__table__.create(connection, checkfirst=True)
                     BuildingClueBoardChange.__table__.create(connection, checkfirst=True)
+                    BuildingMeetingExchange.__table__.create(connection, checkfirst=True)
+                    BuildingMeetingExchangeClaim.__table__.create(connection, checkfirst=True)
                     _morale_cursor_schema(connection, allow_adoption=bool(original and original[0] in
                         SUPPORTED_REVISIONS and not revision_at_least(original[0], BUILDING_MORALE_CURSOR_REVISION)))
                     for entity in (RetroAccount, RetroBlock, RetroWeek, RetroCoinEvent):
@@ -595,7 +600,7 @@ def upgrade(engine) -> None:
                                    BUILDING_CLEARING_REVISION, BUILDING_DIY_REVISION, BUILDING_STAFF_REVISION, BUILDING_MORALE_REVISION,
                                    BUILDING_MORALE_CURSOR_REVISION, BUILDING_PRODUCTION_REVISION, BUILDING_TRADING_REVISION,
                                    BUILDING_NATURAL_REVISION, BUILDING_SKILL_REVISION, BUILDING_POWER_REVISION,
-                                   BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION):
+                                   BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

@@ -7,6 +7,7 @@ from pydantic import Field, StrictStr
 from terralocal.server.api.schemas import Command
 from terralocal.server.domain import building_meeting as meeting
 from terralocal.server.domain import building_meeting_board as board
+from terralocal.server.domain import building_meeting_exchange as exchange
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.sessions import authenticate_session
 
@@ -61,5 +62,22 @@ def router(runtime):
     @api.post('/building/takeClueFromBoard')
     def take(payload: TakeClue, request: Request):
         return mutate(request, 'building-clue-take', payload, lambda ctx: board.take(ctx, payload.type))
+
+    @api.post('/building/startInfoShare')
+    def start_exchange(payload: Command, request: Request):
+        return mutate(request, 'building-exchange-start', payload, exchange.start)
+
+    @api.post('/building/getInfoShareReward')
+    def exchange_reward(payload: Command, request: Request):
+        return mutate(request, 'building-exchange-reward', payload, exchange.claim)
+
+    @api.post('/building/getInfoShareVisitorsNum')
+    def exchange_visitors(payload: Command, request: Request):
+        from terralocal.server.main import credentials
+
+        with runtime.maintenance, runtime.database.transaction(write=False) as session:
+            account, _ = authenticate_session(session, *credentials(request))
+            ctx = Context(session, runtime.require_data(), account.id)
+            return {'num': len(exchange.visitors(ctx))}
 
     return api

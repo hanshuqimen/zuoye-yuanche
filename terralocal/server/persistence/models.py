@@ -1982,6 +1982,37 @@ class BuildingClueBoardChange(Base):
     event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
 
 
+class BuildingMeetingExchange(Base):
+    __tablename__ = 'building_meeting_exchanges'
+    __table_args__ = (UniqueConstraint('account_id', 'sequence'), UniqueConstraint('account_id', 'board_cut'),
+        CheckConstraint('sequence > 0 AND claim_cut > 0 AND board_cut > 0'),
+        CheckConstraint('started_at >= 0 AND ends_at > started_at'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    owner_uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    source_identity: Mapped[str] = mapped_column(String(128))
+    room_version_id: Mapped[str] = mapped_column(ForeignKey('building_room_versions.id', ondelete='RESTRICT'))
+    started_at: Mapped[int] = mapped_column(Integer)
+    ends_at: Mapped[int] = mapped_column(Integer)
+    claim_cut: Mapped[int] = mapped_column(Integer)
+    board_cut: Mapped[int] = mapped_column(Integer)
+    clues: Mapped[dict[str, str]] = mapped_column(JSON)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+
+
+class BuildingMeetingExchangeClaim(Base):
+    __tablename__ = 'building_meeting_exchange_claims'
+    exchange_id: Mapped[str] = mapped_column(ForeignKey('building_meeting_exchanges.id', ondelete='RESTRICT'), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), index=True)
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+    __table_args__ = (CheckConstraint('claimed_at >= 0 AND amount >= 0'),)
+
+
 class BuildingNaturalSource(Base):
     __tablename__ = 'building_natural_sources'
     __table_args__ = (CheckConstraint('initialized_at >= 0'),)
