@@ -162,6 +162,14 @@ def enter(ctx):
     ctx.session.add(row)
     ctx.session.flush()
     manufacture.adopt(ctx, reason='Empty versioned manufacturing source at ordinary base entry')
+    # Only a newly created ordinary baseline enters the current live consumers.
+    # Existing prepared/natural sources returned above keep their old history.
+    # Older data sets without these optional catalogs retain their base clock.
+    if all(getattr(ctx.data, key, None) is not None for key in (
+            'building_skill_effects_catalog', 'building_power_rules', 'building_hire_rules')):
+        from terralocal.server.domain import building_hire
+
+        building_hire.adopt(ctx, reason='Empty live charging and office sources at ordinary base entry: ' + ident)
     read(ctx)
     return {}
 
