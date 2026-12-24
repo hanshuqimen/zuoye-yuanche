@@ -8,8 +8,8 @@ from terralocal.server.domain.building_meeting_inventory import Clue
 from terralocal.server.persistence import models as m
 
 
-def make_runtime(tmp_path):
-    runtime = start(tmp_path, tables())
+def make_runtime(tmp_path, values=None):
+    runtime = start(tmp_path, tables() if values is None else values)
 
     def prepare(ctx):
         construction.prepare(ctx, list(runtime.construction_catalog.slot_ids), {

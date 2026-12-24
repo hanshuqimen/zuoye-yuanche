@@ -209,6 +209,9 @@ class StartupInputs:
         if self.data:
             self.data.social_shop_catalog = self.social_shop_catalog
         social_shop_preflight(self.data, database_path)
+        from terralocal.server.domain.building_visits import preflight as visits_preflight
+
+        visits_preflight(self.data, database_path)
         from terralocal.server.domain.periodic_missions import preflight as periodic_preflight
         from terralocal.server.gamedata.periodic_missions import catalog as periodic_catalog
 

@@ -21,7 +21,9 @@ def _new_uid(session):
     """Local allocation policy: decimal string also representable by client int fields."""
     for _ in range(16):
         value = str(10_000_000 + secrets.randbelow(2_147_483_647 - 10_000_000 + 1))
-        if session.scalar(select(m.Account.id).where(m.Account.uid == value)) is None:
+        reserved = session.scalar(select(m.BuildingVisit.id).where(
+            (m.BuildingVisit.visitor_uid == value) | (m.BuildingVisit.host_uid == value)).limit(1))
+        if reserved is None and session.scalar(select(m.Account.id).where(m.Account.uid == value)) is None:
             return value
     raise DomainError('UID_ALLOCATION_FAILED', '本地数字UID分配冲突，请重试', 503)
 

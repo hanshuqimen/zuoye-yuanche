@@ -153,4 +153,10 @@ def snapshot(ctx):
             raise DomainError('BUILDING_MEETING_STATE_INVALID', '会客室房间与线索来源不匹配', 503)
         for slot, fields in clues.items():
             result['rooms']['MEETING'][slot].update(fields)
+    from terralocal.server.domain.building_visits import visited_users
+
+    if result['rooms'].get('MEETING'):
+        visited = visited_users(ctx)
+        for node in result['rooms']['MEETING'].values():
+            node['visitedUser'] = list(visited)
     return result

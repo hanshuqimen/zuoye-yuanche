@@ -1982,6 +1982,26 @@ class BuildingClueBoardChange(Base):
     event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
 
 
+class BuildingVisit(Base):
+    __tablename__ = 'building_visits'
+    __table_args__ = (UniqueConstraint('visitor_uid', 'sequence'),
+        UniqueConstraint('visitor_uid', 'rewarded_exchange_id'),
+        CheckConstraint('sequence > 0 AND visited_at >= 0 AND amount >= 0'),
+        CheckConstraint('visitor_uid <> host_uid'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    host_account_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    visitor_uid: Mapped[str] = mapped_column(String(32), index=True)
+    host_uid: Mapped[str] = mapped_column(String(32), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    visited_at: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    rewarded_exchange_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    # Immutable facts survive account deletion; all remaining live bindings are checked.
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+
+
 class BuildingMeetingExchange(Base):
     __tablename__ = 'building_meeting_exchanges'
     __table_args__ = (UniqueConstraint('account_id', 'sequence'), UniqueConstraint('account_id', 'board_cut'),

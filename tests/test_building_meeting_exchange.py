@@ -222,4 +222,4 @@ def test_no_registered_visits_are_fabricated_from_assist_candidates(room):
     assert start(room).status_code == 200
     frozen = rows(room.runtime)
     response = post(room, '/building/getInfoShareVisitorsNum')
-    assert response.status_code == 501 and rows(room.runtime) == frozen
+    assert response.status_code == 200 and response.json()['num'] == 0 and rows(room.runtime) == frozen

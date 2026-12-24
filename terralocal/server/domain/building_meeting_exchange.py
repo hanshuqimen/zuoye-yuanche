@@ -178,13 +178,19 @@ def claim(ctx):
     ctx.session.add(paid)
     ctx.session.flush()
     meeting.history(ctx)
-    # No visit sources are registered in this stage; never substitute assist candidates.
-    return {'list': []}
+    from terralocal.server.domain.building_visits import cards
+
+    return {'list': cards(ctx, exchange_id=row.id, detailed=True)}
 
 
 def visitors(ctx):
     from terralocal.server.domain import building_meeting as meeting
 
     meeting._room(ctx)
-    meeting.history(ctx)
-    raise DomainError('BUILDING_MEETING_VISIT_SOURCE_REQUIRED', '访问登记来源尚未接通，不能伪造交流访客计数', 501)
+    base = meeting.history(ctx)
+    from terralocal.server.domain.building_visits import cards, history
+
+    history(ctx, incoming=True)
+    if base is None or not base.exchange.records:
+        return []
+    return cards(ctx, exchange_id=base.exchange.records[-1].id, detailed=True)

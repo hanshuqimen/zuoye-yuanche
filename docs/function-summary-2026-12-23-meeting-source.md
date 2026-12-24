@@ -1,5 +1,11 @@
 # 当前功能总结：会客室来源加载后
 
+本页保留此前阶段历史；当前以[基建访问验证后的功能清单](function-summary-2026-12-23-building-visits.md)为准。
+
+
+2026-12-23最新上传：会客室交流开始任务源码67e5ba3已据实际回执上传Public MIT maina88d8ab，treef1489a2/父5eb84df；25上传对象/1663自有文件/574源码历史提交、4718746字节历史包，26新Git对象/17新blob审查过，单次非强制CAS成功。12新+2受影响旧不同检查通过，14成功执行，3Python Ruff及晚改文件复核过；17个夹具/测试工具错误、1实际QA准备拒绝及1提取范围假设失败保留，均修正工具或准备，未放宽产品来源校验。真实已保存完整板开启事件校验后推进StartInfoShare一次，保留GUIDE组/关卡/任务前置；交流奖励不冒充信用商店领取。V077 guide_53/guide_g_6/main_03-04新本地副本12 ASGI（10正常200/2预期409），前置未满足不分配，明确QA准备前5组及具体候选关卡后第三次七类型交流计1，完整delta/防重/cold及原源SQL保持过。schema0080未变，0Android/新EXE；真实访客/参与者、自然供给、发送/自动上板、旧非数字UID、539技能/其他消费者/全部模式、性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。回执.cache/building-meeting-missions-20261223/public-checkpoint-meeting-missions-v1；无文件SHA/下载校验或下载恢复，仅记录实际上传。
+
+
 2026-12-23交流任务验证：会客室StartInfoShare任务联动已在工作区验证，待提交上传，schema0080未变。真实已保存交流开启事件先校验账号/当前时刻/完整交流历史，再由GUIDE开放组及前置任务推进1次；交流奖励不冒充信用商店领取。12新+2受影响旧不同检查通过，14成功执行，3Python Ruff及晚改文件复核过。V077 guide_53/guide_g_6/main_03-04匹配数据副本12 ASGI（10正常200/2预期409）、未开放时不分配、明确QA准备前5组与具体候选关卡后第三次七类型交流计1、完整delta/防重/cold和原源SQL保持通过。保留12个空奖励测试夹具启动错误、5个测试工具错误（1缺原生seqnum、4嵌套写锁）、1个实际准备缺候选关卡来源拒绝及1个提取漏SUB假设失败；修正工具/准备而非放宽产品规则，未重跑已过且未受影响项。来源与资格明确QA，0Android/新EXE。真实访客/参与者、自然线索、发送/自动上板、旧非数字UID及全部模式/性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。
 
 
@@ -57,8 +63,8 @@
 
 ## 代码、上传与发行
 
-- 本地已提交源码为`5af823fa9c046c33e9adc8719317cef3d6cb279c`，分支`codex/development`，当前信息交流及唯一发起者奖励已据回执上传。
-- 最近实际上传回执已为源码`5af823fa9c046c33e9adc8719317cef3d6cb279c`、公开MIT仓库`hanshuqimen/zuoye-yuanche`的main提交`5eb84df3de5e6bb246234e5287758db6d2cd78e1`。31个blob及tree/commit/一次非强制CAS成功；没有下载验收。
+- 本地已提交源码为`67e5ba38771471be27b8b4d4c0073f04df28909d`，分支`codex/development`，信息交流、唯一发起者奖及开启交流任务已据回执上传。
+- 最近实际上传回执已为源码`67e5ba38771471be27b8b4d4c0073f04df28909d`、公开MIT仓库`hanshuqimen/zuoye-yuanche`的main提交`a88d8ab236d7386cdc8ebaf52601dfe73c7708fd`。25个blob及tree/commit/一次非强制CAS成功；没有下载验收。
 - 旧EXE实际存在于`dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe`，大小14,407,533字节，仍为schema0042，不含近期源码0080的改动。
 - 上阶段五样本同步中位约295ms、样本P95约588ms，制造加速中位约632ms、样本P95约958ms；性能门槛仍未达到，小样本不是最终验收。
 
