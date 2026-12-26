@@ -845,3 +845,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-23 正常好友上传及PR合并main
 
 正常好友0082源码9ab05e2已据实际回执上传Public MIT main23faebf，tree060af6e；检查点6dc9b57/codex/friends-9ab05e2/父da09b66保留，经PR #1正常merge合入main（原a88d8ab），同时纳入此前0081访问检查点，未强推或改写旧提交。40上传对象/1689自有文件/576源码提交/4803709字节历史包，45新Git对象/32新blob审查过；40blob、tree、commit、分支、PR创建及merge均一次成功。旧两次引用更新UNKNOWN失败保留，改用PR合并解决main不同步，没有声称修复工具本身。62新+4受影响旧共66不同当前检查通过，68原始成功/1复合主键查询失败修正；2早期通过假设已撤回（星标时间门槛、非空选择确认提示），17Python分批静态检查及4告警修正有据。V07719 ASGI（16正常200/2预期403/1注入409）、正常搜索→申请→同意→访问→删除无手工插好友，115/三级150容量、完整delta、146表回滚、cold及新本地SQL三用户一致；旧144表除戳和原源SQL保持。提示纠正补三用户/cold/本地SQL投影，19请求不重放。房间明确QA，0Android/新EXE；原版、虚拟好友、完整名片、自然线索/赠送/自动上板、留言板周奖、539技能/其余模式和性能/断网/两小时/HarmonyOS及成熟交付未完ACTIVE。回执.cache/social-friends-20261223/public-checkpoint-friends-v1；仅上传/分支/合并回执及下一基线元数据，无文件SHA、文件回读、下载校验或下载恢复。
+
+
+## 2026-12-26 线索字段修复实际上传
+
+好友真实线索投影修复源码9414eae已按25个blob/tree/commit/新分支及PR #2合并回执公开至MIT仓库main9412bf7，tree799d79f，检查点59ce2e4/codex/peer-clues-9414eae保留，父23faebf，未强推。1694自有文件/577源码历史提交/4828766字节历史包，26新Git对象/17新blob已审查。4新+1受影响旧共5不同检查与V077副本5次只读ASGI、146表保持有既有证据，本次未重跑。仅上传回执和下一基线Git元数据，没有文件SHA、文件下载校验或下载恢复。旧EXE0042不含近期0082，0Android；真实赠送、收赠信用、正常供给、自动操作、其余模式及最终验收仍未完ACTIVE。用户盘点文档及本次晚到回执留在工作区，随下一实质源码检查点上传，不冒称已在9414eae包内。回执.cache/building-clue-gifts-20261223/public-checkpoint-peer-clues-v1/publication-result.json。

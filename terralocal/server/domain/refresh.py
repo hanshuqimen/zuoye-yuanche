@@ -146,7 +146,14 @@ def push_flags(ctx) -> dict:
 
     unread = has_unread(ctx)
     building = ctx.session.get(m.Building, ctx.account_id)
+    clues = bool(building and building.clues)
+    if getattr(ctx.data, 'building_meeting_rules', None) is not None:
+        from terralocal.server.domain.building_meeting import _visible, history
+
+        meeting = history(ctx)
+        if meeting is not None:
+            clues = clues or any(_visible(item, max(ctx.now, meeting.at)) for item in meeting.stock.waiting)
     return {"status": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at),
-            "hasGifts": unread, "hasClues": bool(building and building.clues),
+            "hasGifts": unread, "hasClues": clues,
             "hasFriendRequest": bool(ctx.profile.flags.get("friendRequests")) or has_request(ctx),
             "hasFreeLevelGP": has_free_level_pack(ctx)}

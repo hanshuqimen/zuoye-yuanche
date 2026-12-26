@@ -535,6 +535,8 @@ class Runtime(StartupInputs):
                 # Peer actions can change the inbox between two requests. A
                 # before/after diff alone would lose that earlier notification.
                 delta["modified"].setdefault("pushFlags", {})["hasFriendRequest"] = after["pushFlags"]["hasFriendRequest"]
+            if getattr(ctx.data, 'building_meeting_rules', None) is not None:
+                delta["modified"].setdefault("pushFlags", {})["hasClues"] = after["pushFlags"]["hasClues"]
             if after.get("gacha", {}).get("limit"):
                 # Daily free state may have rolled over since either the last
                 # calendar acknowledgement or a newer full sync. Reassert the

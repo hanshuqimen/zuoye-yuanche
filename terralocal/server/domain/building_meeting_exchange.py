@@ -104,11 +104,15 @@ def validated(data, account_id, owner_uid, base, records, rewards, changes, get,
         if set(reward_map) - {row.id for row in records} or expected != set(event_ids):
             raise bad()
         # A claim cut orders releases even when several commands share a second.
-        active_own, cursor = set(), 0
+        active_own, cursor, gift_cursor = set(), 0, 0
+        sent = sorted(base.gifts.outgoing, key=lambda row: (row.claim_cut, row.sequence))
         for claim in claims:
             while cursor < len(records) and records[cursor].claim_cut < claim.sequence:
                 active_own.difference_update(records[cursor].clues.values())
                 cursor += 1
+            while gift_cursor < len(sent) and sent[gift_cursor].claim_cut < claim.sequence:
+                active_own.discard(sent[gift_cursor].original_clue_id)
+                gift_cursor += 1
             if claim.pool == 'OWN':
                 active_own.add(claim.clue_id)
                 if len(active_own) > rules.inventory_limit:

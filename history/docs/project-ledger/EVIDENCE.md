@@ -2949,3 +2949,18 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 赠送前置审计已纠正好友线索字段：撤回从干员groupId拼六阵营的board及旧len=6断言，改投影会客室真实已上板且有效的线索type，空板保持空；领取前/已领未消费/到期/交流消费状态分别来自保存。8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及8120 GetFriendList回调为直接明文声明依据，不再用不可靠公开参考的填充板推导规则。clueReceiveFromMe输出真实赠予线索type而非实例ID，当前可见未过期等待/接收库为明确本地投影策略，clueSendToMe同池计数；精确官方池/统计口径仍未原生核实。4新+1受影响旧共5不同检查通过，3Python静态覆盖/1未用导入已修。V077新本地副本5 ASGI全200且146表只读无写，RHINE2的type RHINE/记录number2/展示号1分别保留，PENGUIN3赠予type不泄露实例ID；QA来源、领取和上板/取回、cold及原源SQL保持有据，不称自然赠送或供给完成。代码在未提交工作区，完整发送/接收信用、退役、过期处理及原版/新EXE和其余目标仍未完ACTIVE。
 
 证据.cache/building-clue-gifts-20261223/peer-validation-summary-v1.json、peer-clues-v1/summary.json、actual-peer-fields-v1/verification.json、clear-contracts-v2.json、clear-reward-containers-v1.json、clear-meeting-peer-v1.json。来源读取KeyError及v1脚本保留，改读已绑定meeting_source；未重复已过且未受影响的检查。当前核心赠送路由仍未实现，明文参数不代表业务完成，收到/等待池范围和计数只标兼容策略。
+
+## 2026-12-26 功能盘点的本次实物核对
+
+文档 docs/function-summary-2026-12-26-current.md。git status --short --branch盘点开始为空差异，git log首条9414eae；现有upload-latest.json对应源码9ab05e2/public23faebf/PR #1，未用网络下载重验。peer-checkpoint目录实际仅有prepared/payload/历史包/上传前metadata，prepared给出25对象/1694文件/577历史；没有本阶段上传成功回执。EXE实际14,407,533字节，旧schema0042。已读取peer-validation-summary-v1与actual-peer-fields-v1/verification：5不同检查及5次匹配V077副本ASGI查询有据，146表读前后保持，native=false/new_exe=false/natural_send=false；其他系统范围沿现有逐阶段报告，不为写总结重跑。最初目录定位误用src及少量错误文件名，rg提示不存在后按实际terralocal/server/protocol与domain定位；不据定位错误判功能缺失。只更新文档与STATE归档，没有新产品验证、Android输入、SHA或下载/下载恢复验收。
+新增记录末行的换行差异曾触发3处空白告警，已仅修正新增末行并复核；未改旧历史或产品代码。
+
+
+## 2026-12-26 线索字段修复实际上传
+
+好友真实线索投影修复源码9414eae已按25个blob/tree/commit/新分支及PR #2合并回执公开至MIT仓库main9412bf7，tree799d79f，检查点59ce2e4/codex/peer-clues-9414eae保留，父23faebf，未强推。1694自有文件/577源码历史提交/4828766字节历史包，26新Git对象/17新blob已审查。4新+1受影响旧共5不同检查与V077副本5次只读ASGI、146表保持有既有证据，本次未重跑。仅上传回执和下一基线Git元数据，没有文件SHA、文件下载校验或下载恢复。旧EXE0042不含近期0082，0Android；真实赠送、收赠信用、正常供给、自动操作、其余模式及最终验收仍未完ACTIVE。用户盘点文档及本次晚到回执留在工作区，随下一实质源码检查点上传，不冒称已在9414eae包内。回执.cache/building-clue-gifts-20261223/public-checkpoint-peer-clues-v1/publication-result.json。
+
+
+## 2026-12-26 实际线索转移及信用验证
+
+0083手动线索赠送、接收信用及SendClue任务已在源码实现并验证，待本阶段提交上传。独立转移来源与双方会客室/好友切点、原库存退役、完整接收实例、赠送信用及双方revision同事务；收赠按CN04日排名永久记账，旧领取只作为排名基线不补信用，零奖励也留收据。42新+13受影响旧共55不同检查全部通过，包含并发、全表回滚、同秒容量/交流切点、旧146表加3表迁移与DDL回滚、坏保存只读拒绝、账号删除归档、cold与新本地SQL、任务资格/伪造事件/回滚；16Python分批静态覆盖，3初始导入告警已修。V077核心22 ASGI及任务补充4共26（22正常200/4预期409，含1注入失败），赠20/收15、10、5、0/次日15/期限10天，149表失败/拒绝回滚及完整delta，三用户cold/新本地SQL和原源SQL保持通过。guide_42/guide_g_5/main_02-08匹配，前4组与具体关卡明确QA准备，先前5发送不补算，只有第6次合资格发送计1。房间和自有线索仍明确QA，未称每日/搜索正常供给；0Android/新EXE，自动赠送/上板、回收/过期信用、留言板周奖、完整名片、虚拟好友、539技能、其他模式与所有最终验收仍未完ACTIVE。证据.cache/building-clue-gifts-20261223/transfer-validation-summary-v1.json；此前9414eae已据PR #2合入main9412bf7。无文件SHA、下载校验或下载恢复，不重复已过且未受影响检查。

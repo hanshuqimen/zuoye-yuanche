@@ -5,6 +5,7 @@ from fastapi import APIRouter, Request
 from pydantic import Field, StrictStr
 
 from terralocal.server.api.schemas import Command
+from terralocal.server.domain import building_clue_gifts as gifts
 from terralocal.server.domain import building_meeting as meeting
 from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain import building_meeting_exchange as exchange
@@ -24,6 +25,11 @@ class PutClue(Command):
 
 class TakeClue(Command):
     type: StrictStr = Field(min_length=1, max_length=96)
+
+
+class SendClue(Command):
+    friendId: StrictStr = Field(min_length=1, max_length=32)
+    clueId: StrictStr = Field(min_length=1, max_length=128)
 
 
 class VisitBuilding(Command):
@@ -59,6 +65,10 @@ def router(runtime):
     @api.post('/building/receiveClueToStock')
     def receive(payload: ReceiveClues, request: Request):
         return mutate(request, 'building-clue-receive', payload, lambda ctx: meeting.claim_gifts(ctx, payload.clues))
+
+    @api.post('/building/sendClue')
+    def send(payload: SendClue, request: Request):
+        return mutate(request, 'building-clue-send', payload, lambda ctx: gifts.send(ctx, payload.friendId, payload.clueId))
 
     @api.post('/building/putClueToTheBoard')
     def put(payload: PutClue, request: Request):

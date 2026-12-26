@@ -40,6 +40,30 @@ def validated(data, account_id, owner_uid, base, changes, get, event_ids):
         values, expected, at, consumed, cursor = {}, set(), 0, set(), 0
         exchanges = base.exchange.records
         rules = base.stock.rules
+
+        def transitions(cut):
+            nonlocal values, at, cursor
+            operations = [(row.sequence, 0, row.sequence, 'EXCHANGE', row) for row in exchanges if row.board_cut == cut]
+            operations += [(row.exchange_cut, 1, row.sequence, 'GIFT', row) for row in base.gifts.outgoing if row.board_cut == cut]
+            for _, _, _, kind, row in sorted(operations, key=lambda value: value[:3]):
+                timestamp = row.started_at if kind == 'EXCHANGE' else row.sent_at
+                if timestamp < at:
+                    raise bad()
+                values = visible(values, entries, timestamp)
+                if kind == 'EXCHANGE':
+                    if (row.sequence != cursor + 1 or set(values) != set(rules.types)
+                            or not same_json_value(values, row.clues)):
+                        raise bad()
+                    consumed.update(values.values())
+                    values, cursor = {}, cursor + 1
+                else:
+                    if (row.exchange_cut != cursor or row.original_clue_id in values.values()
+                            or row.original_clue_id in consumed):
+                        raise bad()
+                    consumed.add(row.original_clue_id)
+                at = timestamp
+
+        transitions(0)
         for row in changes:
             item, claim = entries.get(row.clue_id), base.claims.get(row.clue_id)
             room, event = get(m.BuildingRoomVersion, row.room_version_id), get(m.DomainEvent, row.event_id)
@@ -70,17 +94,8 @@ def validated(data, account_id, owner_uid, base, changes, get, event_ids):
                 raise bad()
             at = row.changed_at
             expected.add(row.event_id)
-            while cursor < len(exchanges) and exchanges[cursor].board_cut == row.sequence:
-                exchange = exchanges[cursor]
-                if exchange.started_at < at:
-                    raise bad()
-                values = visible(values, entries, exchange.started_at)
-                if set(values) != set(rules.types) or not same_json_value(values, exchange.clues):
-                    raise bad()
-                consumed.update(values.values())
-                values, at = {}, exchange.started_at
-                cursor += 1
-        if expected != set(event_ids) or cursor != len(exchanges) or consumed != base.exchange.consumed:
+            transitions(row.sequence)
+        if expected != set(event_ids) or cursor != len(exchanges) or consumed != base.exchange.consumed | base.sent_ids:
             raise bad()
         return SimpleNamespace(values=values, changes=changes, at=at, entries=entries)
     except (DomainError, ValueError, TypeError, KeyError, AttributeError) as error:
@@ -118,7 +133,7 @@ def put(ctx, clue_id):
     if type(clue_id) is not str or not clue_id or len(clue_id) > 128:
         raise DomainError('BUILDING_MEETING_CLUE_ID_INVALID', '上板需要明确的线索实例ID', 400)
     item = base.board.entries.get(clue_id)
-    if item is None or clue_id in base.exchange.consumed:
+    if item is None or clue_id in base.exchange.consumed | base.sent_ids:
         raise DomainError('BUILDING_MEETING_CLUE_NOT_OWNED', '线索未由当前账号领取', 409)
     Stock._available(item, ctx.now)
     if item.type not in rules.types:

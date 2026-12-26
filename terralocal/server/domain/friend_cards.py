@@ -111,8 +111,8 @@ def card(viewer, owner, *, detailed=True):
     style = namecard_snapshot(owner).get('nameCardStyle')
     result['skin'] = copy.deepcopy(style['skin']) if style is not None else None
     owner_uid, viewer_uid = _self(owner), _self(viewer)
-    # Received source facts are used even before the future natural send UI is
-    # implemented; prepared QA gifts are not relabelled natural deliveries.
+    # Source-backed deliveries and explicitly prepared QA gifts remain distinct
+    # in their own records; neither invents natural daily/search production.
     sent_to_viewer = _gifts_from(own_meeting, owner_uid, viewer.now)
     sent_to_owner = _gifts_from(other_meeting, viewer_uid, viewer.now)
     kinds = {item.type for item in sent_to_owner}
