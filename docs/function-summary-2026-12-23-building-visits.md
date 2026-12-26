@@ -1,5 +1,11 @@
 # 当前功能总结：基建访问验证后
 
+本页保留阶段历史；当前见[正常好友入口后的全系统清单](function-summary-2026-12-23-friends.md)。
+
+
+最新上传：源码0fac8ff已保存到公开检查点分支，main更新两次失败且保留回执。详见本文源码和上传说明。
+
+
 当前是已实现多项基础系统和部分玩法的开发版本，完整服务端及成熟交付尚未完成。已有实现仅表示已接通所述版本和路径，不能据此推定全系统通过原版客户端验收。尚未完整逆向原游戏。
 
 | 系统 | 已有实现 | 未完成或待验收 |
@@ -28,8 +34,8 @@
 
 ## 源码、上传和交付的区别
 
-- 本地已提交基线为67e5ba3，分支codex/development；0081访问代码和本次清单待提交上传。
-- 最近成功上传回执仍对应源码67e5ba3、公开MIT仓库hanshuqimen/zuoye-yuanche的main a88d8ab。新阶段上传后按实际回执更新，不进行下载验收。
+- 本地已提交源码为0fac8ff，分支codex/development，含0081访问代码和本次功能清单。
+- 最新上传回执对应源码0fac8ff、[公开检查点分支codex/building-visits-0fac8ff](https://github.com/hanshuqimen/zuoye-yuanche/tree/codex/building-visits-0fac8ff)，提交da09b66。两次main非强制更新均返回UNKNOWN，最后观察main仍a88d8ab；41个对象及新检查点分支创建成功，不冒称main已同步，不进行下载验收。
 - 既有EXE位于dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe，14,407,533字节、schema0042，不含近期源码0081的改动。
 - 既有五样本syncData中位约295ms、样本P95约588ms；制造加速约632ms/958ms，性能目标仍未达到，不能据此宣称成熟稳定或全游戏零缺陷。
 

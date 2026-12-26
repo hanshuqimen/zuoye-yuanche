@@ -1140,6 +1140,49 @@ class Friend(Base):
     profile: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
 
 
+class FriendSocialChange(Base):
+    """Permanent relationship projection facts, including pre-existing local state."""
+
+    __tablename__ = "friend_social_changes"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id", ondelete="SET NULL"), nullable=True, index=True)
+    uid: Mapped[str] = mapped_column(String(32), index=True)
+    actor_uid: Mapped[str] = mapped_column(String(32), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    occurred_at: Mapped[int] = mapped_column(Integer)
+    kind: Mapped[str] = mapped_column(String(24))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict] = mapped_column(JSON)
+    event_id: Mapped[str] = mapped_column(String(36), index=True)
+    __table_args__ = (UniqueConstraint("uid", "sequence"), UniqueConstraint("uid", "event_id"),
+        CheckConstraint("sequence > 0"), CheckConstraint("occurred_at >= 0"))
+
+
+class LocalFriendRequest(Base):
+    """A send fact survives resolution and deletion of either local account."""
+
+    __tablename__ = "local_friend_requests"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sender_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id", ondelete="SET NULL"), nullable=True, index=True)
+    recipient_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id", ondelete="SET NULL"), nullable=True, index=True)
+    sender_uid: Mapped[str] = mapped_column(String(32), index=True)
+    recipient_uid: Mapped[str] = mapped_column(String(32), index=True)
+    requested_at: Mapped[int] = mapped_column(Integer)
+    data_hash: Mapped[str] = mapped_column(String(64))
+    rules_hash: Mapped[str] = mapped_column(String(64))
+    definition: Mapped[dict] = mapped_column(JSON)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    state: Mapped[str] = mapped_column(String(16))
+    resolved_at: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    resolver_uid: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    resolution_event_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    __table_args__ = (CheckConstraint("sender_uid != recipient_uid"), CheckConstraint("requested_at >= 0"),
+        CheckConstraint("state IN ('PENDING','ACCEPTED','REFUSED','SUPERSEDED')"),
+        Index("uq_friend_pending_direction", "sender_uid", "recipient_uid", unique=True,
+            sqlite_where=text("state = 'PENDING'")))
+
+
 class SupportUnit(Base):
     __tablename__ = "support_units"
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True)

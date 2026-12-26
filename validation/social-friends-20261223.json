@@ -1,0 +1,532 @@
+{
+  "passed": true,
+  "schema": "0082_friend_lifecycle",
+  "distinct_passed": 66,
+  "new_distinct_passed": 62,
+  "related_old_distinct_passed": 4,
+  "raw_successful_executions": 68,
+  "historical_failed_executions": 1,
+  "withdrawn_early_passing_assumptions": 2,
+  "retired_test_ids": [
+    "tests.test_friend_discovery.test_star_function_opens_at_the_bound_data_timestamp"
+  ],
+  "valid_latest_test_evidence": {
+    "tests.test_friend_relations.test_search_send_inbox_accept_and_batched_friend_cards_use_real_accounts": {
+      "run": "friends-discovery-v2",
+      "status": "passed"
+    },
+    "tests.test_friend_relations.test_exact_send_and_accept_retries_replay_without_changing_any_table": {
+      "run": "friends-smoke-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations.test_refusal_keeps_the_send_fact_and_cannot_bypass_the_same_target_cooldown": {
+      "run": "friends-smoke-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_accept_rechecks_both_capacities_and_keeps_the_pending_request_when_full": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_completed_meeting_source_adds_capacity_to_sync_and_natural_friend_accepts": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_alias_and_star_changes_are_private_and_deleting_preserves_history_and_cooldown": {
+      "run": "friends-star-audit-v2",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_simultaneous_opposite_requests_are_closed_by_one_accept_without_duplicate_relations": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_concurrent_distinct_send_keys_create_one_pending_source": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_concurrent_accept_keys_create_one_reciprocal_pair": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[send]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[process]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[remove]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[alias]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[stars]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/sendFriendRequest-payload0-422]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/processFriendRequest-payload1-422]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/searchPlayer-payload2-422]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getFriendList-payload3-403]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getFriendRequestList-payload4-403]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload5-501]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload6-400]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload7-501]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/sendFriendRequest-payload8-422]": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_old_nonnumeric_local_uids_remain_strings_through_the_natural_social_flow": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_new_native_session_sequence_zero_does_not_replay_the_old_send_receipt": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_boundaries.test_full_sender_or_target_self_and_unknown_rejections_preserve_every_table": {
+      "run": "friends-boundaries-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_both_full_users_and_friend_projections_survive_cold_and_a_new_local_sql_copy": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_0081_upgrade_adds_only_two_empty_tables_and_preserves_all_old_rows": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_failed_second_ddl_rolls_back_the_first_added_table_and_old_stamp": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[projection]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[sequence]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[owner]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[actor]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-source]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-state]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-account]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-event]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-orphan]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[change-orphan]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[rule-version]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[missing-table]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[wrong-stamp]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[json-type]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_deleting_the_sender_archives_facts_and_never_fabricates_a_live_inbox[False]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_deleting_the_sender_archives_facts_and_never_fabricates_a_live_inbox[True]": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_uid_allocation_keeps_the_archived_request_identity_reserved": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_an_empty_inbox_with_an_orphan_send_event_fails_instead_of_silently_clearing_the_notification": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_corrupt_json_on_a_live_relation_returns_an_explicit_domain_failure_without_writes": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_unrecorded_star_flag_with_a_matching_forged_event_is_still_rejected_by_replay": {
+      "run": "friends-recovery-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_name_number_and_uid_discovery_exclude_self_and_keep_batch_results_aligned": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_pending_status_and_outgoing_lists_follow_actual_direction_and_resolution": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_friend_batch_order_and_alias_parallel_arrays_are_stable_and_read_only": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_assist_cards_offer_friend_requests_only_when_relationship_and_cooldown_allow": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_star_limit_and_nonfriend_selection_reject_without_writes": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload0]": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload1]": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload2]": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload3]": {
+      "run": "friends-discovery-extra-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_star_hint_tracking_timestamp_does_not_create_an_unproven_availability_gate": {
+      "run": "friends-star-audit-v2",
+      "status": "passed"
+    },
+    "tests.test_friend_relations_recovery.test_a_live_corrupt_star_hint_fact_rejects_full_sync_instead_of_returning_a_server_error": {
+      "run": "friends-star-live-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_opaque_legacy_request_flags_are_not_adopted_as_verified_new_requests": {
+      "run": "friends-legacy-rules-v1",
+      "status": "passed"
+    },
+    "tests.test_friend_discovery.test_old_assist_data_without_new_social_rules_stays_usable_and_does_not_invent_request_defaults": {
+      "run": "friends-legacy-rules-v1",
+      "status": "passed"
+    },
+    "tests.test_building_visits.test_ordinary_visit_returns_a_real_public_base_without_granting_participation_credit": {
+      "run": "friends-related-v1",
+      "status": "passed"
+    },
+    "tests.test_building_visits_recovery.test_uid_allocator_reserves_archived_visitors_instead_of_reusing_their_identity": {
+      "run": "friends-related-v1",
+      "status": "passed"
+    },
+    "tests.test_building_meeting_recovery.test_new_accounts_use_unique_decimal_uids_without_changing_existing_identity": {
+      "run": "friends-related-v1",
+      "status": "passed"
+    },
+    "tests.test_building_meeting_recovery.test_uid_allocation_retries_collisions_and_reports_exhaustion_without_writes": {
+      "run": "friends-related-v1",
+      "status": "passed"
+    }
+  },
+  "passed_test_ids": [
+    "tests.test_building_meeting_recovery.test_new_accounts_use_unique_decimal_uids_without_changing_existing_identity",
+    "tests.test_building_meeting_recovery.test_uid_allocation_retries_collisions_and_reports_exhaustion_without_writes",
+    "tests.test_building_visits.test_ordinary_visit_returns_a_real_public_base_without_granting_participation_credit",
+    "tests.test_building_visits_recovery.test_uid_allocator_reserves_archived_visitors_instead_of_reusing_their_identity",
+    "tests.test_friend_discovery.test_assist_cards_offer_friend_requests_only_when_relationship_and_cooldown_allow",
+    "tests.test_friend_discovery.test_friend_batch_order_and_alias_parallel_arrays_are_stable_and_read_only",
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload0]",
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload1]",
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload2]",
+    "tests.test_friend_discovery.test_malformed_uid_or_origin_is_a_client_validation_error_without_writes[payload3]",
+    "tests.test_friend_discovery.test_name_number_and_uid_discovery_exclude_self_and_keep_batch_results_aligned",
+    "tests.test_friend_discovery.test_old_assist_data_without_new_social_rules_stays_usable_and_does_not_invent_request_defaults",
+    "tests.test_friend_discovery.test_opaque_legacy_request_flags_are_not_adopted_as_verified_new_requests",
+    "tests.test_friend_discovery.test_pending_status_and_outgoing_lists_follow_actual_direction_and_resolution",
+    "tests.test_friend_discovery.test_star_hint_tracking_timestamp_does_not_create_an_unproven_availability_gate",
+    "tests.test_friend_discovery.test_star_limit_and_nonfriend_selection_reject_without_writes",
+    "tests.test_friend_relations.test_exact_send_and_accept_retries_replay_without_changing_any_table",
+    "tests.test_friend_relations.test_refusal_keeps_the_send_fact_and_cannot_bypass_the_same_target_cooldown",
+    "tests.test_friend_relations.test_search_send_inbox_accept_and_batched_friend_cards_use_real_accounts",
+    "tests.test_friend_relations_boundaries.test_accept_rechecks_both_capacities_and_keeps_the_pending_request_when_full",
+    "tests.test_friend_relations_boundaries.test_alias_and_star_changes_are_private_and_deleting_preserves_history_and_cooldown",
+    "tests.test_friend_relations_boundaries.test_completed_meeting_source_adds_capacity_to_sync_and_natural_friend_accepts",
+    "tests.test_friend_relations_boundaries.test_concurrent_accept_keys_create_one_reciprocal_pair",
+    "tests.test_friend_relations_boundaries.test_concurrent_distinct_send_keys_create_one_pending_source",
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[alias]",
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[process]",
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[remove]",
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[send]",
+    "tests.test_friend_relations_boundaries.test_failure_after_each_domain_command_rolls_back_every_table_and_both_players[stars]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getFriendList-payload3-403]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getFriendRequestList-payload4-403]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload5-501]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload6-400]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/getSortListInfo-payload7-501]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/processFriendRequest-payload1-422]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/searchPlayer-payload2-422]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/sendFriendRequest-payload0-422]",
+    "tests.test_friend_relations_boundaries.test_foreign_or_unsupported_reads_and_bad_dtos_do_not_change_any_table[/social/sendFriendRequest-payload8-422]",
+    "tests.test_friend_relations_boundaries.test_full_sender_or_target_self_and_unknown_rejections_preserve_every_table",
+    "tests.test_friend_relations_boundaries.test_new_native_session_sequence_zero_does_not_replay_the_old_send_receipt",
+    "tests.test_friend_relations_boundaries.test_old_nonnumeric_local_uids_remain_strings_through_the_natural_social_flow",
+    "tests.test_friend_relations_boundaries.test_simultaneous_opposite_requests_are_closed_by_one_accept_without_duplicate_relations",
+    "tests.test_friend_relations_recovery.test_0081_upgrade_adds_only_two_empty_tables_and_preserves_all_old_rows",
+    "tests.test_friend_relations_recovery.test_a_live_corrupt_star_hint_fact_rejects_full_sync_instead_of_returning_a_server_error",
+    "tests.test_friend_relations_recovery.test_an_empty_inbox_with_an_orphan_send_event_fails_instead_of_silently_clearing_the_notification",
+    "tests.test_friend_relations_recovery.test_both_full_users_and_friend_projections_survive_cold_and_a_new_local_sql_copy",
+    "tests.test_friend_relations_recovery.test_corrupt_json_on_a_live_relation_returns_an_explicit_domain_failure_without_writes",
+    "tests.test_friend_relations_recovery.test_deleting_the_sender_archives_facts_and_never_fabricates_a_live_inbox[False]",
+    "tests.test_friend_relations_recovery.test_deleting_the_sender_archives_facts_and_never_fabricates_a_live_inbox[True]",
+    "tests.test_friend_relations_recovery.test_failed_second_ddl_rolls_back_the_first_added_table_and_old_stamp",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[actor]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[change-orphan]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[json-type]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[missing-table]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[owner]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[projection]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-account]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-event]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-orphan]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-source]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[request-state]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[rule-version]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[sequence]",
+    "tests.test_friend_relations_recovery.test_invalid_social_save_is_rejected_before_any_startup_write[wrong-stamp]",
+    "tests.test_friend_relations_recovery.test_uid_allocation_keeps_the_archived_request_identity_reserved",
+    "tests.test_friend_relations_recovery.test_unrecorded_star_flag_with_a_matching_forged_event_is_still_rejected_by_replay"
+  ],
+  "ruff_passed": true,
+  "ruff_files": 17,
+  "ruff_terminal_evidence": [
+    "e01591/0",
+    "94594c/0",
+    "69cc03/0"
+  ],
+  "ruff_historical_import_and_unused_findings": 4,
+  "actual_data": {
+    "passed": true,
+    "schema": "0082_friend_lifecycle",
+    "tables": 146,
+    "source_tables": 144,
+    "old_rows_unchanged_on_migration_except_stamp": true,
+    "asgi_requests": 19,
+    "requests": [
+      {
+        "peer": "guest",
+        "path": "/social/getSortListInfo",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/sendFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/sendFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/account/syncStatus",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/social/getSortListInfo",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/social/getFriendRequestList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "foreign",
+        "path": "/social/getFriendRequestList",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "peer": "host",
+        "path": "/social/processFriendRequest",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "peer": "host",
+        "path": "/social/processFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/getFriendList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/setFriendAlias",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/setStarFriendList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/getFriendSortListInfo",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/visitBuilding",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getRecentVisitors",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/deleteFriend",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/visitBuilding",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "peer": "guest",
+        "path": "/social/getFriendAndRequestSendList",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "status_counts": {
+      "200": 16,
+      "403": 2,
+      "409": 1
+    },
+    "natural_friendship_created_only_by_send_and_accept_apis": true,
+    "new_account_limits": {
+      "base": 115,
+      "completed_meeting_level_3": 150
+    },
+    "request_retry_exact_and_no_writes": true,
+    "foreign_inbox_scope_rejected": true,
+    "complete_delta": true,
+    "whole_146_table_rejections_and_accept_rollback": true,
+    "private_alias_and_star_sources": true,
+    "natural_friend_visit_and_delete_revoke": true,
+    "cold_and_new_local_sql_three_full_users_equal": true,
+    "original_source_sql_unchanged": true,
+    "host_base_prepared_qa_not_natural_construction": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_projection_correction": {
+    "passed": true,
+    "schema": "0082_friend_lifecycle",
+    "tables": 146,
+    "new_friend_requests_or_client_commands": 0,
+    "full_users": 3,
+    "only_expected_projection_change_is_nonempty_star_list_not_acknowledging_hint": true,
+    "existing_source_and_new_local_sql_unchanged": true,
+    "cold_full_users_equal": true,
+    "old_workflow_19_request_evidence_retained": true,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "natural_friendship_transactions_implemented": true,
+  "natural_friendship_based_visit_verified": true,
+  "virtual_friendships_implemented": false,
+  "complete_native_namecard_projection": false,
+  "natural_clue_production_implemented": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore": false,
+  "full_goal_complete": false,
+  "source_commit": "9ab05e23177acae6fdd31f618618a6c109afd0a2",
+  "old_exe_schema": "0042_squad_templates"
+}

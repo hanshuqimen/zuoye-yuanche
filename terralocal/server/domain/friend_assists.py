@@ -223,6 +223,9 @@ def candidates(ctx, profession, ask_refresh, squad_id):
         if type(alias) is not str or len(alias) > 64 or type(star) is not bool:
             raise DomainError("FRIEND_STATE_INCOMPATIBLE", "好友备注或星标记录无效", 503)
         units = [None] * len(configured.rarity_limits)
+        from terralocal.server.domain.friend_relations import can_request
+
+        request_allowed = can_request(ctx, account.uid)
         for slot in slots:
             units[slot.slot] = shared(owner, slot)
         for slot in slots:
@@ -235,7 +238,7 @@ def candidates(ctx, profession, ask_refresh, squad_id):
                 "recentVisited": False, "avatar": profile.avatar, "secretary": profile.secretary,
                 "secretarySkinId": profile.secretary_skin, "secretarySkinSp": False,
                 "assistSlotIndex": slot.slot, "aliasName": alias, "assistCharList": units,
-                "isFriend": relation is not None, "canRequestFriend": False, "isStarFriend": star})
+                "isFriend": relation is not None, "canRequestFriend": request_allowed, "isStarFriend": star})
     # Deterministic local rotation; no official matching or random pool claim.
     cards.sort(key=lambda row: (not row["isFriend"], row["uid"], row["assistSlotIndex"]))
     if cards:

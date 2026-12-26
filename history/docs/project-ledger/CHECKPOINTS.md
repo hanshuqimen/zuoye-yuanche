@@ -835,3 +835,8 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 ## 2026-12-23 会客室交流任务实际上传
 
 会客室交流开始任务源码67e5ba3已据实际回执上传Public MIT maina88d8ab，treef1489a2/父5eb84df；25上传对象/1663自有文件/574源码历史提交、4718746字节历史包，26新Git对象/17新blob审查过，单次非强制CAS成功。12新+2受影响旧不同检查通过，14成功执行，3Python Ruff及晚改文件复核过；17个夹具/测试工具错误、1实际QA准备拒绝及1提取范围假设失败保留，均修正工具或准备，未放宽产品来源校验。真实已保存完整板开启事件校验后推进StartInfoShare一次，保留GUIDE组/关卡/任务前置；交流奖励不冒充信用商店领取。V077 guide_53/guide_g_6/main_03-04新本地副本12 ASGI（10正常200/2预期409），前置未满足不分配，明确QA准备前5组及具体候选关卡后第三次七类型交流计1，完整delta/防重/cold及原源SQL保持过。schema0080未变，0Android/新EXE；真实访客/参与者、自然供给、发送/自动上板、旧非数字UID、539技能/其他消费者/全部模式、性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。回执.cache/building-meeting-missions-20261223/public-checkpoint-meeting-missions-v1；无文件SHA/下载校验或下载恢复，仅记录实际上传。
+
+
+## 2026-12-23 基建访问实际检查点上传与main更新失败
+
+基建访问0081源码0fac8ff已据实际回执上传公开MIT仓库的codex/building-visits-0fac8ff检查点分支，公开提交da09b66/tree0e137ac/父a88d8ab。41上传对象、1675自有文件、575源码提交、4759085字节历史包，45新Git对象/33新blob经审查。main的两次非强制CAS均返回UNKNOWN，分别新读分支仍a88d8ab；保留两次失败及新读回执，改用已有公开提交创建独立检查点分支成功，不能标记main已更新。73新+6受影响旧不同检查通过，共79成功执行，5次历史失败及修正保留；17Python分批静态检查及晚改复核过。V077新副本10 ASGI（7正常200/3预期403、409、422）、3访问仅1次30信用、主人到期210及真实访客名单、2个实际访问任务、完整delta、144表拒绝/失败回滚、cold及新本地SQL双账号一致；旧143表迁移除戳及原源SQL/线索来源保持。本地好友/房间明确QA，不代表自然申请和列表；0Android/新EXE，原版、自然线索/赠送/自动上板、留言板周奖、虚拟基建、旧非数字UID线索、539技能及其余模式/性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。回执.cache/building-meeting-visits-20261223/public-checkpoint-building-visits-v1；仅实际上传，无文件SHA、下载校验或下载恢复。

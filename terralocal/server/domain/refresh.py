@@ -140,6 +140,7 @@ def prepare(ctx, modules: int, goods: dict[str, list[str]] | None = None) -> dic
 
 
 def push_flags(ctx) -> dict:
+    from terralocal.server.domain.friend_relations import has_request
     from terralocal.server.domain.gift_packs import has_free_level_pack
     from terralocal.server.domain.mail import has_unread
 
@@ -147,5 +148,5 @@ def push_flags(ctx) -> dict:
     building = ctx.session.get(m.Building, ctx.account_id)
     return {"status": ctx.profile.flags.get("loginTime", ctx.profile.last_online_at),
             "hasGifts": unread, "hasClues": bool(building and building.clues),
-            "hasFriendRequest": bool(ctx.profile.flags.get("friendRequests")),
+            "hasFriendRequest": bool(ctx.profile.flags.get("friendRequests")) or has_request(ctx),
             "hasFreeLevelGP": has_free_level_pack(ctx)}

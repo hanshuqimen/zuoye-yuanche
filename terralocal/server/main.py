@@ -240,9 +240,10 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(headhunting.router(runtime))
     app.include_router(gacha_history.router(runtime))
     app.include_router(squads.router(runtime))
-    from terralocal.server.protocol import friend_assists, social_credit, social_shop
+    from terralocal.server.protocol import friend_assists, friends, social_credit, social_shop
 
     app.include_router(friend_assists.router(runtime))
+    app.include_router(friends.router(runtime))
     app.include_router(social_credit.router(runtime))
     app.include_router(social_shop.router(runtime))
     app.include_router(battles.router(runtime))
