@@ -1,0 +1,263 @@
+{
+  "passed": true,
+  "schema_unchanged": "0083_building_clue_gifts",
+  "distinct_passed": 29,
+  "new_distinct_passed": 25,
+  "related_old_distinct_passed": 4,
+  "raw_successful_executions": 29,
+  "historical_failed_product_tests": 0,
+  "old_passing_assertions_withdrawn": 2,
+  "withdrawn_assumption": "Peer.HasCard declarations do not establish board-only possession; claimed stock also counts",
+  "test_runs": {
+    "shortcuts-entry-v1": 3,
+    "shortcuts-boundaries-v1": 22,
+    "shortcuts-peer-regression-v1": 4
+  },
+  "passed_test_ids": [
+    "tests.test_building_meeting_shortcut_recovery.test_corrupt_peer_clue_source_is_not_silently_treated_as_missing_possession",
+    "tests.test_building_meeting_shortcut_recovery.test_every_real_auto_delivery_advances_an_eligible_send_guide_once",
+    "tests.test_building_meeting_shortcut_recovery.test_failure_during_auto_send_rolls_back_every_delivery_credit_and_peer[1]",
+    "tests.test_building_meeting_shortcut_recovery.test_failure_during_auto_send_rolls_back_every_delivery_credit_and_peer[2]",
+    "tests.test_building_meeting_shortcut_recovery.test_no_room_peer_is_skipped_and_real_eligible_peer_receives_a_duplicate",
+    "tests.test_building_meeting_shortcut_recovery.test_only_received_duplicates_are_never_retransmitted",
+    "tests.test_building_meeting_shortcut_recovery.test_second_sender_credit_overflow_rolls_back_the_first_delivery_too",
+    "tests.test_building_meeting_shortcut_recovery.test_shortcut_sources_and_full_users_survive_cold_without_replaying_actions",
+    "tests.test_building_meeting_shortcuts.test_auto_equip_chooses_earliest_expiry_keeps_source_pools_and_complete_delta",
+    "tests.test_building_meeting_shortcuts.test_auto_equip_preserves_occupied_types_and_excludes_exactly_expired_received_clues",
+    "tests.test_building_meeting_shortcuts.test_boarded_clue_is_excluded_from_duplicate_threshold_and_is_never_sent",
+    "tests.test_building_meeting_shortcuts.test_concurrent_auto_equip_creates_one_change_per_type[False]",
+    "tests.test_building_meeting_shortcuts.test_concurrent_auto_equip_creates_one_change_per_type[True]",
+    "tests.test_building_meeting_shortcuts.test_duplicate_send_keeps_one_unboarded_source_and_prefers_different_missing_peers",
+    "tests.test_building_meeting_shortcuts.test_empty_shortcuts_return_verified_zero_counts_and_retries_are_exact",
+    "tests.test_building_meeting_shortcuts.test_failure_during_auto_equip_rolls_back_the_entire_batch[1]",
+    "tests.test_building_meeting_shortcuts.test_failure_during_auto_equip_rolls_back_the_entire_batch[2]",
+    "tests.test_building_meeting_shortcuts.test_recipient_possession_away_from_board_prevents_automatic_duplicate_delivery",
+    "tests.test_building_meeting_shortcuts.test_shortcut_requests_do_not_accept_client_selected_sources_or_rewards[/building/putClueToTheBoardAuto-body0]",
+    "tests.test_building_meeting_shortcuts.test_shortcut_requests_do_not_accept_client_selected_sources_or_rewards[/building/putClueToTheBoardAuto-body3]",
+    "tests.test_building_meeting_shortcuts.test_shortcut_requests_do_not_accept_client_selected_sources_or_rewards[/building/sendClueAuto-body1]",
+    "tests.test_building_meeting_shortcuts.test_shortcut_requests_do_not_accept_client_selected_sources_or_rewards[/building/sendClueAuto-body2]",
+    "tests.test_building_meeting_shortcuts.test_shortcut_requests_do_not_accept_client_selected_sources_or_rewards[/building/sendClueAuto-body4]",
+    "tests.test_building_meeting_shortcuts.test_today_delivery_marker_survives_receive_and_exchange_until_the_next_day",
+    "tests.test_building_meeting_shortcuts.test_two_concurrent_auto_sends_cannot_repeat_the_recipient_type_today",
+    "tests.test_friend_clue_projection.test_consuming_a_gift_in_an_exchange_clears_the_peer_type_flag_without_rewriting_its_source",
+    "tests.test_friend_clue_projection.test_expired_gifts_are_not_advertised_at_the_exact_expiry_boundary",
+    "tests.test_friend_clue_projection.test_peer_possession_is_claimed_clue_types_and_does_not_invent_operator_factions",
+    "tests.test_friend_clue_projection.test_waiting_and_received_gifts_project_type_names_without_claiming_or_exposing_instance_ids"
+  ],
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "ruff_historical_findings": 4,
+  "ruff_terminal_evidence": [
+    "77ea87/1 (four test-import findings only)",
+    "391147/0",
+    "e92bc3/0"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema_unchanged": "0083_building_clue_gifts",
+    "tables": 149,
+    "asgi_requests": 26,
+    "workflow_requests": 25,
+    "cold_card_requests": 1,
+    "requests": [
+      {
+        "peer": "host",
+        "path": "/social/sendFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "foreign",
+        "path": "/social/processFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/social/sendFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "other",
+        "path": "/social/processFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "foreign",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "foreign",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/getFriendList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/putClueToTheBoardAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/putClueToTheBoardAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/putClueToTheBoardAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClueAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClueAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClueAuto",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/social/getFriendList",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClueAuto",
+        "status": 422,
+        "expected": 422
+      }
+    ],
+    "seven_type_auto_equip_count": 7,
+    "earliest_expiring_received_instance_selected": true,
+    "two_auto_deliveries_to_distinct_eligible_peers": true,
+    "soptAdd": 40,
+    "one_unboarded_self_clue_kept_and_no_received_regifting": true,
+    "recipient_possession_filters_not_board_only": true,
+    "saved_day_markers_and_complete_deltas": true,
+    "exact_retries_and_invalid_dto_without_sql_changes": true,
+    "four_full_users_cold_and_new_local_sql_equal": true,
+    "original_source_sql_unchanged": true,
+    "tie_order_is_explicit_local_policy": true,
+    "room_and_owned_sources_explicit_qa": true,
+    "daily_search_normal_generation": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_status_counts": {
+    "200": 25,
+    "422": 1
+  },
+  "auto_equip_implemented": true,
+  "auto_send_implemented": true,
+  "peer_possession_uses_claimed_unconsumed_stock": true,
+  "saved_transfer_cn_day_markers": true,
+  "prepared_gift_marker_is_explicit_compatibility_fallback": true,
+  "exact_native_recent_receive_count_window_verified": false,
+  "tie_order_is_explicit_local_policy": true,
+  "normal_daily_search_generation_implemented": false,
+  "all_49_record_draw_weights_declared": false,
+  "matching_v077_meeting_basic_speed_buff": 0.05,
+  "matching_v077_gathering_speed_by_level": [
+    100,
+    100,
+    100
+  ],
+  "wiki_efficiency_not_applied_over_matching_data": true,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore": false,
+  "full_goal_complete": false,
+  "source_commit": "03f21c305594c4d46352ec134571dcfcc4248eb5",
+  "old_exe_schema": "0042_squad_templates"
+}

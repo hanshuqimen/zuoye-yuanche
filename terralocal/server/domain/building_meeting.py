@@ -286,6 +286,14 @@ def _visible(item, at):
     return item.created_at <= at and (item.expires_at is None or at < item.expires_at)
 
 
+def held_types(current, at):
+    """Claimed, unconsumed possession; a board slot is not the whole inventory."""
+    if current is None:
+        return set()
+    observed = max(at, current.at)
+    return {item.type for item in (*current.stock.own, *current.stock.received) if _visible(item, observed)}
+
+
 def box(ctx):
     _room(ctx)
     current = history(ctx)
