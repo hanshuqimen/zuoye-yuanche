@@ -88,7 +88,7 @@ def test_search_send_inbox_accept_and_batched_friend_cards_use_real_accounts(wor
     assert detail['friendStatusList'] == [0]
     person = detail['players'][0]
     assert person['uid'] == world.guest.uid and person['nickName'] == 'Visitor'
-    assert len(person['board']) == 6 and person['birthday'] is None
+    assert person['board'] == [] and person['birthday'] is None
     assert not {'inventory', 'currency', 'password_hash', 'flags', 'troop'} & set(person)
 
     before = full(world.host)

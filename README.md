@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `9ab05e2`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `9414eae`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1268,3 +1268,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/social-friends-2026-12-23.md) · [验证摘要](validation/social-friends-20261223.json)。
 
 [源码历史增量](history/source-updates-9ab05e2.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 会客室好友线索字段纠正
+
+撤回从干员groupId拼六项好友board的错误假设，按8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及8120 GetFriendList回调明文声明，改为真实有效已上板线索type；空板不伪造填充。clueReceiveFromMe用type而非实例ID，可见未过期等待/接收库为具名本地策略，clueSendToMe同池计数，精确官方统计口径未验。4新1受影响旧不同检查通过、3Python静态覆盖、1未用导入修正；初次基础clueData读取KeyError保留并改读同版绑定sidecar。V077新副本5 ASGI全200/146表查询无写、RHINE2的type/number/展示号独立、PENGUIN3赠予类型、领取与cold及原源SQL保持通过。来源明确QA，schema0082不变，0Android/新EXE；手动自然赠送、发送/接收信用、退役、自然每日/搜索供给、自动赠送、虚拟好友、其他模式及全部验收仍未完ACTIVE。公开参考投递吞错/混库/无来源发信用不沿用。无文件SHA、文件回读、下载校验或下载恢复，仅记录实际上传与PR合并回执。
+
+[阶段范围](docs/building-clue-gifts-2026-12-23.md) · [验证摘要](validation/meeting-peer-clues-20261223.json)。
+
+[源码历史增量](history/source-updates-9414eae.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
