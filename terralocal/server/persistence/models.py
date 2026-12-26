@@ -2076,6 +2076,56 @@ class BuildingMeetingExchangeClaim(Base):
     __table_args__ = (CheckConstraint('claimed_at >= 0 AND amount >= 0'),)
 
 
+class BuildingClueTransfer(Base):
+    __tablename__ = 'building_clue_transfers'
+    __table_args__ = (UniqueConstraint('sender_uid', 'sequence'),
+        UniqueConstraint('sender_uid', 'original_clue_id'), UniqueConstraint('recipient_uid', 'gift_clue_id'),
+        CheckConstraint('sender_uid <> recipient_uid'),
+        CheckConstraint('sequence > 0 AND sent_at >= 0 AND claim_cut > 0 AND board_cut >= 0 AND exchange_cut >= 0'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    sender_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    recipient_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    sender_uid: Mapped[str] = mapped_column(String(32), index=True)
+    recipient_uid: Mapped[str] = mapped_column(String(32), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    original_clue_id: Mapped[str] = mapped_column(String(128))
+    gift_clue_id: Mapped[str] = mapped_column(String(128))
+    sent_at: Mapped[int] = mapped_column(Integer)
+    claim_cut: Mapped[int] = mapped_column(Integer)
+    board_cut: Mapped[int] = mapped_column(Integer)
+    exchange_cut: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    delivery_event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+
+
+class BuildingClueReceiveBaseline(Base):
+    __tablename__ = 'building_clue_receive_baselines'
+    uid: Mapped[str] = mapped_column(String(32), primary_key=True)
+    account_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    claim_cut: Mapped[int] = mapped_column(Integer)
+    observed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (CheckConstraint('claim_cut >= 0 AND observed_at >= 0'),)
+
+
+class BuildingClueReceiveReward(Base):
+    __tablename__ = 'building_clue_receive_rewards'
+    uid: Mapped[str] = mapped_column(String(32), primary_key=True)
+    claim_sequence: Mapped[int] = mapped_column(Integer, primary_key=True)
+    account_id: Mapped[int | None] = mapped_column(ForeignKey('accounts.id', ondelete='SET NULL'), nullable=True, index=True)
+    clue_id: Mapped[str] = mapped_column(String(128))
+    claimed_at: Mapped[int] = mapped_column(Integer)
+    day: Mapped[int] = mapped_column(Integer)
+    rank: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (UniqueConstraint('uid', 'clue_id'), UniqueConstraint('uid', 'day', 'rank'),
+        CheckConstraint('claim_sequence > 0 AND claimed_at >= 0 AND rank > 0 AND amount >= 0'))
+
+
 class BuildingNaturalSource(Base):
     __tablename__ = 'building_natural_sources'
     __table_args__ = (CheckConstraint('initialized_at >= 0'),)

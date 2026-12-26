@@ -1,5 +1,7 @@
 # 当前功能总结：正常好友入口验证后
 
+2026-12-26后续盘点见[当前功能清单](function-summary-2026-12-26-current.md)：本地已提交9414eae，最近成功上传回执仍为9ab05e2/main23faebf，旧EXE未更新。本页保留旧阶段文字，以下“未提交”不再代表当前Git状态。
+
 2026-12-23好友线索字段纠正（工作区待上传）：赠送前置审计已纠正好友线索字段：撤回从干员groupId拼六阵营的board及旧len=6断言，改投影会客室真实已上板且有效的线索type，空板保持空；领取前/已领未消费/到期/交流消费状态分别来自保存。8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及8120 GetFriendList回调为直接明文声明依据，不再用不可靠公开参考的填充板推导规则。clueReceiveFromMe输出真实赠予线索type而非实例ID，当前可见未过期等待/接收库为明确本地投影策略，clueSendToMe同池计数；精确官方池/统计口径仍未原生核实。4新+1受影响旧共5不同检查通过，3Python静态覆盖/1未用导入已修。V077新本地副本5 ASGI全200且146表只读无写，RHINE2的type RHINE/记录number2/展示号1分别保留，PENGUIN3赠予type不泄露实例ID；QA来源、领取和上板/取回、cold及原源SQL保持有据，不称自然赠送或供给完成。代码在未提交工作区，完整发送/接收信用、退役、过期处理及原版/新EXE和其余目标仍未完ACTIVE。
 
 

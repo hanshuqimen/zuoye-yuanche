@@ -1,0 +1,321 @@
+{
+  "passed": true,
+  "schema": "0083_building_clue_gifts",
+  "distinct_passed": 55,
+  "new_distinct_passed": 42,
+  "related_old_distinct_passed": 13,
+  "raw_successful_executions": 55,
+  "historical_failed_product_tests": 0,
+  "test_runs": {
+    "gift-entry-v1": 2,
+    "gift-inventory-v1": 3,
+    "gift-boundaries-v1": 11,
+    "gift-recovery-v1": 18,
+    "gift-affected-regressions-v1": 13,
+    "gift-guide-v1": 8
+  },
+  "passed_test_ids": [
+    "tests.test_building_clue_gift_boundaries.test_clock_rewind_and_foreign_claim_do_not_repay_or_move_gifts",
+    "tests.test_building_clue_gift_boundaries.test_concurrent_distinct_sends_have_one_delivery_and_one_sender_payment",
+    "tests.test_building_clue_gift_boundaries.test_concurrent_receive_keys_pay_one_rank_and_keep_one_claim",
+    "tests.test_building_clue_gift_boundaries.test_currency_overflow_rolls_back_delivery_or_receive_without_losing_source[receiver]",
+    "tests.test_building_clue_gift_boundaries.test_currency_overflow_rolls_back_delivery_or_receive_without_losing_source[sender]",
+    "tests.test_building_clue_gift_boundaries.test_expired_delivery_cannot_be_claimed_at_exact_deadline_or_advertised",
+    "tests.test_building_clue_gift_boundaries.test_failure_after_domain_command_rolls_back_every_table_and_both_accounts[receive]",
+    "tests.test_building_clue_gift_boundaries.test_failure_after_domain_command_rolls_back_every_table_and_both_accounts[send]",
+    "tests.test_building_clue_gift_boundaries.test_friend_deletion_does_not_retract_previously_delivered_source_or_repay_sender",
+    "tests.test_building_clue_gift_boundaries.test_missing_recipient_room_does_not_retire_or_deliver_or_pay",
+    "tests.test_building_clue_gift_boundaries.test_send_and_exchange_order_at_same_board_cut_retires_only_their_own_instances",
+    "tests.test_building_clue_gift_missions.test_changed_or_fabricated_send_event_cannot_advance_a_guide_counter[account]",
+    "tests.test_building_clue_gift_missions.test_changed_or_fabricated_send_event_cannot_advance_a_guide_counter[missing]",
+    "tests.test_building_clue_gift_missions.test_changed_or_fabricated_send_event_cannot_advance_a_guide_counter[payload]",
+    "tests.test_building_clue_gift_missions.test_changed_or_fabricated_send_event_cannot_advance_a_guide_counter[time]",
+    "tests.test_building_clue_gift_missions.test_failure_after_guide_counter_rolls_back_delivery_credit_and_both_accounts",
+    "tests.test_building_clue_gift_missions.test_locked_group_and_stage_do_not_receive_backfilled_sends_when_opened",
+    "tests.test_building_clue_gift_missions.test_real_send_advances_eligible_guide_once_and_receive_does_not_count_as_shop_credit",
+    "tests.test_building_clue_gift_missions.test_saved_send_counter_survives_cold_without_replaying_old_transfers",
+    "tests.test_building_clue_gift_recovery.test_0082_upgrade_adds_three_empty_tables_and_preserves_old_rows",
+    "tests.test_building_clue_gift_recovery.test_account_deletion_keeps_independent_transfer_credit_facts_and_live_peer_valid[recipient]",
+    "tests.test_building_clue_gift_recovery.test_account_deletion_keeps_independent_transfer_credit_facts_and_live_peer_valid[sender]",
+    "tests.test_building_clue_gift_recovery.test_both_full_users_and_gift_receipts_survive_cold_and_a_new_local_sql_copy",
+    "tests.test_building_clue_gift_recovery.test_failed_third_gift_ddl_rolls_back_new_tables_and_old_stamp",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[board-cut]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[catalog]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[claim-cut]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[credit-amount]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[credit-link]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[delivery-event]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[friend-cut]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[missing-table]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[original-definition]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[orphan-event]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[orphan-reward]",
+    "tests.test_building_clue_gift_recovery.test_invalid_gift_save_is_rejected_before_any_startup_write[wrong-stamp]",
+    "tests.test_building_clue_gift_recovery.test_old_received_claims_seed_today_rank_but_never_receive_retroactive_credit",
+    "tests.test_building_clue_gifts.test_batch_receive_uses_source_order_separate_pool_and_persistent_daily_credit_ranks",
+    "tests.test_building_clue_gifts.test_gifting_frees_capacity_at_claim_cut_even_when_commands_share_a_second",
+    "tests.test_building_clue_gifts.test_on_board_received_nonfriend_and_foreign_instance_reject_without_writes",
+    "tests.test_building_clue_gifts.test_receive_next_day_resets_award_rank_without_repaying_old_claims",
+    "tests.test_building_clue_gifts.test_send_delivers_complete_instance_retires_original_and_pays_sender_once",
+    "tests.test_building_meeting_board.test_received_clue_never_moves_to_own_stock_or_gets_reissued_on_take",
+    "tests.test_building_meeting_exchange.test_a_second_full_set_claimed_before_the_first_exchange_can_be_used_later",
+    "tests.test_building_meeting_missions.test_exchange_rewards_do_not_increment_shop_credit_amount_or_receipt_counters",
+    "tests.test_building_meeting_save.test_box_and_received_pool_stay_separate_and_claims_keep_source_order",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[duplicate]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[expired]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[future]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[missing]",
+    "tests.test_building_meeting_save.test_one_bad_gift_rejects_the_whole_batch_and_every_table_remains_unchanged[owned]",
+    "tests.test_friend_clue_projection.test_board_is_real_equipped_clue_types_and_does_not_invent_six_operator_factions",
+    "tests.test_friend_clue_projection.test_consuming_a_gift_in_an_exchange_clears_the_peer_type_flag_without_rewriting_its_source",
+    "tests.test_friend_clue_projection.test_expired_gifts_are_not_advertised_at_the_exact_expiry_boundary",
+    "tests.test_friend_clue_projection.test_waiting_and_received_gifts_project_type_names_without_claiming_or_exposing_instance_ids"
+  ],
+  "ruff_passed": true,
+  "ruff_files": 16,
+  "ruff_historical_findings": 3,
+  "ruff_findings_fixed": [
+    "one unused import",
+    "two import ordering findings"
+  ],
+  "ruff_terminal_evidence": [
+    "9d5a8f/1 (3 findings, other initial files clear)",
+    "83c1b2/0",
+    "2025f3/0"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0083_building_clue_gifts",
+    "tables": 149,
+    "old_tables": 146,
+    "old_rows_unchanged_on_migration_except_stamp": true,
+    "asgi_requests": 22,
+    "requests": [
+      {
+        "peer": "host",
+        "path": "/social/sendFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/social/processFriendRequest",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "peer": "guest",
+        "path": "/account/syncStatus",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/getClueBox",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "foreign",
+        "path": "/building/receiveClueToStock",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "peer": "guest",
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "peer": "host",
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "peer": "guest",
+        "path": "/building/receiveClueToStock",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "natural_friendship_and_send_and_receive_apis": true,
+    "owned_clue_and_room_sources_explicit_qa": true,
+    "sender_credit_each": 20,
+    "receive_credit_ranks": [
+      15,
+      10,
+      5,
+      0
+    ],
+    "next_day_receive_credit": 15,
+    "gift_expiration_days": 10,
+    "separate_received_pool_and_retired_original": true,
+    "whole_149_table_failure_and_rejections_rollback": true,
+    "complete_deltas_and_exact_retries": true,
+    "three_full_users_cold_and_new_local_sql_equal": true,
+    "original_source_sql_unchanged": true,
+    "send_clue_mission_candidates": 1,
+    "send_clue_mission_progress_implemented": false,
+    "natural_daily_and_search_generation": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_guide_supplement": {
+    "passed": true,
+    "tables": 149,
+    "mission_id": "guide_42",
+    "group_id": "guide_g_5",
+    "target_stage": "main_02-08",
+    "explicit_qa_predecessor_groups": [
+      "guide_g_1",
+      "guide_g_2",
+      "guide_g_3",
+      "guide_g_4"
+    ],
+    "five_prior_sends_not_backfilled": true,
+    "sixth_new_eligible_send_counts_once": true,
+    "asgi_requests": 4,
+    "requests": [
+      {
+        "path": "/building/getDailyClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/sendClue",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/building/sendClue",
+        "status": 409,
+        "expected": 409
+      }
+    ],
+    "complete_delta": true,
+    "retries_refusals_and_cold_three_full_users_preserved": true,
+    "original_source_sql_unchanged": true,
+    "source_and_eligibility_explicit_qa_not_natural_progression": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_requests_total": 26,
+  "actual_status_counts": {
+    "200": 22,
+    "409": 4
+  },
+  "manual_send_receive_transactions_implemented": true,
+  "send_clue_guide_implemented": true,
+  "natural_daily_and_search_production_implemented": false,
+  "auto_send_implemented": false,
+  "auto_equip_implemented": false,
+  "recycle_and_expiry_credit_implemented": false,
+  "native_client_acceptance": false,
+  "android_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore": false,
+  "full_goal_complete": false,
+  "source_commit": "88b51b241be59dc8f48c3b880f4b9d3b20f9b5eb",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -28,6 +28,11 @@ def _new_uid(session):
         if reserved is None:
             reserved = session.scalar(select(m.LocalFriendRequest.id).where(
                 (m.LocalFriendRequest.sender_uid == value) | (m.LocalFriendRequest.recipient_uid == value)).limit(1))
+        if reserved is None:
+            reserved = session.scalar(select(m.BuildingClueTransfer.id).where(
+                (m.BuildingClueTransfer.sender_uid == value) | (m.BuildingClueTransfer.recipient_uid == value)).limit(1))
+        if reserved is None:
+            reserved = session.scalar(select(m.BuildingClueReceiveBaseline.uid).where(m.BuildingClueReceiveBaseline.uid == value))
         if reserved is None and session.scalar(select(m.Account.id).where(m.Account.uid == value)) is None:
             return value
     raise DomainError('UID_ALLOCATION_FAILED', '本地数字UID分配冲突，请重试', 503)
