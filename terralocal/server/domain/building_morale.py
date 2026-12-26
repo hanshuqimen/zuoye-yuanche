@@ -425,7 +425,8 @@ def _inputs(value):
         for room in result['frame']['rooms'].values():
             if (room['kind'] == 'MANUFACTURE'
                     or production_state.is_trading(value['production']) and room['kind'] == 'TRADING'
-                    or production_state.is_hire(value['production']) and room['kind'] == 'HIRE'):
+                    or production_state.is_hire(value['production']) and room['kind'] == 'HIRE'
+                    or production_state.is_meeting(value['production']) and room['kind'] == 'MEETING'):
                 room['status'] = 'DERIVED'
     return result
 
