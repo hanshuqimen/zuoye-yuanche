@@ -362,6 +362,16 @@ def require_send_event(ctx, event):
         raise DomainError('BUILDING_CLUE_MISSION_SOURCE_INVALID', '赠送任务缺少当前账号的已保存转移来源', 503)
 
 
+def sent_types(current, recipient_uid, at):
+    """A saved day's delivery marker survives claiming and consuming its gift."""
+    if current is None:
+        return set()
+    observed = max(at, current.at)
+    rules = current.stock.rules
+    return {rules.clue(row.definition['gift']['record_id']).type for row in current.gifts.outgoing
+        if row.recipient_uid == recipient_uid and row.sent_at <= observed and day(row.sent_at) == day(observed)}
+
+
 def before_receive(ctx, current):
     from terralocal.server.domain import building_meeting as meeting
 

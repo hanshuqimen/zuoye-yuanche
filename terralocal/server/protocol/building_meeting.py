@@ -9,6 +9,7 @@ from terralocal.server.domain import building_clue_gifts as gifts
 from terralocal.server.domain import building_meeting as meeting
 from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain import building_meeting_exchange as exchange
+from terralocal.server.domain import building_meeting_shortcuts as shortcuts
 from terralocal.server.domain import building_visits as visits
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.sessions import authenticate_session
@@ -69,6 +70,14 @@ def router(runtime):
     @api.post('/building/sendClue')
     def send(payload: SendClue, request: Request):
         return mutate(request, 'building-clue-send', payload, lambda ctx: gifts.send(ctx, payload.friendId, payload.clueId))
+
+    @api.post('/building/sendClueAuto')
+    def send_auto(payload: Command, request: Request):
+        return mutate(request, 'building-clue-auto-send', payload, shortcuts.send_duplicates)
+
+    @api.post('/building/putClueToTheBoardAuto')
+    def equip_auto(payload: Command, request: Request):
+        return mutate(request, 'building-clue-auto-equip', payload, shortcuts.equip)
 
     @api.post('/building/putClueToTheBoard')
     def put(payload: PutClue, request: Request):

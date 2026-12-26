@@ -46,7 +46,7 @@ def card(viewer, owner):
     return response.json()['friends'][0]
 
 
-def test_board_is_real_equipped_clue_types_and_does_not_invent_six_operator_factions(tmp_path):
+def test_peer_possession_is_claimed_clue_types_and_does_not_invent_operator_factions(tmp_path):
     data = values()
     data['character_table']['char_synthetic']['groupId'] = 'not-a-clue-group'
     for world in make_world(tmp_path, data=data):
@@ -54,7 +54,7 @@ def test_board_is_real_equipped_clue_types_and_does_not_invent_six_operator_fact
         rooms(world, world.host)
         assert card(world.guest, world.host)['board'] == []
         item = own(world, world.host, 'owned-card')
-        assert card(world.guest, world.host)['board'] == []
+        assert card(world.guest, world.host)['board'] == [item.type]
         command(world.runtime, lambda ctx: board.put(ctx, item.id), world.host.id)
         before = rows(world.runtime)
         result = card(world.guest, world.host)
@@ -62,7 +62,7 @@ def test_board_is_real_equipped_clue_types_and_does_not_invent_six_operator_fact
         assert 'NOT-A-CLUE-GROUP' not in result['board'] and item.id not in result['board']
         assert rows(world.runtime) == before
         command(world.runtime, lambda ctx: board.take(ctx, item.type), world.host.id)
-        assert card(world.guest, world.host)['board'] == []
+        assert card(world.guest, world.host)['board'] == [item.type]
 
 
 def test_waiting_and_received_gifts_project_type_names_without_claiming_or_exposing_instance_ids(world):

@@ -16,7 +16,9 @@ from terralocal.server.domain.errors import DomainError, NotImplementedFeature
 from terralocal.server.persistence import models as m
 
 SORT_KEYS = frozenset({'level', 'infoShare', 'lastOnlineTime', 'activity'})
-GIFT_FLAG_POLICY = 'visible-unexpired-waiting-and-unconsumed-received-types-v1'
+BOARD_FLAG_POLICY = 'visible-unconsumed-claimed-clue-types-v2'
+GIFT_FLAG_POLICY = 'saved-cn-day-transfer-types-with-visible-prepared-fallback-v2'
+GIFT_COUNT_POLICY = 'visible-waiting-and-unconsumed-received-count-v1-native-window-unverified'
 
 
 def _self(ctx):
@@ -77,9 +79,9 @@ def _collection(owner):
 def _clue_flags(current, at):
     if current is None:
         return []
-    from terralocal.server.domain.building_meeting_board import visible
+    from terralocal.server.domain.building_meeting import held_types
 
-    kinds = visible(current.board.values, current.board.entries, max(at, current.at))
+    kinds = held_types(current, at)
     return sorted(kinds, key=lambda kind: current.stock.rules.types[kind])
 
 
@@ -115,7 +117,11 @@ def card(viewer, owner, *, detailed=True):
     # in their own records; neither invents natural daily/search production.
     sent_to_viewer = _gifts_from(own_meeting, owner_uid, viewer.now)
     sent_to_owner = _gifts_from(other_meeting, viewer_uid, viewer.now)
-    kinds = {item.type for item in sent_to_owner}
+    from terralocal.server.domain.building_clue_gifts import sent_types
+
+    delivered = {row.gift_clue_id for row in other_meeting.gifts.incoming} if other_meeting else set()
+    kinds = sent_types(own_meeting, owner_uid, viewer.now)
+    kinds.update(item.type for item in sent_to_owner if item.id not in delivered)
     result.update(clueSendToMe=len(sent_to_viewer), clueReceiveFromMe=sorted(kinds,
         key=lambda kind: other_meeting.stock.rules.types[kind]) if other_meeting else [])
     if detailed:
