@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "schema_unchanged": "0082_friend_lifecycle",
+  "distinct_passed": 5,
+  "new_distinct_passed": 4,
+  "related_old_distinct_passed": 1,
+  "passed_test_ids": [
+    "tests.test_friend_clue_projection.test_board_is_real_equipped_clue_types_and_does_not_invent_six_operator_factions",
+    "tests.test_friend_clue_projection.test_waiting_and_received_gifts_project_type_names_without_claiming_or_exposing_instance_ids",
+    "tests.test_friend_clue_projection.test_expired_gifts_are_not_advertised_at_the_exact_expiry_boundary",
+    "tests.test_friend_clue_projection.test_consuming_a_gift_in_an_exchange_clears_the_peer_type_flag_without_rewriting_its_source",
+    "tests.test_friend_relations.test_search_send_inbox_accept_and_batched_friend_cards_use_real_accounts"
+  ],
+  "ruff_files": 3,
+  "ruff_passed": true,
+  "ruff_historical_unused_import_findings": 1,
+  "ruff_terminal_evidence": [
+    "18d41d (one test-file finding only)",
+    "e12437/0"
+  ],
+  "historical_source_read_failures": 1,
+  "withdrawn_six_faction_board_assumption": true,
+  "actual_data": {
+    "passed": true,
+    "schema_unchanged": "0082_friend_lifecycle",
+    "tables": 146,
+    "asgi_requests": 5,
+    "requests": [
+      {
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "viewer": "guest",
+        "owner": "host"
+      },
+      {
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "viewer": "guest",
+        "owner": "host"
+      },
+      {
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "viewer": "guest",
+        "owner": "host"
+      },
+      {
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "viewer": "host",
+        "owner": "guest"
+      },
+      {
+        "path": "/social/searchPlayer",
+        "status": 200,
+        "viewer": "guest",
+        "owner": "host"
+      }
+    ],
+    "empty_and_equipped_real_clue_board": true,
+    "type_names_not_record_numbers_or_instance_ids": true,
+    "visible_waiting_and_received_gift_projection_policy_verified": true,
+    "qa_sources_not_natural_daily_or_send": true,
+    "all_reads_without_sql_writes": true,
+    "cold_full_users_and_sql_equal": true,
+    "original_source_sql_unchanged": true,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "friend_clue_type_projection_corrected": true,
+  "gift_flag_policy": "visible-unexpired-waiting-and-unconsumed-received-types-v1",
+  "exact_official_gift_counter_scope_verified": false,
+  "natural_send_transactions_implemented": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "9414eae5df48c91a6d37dfedd7e0be51a2779b5a",
+  "old_exe_schema": "0042_squad_templates"
+}

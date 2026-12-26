@@ -1,7 +1,7 @@
 """Whitelisted local cards and batched friend discovery.
 
-Collection ordering and neutral optional presentation fields are explicit
-compatibility projections; they do not claim native name-card acceptance.
+Optional name-card presentation fields remain explicitly incomplete. Meeting
+board/type flags come from real clue facts, never character faction names.
 """
 
 import copy
@@ -15,8 +15,8 @@ from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError, NotImplementedFeature
 from terralocal.server.persistence import models as m
 
-DEFAULT_BOARD = ('RHODES', 'GLASGOW', 'URSUS', 'RHINE', 'PENGUIN', 'KJERAG')
 SORT_KEYS = frozenset({'level', 'infoShare', 'lastOnlineTime', 'activity'})
+GIFT_FLAG_POLICY = 'visible-unexpired-waiting-and-unconsumed-received-types-v1'
 
 
 def _self(ctx):
@@ -66,23 +66,30 @@ def sort_card(viewer, owner):
 
 def _collection(owner):
     operators = owner.rows(m.Operator)
-    groups, teams = Counter(), Counter()
+    teams = Counter()
     for row in operators:
         definition = owner.data.character(row.char_id)
-        group = definition.get('groupId')
-        if group:
-            groups[group.upper()] += 1
-        # These counts describe actual current membership. No claimed official
-        # selection/order algorithm is attached to this local display policy.
         for key in {definition.get('nationId'), definition.get('groupId'), definition.get('teamId')} - {None, ''}:
             teams[key] += 1
-    board = [key for key, _ in sorted(groups.items(), key=lambda item: (-item[1], item[0]))[:6]]
-    for key in DEFAULT_BOARD:
-        if len(board) == 6:
-            break
-        if key not in board:
-            board.append(key)
-    return operators, board, dict(sorted(teams.items()))
+    return operators, dict(sorted(teams.items()))
+
+
+def _clue_flags(current, at):
+    if current is None:
+        return []
+    from terralocal.server.domain.building_meeting_board import visible
+
+    kinds = visible(current.board.values, current.board.entries, max(at, current.at))
+    return sorted(kinds, key=lambda kind: current.stock.rules.types[kind])
+
+
+def _gifts_from(current, sender_uid, at):
+    if current is None:
+        return []
+    observed = max(at, current.at)
+    return [item for item in (*current.stock.waiting, *current.stock.received)
+        if str(item.uid) == sender_uid and item.created_at <= observed
+        and (item.expires_at is None or observed < item.expires_at)]
 
 
 def card(viewer, owner, *, detailed=True):
@@ -99,20 +106,20 @@ def card(viewer, owner, *, detailed=True):
     units = [None] * len(shared['assistCharList']) if shared is not None else []
     for slot in slots:
         units[slot.slot] = friend_assists.shared(owner, slot)
-    operators, board, teams = _collection(owner)
-    result.update(assistCharList=units, board=board)
+    own_meeting, other_meeting = _meeting(viewer), _meeting(owner)
+    result.update(assistCharList=units, board=_clue_flags(other_meeting, viewer.now))
     style = namecard_snapshot(owner).get('nameCardStyle')
     result['skin'] = copy.deepcopy(style['skin']) if style is not None else None
-    own_meeting, other_meeting = _meeting(viewer), _meeting(owner)
     owner_uid, viewer_uid = _self(owner), _self(viewer)
     # Received source facts are used even before the future natural send UI is
     # implemented; prepared QA gifts are not relabelled natural deliveries.
-    sent_to_viewer = [item for item in own_meeting.stock.waiting if item.origin == 'GIFT' and str(item.uid) == owner_uid] if own_meeting else []
-    sent_to_owner = [item for item in other_meeting.stock.waiting if item.origin == 'GIFT' and str(item.uid) == viewer_uid] if other_meeting else []
-    if sent_to_owner:
-        raise NotImplementedFeature('好友待领赠送线索的名片列表字段')
-    result.update(clueSendToMe=len(sent_to_viewer), clueReceiveFromMe=[])
+    sent_to_viewer = _gifts_from(own_meeting, owner_uid, viewer.now)
+    sent_to_owner = _gifts_from(other_meeting, viewer_uid, viewer.now)
+    kinds = {item.type for item in sent_to_owner}
+    result.update(clueSendToMe=len(sent_to_viewer), clueReceiveFromMe=sorted(kinds,
+        key=lambda kind: other_meeting.stock.rules.types[kind]) if other_meeting else [])
     if detailed:
+        operators, teams = _collection(owner)
         progress = {row.stage_id: row for row in owner.rows(m.StageProgress)}
         if owner.profile.flags.get('medals'):
             raise NotImplementedFeature('已有蚀刻章的好友名片投影')

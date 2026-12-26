@@ -1,5 +1,11 @@
 # 当前功能总结：正常好友入口验证后
 
+2026-12-23好友线索字段纠正（工作区待上传）：赠送前置审计已纠正好友线索字段：撤回从干员groupId拼六阵营的board及旧len=6断言，改投影会客室真实已上板且有效的线索type，空板保持空；领取前/已领未消费/到期/交流消费状态分别来自保存。8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及8120 GetFriendList回调为直接明文声明依据，不再用不可靠公开参考的填充板推导规则。clueReceiveFromMe输出真实赠予线索type而非实例ID，当前可见未过期等待/接收库为明确本地投影策略，clueSendToMe同池计数；精确官方池/统计口径仍未原生核实。4新+1受影响旧共5不同检查通过，3Python静态覆盖/1未用导入已修。V077新本地副本5 ASGI全200且146表只读无写，RHINE2的type RHINE/记录number2/展示号1分别保留，PENGUIN3赠予type不泄露实例ID；QA来源、领取和上板/取回、cold及原源SQL保持有据，不称自然赠送或供给完成。代码在未提交工作区，完整发送/接收信用、退役、过期处理及原版/新EXE和其余目标仍未完ACTIVE。
+
+
+最新公开源码9ab05e2已随PR #1合入main23faebf，包含0081访问及0082正常好友流程；EXE和原版验收仍未更新。
+
+
 当前仍为开发版本，尚未完整逆向、实现全部列举模式或完成成熟交付。已有实现仅表示所列路径，后台检查不等于原版验收。
 
 | 系统 | 已有实现 | 未完成或待验收 |
@@ -29,8 +35,8 @@
 
 ## 源码和发行
 
-- 当前已提交基线0fac8ff；0082好友功能及本次记录待提交上传。
-- 最近公开回执为[上一检查点分支](https://github.com/hanshuqimen/zuoye-yuanche/tree/codex/building-visits-0fac8ff)，提交da09b66。main此前两次更新UNKNOWN，最后观察a88d8ab，不把分支上传称作main已更新。
+- 当前已提交源码9ab05e2，含0082正常好友功能及本次记录，已上传并合入公开main。
+- 最新回执为[PR #1](https://github.com/hanshuqimen/zuoye-yuanche/pull/1)合并main23faebf，检查点6dc9b57/codex/friends-9ab05e2保留。此前main不同步已通过正常PR合并解决，旧失败回执仍保留；没有文件下载校验。
 - 既有EXE仍为dist/releases/20261206T100445.800684Z-cacf8679/TerraLocal/TerraLocal.exe，schema0042，不含近期0082源码。
 - 性能、Golden Playthrough、完整断网、连续两小时和HarmonyOS尚未通过最终验收，不能宣称全游戏零缺陷。
 

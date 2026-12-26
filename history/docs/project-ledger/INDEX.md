@@ -2095,3 +2095,22 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 正常好友0082在工作区验证完毕、待提交上传：搜索/批量名片、申请、同意/拒绝、双向关系、备注、星标、删除、收发列表及基建好友入口共11路由已接；助战候选可申请标记、通知和提示确认来源已联动。保留独立申请/关系历史、既有本地关系初始事实、双方事务、冷却与每次同意的容量复查，删除账号后来源及UID继续保留。62新+4受影响旧共66不同当前检查通过；69执行中68原始成功/1复合主键查询失败修正，2早期通过断言（无依据星标时间门槛、非空选择即确认提示）已撤回并按新依据补验，不能计入正确规则证据。17Python文件分批静态检查覆盖，4导入/未用告警已修。V077新本地副本19 ASGI（16正常200/2预期403/1注入409）、正常搜索→申请→同意→访问→删除，友好关系没有手工插入；初始115/三级150、完整delta、146表拒绝/回滚、cold及新本地SQL三账号一致。旧144表加法迁移除戳保持，原源SQL未改；星标提示纠正后仅补三完整用户及cold/本地SQL投影，保留19请求原证据。房间明确QA准备，原版/新EXE、虚拟好友、完整名片装备/生日/蚀刻章/待领赠送、自然线索/赠送/自动上板、留言板周奖、539技能及其他模式/性能/断网/两小时/HarmonyOS和成熟交付未完ACTIVE。
 
 证据.cache/social-friends-20261223/validation-summary-v1.json、各独立检查summary.json、actual-friends-v1/verification.json及actual-projection-v2/verification.json。首个详情失败因BuildingClueGrant复合主键不存在id，改为查询account_id后仅补失败路径；原始错误与工具输出保留。公开参考及REA明文分开注明：路由/数值和展示兼容不是原版消费证明。FriendData.board的线索板假设编码前撤回；friendStarEditTrackTs不作资格开关，空星标替换才确认提示。旧不透明friendRequests不被自动采纳，旧助战可用且不补猜新社交规则。新保存仅添加两表，原生seqnum只绑定当前会话、显式键账号范围。没有Android输入、文件SHA、下载校验或下载恢复。
+
+
+## 2026-12-23 正常好友上传及PR合并main
+
+正常好友0082源码9ab05e2已据实际回执上传Public MIT main23faebf，tree060af6e；检查点6dc9b57/codex/friends-9ab05e2/父da09b66保留，经PR #1正常merge合入main（原a88d8ab），同时纳入此前0081访问检查点，未强推或改写旧提交。40上传对象/1689自有文件/576源码提交/4803709字节历史包，45新Git对象/32新blob审查过；40blob、tree、commit、分支、PR创建及merge均一次成功。旧两次引用更新UNKNOWN失败保留，改用PR合并解决main不同步，没有声称修复工具本身。62新+4受影响旧共66不同当前检查通过，68原始成功/1复合主键查询失败修正；2早期通过假设已撤回（星标时间门槛、非空选择确认提示），17Python分批静态检查及4告警修正有据。V07719 ASGI（16正常200/2预期403/1注入409）、正常搜索→申请→同意→访问→删除无手工插好友，115/三级150容量、完整delta、146表回滚、cold及新本地SQL三用户一致；旧144表除戳和原源SQL保持。提示纠正补三用户/cold/本地SQL投影，19请求不重放。房间明确QA，0Android/新EXE；原版、虚拟好友、完整名片、自然线索/赠送/自动上板、留言板周奖、539技能/其余模式和性能/断网/两小时/HarmonyOS及成熟交付未完ACTIVE。回执.cache/social-friends-20261223/public-checkpoint-friends-v1；仅上传/分支/合并回执及下一基线元数据，无文件SHA、文件回读、下载校验或下载恢复。
+
+
+## 2026-12-23 会客室赠送来源与好友字段继续审计
+
+当前继续会客室赠送/领取奖励和好友线索字段。REA明文1702/1703手动赠送参数、1711/1712领取及自动接口独立结构已核，匹配sidecar赠送20、领取15/10/5、自有10及失效10天有据；首次错读基础clueData的KeyError保留并改读同版meeting_source。2732 daily/search为bool，不能沿用独立参考search加20或按type数组长度无限发奖。8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及UpdatePeers响应声明否定无来源六阵营造板，正在纠正上阶段好友board展示假设，再接完整实例转移、退役、双账号事务和逐日收赠奖励。本阶段赠送路由尚未实现/验证，完整目标ACTIVE；既有正常好友66当前检查及V07719请求/投影补验已随9ab05e2上传main23faebf。
+
+入口docs/building-clue-gifts-2026-12-23.md；.cache/building-clue-gifts-20261223/clear-contracts-v2.json、clear-reward-containers-v1.json、clear-meeting-peer-v1.json。读取既有明文声明及签名，不读取受保护方法体；独立参考的投递失败吞错/混库/无来源奖励不采用。
+
+
+## 2026-12-23 好友真实线索投影纠正
+
+赠送前置审计已纠正好友线索字段：撤回从干员groupId拼六阵营的board及旧len=6断言，改投影会客室真实已上板且有效的线索type，空板保持空；领取前/已领未消费/到期/交流消费状态分别来自保存。8097 Peer的HasCard/HasAllTypesOfClue/_ConvertClueTypeToNum及8120 GetFriendList回调为直接明文声明依据，不再用不可靠公开参考的填充板推导规则。clueReceiveFromMe输出真实赠予线索type而非实例ID，当前可见未过期等待/接收库为明确本地投影策略，clueSendToMe同池计数；精确官方池/统计口径仍未原生核实。4新+1受影响旧共5不同检查通过，3Python静态覆盖/1未用导入已修。V077新本地副本5 ASGI全200且146表只读无写，RHINE2的type RHINE/记录number2/展示号1分别保留，PENGUIN3赠予type不泄露实例ID；QA来源、领取和上板/取回、cold及原源SQL保持有据，不称自然赠送或供给完成。代码在未提交工作区，完整发送/接收信用、退役、过期处理及原版/新EXE和其余目标仍未完ACTIVE。
+
+证据.cache/building-clue-gifts-20261223/peer-validation-summary-v1.json、peer-clues-v1/summary.json、actual-peer-fields-v1/verification.json、clear-contracts-v2.json、clear-reward-containers-v1.json、clear-meeting-peer-v1.json。来源读取KeyError及v1脚本保留，改读已绑定meeting_source；未重复已过且未受影响的检查。当前核心赠送路由仍未实现，明文参数不代表业务完成，收到/等待池范围和计数只标兼容策略。
