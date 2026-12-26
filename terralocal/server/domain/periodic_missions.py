@@ -15,7 +15,7 @@ from terralocal.server.gamedata.repository import fingerprint
 from terralocal.server.persistence import models as m
 
 POLICY = "versioned-periodic-counter-sources-v1"
-NAMES = {"PeriodicBattleSettled", "OperatorLeveled", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived"}
+NAMES = {"PeriodicBattleSettled", "OperatorLeveled", "RecruitCompleted", "SocialShopPurchased", "SocialCreditReceived", "BuildingVisited"}
 TABLES = {"periodic_mission_accounts", "periodic_mission_periods", "periodic_mission_events"}
 
 
@@ -122,6 +122,10 @@ def _facts(data, event, get):
     if event.event_type not in NAMES or type(event.payload) is not dict or event.payload.get("value") != 1:
         raise ValueError("周期任务事件类型或次数无效")
     payload = event.payload
+    if event.event_type == "BuildingVisited":
+        from terralocal.server.domain.building_visits import require_event
+
+        return require_event(data, event, get)
     if event.event_type in {"OperatorLeveled", "RecruitCompleted"}:
         return {"kind": event.event_type, "quantity": 1}
     if event.event_type == "SocialShopPurchased":
@@ -161,6 +165,8 @@ def record(ctx, event):
     source = configured(ctx.data)
     if source is None or event.event_type not in NAMES:
         return
+    if event.account_id != ctx.account_id:
+        raise DomainError('PERIODIC_EVENT_ACCOUNT', '周期任务事件不属于当前账号', 503)
     try:
         reconcile(ctx)
         state = ctx.session.get(m.PeriodicMissionAccount, ctx.account_id)
@@ -200,7 +206,7 @@ def _event(data, source, owner, state, row, get):
 def contribution(rule, facts):
     name, template = facts["kind"], rule["template"]
     mapped = {"OperatorLeveled": "UpgradeChar", "RecruitCompleted": "NormalGacha",
-              "SocialShopPurchased": "BuyShopItem", "SocialCreditReceived": "ReceiveSocialPoint"}
+              "SocialShopPurchased": "BuyShopItem", "SocialCreditReceived": "ReceiveSocialPoint", "BuildingVisited": "VisitBuilding"}
     if name in mapped:
         return int(template == mapped[name])
     if name != "PeriodicBattleSettled" or facts["practice"] or facts["stars"] == 0:

@@ -188,6 +188,9 @@ class StartupInputs:
         from terralocal.server.domain.squad_templates import preflight as squad_template_preflight
 
         squad_template_preflight(self.data, database_path)
+        from terralocal.server.domain.friend_relations import preflight as friend_preflight
+
+        friend_preflight(self.data, database_path)
         from terralocal.server.domain.friend_assists import preflight as assist_preflight
 
         assist_preflight(self.data, database_path)
@@ -209,6 +212,9 @@ class StartupInputs:
         if self.data:
             self.data.social_shop_catalog = self.social_shop_catalog
         social_shop_preflight(self.data, database_path)
+        from terralocal.server.domain.building_visits import preflight as visits_preflight
+
+        visits_preflight(self.data, database_path)
         from terralocal.server.domain.periodic_missions import preflight as periodic_preflight
         from terralocal.server.gamedata.periodic_missions import catalog as periodic_catalog
 
@@ -523,6 +529,12 @@ class Runtime(StartupInputs):
             reassert_periodic(ctx.data, after["mission"], delta)
             if "yesterdayReward" in after.get("social", {}):
                 delta["modified"].setdefault("social", {})["yesterdayReward"] = after["social"]["yesterdayReward"]
+            from terralocal.server.gamedata.friends import rules as friend_rules
+
+            if friend_rules(ctx.data) is not None:
+                # Peer actions can change the inbox between two requests. A
+                # before/after diff alone would lose that earlier notification.
+                delta["modified"].setdefault("pushFlags", {})["hasFriendRequest"] = after["pushFlags"]["hasFriendRequest"]
             if after.get("gacha", {}).get("limit"):
                 # Daily free state may have rolled over since either the last
                 # calendar acknowledgement or a newer full sync. Reassert the

@@ -139,10 +139,15 @@ class SyncDataAssembler:
                   "classicGachaTicket": inventory.get("classic_gacha", 0),
                   "classicTenGachaTicket": inventory.get("classic_gacha_10", 0),
                   "recruitLicense": inventory.get("7001", 0), "instantFinishTicket": inventory.get("7002", 0),
-                  "friendNumLimit": ctx.data.constants.get("baseMaxFriendNum", 0)}
+                  "friendNumLimit": self.friend_limit()}
         from terralocal.server.domain.friend_assists import snapshot as assist_snapshot
 
         social = assist_snapshot(ctx)
+        from terralocal.server.domain.friend_relations import star_flag
+        from terralocal.server.gamedata.friends import rules as friend_rules
+
+        if friend_rules(ctx.data) is not None:
+            social = {**(social or {}), "starFriendFlag": star_flag(ctx)}
         from terralocal.server.domain.social_credit import snapshot as credit_snapshot
 
         credit = credit_snapshot(ctx, at=self.period_at)
@@ -177,6 +182,11 @@ class SyncDataAssembler:
                          "skinTs": {r.skin_id: r.obtained_at for r in skins}, "skinSp": {}},
                 "pushFlags": push_flags(ctx), "storyreview": {"groups": {}, "tags": {}},
                 "mission": mission_snapshot(ctx, at=self.period_at)}
+
+    def friend_limit(self):
+        from terralocal.server.domain.friend_relations import limit
+
+        return limit(self.ctx)
 
     def activities(self):
         from terralocal.server.domain import activity_checkin, activity_login

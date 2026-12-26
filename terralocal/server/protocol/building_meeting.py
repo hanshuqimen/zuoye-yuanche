@@ -8,6 +8,7 @@ from terralocal.server.api.schemas import Command
 from terralocal.server.domain import building_meeting as meeting
 from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain import building_meeting_exchange as exchange
+from terralocal.server.domain import building_visits as visits
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.sessions import authenticate_session
 
@@ -23,6 +24,10 @@ class PutClue(Command):
 
 class TakeClue(Command):
     type: StrictStr = Field(min_length=1, max_length=96)
+
+
+class VisitBuilding(Command):
+    friendId: StrictStr = Field(min_length=1, max_length=32)
 
 
 def router(runtime):
@@ -79,5 +84,17 @@ def router(runtime):
             account, _ = authenticate_session(session, *credentials(request))
             ctx = Context(session, runtime.require_data(), account.id)
             return {'num': len(exchange.visitors(ctx))}
+
+    @api.post('/building/visitBuilding')
+    def visit(payload: VisitBuilding, request: Request):
+        return mutate(request, 'building-visit', payload, lambda ctx: visits.visit(ctx, payload.friendId))
+
+    @api.post('/building/getRecentVisitors')
+    def recent_visitors(payload: Command, request: Request):
+        from terralocal.server.main import credentials
+
+        with runtime.maintenance, runtime.database.transaction(write=False) as session:
+            account, _ = authenticate_session(session, *credentials(request))
+            return {'visitors': visits.cards(Context(session, runtime.require_data(), account.id), recent=True)}
 
     return api
