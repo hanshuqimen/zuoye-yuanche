@@ -14,6 +14,7 @@ TRADING_TRAJECTORY_SCHEMA = 'building-production-morale-v3'
 SKILL_TRAJECTORY_SCHEMA = 'building-production-morale-v4'
 POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
 HIRE_TRAJECTORY_SCHEMA = 'building-production-morale-v6'
+MEETING_TRAJECTORY_SCHEMA = 'building-production-morale-v7'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -21,7 +22,14 @@ POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-z
 
 def is_joint(definition):
     return type(definition) is dict and definition.get('schema') in {
-        TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA, HIRE_TRAJECTORY_SCHEMA}
+        TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA,
+        HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA}
+
+
+def is_meeting(state):
+    from terralocal.server.domain.building_skill_state import is_meeting as collecting
+
+    return collecting(state)
 
 
 def is_hire(state):
@@ -43,14 +51,22 @@ def is_skilled(state):
 
 
 def is_trading(state):
-    from terralocal.server.domain.building_skill_state import HIRE_TRADING_SCHEMA, POWER_TRADING_SCHEMA
+    from terralocal.server.domain.building_skill_state import (
+        HIRE_TRADING_SCHEMA,
+        MEETING_TRADING_SCHEMA,
+        POWER_TRADING_SCHEMA,
+    )
     from terralocal.server.domain.building_skill_state import TRADING_SCHEMA as skilled_trading
 
     return type(state) is dict and state.get('schema') in {
-        TRADING_STATE_SCHEMA, skilled_trading, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA}
+        TRADING_STATE_SCHEMA, skilled_trading, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA}
 
 
 def descriptor(state):
+    if is_meeting(state):
+        from terralocal.server.domain.building_skill_state import MEETING_POLICY
+
+        return MEETING_TRAJECTORY_SCHEMA, MEETING_POLICY
     if is_hire(state):
         from terralocal.server.domain.building_skill_state import HIRE_POLICY
 

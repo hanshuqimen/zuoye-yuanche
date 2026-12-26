@@ -10,6 +10,7 @@ from fractions import Fraction
 from terralocal.server.domain import building_base_simulation as base
 from terralocal.server.domain import building_hire_math as hire
 from terralocal.server.domain import building_manufacture_math as factory
+from terralocal.server.domain import building_meeting_math as meeting
 from terralocal.server.domain import building_morale_math as morale
 from terralocal.server.domain import building_power_math as power
 from terralocal.server.domain import building_skill_effects as effects
@@ -42,12 +43,17 @@ class Forecast:
     contacts_completed: dict | None = None
     hire_rates: dict | None = None
     contact_deadlines: dict | None = None
+    meeting_pools: dict | None = None
+    clues_completed: dict | None = None
+    meeting_rates: dict | None = None
+    clue_deadlines: dict | None = None
 
 
-def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False):
+def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas)
-    if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled) or room.meeting_speed
+    if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
+           or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
         raise DomainError('BUILDING_SKILL_CONSUMER_UNAVAILABLE', '发电、人力或线索技能尚缺对应结算来源，不能忽略其效果', 501)
     return result
@@ -64,7 +70,7 @@ def _rates(rules, frame, bonuses):
 
 
 def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None,
-            hire_pools=None, hire_enabled=None):
+            hire_pools=None, hire_enabled=None, meeting_pools=None, meeting_enabled=None, meeting_sources=None):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -105,11 +111,37 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       for slot, pool in hire_pools.items()}
         hire_workers = {slot: [ident for ident, worker in frame['workers'].items() if worker['slot_id'] == slot]
                         for slot in hire_slots}
+    meeting_rules = getattr(data, 'building_meeting_rules', None) if meeting_pools is not None else None
+    if meeting_pools is None:
+        if meeting_enabled is not None or meeting_sources is not None:
+            raise meeting.bad()
+        meeting_workers = {}
+    else:
+        if meeting_rules is None or meeting_rules.data_hash != rules.data_hash:
+            raise DomainError('BUILDING_MEETING_CLOCK_SOURCE', '采集消费者缺少同版本会客室规则', 503)
+        meeting_slots = {slot for slot, room in frame['rooms'].items() if room['kind'] == 'MEETING'}
+        if (type(meeting_pools) is not dict or set(meeting_pools) != meeting_slots
+                or type(meeting_enabled) is not dict or set(meeting_enabled) != meeting_slots
+                or any(type(flag) is not bool for flag in meeting_enabled.values())
+                or type(meeting_sources) is not dict or set(meeting_sources) != meeting_slots):
+            raise meeting.bad()
+        meeting_pools = dict(meeting_pools)
+        meeting_sources = dict(meeting_sources)
+        for slot in meeting_slots:
+            meeting_rules.phase(frame['rooms'][slot]['level'])
+            if meeting_pools[slot] is None:
+                if meeting_enabled[slot] or meeting_sources[slot] is not None:
+                    raise meeting.bad()
+            else:
+                meeting_pools[slot] = meeting.validate(meeting_rules, meeting_pools[slot])
+                meeting_sources[slot] = meeting.rate_source(frame, slot, meeting_sources[slot])
+        meeting_workers = {slot: [ident for ident, worker in frame['workers'].items() if worker['slot_id'] == slot]
+            for slot in meeting_slots}
     generated = stored = overflow = 0
 
     def scope():
         return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None,
-                      hire_enabled=hire_rules is not None)
+                      hire_enabled=hire_rules is not None, meeting_enabled=meeting_rules is not None)
 
     def normalize():
         # Capacity skills depend on stationing/AP, not on the stale queue status.
@@ -134,6 +166,12 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             capacity = hire_rules.phase(frame['rooms'][slot]['level'])[1]
             running = hire_enabled[slot] and pool is not None and pool.count < capacity and workers
             frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
+        for slot, workers in meeting_workers.items():
+            pool, declared = meeting_pools[slot], meeting_sources[slot]
+            eligible = workers and (declared is not None and (declared['allow_tired']
+                or any(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers)))
+            running = meeting_enabled[slot] and pool is not None and not pool.ready and eligible
+            frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
         return scope()
 
     def move_trade(slot, duration, active, bonuses):
@@ -157,10 +195,11 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     begin_ready(bonuses)
     boundaries, completed, consumed, orders = [], Counter(), Counter(), defaultdict(list)
     contacts_completed = Counter()
+    clues_completed, clue_deadlines = Counter(), {}
     contact_deadlines, elapsed = {}, Fraction(0)
     # Fixed work rates are nonpositive. Each worker can become tired once; the
     # positive parts of all active capacity bonuses bound all future order slots.
-    maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers)
+    maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers) + len(meeting_workers)
     for slot in slots:
         source = data.building_skill_effects_catalog
         positive = sum(int(effect.amount) for ident in trade_workers[slot]
@@ -178,6 +217,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         factory_running = {slot for slot in factory_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         trade_running = {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
         hire_running = {slot for slot in hire_workers if frame['rooms'][slot]['status'] == 'WORKING'}
+        meeting_running = {slot for slot in meeting_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         active = {slot: sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in members)
             for slot, members in {**factory_workers, **trade_workers}.items()}
         for slot in factory_running:
@@ -206,6 +246,11 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 pool = hire_pools[slot]
                 needed = (hire_rules.phase(frame['rooms'][slot]['level'])[1] - pool.count) * hire_rules.required_points - pool.progress
                 duration = min(duration, needed / rate)
+        meeting_rates = {slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
+            for slot in meeting_running}
+        for slot, rate in meeting_rates.items():
+            if rate:
+                duration = min(duration, (meeting_rules.required_points - meeting_pools[slot].progress) / rate)
         if duration <= 0 or len(boundaries) >= maximum:
             raise DomainError('BUILDING_SKILL_CLOCK_NO_PROGRESS', '技能联合计时没有取得有界时间进展', 503)
         if power_rules is not None:
@@ -222,6 +267,13 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 contact_deadlines[slot] = elapsed + (hire_rules.required_points - before.progress) / hire_rates[slot]
             hire_pools[slot] = result.pool
             contacts_completed[slot] += result.completed
+        for slot in meeting_running:
+            before = meeting_pools[slot]
+            result = meeting.advance(meeting_rules, before, duration, meeting_rates[slot])
+            if result.completed:
+                clue_deadlines[slot] = elapsed + result.working_seconds
+            meeting_pools[slot] = result.pool
+            clues_completed[slot] += result.completed
         for slot in factory_running:
             room = bonuses.rooms[slot]
             result = factory.advance(manufacture, queues[slot], frame['rooms'][slot]['level'],
@@ -236,8 +288,9 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             finished.extend((slot, order.inst_id) for order in result.completed)
         bonuses = normalize()
         begin_ready(bonuses)
-        running_after = {slot for slot in set(factory_workers) | slots | set(hire_workers) if frame['rooms'][slot]['status'] == 'WORKING'}
-        stopped = (factory_running | trade_running | hire_running) - running_after
+        running_after = {slot for slot in set(factory_workers) | slots | set(hire_workers) | set(meeting_workers)
+            if frame['rooms'][slot]['status'] == 'WORKING'}
+        stopped = (factory_running | trade_running | hire_running | meeting_running) - running_after
         boundaries.append(joint.Boundary(duration, tuple(sorted(tired, key=int)), tuple(sorted(stopped)), tuple(finished)))
         remaining -= duration
         elapsed += duration
@@ -245,11 +298,18 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if power_rules is not None else None)
     policy = (HIRE_POWER_POLICY if power_rules is not None else HIRE_POLICY) if hire_rules is not None else (
         POWER_POLICY if power_rules is not None else POLICY)
+    if meeting_rules is not None:
+        policy = policy.removesuffix('-v1') + '-meeting-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
+    meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
+        if meeting_pools[slot] is not None else Fraction(0) for slot in meeting_workers}
+        if meeting_rules is not None else None)
     return Forecast(morale.normalise(rules, frame), _rates(rules, frame, bonuses), queues, stations,
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
         {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
         policy=policy, labor=labor_projection, hire_pools=hire_pools,
         contacts_completed=dict(contacts_completed) if hire_rules is not None else None, hire_rates=hire_rates,
-        contact_deadlines=contact_deadlines if hire_rules is not None else None)
+        contact_deadlines=contact_deadlines if hire_rules is not None else None,
+        meeting_pools=meeting_pools, clues_completed=dict(clues_completed) if meeting_rules is not None else None,
+        meeting_rates=meeting_rates, clue_deadlines=clue_deadlines if meeting_rules is not None else None)

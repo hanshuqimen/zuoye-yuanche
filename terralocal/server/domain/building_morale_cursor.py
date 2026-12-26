@@ -33,6 +33,8 @@ def _hash(values):
             body['schema'] = 'building-production-observation-v5'
         if production_state.is_hire(values['production']):
             body['schema'] = 'building-production-observation-v6'
+        if production_state.is_meeting(values['production']):
+            body['schema'] = 'building-production-observation-v7'
     return fingerprint(body)
 
 
