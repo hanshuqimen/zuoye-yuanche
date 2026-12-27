@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "distinct_passed": 30,
+  "new_distinct_checks": 29,
+  "affected_old_checks": 1,
+  "executions": 30,
+  "execution_statuses": {
+    "passed": 30
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_selection.test_family_members_use_exact_outputs_and_noncraftable_member_never_gets_an_invented_formula",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[000]-build-True-3]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[000]-high-True-7]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[000]-skill-False-2]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[000]-chip-False-2]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[100]-skill-True-1]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_pure_quotes_apply_only_exact_formula_and_original_cost[workshop_formula_cost5[100]-high-False-8]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_iron_original_cost_is_a_condition_and_room_stage_unlocks_are_not_granted_by_selection",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_sources_are_immutable_and_existing_fixed_skill_identity_and_player_refusal_are_preserved",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_undeclared_legacy_inputs_remain_optional_and_zero_source_cost_does_not_enable_player_processing",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[missing-name]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[ambiguous-name]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[item-type]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[item-id]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[missing-products]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[products-object]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[product-extra-field]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[unknown-formula]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[other-output]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[duplicate-reference]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[missing-backlink]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[wrong-category]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[changed-semantics]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[wrong-target]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[wrong-room]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[unit-bool]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[unit-zero]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_missing_ambiguous_or_changed_sources_are_rejected_without_partial_selection[negative-result]",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_catalog_identity_binds_declared_materials_conditions_and_version",
+      "status": "passed",
+      "run": "selection-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "selection-v1"
+    }
+  ],
+  "runs": [
+    "selection-v1"
+  ],
+  "ruff_python_files": 4,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "rules": 2,
+    "quotes": 136,
+    "selected_quotes": 3,
+    "unselected_quotes": 133,
+    "noncraftable_member_retained": true,
+    "zero_ap_quotes": 0,
+    "source_unit": 360000,
+    "fixed_supported": 82,
+    "fixed_unsupported": 23,
+    "player_activation": false,
+    "current_qa_eligibility": [
+      {
+        "formula_id": "26",
+        "formula_type": "F_EVOLVE",
+        "room_requirements": [
+          [
+            "WORKSHOP",
+            2,
+            1
+          ]
+        ],
+        "stage_requirements": [],
+        "current_qa_status": "ELIGIBLE_BY_CURRENT_ROOM_AND_STAGE"
+      },
+      {
+        "formula_id": "57",
+        "formula_type": "F_EVOLVE",
+        "room_requirements": [
+          [
+            "WORKSHOP",
+            3,
+            1
+          ]
+        ],
+        "stage_requirements": [
+          [
+            "sub_04-4-1",
+            2
+          ]
+        ],
+        "current_qa_status": "BUILDING_WORKSHOP_STAGE_LOCKED"
+      },
+      {
+        "formula_id": "58",
+        "formula_type": "F_EVOLVE",
+        "room_requirements": [
+          [
+            "WORKSHOP",
+            3,
+            1
+          ]
+        ],
+        "stage_requirements": [
+          [
+            "sub_03-3-2",
+            2
+          ]
+        ],
+        "current_qa_status": "BUILDING_WORKSHOP_STAGE_LOCKED"
+      }
+    ],
+    "full_old_user_and_151_tables_unchanged": true,
+    "source_sql_unchanged": true,
+    "asgi_requests": 0,
+    "android_inputs": 0,
+    "new_exe": false,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "scope": "specified-material source catalog only; two inactive skill selectors",
+  "player_activation": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "all_workshop_rules_complete": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "source_commit": "4e3609eb05e4ae86c61bd6cc548150450f6f9831",
+  "old_exe_schema": "0042_squad_templates"
+}

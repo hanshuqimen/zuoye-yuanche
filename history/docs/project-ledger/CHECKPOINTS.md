@@ -912,3 +912,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 玩家固定正足额有干员材料事务5843cbb已由PR #12合入公开mained69084；50检查及V077四类5加工/10请求/151表回滚和重启通过。原料金币/AP/主副产物同事务，特殊心情/23技能、家具及原版验收仍未完，完整目标ACTIVE。
 
 回执.cache/building-workshop-player-20261226/public-checkpoint-player-v1/publication-result.json，35项均一次成功，无下载校验。[阶段报告](../building-workshop-player-2026-12-26.md)。
+
+
+## 2026-12-27 家具分解上传回执
+
+家具分解源码663cc3c已据实际上传/PR #13合并回执公开至main146eafd/tree7301e60，检查点ee14233/codex/workshop-furniture-663cc3c保留，父ed69084，无强推。1791自有文件/588源码提交/5546302字节历史包，38新Git对象/25新blob经路径和凭据样式审查。34项成功上传，39次API尝试含5次传输失败；19号大包首次HTTP500、20—23号网络发送失败，Git元数据探测恢复后仅补失败和剩余项，旧成功回执复用，全部失败保留。63新/4受影响旧共67不同检查通过，68执行67成功/1历史bool坏档夹具失败保留并仅补该项；12Python静态通过。V077全2850项中1052准确报价/1798禁止，13游戏ASGI的4分解/两种产出，加3管理ASGI认证和只读；完整delta、防重、跨宿舍占用、故障151表回滚、cold/新本地SQL完整user一致有据。第一次人工枚举选材在0请求/写入前停，沿同一完整SQL副本续验；房间/角色/AP/家具材料为明确QA。旧不可变和其他账号、最初源SQL保持，当前QA库存按业务改变；家具独立codec/事件与旧材料混存，旧目录身份和schema0086/151表保持。0Android/新EXE，原版客户端消费及管理网页视觉未验，23特殊加工技能/特殊心情/任务来源、正常线索及其他模式和完整新发行/Golden/断网/两小时/性能/HarmonyOS成熟目标仍未完ACTIVE。旧EXE0042不含近期源码。仅实际上传/合并与Git元数据，无文件SHA、下载校验或下载恢复；晚到回执文档随下一实质点保存。
+
+回执：.cache/building-workshop-furniture-20261226/public-checkpoint-furniture-v1/publication-result.json。[阶段报告](../building-workshop-furniture-2026-12-26.md)。
