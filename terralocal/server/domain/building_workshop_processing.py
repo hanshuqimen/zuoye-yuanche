@@ -1,0 +1,212 @@
+"""Pure full-budget processing plans; wallet/AP-history commits remain separate.
+
+Random tickets are generated internally or replayed from a saved internal plan.
+This module is not a player-selectable grant route or an AP source on its own.
+"""
+
+import copy
+import json
+import secrets
+from collections import Counter
+from dataclasses import dataclass
+from fractions import Fraction
+
+from terralocal.server.domain import building_morale as morale
+from terralocal.server.domain import building_morale_math as maths
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.json_values import same_json_value
+
+SCHEMA = "building-workshop-processing-plan-v1"
+# Local resource bound for materialized random records, not a retail batch rule.
+MAX_STEPS = 10_000
+POLICY = {
+    "scope": "pure-single-worker-positive-cost-full-budget",
+    "rolls": "uniform-integer-rational-success-then-matched-weighted-outcome",
+    "trace": "internal-generated-or-exact-replay-not-request-parameters",
+    "secondary_order": "per-success-processing-order-not-a-wire-grouping-claim",
+    "ownership-wallet-prerequisites-and-history-commit": "separate-required-transaction",
+    "native_consumption_verified": False,
+}
+
+
+def bad():
+    return DomainError("BUILDING_WORKSHOP_PROCESSING_INVALID", "加工输入、养成或随机票据不匹配", 503)
+
+
+def _fraction(value):
+    value = Fraction(value)
+    return {"numerator": value.numerator, "denominator": value.denominator}
+
+
+def _ticket(value, upper):
+    if type(value) is not int or not 0 <= value < upper:
+        raise bad()
+    return value
+
+
+@dataclass(frozen=True)
+class ProcessingPlan:
+    _definition: str
+
+    def definition(self):
+        return json.loads(self._definition)
+
+
+def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None):
+    skills = getattr(data, "building_workshop_skill_catalog", None)
+    rules = getattr(data, "building_morale_rules", None)
+    if skills is None or rules is None:
+        raise DomainError(
+            "BUILDING_WORKSHOP_PROCESSING_SOURCE_REQUIRED", "进驻加工需要独立技能与心情来源", 501
+        )
+    if skills.workshop.data_hash != rules.data_hash:
+        raise bad()
+    try:
+        original = maths.normalise(rules, frame)
+        if type(times) is not int or not 1 <= times <= 2_147_483_647:
+            raise bad()
+        if times > MAX_STEPS:
+            raise DomainError("BUILDING_WORKSHOP_BATCH_LIMIT", "单次随机处理记录超过本地服务容量限制", 400)
+        room = original["rooms"].get(slot_id)
+        if room is None or room["kind"] != "WORKSHOP":
+            raise bad()
+        if room["status"] != "INSTANT":
+            raise DomainError("BUILDING_WORKSHOP_ACTIVITY_UNVERIFIED", "该加工活动状态尚未绑定瞬时处理", 501)
+        workers = [
+            (ident, value) for ident, value in original["workers"].items() if value["slot_id"] == slot_id
+        ]
+        if (
+            len(workers) != 1
+            or type(qualifications) is not dict
+            or set(qualifications) != set(original["workers"])
+        ):
+            raise bad()
+        for ident, worker in original["workers"].items():
+            qualified = qualifications[ident]
+            if type(qualified) is not dict or set(qualified) != {"phase", "level"}:
+                raise bad()
+            skills.staff.validate_qualification(worker["char_id"], **qualified)
+        ident, worker = workers[0]
+        recipe = skills.workshop.recipe(formula_id)
+        terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe)
+        if (
+            terms.ap_cost <= 0
+            or worker["ap"] <= rules.tired_threshold
+            or worker["ap"] < terms.ap_cost * times
+            or worker["ap"] - terms.ap_cost * (times - 1) <= rules.tired_threshold
+        ):
+            raise DomainError(
+                "BUILDING_WORKSHOP_BUDGET_RULE_UNVERIFIED", "零成本、涣散或不足心情的加工规则尚未绑定", 501
+            )
+        if trace is not None and (
+            type(trace) not in (list, tuple) or len(trace) != times or randbelow is not None
+        ):
+            raise bad()
+        generator = secrets.randbelow if randbelow is None else randbelow
+        if not callable(generator):
+            raise bad()
+        primary = {
+            "id": recipe.output.item_id,
+            "type": recipe.output.item_type,
+            "count": recipe.output.count * times,
+        }
+        debits = [
+            {"id": value.item_id, "type": value.item_type, "count": value.count * times}
+            for value in recipe.costs
+        ]
+        if terms.gold_cost:
+            debits.append({"id": "4001", "type": "GOLD", "count": terms.gold_cost * times})
+        if any(value["count"] > 2_000_000_000 for value in [primary, *debits]):
+            raise bad()
+        probability = terms.probability
+        total_weight = sum(weight for _, _, weight in recipe.secondary)
+        if probability and total_weight < 1:
+            raise bad()
+        tickets, secondary = [], []
+        for index in range(times):
+            given = trace[index] if trace is not None else None
+            if given is not None and (type(given) is not dict or set(given) != {"success", "outcome"}):
+                raise bad()
+            if trace is not None and given is None:
+                raise bad()
+            roll = _ticket(
+                given["success"] if given is not None else generator(probability.denominator),
+                probability.denominator,
+            )
+            outcome = None
+            if roll < probability.numerator:
+                outcome = _ticket(
+                    given["outcome"] if given is not None else generator(total_weight), total_weight
+                )
+                cursor = 0
+                for item_id, count, weight in recipe.secondary:
+                    cursor += weight
+                    if outcome < cursor:
+                        secondary.append({"id": item_id, "type": "MATERIAL", "count": count})
+                        break
+            elif given is not None and given["outcome"] is not None:
+                raise bad()
+            tickets.append({"success": roll, "outcome": outcome})
+        after = copy.deepcopy(original)
+        after["workers"][ident]["ap"] -= terms.ap_cost * times
+        delta = Counter({value["id"]: -value["count"] for value in debits})
+        delta[primary["id"]] += primary["count"]
+        for value in secondary:
+            delta[value["id"]] += value["count"]
+        if any(abs(value) > 2_000_000_000 for value in delta.values()):
+            raise bad()
+        definition = {
+            "schema": SCHEMA,
+            "policy": dict(POLICY),
+            "data_hash": skills.workshop.data_hash,
+            "workshop_catalog_hash": skills.workshop.hash,
+            "skill_catalog_hash": skills.hash,
+            "slot_id": slot_id,
+            "worker_id": ident,
+            "formula_id": formula_id,
+            "times": times,
+            "qualifications": copy.deepcopy(qualifications),
+            "active_buff_ids": list(terms.active_buff_ids),
+            "probability": _fraction(probability),
+            "unit_ap_cost": _fraction(terms.ap_cost),
+            "ap_debit": _fraction(terms.ap_cost * times),
+            "gross_debits": debits,
+            "primary": primary,
+            "secondary": secondary,
+            "inventory_delta": dict(sorted(delta.items())),
+            "trace": tickets,
+            "frame_before": morale._pack(original),
+            "frame_after": morale._pack(after),
+        }
+        return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        IndexError,
+        ZeroDivisionError,
+        OverflowError,
+    ) as error:
+        raise bad() from error
+
+
+def replay(data, definition):
+    """Check complete internal consistency; the owning transaction must bind authenticity."""
+    try:
+        if type(definition) is not dict:
+            raise bad()
+        rebuilt = plan(
+            data,
+            morale._unpack(data.building_morale_rules, definition["frame_before"]),
+            definition["qualifications"],
+            definition["slot_id"],
+            definition["formula_id"],
+            definition["times"],
+            trace=definition["trace"],
+        )
+        if not same_json_value(rebuilt.definition(), definition):
+            raise bad()
+        return rebuilt
+    except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
+        raise bad() from error

@@ -884,3 +884,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-26自有线索回收源码0ef04d9已由PR #8合入公开mainb87001c；41检查及V07718请求通过，正常生成/领取及完整原版验收仍未完。
 
 32上传项均一次成功，无下载校验。回执.cache/building-meeting-recycle-20261226/public-checkpoint-recycle-v1/publication-result.json，细节见[阶段报告](../building-meeting-recycle-2026-12-26.md)。
+
+
+## 2026-12-26 无干员加工上传回执
+
+2026-12-26无干员材料合成源码f7f4936已由PR #9合入公开main5df5105；81检查、v6联合来源及V07768报价/19请求通过，有干员/家具与原版验收仍未完。
+
+34上传项均一次成功，无下载校验。回执.cache/building-workshop-20261226/public-checkpoint-workshop-v1/publication-result.json，详细范围见[阶段报告](../building-workshop-2026-12-26.md)。

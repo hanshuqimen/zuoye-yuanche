@@ -1,5 +1,8 @@
 # 验证证据登记
 
+加工站独立固定技能/逐次处理纯核心已验证，待提交上传：79不同检查、8Python静态，V07782固定/23未支持、68配方纯计划及完整重放、151表/user保持；玩家有干员仍501，未完成心情事务或原版验收。[阶段报告](../building-workshop-staffed-2026-12-26.md)。
+
+
 ## 2026-12-26 再次全系统盘点及采集时钟既有输出汇总
 
 只读核对Git HEAD03f21c3及工作区、upload-latest的source03f21c3/publicc6432b5/PR #4实际回执、现存旧EXE0042/14,407,533字节。采集四摘要meeting-clock-entry-v1（0通过/3失败）、entry-v2（3通过）、clock-boundaries-v1（26通过/1失败）、clock-source-fix-v2（2通过），按检查ID去重30个最终通过，31次成功，4个历史失败ID均已有后续通过；未重跑。前两在.cache/building-meeting-supply-20261226，后两在.cache/building-meeting-production-20261226。building_meeting_work.py存在8105字节而未验证，不能从时钟检查推出该草稿/保存/真实供给已过。最新清单docs/function-summary-2026-12-26-progress.md，前STATE归档state-archive/STATE-before-progress-summary-20261226.md。无新增产品代码、测试、Android、构建、上传、文件SHA、下载校验或下载恢复。
@@ -3039,3 +3042,10 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 加工站最终补验：81不同检查及v6共享生产/AP/充能保持，12Python静态通过。最新汇总.cache/building-workshop-20261226/validation-summary-v2.json；旧80项及新夹具缺powerData失败保留，未重跑实际19请求，细节见[阶段报告](../building-workshop-2026-12-26.md)。
+
+
+## 2026-12-26 无干员加工上传回执
+
+2026-12-26无干员材料合成源码f7f4936已由PR #9合入公开main5df5105；81检查、v6联合来源及V07768报价/19请求通过，有干员/家具与原版验收仍未完。
+
+34上传项均一次成功，无下载校验。回执.cache/building-workshop-20261226/public-checkpoint-workshop-v1/publication-result.json，详细范围见[阶段报告](../building-workshop-2026-12-26.md)。
