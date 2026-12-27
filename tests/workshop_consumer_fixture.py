@@ -42,7 +42,7 @@ def tables(*, meeting=False):
     return values
 
 
-def make_runtime(tmp_path, *, adopted=True, staffed=True, values=None, meeting=False):
+def make_runtime(tmp_path, *, adopted=True, staffed=True, values=None, meeting=False, balances=None, workshop_level=1):
     runtime = start(tmp_path, tables(meeting=meeting) if values is None else values)
     qualify(runtime, stage="main_00-02", stars=3)
 
@@ -56,7 +56,7 @@ def make_runtime(tmp_path, *, adopted=True, staffed=True, values=None, meeting=F
             {
                 "central": {"room_id": "CONTROL", "level": 3},
                 "output_a": {"room_id": "POWER", "level": 3},
-                "function_a": {"room_id": "WORKSHOP", "level": 1},
+                "function_a": {"room_id": "WORKSHOP", "level": workshop_level},
                 "function_b": {"room_id": "HIRE", "level": 1},
                 "output_b": {"room_id": "MANUFACTURE", "level": 1},
                 "output_c": {"room_id": "TRADING", "level": 1},
@@ -69,7 +69,7 @@ def make_runtime(tmp_path, *, adopted=True, staffed=True, values=None, meeting=F
         staffing.assign(ctx, "function_c" if meeting else "output_b", [2])
         morale.prepare(
             ctx,
-            {"1": 1000, "2": 2000, "3": 3000},
+            {"1": 1000, "2": 2000, "3": 3000} if balances is None else balances,
             {
                 "central": "WORKING",
                 "output_a": "WORKING",

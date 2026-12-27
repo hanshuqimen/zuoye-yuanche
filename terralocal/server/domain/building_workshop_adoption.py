@@ -43,7 +43,8 @@ def inspect(ctx):
         "catalogHash": source.hash,
         "fixedSkills": len(source.supported),
         "unsupportedSkills": len(source.unsupported),
-        "staffedSynthesisImplemented": False,
+        "staffedSynthesisImplemented": True,
+        "supportedProcessingScope": 'fixed-skills-positive-full-budget',
         "nativeAcceptanceVerified": False,
     }
     if adopted:

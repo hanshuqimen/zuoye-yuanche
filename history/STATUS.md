@@ -1,5 +1,11 @@
 # 实际状态
 
+玩家固定正足额有干员材料事务已验证待上传：50不同检查、13Python静态；V077四类5加工/10 ASGI、准确扣款/AP/主副产物/完整delta、151表回滚/cold及新本地SQL通过。普通首次进驻可采用v8，特殊预算/23加工技能、家具及原版验收仍未完成。[范围](docs/building-workshop-player-2026-12-26.md)。
+
+
+加工消费者v8源码1c1d98e已由PR #11合入公开mainf39976f；42不同检查、V07710 ASGI及151表重启/本地SQL通过。显式采用/进驻/联合计时已接，玩家瞬时加工AP/钱包事务及原版验收仍未完，完整目标ACTIVE。[实际范围](docs/building-workshop-consumer-2026-12-26.md)。
+
+
 加工消费者v8显式持久采用/管理API已验证待上传：42不同检查、15Python静态，V07710 ASGI/60秒联合结算/151表cold及本地SQL通过；原版URL进驻已接，瞬时加工AP/钱包事务及原版客户端验收仍未完。[范围](docs/building-workshop-consumer-2026-12-26.md)。
 
 

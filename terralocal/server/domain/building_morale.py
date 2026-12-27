@@ -347,9 +347,11 @@ def history(ctx, *, check_current=True):
     return checked[0], copy.deepcopy(checked[1])
 
 
-def _append(ctx, previous, origin, definition):
+def _append(ctx, previous, origin, definition, *, version_id=None):
+    if version_id is not None and (type(version_id) is not str or str(uuid.UUID(version_id)) != version_id):
+        raise _bad()
     base = ctx.session.get(m.NativeBuildingAccount, ctx.account_id)
-    row = m.BuildingMoraleVersion(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=base.uid,
+    row = m.BuildingMoraleVersion(id=version_id or str(uuid.uuid4()), account_id=ctx.account_id, uid=base.uid,
         data_hash=base.data_hash, catalog_hash=_source(ctx.data).hash, sequence=previous.sequence + 1 if previous else 1,
         previous_id=previous.id if previous else None, origin=origin, observed_at=ctx.now,
         definition=definition, definition_hash=fingerprint(definition))

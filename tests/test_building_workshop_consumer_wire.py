@@ -36,7 +36,8 @@ def test_admin_adoption_requires_csrf_is_audited_once_and_inspection_never_write
             assert rows(runtime) == frozen
             view = admin.get(INSPECT)
             assert view.status_code == 200 and view.json()["adopted"] is True
-            assert view.json()["staffedSynthesisImplemented"] is False
+            assert view.json()["staffedSynthesisImplemented"] is True
+            assert view.json()["supportedProcessingScope"] == 'fixed-skills-positive-full-budget'
             assert rows(runtime) == frozen
         with runtime.database.transaction(write=False) as session:
             assert (

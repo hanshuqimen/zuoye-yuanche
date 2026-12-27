@@ -1,4 +1,4 @@
-"""Atomic unstaffed material synthesis with immutable source/cut receipts."""
+"""Material synthesis with source-bound unstaffed and staffed receipt codecs."""
 
 import json
 import sqlite3
@@ -114,7 +114,7 @@ def quote(catalog, recipe, times, current, stages):
 def payload(row):
     return {
         "value": 1,
-        "schema": SCHEMA,
+        "schema": row.definition.get("schema", SCHEMA),
         **{key: getattr(row, key) for key in FIELDS},
         "definition": row.definition,
     }
@@ -187,17 +187,22 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
                 staffing[: row.staff_cut],
                 lambda entity, key: None if entity is m.NativeTrainingRoom else get(entity, key),
             )
-            if any(ident != -1 for ident in layout.get(room.slot_id, [])):
-                raise bad()
-            recipe = catalog.recipe(row.formula_id)
-            declared_stages = row.definition["stages"]
-            if type(declared_stages) is not list:
-                raise bad()
-            stages = {value["stage_id"]: value for value in declared_stages}
-            if len(stages) != len(declared_stages) or not same_json_value(
-                row.definition, quote(catalog, recipe, row.times, current, stages)
-            ):
-                raise bad()
+            from terralocal.server.domain import building_workshop_staffed as staffed
+
+            if row.definition.get('schema') == staffed.SCHEMA:
+                staffed.validate_receipt(data, row, room, current, layout, get)
+            else:
+                if any(ident != -1 for ident in layout.get(room.slot_id, [])):
+                    raise bad()
+                recipe = catalog.recipe(row.formula_id)
+                declared_stages = row.definition["stages"]
+                if type(declared_stages) is not list:
+                    raise bad()
+                stages = {value["stage_id"]: value for value in declared_stages}
+                if len(stages) != len(declared_stages) or not same_json_value(
+                    row.definition, quote(catalog, recipe, row.times, current, stages)
+                ):
+                    raise bad()
             event = get(m.DomainEvent, row.event_id)
             if (
                 event is None
@@ -266,10 +271,6 @@ def synthesize(ctx, formula_id, times):
         max((row.assigned_at for row in staffing), default=0),
     ):
         raise DomainError("BUILDING_WORKSHOP_CLOCK_REWOUND", "加工时间早于已保存的设施或加工来源", 409)
-    if any(ident != -1 for ident in layout.get(room.slot_id, [])):
-        raise DomainError(
-            "BUILDING_WORKSHOP_STAFFED_UNIMPLEMENTED", "进驻加工的心情、技能和副产物尚未接通", 501
-        )
     stages = {}
     for ident, _ in recipe.stage_requirements:
         value = ctx.session.get(m.StageProgress, (ctx.account_id, ident))
@@ -279,6 +280,10 @@ def synthesize(ctx, formula_id, times):
             "clear_count": value.clear_count if value else 0,
         }
     definition = quote(catalog, recipe, times, current, stages)
+    if any(ident != -1 for ident in layout.get(room.slot_id, [])):
+        from terralocal.server.domain import building_workshop_staffed as staffed
+
+        return staffed.synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, definition)
     for value in definition["debits"]:
         if ctx.balance(value["id"]) < value["count"]:
             raise DomainError("INSUFFICIENT_ITEM", "加工所需原料或龙门币不足", 400)
@@ -321,6 +326,7 @@ def synthesize(ctx, formula_id, times):
 def preflight(data, path):
     if not path.is_file():
         return
+    from terralocal.server.domain import building_morale as morale
     from terralocal.server.persistence.migrations import BUILDING_WORKSHOP_REVISION, revision_at_least
 
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
@@ -339,8 +345,8 @@ def preflight(data, path):
             if entity.__tablename__ not in tables:
                 return []
             columns = "id,uid" if entity is m.Account else "*"
-            params = (EVENT, staff.CHANGED) if entity is m.DomainEvent else ()
-            where = " WHERE event_type IN (?,?)" if params else ""
+            params = (EVENT, staff.CHANGED, morale.CHANGED) if entity is m.DomainEvent else ()
+            where = " WHERE event_type IN (?,?,?)" if params else ""
             json_fields = {
                 column.name for column in entity.__table__.columns if isinstance(column.type, m.JSON)
             }
@@ -365,6 +371,7 @@ def preflight(data, path):
             lookup = {
                 m.DomainEvent: {row.id: row for row in events},
                 m.Operator: {row.id: row for row in rows(m.Operator)},
+                m.BuildingMoraleVersion: {row.id: row for row in rows(m.BuildingMoraleVersion)},
             }
             for account_id in {row.account_id for row in records + actual_events}:
                 owner = accounts.get(account_id)
