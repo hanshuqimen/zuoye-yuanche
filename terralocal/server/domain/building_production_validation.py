@@ -10,6 +10,10 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
 
     old, value = previous.definition, row.definition
     prior_joint = production.is_joint(old)
+    from terralocal.server.domain import building_workshop_state as workshop
+
+    if (prior_joint and workshop.enabled(old['production']) and not workshop.enabled(value['production'])):
+        raise morale._bad()
     if row.origin == 'OBSERVE':
         if (not prior_joint or row.observed_at <= previous.observed_at or value['command']
                 or not same_json_value(value['bindings'], old['bindings'])
@@ -36,6 +40,14 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'workshop' in command:
+            if (set(command) != {'workshop'} or not prior_joint
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain.building_skill_state import workshop_action
+
+            expected = workshop_action(data, frame, old['production'], value['members'], command['workshop'])
         elif 'meeting_work' in command:
             if (set(command) != {'meeting_work'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])

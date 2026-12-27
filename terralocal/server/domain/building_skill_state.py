@@ -9,6 +9,7 @@ from terralocal.server.domain import building_power_state as power
 from terralocal.server.domain import building_production_state as production
 from terralocal.server.domain import building_skill_simulation as clock
 from terralocal.server.domain import building_trading_state as trading
+from terralocal.server.domain import building_workshop_state as workshop
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
 
@@ -77,6 +78,10 @@ def _power(value):
     return value['power_context'] if is_power(value) else None
 
 
+def _workshop(value):
+    return value['workshop_context'] if workshop.enabled(value) else None
+
+
 def _bad():
     return DomainError('BUILDING_SKILL_SOURCE_INVALID', '技能联合来源、养成资格或队列状态不匹配', 503)
 
@@ -113,7 +118,7 @@ def _context(data, value):
     return copy.deepcopy(value)
 
 
-def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_context=None):
+def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_context=None, workshop_context=None):
     if type(base) is not dict or base.get('schema') not in {production.SCHEMA, trading.SCHEMA}:
         raise _bad()
     production.unpack(data, base)
@@ -136,6 +141,8 @@ def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_
         meeting.bindings(data, meeting_context, value['skill_context']['qualifications'])
         value['schema'] = MEETING_TRADING_SCHEMA if base['schema'] == trading.SCHEMA else MEETING_MANUFACTURE_SCHEMA
         value['meeting_context'] = copy.deepcopy(meeting_context)
+    if workshop_context is not None:
+        value['workshop_context'] = workshop.bindings(data, workshop_context, value['skill_context']['qualifications'])
     return value
 
 
@@ -144,20 +151,22 @@ def unpack(data, value):
         raise _bad()
     binding = _context(data, value['skill_context'])
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     production.unpack(data, base)
     if not same_json_value(pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
-            meeting_context=_meeting(value)), value):
+            meeting_context=_meeting(value), workshop_context=_workshop(value)), value):
         raise _bad()
     return base, binding
 
 
 def with_members(data, value, members):
     base, _ = unpack(data, value)
-    return pack(data, base, context(data, members), power_context=_power(value), hire_context=_hire(value),
-        meeting_context=_meeting(value))
+    binding = context(data, members)
+    instant = workshop.rebind(data, _workshop(value), binding['qualifications']) if workshop.enabled(value) else None
+    return pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
+        meeting_context=_meeting(value), workshop_context=instant)
 
 
 def _inputs(data, frame, value):
@@ -182,7 +191,8 @@ def details(data, frame, value, seconds):
         enabled=enabled, trading_enabled=trading_enabled,
         labor=power.unpack(data, value['power_context']) if is_power(value) else None,
         **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}),
-        **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}))
+        **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
+        workshop_enabled=workshop.enabled(value))
 
 
 def forecast(data, frame, value, seconds):
@@ -191,7 +201,8 @@ def forecast(data, frame, value, seconds):
         enabled=enabled, trading_enabled=trading_enabled,
         labor=power.unpack(data, value['power_context']) if is_power(value) else None,
         **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}),
-        **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}))
+        **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
+        workshop_enabled=workshop.enabled(value))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
@@ -199,7 +210,8 @@ def forecast(data, frame, value, seconds):
     office = hire.projected(data, _hire(value), result.hire_pools) if is_hire(value) else None
     collection = meeting.projected(data, _meeting(value), result.meeting_pools) if is_meeting(value) else None
     return production.Projection(result.frame, result.rates,
-        pack(data, underlying, binding, power_context=charging, hire_context=office, meeting_context=collection))
+        pack(data, underlying, binding, power_context=charging, hire_context=office, meeting_context=collection,
+            workshop_context=_workshop(value)))
 
 
 def rebind(data, frame, value):
@@ -208,7 +220,7 @@ def rebind(data, frame, value):
     qualified = {ident: {key: member[key] for key in ('phase', 'level')} for ident, member in binding['qualifications'].items()}
     collection = meeting.rebind(data, _meeting(value), frame, qualified) if is_meeting(value) else None
     return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value),
-        hire_context=office, meeting_context=collection)
+        hire_context=office, meeting_context=collection, workshop_context=_workshop(value))
 
 
 def normalize(data, frame, value):
@@ -217,7 +229,7 @@ def normalize(data, frame, value):
 
 def input_signature(value):
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     result = {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
@@ -228,6 +240,8 @@ def input_signature(value):
         result['hire_context'] = hire.inputs(value['hire_context'])
     if is_meeting(value):
         result['meeting_context'] = meeting.inputs(value['meeting_context'])
+    if workshop.enabled(value):
+        result['workshop_context'] = copy.deepcopy(_workshop(value))
     return result
 
 
@@ -246,7 +260,7 @@ def activity(data, frame, value, changes):
     office = hire.activity(data, _hire(value), changes) if is_hire(value) else None
     collection = meeting.activity(data, _meeting(value), changes) if is_meeting(value) else None
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
-        hire_context=office, meeting_context=collection))
+        hire_context=office, meeting_context=collection, workshop_context=_workshop(value)))
 
 
 def adopt(data, frame, value, members, action):
@@ -256,6 +270,21 @@ def adopt(data, frame, value, members, action):
             or action['catalog_hash'] != _catalog(data).hash):
         raise _bad()
     return normalize(data, frame, pack(data, value, context(data, members)))
+
+
+def workshop_action(data, frame, value, members, action):
+    if (not is_state(value) or workshop.enabled(value) or type(action) is not dict
+            or set(action) != {'op', 'reason', 'catalog_hash'} or action['op'] != 'ADOPT'
+            or type(action['reason']) is not str or not action['reason'].strip()
+            or '\x00' in action['reason'] or len(action['reason']) > 500
+            or action['catalog_hash'] != workshop.source(data).hash):
+        raise workshop.bad()
+    base, binding = unpack(data, value)
+    if not same_json_value(binding, context(data, members)):
+        raise workshop.bad()
+    instant = workshop.context(data, binding['qualifications'])
+    return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
+        hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant))
 
 
 def adopt_power(data, frame, value, members, action):
@@ -272,7 +301,7 @@ def adopt_power(data, frame, value, members, action):
     if not same_json_value(binding, context(data, members)):
         raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=action['context'],
-        hire_context=hire.initial(data, frame) if office else None))
+        hire_context=hire.initial(data, frame) if office else None, workshop_context=_workshop(value)))
 
 
 def hire_action(data, frame, value, action, *, get=None, account_id=None, at=None):
@@ -300,7 +329,7 @@ def hire_action(data, frame, value, action, *, get=None, account_id=None, at=Non
         else:
             raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value), hire_context=office,
-        meeting_context=_meeting(value)))
+        meeting_context=_meeting(value), workshop_context=_workshop(value)))
 
 
 def meeting_action(data, frame, value, action):
@@ -318,7 +347,7 @@ def meeting_action(data, frame, value, action):
     if not same_json_value(expected, action['context']):
         raise meeting.bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
-        hire_context=_hire(value), meeting_context=expected))
+        hire_context=_hire(value), meeting_context=expected, workshop_context=_workshop(value)))
 
 
 def labor_action(data, frame, value, action, *, get, account_id, at):
@@ -357,7 +386,7 @@ def labor_action(data, frame, value, action, *, get, account_id, at):
         raise _bad()
     after = power.replace(data, charging, Battery(battery.value - cost + grant, battery.progress, capacity), **cuts)
     return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding,
-        power_context=after, hire_context=_hire(value), meeting_context=_meeting(value)))
+        power_context=after, hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=_workshop(value)))
 
 
 def manufacture_action(data, frame, value, action):
@@ -371,7 +400,7 @@ def manufacture_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value)))
     return production.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -386,7 +415,7 @@ def trading_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value)))
     return trading.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 

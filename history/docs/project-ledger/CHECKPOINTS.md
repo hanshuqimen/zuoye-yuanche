@@ -891,3 +891,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-26无干员材料合成源码f7f4936已由PR #9合入公开main5df5105；81检查、v6联合来源及V07768报价/19请求通过，有干员/家具与原版验收仍未完。
 
 34上传项均一次成功，无下载校验。回执.cache/building-workshop-20261226/public-checkpoint-workshop-v1/publication-result.json，详细范围见[阶段报告](../building-workshop-2026-12-26.md)。
+
+
+## 2026-12-26 固定加工核心上传回执
+
+加工站独立固定处理核心154372e已由PR #10合入公开mainaff00e0；79检查、V07782固定/23未支持及68配方完整重放通过，旧151表/完整user保持。玩家心情事务及有干员游戏接口仍未接，其他模式/成熟交付保持ACTIVE。
+
+回执.cache/building-workshop-staffed-20261226/public-checkpoint-staffed-core-v1/publication-result.json，31项均一次成功，无下载校验。[阶段报告](../building-workshop-staffed-2026-12-26.md)。

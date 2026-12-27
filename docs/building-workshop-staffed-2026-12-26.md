@@ -24,3 +24,10 @@ REA明文7741/7749/7798声明配方apCost、moodCost、额外概率、MaxWorkCou
 证据：.cache/building-workshop-staffed-20261226/validation-summary-v1.json、actual-readonly-v1/verification.json、full-plan-replay-actual-v1.json；原始计划/测试诊断保持私有缓存，不进入Git。
 
 下一接独立v8加工消费者及心情历史，再绑定钱包/房间资格/加工收据和原版响应；不能直接改旧v4-v7保存上下文或对未知加工技能全局放行。
+
+
+## 2026-12-26 固定加工核心实际上传
+
+加工站独立固定规则与处理核心源码154372e已据31个blob/tree/commit/新分支和PR #10正常merge实际回执公开至mainaff00e0/treeb3084f3，检查点e6d5a3c/codex/workshop-core-154372e保留，父5df5105；无强推。1761自有文件/585源码历史提交/5195956字节历史包，34新Git对象/23新blob经路径和凭据样式审查，上传和合并均一次成功。78新+1受影响旧共79不同检查/79成功0失败、8Python静态0告警；V077105技能82固定支持/23未支持、68配方纯足额2次计划和JSON票据及完整结果重放，旧216/539全局身份、完整user和151表保持，0新HTTP/Android/EXE。AP、资格和固定随机票据是明确纯QA，默认随机算法是本地实现，完整重放不代替后续所有者/事件真实性绑定，10000记录是本地资源限制，不声称官方批量规则。一次补丁格式上下文不匹配在修改前停止并重读修正，旧失败及所有旧现场保持。玩家v8心情历史/钱包/收据/同步未接，有干员请求仍501；零成本/不足心情/过载、多成本组合、家具/正常线索/其他技能/全模式和完整原版/断网/两小时/性能/HarmonyOS/成熟交付仍未完ACTIVE，schema0086和旧EXE0042保持。只记录实际上传合并及下一基线Git元数据，没有文件SHA、下载校验或下载恢复，不称原版或恢复通过。晚到实际回执文档随下一实质检查点，不递归提交纯回执。
+
+回执：.cache/building-workshop-staffed-20261226/public-checkpoint-staffed-core-v1/publication-result.json。

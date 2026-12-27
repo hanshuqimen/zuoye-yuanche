@@ -1,0 +1,271 @@
+{
+  "passed": true,
+  "distinct_passed": 42,
+  "new_distinct_checks": 39,
+  "affected_old_checks": 3,
+  "executions": 44,
+  "execution_statuses": {
+    "passed": 42,
+    "failed": 2
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_consumer.test_v8_is_explicit_and_appends_one_input_without_refilling_or_rewriting_old_versions",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_supported_instant_skill_has_no_hourly_drain_and_old_mode_still_rejects_it",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_existing_consumers_match_legacy_forecast_and_exact_split_with_unassigned_workshop_baseline",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_cold_recovery_preserves_v8_complete_user_and_every_table",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_complete_context_is_bound_to_data_catalog_and_all_member_qualifications",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[data]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[skill]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[staff]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[policy]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[extra]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[null]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_changed_consumer_context_does_not_silently_normalize_or_drop_fields[qualification]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_growth_rebinds_new_context_and_keeps_earlier_qualification_and_ap",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_manufacturing_collection_preserves_context_and_credit_to_old_queue",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_invalid_adoption_reason_rolls_back_every_table[]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_invalid_adoption_reason_rolls_back_every_table[ ]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_invalid_adoption_reason_rolls_back_every_table[bad\\x00reason]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_invalid_adoption_reason_rolls_back_every_table[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_invalid_adoption_reason_rolls_back_every_table[None]",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer.test_full_context_json_roundtrip_is_canonical_and_readonly",
+      "status": "passed",
+      "run": "consumer-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_unknown_workshop_condition_is_not_ignored_and_stationing_rolls_back",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_failure_after_input_append_rolls_back_every_source_and_retry_can_adopt",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[catalog]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[policy]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[qualification]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[missing-context]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[stamp]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_forged_source_or_downgrade_is_rejected_readonly_even_with_updated_event_and_definition_hash[downgrade]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_v4_and_v5_modes_accept_explicit_workshop_without_forcing_office_or_trade_adoption[False]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_recovery.test_v4_and_v5_modes_accept_explicit_workshop_without_forcing_office_or_trade_adoption[True]",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_skills_persistence.test_elapsed_skill_work_reaches_original_collect_and_delivery_routes_and_survives_cold",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_hire_save.test_native_refresh_debits_one_contact_preserves_delta_and_reuses_the_cached_result",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_meeting_collection_save.test_cold_start_preserves_complete_user_pool_ap_and_all_rows",
+      "status": "passed",
+      "run": "consumer-recovery-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_modes.test_v7_meeting_progress_and_ap_survive_v8_observation_and_cold_recovery",
+      "status": "passed",
+      "run": "modes-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_modes.test_manufacture_drone_acceleration_keeps_workshop_source_and_instant_worker_ap",
+      "status": "passed",
+      "run": "modes-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_modes.test_trading_drone_acceleration_keeps_workshop_source_and_instant_worker_ap",
+      "status": "passed",
+      "run": "modes-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_modes.test_power_and_office_can_be_adopted_after_workshop_without_dropping_its_binding",
+      "status": "passed",
+      "run": "modes-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_modes.test_meeting_can_be_adopted_after_workshop_without_discarding_either_context",
+      "status": "passed",
+      "run": "modes-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_admin_adoption_requires_csrf_is_audited_once_and_inspection_never_writes",
+      "status": "passed",
+      "run": "wire-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_native_stationing_full_delta_cached_retries_and_unstationing_keep_the_source",
+      "status": "passed",
+      "run": "wire-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_concurrent_explicit_adoption_has_only_one_new_source",
+      "status": "passed",
+      "run": "wire-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_late_admin_failure_does_not_leave_an_adopted_source_without_its_audit",
+      "status": "passed",
+      "run": "audit-rollback-v2"
+    }
+  ],
+  "runs": [
+    "consumer-v1",
+    "consumer-recovery-v2",
+    "modes-v1",
+    "wire-v1",
+    "audit-rollback-v2"
+  ],
+  "ruff_python_files": 15,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "asgi_requests": 10,
+    "statuses": {
+      "200": 8,
+      "403": 1,
+      "409": 1
+    },
+    "tables": 151,
+    "explicit_v077_v8_adoption": true,
+    "qa_rooms_roster_ap_and_old_consumers": true,
+    "native_url_stationing_complete_delta_and_retry": true,
+    "native_client_acceptance": false,
+    "sixty_second_prediction_matches_committed_context_and_ap": true,
+    "instant_workshop_no_hourly_drain": true,
+    "old_versions_and_all_old_rows_except_explicit_qa_clock_preserved": true,
+    "cold_and_new_local_sql_complete_user": true,
+    "source_sql_unchanged": true,
+    "admin_csrf_audit_and_repeat_guard": true,
+    "staffed_synthesis_transactions_enabled": false,
+    "schema": "0086 unchanged",
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "scope": "explicit durable v8 instant-consumer adoption, stationing and joint clocks; no craft debit",
+  "schema": "0086 unchanged",
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "player_staffed_transactions_enabled": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "old_uuid_sort_test_assumption_corrected": true,
+  "nested_audit_hook_fixture_corrected": true,
+  "source_commit": "1c1d98e5b228301a259977e9cdb8e1c475b504a8",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -522,6 +522,7 @@ def preflight(data, path):
         BUILDING_POWER_REVISION,
         BUILDING_SKILL_REVISION,
         BUILDING_TRADING_REVISION,
+        BUILDING_WORKSHOP_REVISION,
         revision_at_least,
     )
 
@@ -565,6 +566,10 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.WORKSHOP_TRAJECTORY_SCHEMA
+                for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_WORKSHOP_REVISION))):
+            raise ValueError('加工消费者轨迹尚未由数据库版本声明')
         if (any(type(row.definition) is dict and production_state.is_meeting(row.definition.get('production')) for row in records)
                 and (version is None or not revision_at_least(version[0], BUILDING_MEETING_COLLECTION_REVISION))):
             raise ValueError('会客室采集轨迹尚未由数据库版本声明')

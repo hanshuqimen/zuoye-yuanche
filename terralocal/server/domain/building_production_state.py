@@ -15,6 +15,7 @@ SKILL_TRAJECTORY_SCHEMA = 'building-production-morale-v4'
 POWER_TRAJECTORY_SCHEMA = 'building-production-morale-v5'
 HIRE_TRAJECTORY_SCHEMA = 'building-production-morale-v6'
 MEETING_TRAJECTORY_SCHEMA = 'building-production-morale-v7'
+WORKSHOP_TRAJECTORY_SCHEMA = 'building-production-morale-v8'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -23,7 +24,7 @@ POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-z
 def is_joint(definition):
     return type(definition) is dict and definition.get('schema') in {
         TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA,
-        HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA}
+        HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA, WORKSHOP_TRAJECTORY_SCHEMA}
 
 
 def is_meeting(state):
@@ -63,6 +64,14 @@ def is_trading(state):
 
 
 def descriptor(state):
+    from terralocal.server.domain import building_workshop_state as workshop
+
+    if workshop.enabled(state):
+        if not is_skilled(state):
+            raise _bad()
+        underlying = {key: value for key, value in state.items() if key != 'workshop_context'}
+        _, policy = descriptor(underlying)
+        return WORKSHOP_TRAJECTORY_SCHEMA, {**policy, 'workshop_consumer': dict(workshop.POLICY)}
     if is_meeting(state):
         from terralocal.server.domain.building_skill_state import MEETING_POLICY
 
