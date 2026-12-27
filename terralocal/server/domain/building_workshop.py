@@ -1,4 +1,4 @@
-"""Material synthesis with source-bound unstaffed and staffed receipt codecs."""
+"""Shared processing chronology with independent material and furniture codecs."""
 
 import json
 import sqlite3
@@ -15,6 +15,8 @@ from terralocal.server.json_values import same_json_value
 from terralocal.server.persistence import models as m
 
 EVENT = "BuildingWorkshopSynthesized"
+DECOMPOSED = "BuildingWorkshopDecomposed"
+EVENTS = {EVENT, DECOMPOSED}
 SCHEMA = "building-workshop-unstaffed-receipt-v1"
 FIELDS = (
     "id",
@@ -120,14 +122,25 @@ def payload(row):
     }
 
 
-def validate(data, account_id, uid, state, rooms, staffing, records, get, event_ids):
+def validate(data, account_id, uid, state, rooms, staffing, records, get, event_ids, *, diy_records=None):
+    from terralocal.server.domain import building_decomposition as decomposition
+    from terralocal.server.domain import building_workshop_staffed as staffed
+
     try:
-        catalog = source(data)
         records = sorted(records, key=lambda row: row.sequence)
         rooms = sorted(rooms, key=lambda row: row.sequence)
         staffing = sorted(staffing, key=lambda row: row.sequence)
-        expected, previous = set(), None
+        expected, previous, previous_diy_cut = set(), None, 0
         for sequence, row in enumerate(records, 1):
+            if type(row.definition) is not dict:
+                raise bad()
+            schema = row.definition.get("schema")
+            if schema == decomposition.SCHEMA:
+                catalog = decomposition.source(data)
+            elif schema in {SCHEMA, staffed.SCHEMA}:
+                catalog = source(data)
+            else:
+                raise bad()
             if (
                 type(row.id) is not str
                 or str(uuid.UUID(row.id)) != row.id
@@ -187,9 +200,14 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
                 staffing[: row.staff_cut],
                 lambda entity, key: None if entity is m.NativeTrainingRoom else get(entity, key),
             )
-            from terralocal.server.domain import building_workshop_staffed as staffed
-
-            if row.definition.get('schema') == staffed.SCHEMA:
+            if schema == decomposition.SCHEMA:
+                if diy_records is None:
+                    raise bad()
+                cut = decomposition.validate_receipt(data, row, state, prefix, current, diy_records, get)
+                if cut < previous_diy_cut:
+                    raise bad()
+                previous_diy_cut = cut
+            elif schema == staffed.SCHEMA:
                 staffed.validate_receipt(data, row, room, current, layout, get)
             else:
                 if any(ident != -1 for ident in layout.get(room.slot_id, [])):
@@ -207,7 +225,7 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
             if (
                 event is None
                 or event.account_id != account_id
-                or event.event_type != EVENT
+                or event.event_type != (DECOMPOSED if schema == decomposition.SCHEMA else EVENT)
                 or event.occurred_at != at
                 or not same_json_value(event.payload, payload(row))
             ):
@@ -226,7 +244,7 @@ def history(ctx):
     event_ids = list(
         ctx.session.scalars(
             select(m.DomainEvent.id).where(
-                m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type == EVENT
+                m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type.in_(EVENTS)
             )
         )
     )
@@ -236,7 +254,8 @@ def history(ctx):
     _, _, _, staffing, _ = staff.history(ctx, base=(state, rooms, current))
     owner = ctx.session.get(m.Account, ctx.account_id)
     return validate(
-        ctx.data, ctx.account_id, owner.uid, state, rooms, staffing, records, ctx.session.get, event_ids
+        ctx.data, ctx.account_id, owner.uid, state, rooms, staffing, records, ctx.session.get, event_ids,
+        diy_records=ctx.read_rows(m.BuildingDiyVersion),
     )
 
 
@@ -326,6 +345,7 @@ def synthesize(ctx, formula_id, times):
 def preflight(data, path):
     if not path.is_file():
         return
+    from terralocal.server.domain import building_diy as diy
     from terralocal.server.domain import building_morale as morale
     from terralocal.server.persistence.migrations import BUILDING_WORKSHOP_REVISION, revision_at_least
 
@@ -345,8 +365,8 @@ def preflight(data, path):
             if entity.__tablename__ not in tables:
                 return []
             columns = "id,uid" if entity is m.Account else "*"
-            params = (EVENT, staff.CHANGED, morale.CHANGED) if entity is m.DomainEvent else ()
-            where = " WHERE event_type IN (?,?,?)" if params else ""
+            params = (EVENT, DECOMPOSED, staff.CHANGED, morale.CHANGED, diy.SAVED) if entity is m.DomainEvent else ()
+            where = " WHERE event_type IN (" + ",".join("?" for _ in params) + ")" if params else ""
             json_fields = {
                 column.name for column in entity.__table__.columns if isinstance(column.type, m.JSON)
             }
@@ -360,7 +380,7 @@ def preflight(data, path):
 
         try:
             records, events = rows(m.BuildingWorkshopCraft), rows(m.DomainEvent)
-            actual_events = [row for row in events if row.event_type == EVENT]
+            actual_events = [row for row in events if row.event_type in EVENTS]
             if not records and not actual_events:
                 return
             if not declared:
@@ -368,6 +388,7 @@ def preflight(data, path):
             accounts = {row.id: row for row in rows(m.Account)}
             states = {row.account_id: row for row in rows(m.NativeBuildingAccount)}
             rooms, staffing = rows(m.BuildingRoomVersion), rows(m.BuildingStaffVersion)
+            diy_records = rows(m.BuildingDiyVersion)
             lookup = {
                 m.DomainEvent: {row.id: row for row in events},
                 m.Operator: {row.id: row for row in rows(m.Operator)},
@@ -387,6 +408,7 @@ def preflight(data, path):
                     [row for row in records if row.account_id == account_id],
                     lambda entity, key: lookup[entity].get(key),
                     [row.id for row in actual_events if row.account_id == account_id],
+                    diy_records=[row for row in diy_records if row.account_id == account_id],
                 )
         except (DomainError, ValueError, TypeError, KeyError, AttributeError, sqlite3.Error) as error:
             raise ValueError("加工来源或收据不匹配；启动未修改保存") from error

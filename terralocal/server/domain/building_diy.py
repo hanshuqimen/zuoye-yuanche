@@ -51,7 +51,9 @@ def in_use(current):
     return result
 
 
-def validate(data, state, rooms, records, get):
+def validate(data, state, rooms, records, get, *, check_ownership=True):
+    if type(check_ownership) is not bool:
+        raise ValueError('宿舍布置持有检查开关非法')
     markers = {r.id: r for r in rooms if type(r.definition) is dict and DEFAULT_MARKER in r.definition}
     if not records and not markers:
         return {}, set()
@@ -104,10 +106,11 @@ def validate(data, state, rooms, records, get):
         current[row.slot_id], cut_before, time_before = row, cut, row.saved_at
     if autos != markers.keys():
         raise ValueError('新宿舍缺少绑定的默认布置')
-    for item, amount in in_use(current).items():
-        owner = get(m.OwnedFurniture, (state.account_id, item))
-        if owner is None or type(owner.count) is not int or owner.count < amount:
-            raise ValueError('宿舍布置超过账号实际持有家具')
+    if check_ownership:
+        for item, amount in in_use(current).items():
+            owner = get(m.OwnedFurniture, (state.account_id, item))
+            if owner is None or type(owner.count) is not int or owner.count < amount:
+                raise ValueError('宿舍布置超过账号实际持有家具')
     return current, references
 
 

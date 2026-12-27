@@ -120,6 +120,9 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.building_hire import validate_table as validate_hire
 
         validate_hire(tables["building_data"], constants=tables.get("gamedata_const"))
+        from terralocal.server.gamedata.building_decomposition import validate_table as validate_decomposition
+
+        validate_decomposition(tables["building_data"], items)
     if "clue_data" in tables:
         from terralocal.server.gamedata.building_meeting import MeetingRules
 
@@ -579,6 +582,12 @@ class GameData:
     @cached_property
     def building_workshop_skill_catalog(self):
         from terralocal.server.gamedata.building_workshop_skills import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_decomposition_catalog(self):
+        from terralocal.server.gamedata.building_decomposition import catalog
 
         return catalog(self)
 

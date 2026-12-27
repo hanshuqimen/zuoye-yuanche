@@ -1,0 +1,412 @@
+{
+  "passed": true,
+  "distinct_passed": 67,
+  "new_distinct_checks": 63,
+  "affected_old_checks": 4,
+  "executions": 68,
+  "execution_statuses": {
+    "passed": 67,
+    "failed": 1
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_decomposition_catalog.test_payout_and_eligibility_are_exact_furniture_fields_and_catalog_is_immutable",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_legacy_optional_inputs_and_old_physical_and_material_catalog_identities_stay_unchanged",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[canBeDestroy-1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[canBeDestroy-true]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductCount-True]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductCount--1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductCount-2147483648]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductCount-7.0]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedByProductPercentage-True]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedByProductPercentage--1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedByProductGroup-value8]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductId-unknown]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[processedProductId-4001]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[id-authored_diy_extra]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_malformed_types_references_and_new_unknown_rules_fail_closed[futureGoldCost-10]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_mixed_partial_declarations_and_conflicting_item_storage_are_rejected",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_future_declared_outcomes_are_preserved_but_not_silently_implemented[change0]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_future_declared_outcomes_are_preserved_but_not_silently_implemented[change1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_catalog.test_future_declared_outcomes_are_preserved_but_not_silently_implemented[change2]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_exact_catalog_payout_full_delta_and_no_material_synthesis_response_fields[authored_starter_a-1-7]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_exact_catalog_payout_full_delta_and_no_material_synthesis_response_fields[authored_starter_a-3-21]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_exact_catalog_payout_full_delta_and_no_material_synthesis_response_fields[authored_diy_extra-2-396]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_last_unused_copy_can_be_decomposed_without_an_invented_keep_one_parameter",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_two_dorm_reservations_and_later_unplacement_allow_zero_stock_without_breaking_old_receipts",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_cached_and_concurrent_same_intent_have_one_inventory_change_and_receipt",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_relogin_reuses_account_intent_and_different_batch_cannot_reuse_it",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_unknown_forbidden_and_short_stock_fail_without_mutation[authored_starter_b-1-409]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_unknown_forbidden_and_short_stock_fail_without_mutation[unknown-furniture-1-404]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_unknown_forbidden_and_short_stock_fail_without_mutation[authored_starter_a-100-409]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[True]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[1.0]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[0]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[-1]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_strict_client_times_are_rejected_before_mutation[2147483648]",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_furniture_request_does_not_accept_material_formula_or_keep_one_fields",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_overflow_and_post_inventory_fault_roll_back_all_tables_and_allow_same_key_retry",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_untracked_legacy_dorm_is_not_assumed_empty",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_completed_workshop_is_required",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_declared_future_byproduct_is_explicitly_unavailable",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_staffed_materials_and_furniture_share_chronology_but_furniture_costs_no_ap_or_gold",
+      "status": "passed",
+      "run": "furniture-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[cut-bool]",
+      "status": "passed",
+      "run": "recovery-bool-v2"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[cut-future]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[tip-id]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[layout-ids]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[reserved]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[owned-after]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[debit]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[output]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[event-type]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[missing-receipt]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[missing-layout-event]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[current-stock]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[catalog]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[schema]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[times]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[subject]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[wrong-owner]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_corrupt_layout_and_processing_sources_fail_before_startup_writes[orphan-event]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_huge_batch_refuses_without_allocating_per_piece_results_or_changing_any_table",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition_recovery.test_clock_rewind_cannot_insert_a_processing_event_behind_saved_history",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[build]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_diy.test_native_build_delta_installs_default_and_cold_restart_preserves_every_row",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_diy.test_historical_released_layout_does_not_reserve_furniture_removed_later",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_admin_inspection_requires_session_reports_reservations_and_receipts_without_writing",
+      "status": "passed",
+      "run": "management-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_admin_inspection_does_not_invent_free_stock_for_an_untracked_legacy_dorm",
+      "status": "passed",
+      "run": "management-v1"
+    }
+  ],
+  "runs": [
+    "furniture-v1",
+    "recovery-v1",
+    "recovery-bool-v2",
+    "management-v1"
+  ],
+  "ruff_python_files": 12,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "tables": 151,
+    "schema": "0086 unchanged",
+    "asgi_requests": 13,
+    "statuses": {
+      "200": 10,
+      "409": 3
+    },
+    "furniture_records": 2850,
+    "supported_exact_quotes": 1052,
+    "explicitly_blocked": 1798,
+    "successful_decompositions": 4,
+    "distinct_payouts": 2,
+    "bound_dorm_ordinary_build_and_diy": true,
+    "exact_idle_inventory_parts_gold_ap_and_full_delta": true,
+    "cached_retry_no_repeat_award": true,
+    "occupied_and_forbidden_all_tables_rollback": true,
+    "late_fault_all_tables_rollback_and_same_key_retry": true,
+    "old_reserved_receipt_survives_unplace_and_zero_current_stock": true,
+    "cold_and_new_local_sql_all_tables_and_full_user": true,
+    "all_prior_immutable_and_other_account_rows_preserved": true,
+    "source_sql_unchanged": true,
+    "explicit_qa_rooms_roster_ap_and_furniture_balances": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_management": {
+    "passed": true,
+    "asgi_requests": 3,
+    "statuses": {
+      "401": 1,
+      "200": 2
+    },
+    "session_required": true,
+    "source_inventory_and_four_receipts_correct": true,
+    "all_151_tables_unchanged": true,
+    "ui_visual_acceptance": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "scope": "matched-version idle furniture decomposition and historical DIY reservations",
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "player_decomposition_enabled": true,
+  "all_workshop_rules_complete": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "source_commit": "663cc3c463f066e95d273a1acd1dd7278b9440a3",
+  "old_exe_schema": "0042_squad_templates"
+}

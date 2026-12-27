@@ -905,3 +905,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 加工消费者v8源码1c1d98e已由PR #11合入公开mainf39976f；42不同检查、V07710 ASGI及151表重启/本地SQL通过。显式采用/进驻/联合计时已接，玩家瞬时加工AP/钱包事务及原版验收仍未完，完整目标ACTIVE。
 
 回执.cache/building-workshop-consumer-20261226/public-checkpoint-consumer-v1/publication-result.json，36项均一次成功，无下载校验。[阶段报告](../building-workshop-consumer-2026-12-26.md)。
+
+
+## 2026-12-26 玩家有干员加工上传回执
+
+玩家固定正足额有干员材料事务5843cbb已由PR #12合入公开mained69084；50检查及V077四类5加工/10请求/151表回滚和重启通过。原料金币/AP/主副产物同事务，特殊心情/23技能、家具及原版验收仍未完，完整目标ACTIVE。
+
+回执.cache/building-workshop-player-20261226/public-checkpoint-player-v1/publication-result.json，35项均一次成功，无下载校验。[阶段报告](../building-workshop-player-2026-12-26.md)。

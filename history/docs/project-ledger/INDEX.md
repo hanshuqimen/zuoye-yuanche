@@ -2236,3 +2236,15 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 
 
 - 玩家加工在途：[事务/来源设计](../building-workshop-player-2026-12-26.md)，首轮10新检查见.cache/building-workshop-player-20261226/player-v1/summary.json；仍需保存/跨切点/匹配版本验证。
+
+
+## 2026-12-26 玩家有干员加工上传回执
+
+玩家固定正足额有干员材料事务5843cbb已由PR #12合入公开mained69084；50检查及V077四类5加工/10请求/151表回滚和重启通过。原料金币/AP/主副产物同事务，特殊心情/23技能、家具及原版验收仍未完，完整目标ACTIVE。
+
+回执.cache/building-workshop-player-20261226/public-checkpoint-player-v1/publication-result.json，35项均一次成功，无下载校验。[阶段报告](../building-workshop-player-2026-12-26.md)。
+
+
+## 2026-12-27 家具分解与历史布置占用
+
+家具分解源码已通过后台验证待提交上传：67不同检查（63新/4关联旧）、12Python静态；匹配V077全2850项目录、1052准确报价/1798禁止、13游戏请求4分解及3只读管理请求，完整delta、防重、占用/故障151表回滚、cold/新本地SQL通过。原版客户端/网页视觉及新EXE未验，23特殊加工技能和完整成熟目标仍未完ACTIVE。[阶段报告](../building-workshop-furniture-2026-12-26.md)。证据.cache/building-workshop-furniture-20261226/validation-summary-v1.json；明文契约、各轮检查、actual-v1失败/actual-v2续验和management-actual-v1均在该阶段目录，保留旧失败，未做下载验证。
