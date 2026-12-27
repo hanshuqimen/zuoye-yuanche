@@ -252,6 +252,7 @@ class StartupInputs:
         self.building_workshop_skill_catalog = self.data.building_workshop_skill_catalog if self.data else None
         self.building_decomposition_catalog = self.data.building_decomposition_catalog if self.data else None
         self.building_workshop_selection_catalog = self.data.building_workshop_selection_catalog if self.data else None
+        self.building_workshop_family_catalog = self.data.building_workshop_family_catalog if self.data else None
         self.building_trading_catalog = self.data.building_trading_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog

@@ -1,0 +1,355 @@
+{
+  "passed": true,
+  "distinct_passed": 53,
+  "new_distinct_checks": 49,
+  "affected_old_checks": 4,
+  "executions": 53,
+  "execution_statuses": {
+    "passed": 53
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[000]-\\u6539\\u91cf\\u88c5\\u7f6e-probability0]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[020]-\\u5f02\\u94c1\\u5757-probability1]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[021]-\\u5f02\\u94c1\\u7ec4-probability2]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[030]-\\u805a\\u9178\\u916f\\u7ec4-probability3]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[050]-\\u63d0\\u7eaf\\u6e90\\u5ca9-probability4]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[060]-\\u916e\\u9635\\u5217-probability5]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[070]-\\u6676\\u4f53\\u7535\\u8def-probability6]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_each_complete_rule_changes_exact_family_and_keeps_other_categories_and_costs[workshop_formula_device[111]-\\u70bd\\u5408\\u91d1\\u5757-probability7]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_single_iron_group_is_distinct_from_whole_iron_family_and_raw_members_stay_noncraftable",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_known_cost_and_relative_probability_compose_before_base_probability_and_cap",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_new_catalog_is_immutable_and_does_not_rewrite_fixed_or_cost_selection_identities",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[missing-name]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[ambiguous-name]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[item-id]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[item-type]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[missing-products]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[object-products]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[unknown-formula]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[other-output]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[duplicate-reference]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[missing-backlink]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[wrong-category]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[changed-statement]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[wrong-room]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[wrong-target]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[bool-unit]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_incomplete_or_ambiguous_data_refuses_the_whole_catalog[zero-unit]",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_version_identity_source_object_and_optional_absence_are_enforced",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family.test_saved_probability_tickets_replay_without_new_rolls_and_do_not_change_legacy_input_definitions",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_first_native_assignment_binds_three_versions_without_refilling_and_commits_exact_boosted_batch",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_learning_family_effect_preserves_prior_v2_receipt_and_uses_new_probability_only_after_boundary",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_learning_cost_selector_later_keeps_existing_family_v3_and_old_source_exact",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_admin_family_binding_requires_session_csrf_one_audit_and_preserves_live_consumers",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_family_adoption_does_not_hide_another_unimplemented_active_statement",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_nonmatching_formula_keeps_original_probability_under_new_consumer",
+      "status": "passed",
+      "run": "family-source-player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_cold_new_local_sql_and_cached_v3_receipt_preserve_complete_user_and_every_table",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[family-hash]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[ap-family-hash]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[drop-family]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[drop-selection]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[plan-v2]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[probability]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[trace-bool]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_altered_probability_or_source_is_rejected_before_startup_writes[craft-event]",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_late_ap_failure_rolls_back_wallet_histories_and_protocol_then_same_key_succeeds",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_concurrent_same_intent_reuses_plan_without_second_draw_or_debit",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_distinct_intents_cannot_spend_the_same_last_reduced_budget",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_valid_v2_plan_with_identical_outputs_cannot_replace_family_v3_provenance",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_startup_and_read_do_not_adopt_family_rules",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_cold_new_local_sql_and_cached_player_receipt_keep_all_tables_and_complete_user",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_admin_adoption_requires_csrf_is_audited_once_and_inspection_never_writes",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_two_dorm_reservations_and_later_unplacement_allow_zero_stock_without_breaking_old_receipts",
+      "status": "passed",
+      "run": "family-recovery-legacy-v1"
+    }
+  ],
+  "ruff_python_files": 20,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "game_asgi_requests": 9,
+    "game_statuses": {
+      "200": 7,
+      "422": 1,
+      "409": 1
+    },
+    "management_asgi_requests": 3,
+    "successful_family_crafts": 3,
+    "recipes": [
+      "26",
+      "58"
+    ],
+    "real_e2_roles": [
+      "char_4207_branch",
+      "char_4164_tecno"
+    ],
+    "in_room_qa_evolution_binds_family_before_new_qualification": true,
+    "old_13_receipts_preserved": true,
+    "existing_ap_preserved_without_refill_or_clock_advance": true,
+    "exact_probability_success_failure_boundary": true,
+    "native_url_assignment_and_costFormula": true,
+    "exact_wallet_ap_outputs_full_delta": true,
+    "cached_no_reroll": true,
+    "client_cannot_choose_family": true,
+    "late_fault_151_tables_rollback_and_retry": true,
+    "cold_and_new_local_sql_complete_user_all_tables": true,
+    "source_sql_and_other_accounts_preserved": true,
+    "explicit_qa_qualification_not_natural_leveling": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "terms_matrix": {
+    "passed": true,
+    "family_rules": 8,
+    "family_quotes": 544,
+    "matching_family_quotes": 19,
+    "role_profiles": 27,
+    "real_character_terms": 1836,
+    "base_supported": 82,
+    "base_unsupported": 23,
+    "old_catalog_definitions_unchanged": true,
+    "noncraftable_members": 6,
+    "all_positive_cost": true,
+    "phase_two_tecno_and_branch_known_effects": true,
+    "player_requests": 0,
+    "sql_writes": 0,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_code_read": false,
+    "full_goal_complete": false
+  },
+  "player_activation": true,
+  "family_consumer_rules": 8,
+  "specified_material_consumer_rules": 2,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "remaining_special_rules_unimplemented": 13,
+  "full_workshop_buff_projection": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "all_workshop_rules_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "scope": "version-bound material probability with optional specified costs; positive full-budget player processing",
+  "source_commit": "abc9a92a2df251b1623c8ce74717c8ec1c076294",
+  "old_exe_schema": "0042_squad_templates"
+}

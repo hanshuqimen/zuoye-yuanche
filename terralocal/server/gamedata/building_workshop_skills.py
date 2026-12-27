@@ -169,7 +169,7 @@ class WorkshopSkills:
     def definition(self):
         return json.loads(self._definition)
 
-    def terms(self, char_id, *, phase, level, recipe, selection=None):
+    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -179,6 +179,12 @@ class WorkshopSkills:
                     or selection.data_hash != self.staff.data_hash
                     or selection.display_factor != self.staff.display_factor):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "指定材料来源与当前加工技能不匹配", 503)
+        if family is not None:
+            from terralocal.server.gamedata.building_workshop_family import FamilyCatalog
+
+            if (type(family) is not FamilyCatalog or family.workshop is not self.workshop
+                    or family.data_hash != self.staff.data_hash or family.display_factor != self.staff.display_factor):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "材料概率来源与当前加工技能不匹配", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
         unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
@@ -189,6 +195,12 @@ class WorkshopSkills:
                 if not picked["selected"]:
                     continue
                 effect = Skill((recipe.formula_type,), None, Fraction(0), "REDUCE", 1, None, False, False)
+            if effect is None and family is not None and buff["buffId"] in family.rules:
+                picked = family.quote(buff["buffId"], recipe.id)
+                if not picked["selected"]:
+                    continue
+                effect = Skill((recipe.formula_type,), None, family.rules[buff["buffId"]].probability_bonus,
+                    "NONE", 0, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501

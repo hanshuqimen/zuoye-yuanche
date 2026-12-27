@@ -1,7 +1,7 @@
 # 当前状态与按需入口
 
-指定材料玩家事务已验待上传：35新/4关联旧共39检查、18Python静态通过。V077两实际角色0AP经宿舍恢复，14游戏/3管理请求4加工、成本字段/完整delta/防重/151表回滚和cold/新本地SQL通过；272技能计算覆盖精零精一，精二附带未知效果明确拒绝。v8内独立context-v2及plan/receipt-v2，旧82/23、v1与151表保持。原版/新EXE及其他特殊规则和完整目标仍ACTIVE。[范围及边界](../building-workshop-selected-2026-12-27.md)，证据.cache/building-workshop-selected-20261227/validation-summary-v1.json。实际校验会话24109已收取exit0，当前无运行检查句柄。
+上个公开源码720b173/main15d6d76/PR #15。当前新增8条材料副产物概率玩家事务已验待上传：49新/4关联旧共53检查、20Python静态；V077 9游戏/3管理ASGI三笔加工，实际特克诺/折桠精二等级1通过，旧13收据、151表回滚/冷启动/新本地SQL保持。9角色27资格/1836terms及544报价有据。[当前阶段](../building-workshop-family-2026-12-27.md)。本轮源码尚未提交，上传前不冒称远程完成。
 
-最近已公开源码4e3609e/main2279d79/PR #14仅来源层；本阶段玩家代码尚未上传。下一补其他21特殊规则/特殊心情/任务与完整buff投影（现仅costFormula接线），以及全部未完模式和最新发行/Golden/断网/两小时/性能/HarmonyOS。schema0086/旧EXE0042保持。[全系统盘点](../function-summary-current.md)。
+v8内新增context/plan/receipt-v3明确绑定概率来源，可保留或后增成本源；旧v1/v2和固定82/23身份不改。独立消费者另有2成本及8概率规则，其余13特殊规则仍缺。当前无运行检查句柄。下一特殊心情/返还/过载、任务、完整buff预览，以及全部未完模式/最新发行/Golden/断网/两小时/性能/HarmonyOS。schema0086/151表、旧EXE0042保持。[全系统盘点](../function-summary-current.md)。
 
 新增限项目内；无文件SHA/下载校验。Esc停止未归还，不控制Android/被阻止页面；旧保存/失败/发行/Git历史保留。

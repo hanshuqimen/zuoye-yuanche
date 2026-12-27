@@ -926,3 +926,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 指定材料选择来源源码4e3609e已据实际26个blob/tree/commit/分支及PR #14合并回执公开至main2279d79/treec2eaaf3，检查点c76e7b7/codex/workshop-selection-4e3609e保留，父146eafd，无强推。1797自有文件/589源码提交/5310126字节历史包，27新Git对象/17新blob经路径和凭据样式审查，26项均一次成功。29新/1受影响旧共30不同检查和4Python静态通过，V077两条规则乘68配方136纯报价3命中/133不命中/0零成本；晶体元件无配方保持空引用。26当前设施/关卡条件合格，57/58按各自关卡条件锁定，没有据目录存在默认开放。旧完整user、全部151表及源SQL保持，0新ASGI/Android/EXE，schema0086保持；原82/23和v8身份未变。仅来源解析/纯报价完成，两条技能玩家效果、独立扩展上下文、AP/钱包/收据和客户端预览仍未接；当前WORKSHOP buff仍中性。人工零成本边界不能推广为真实版本规则，其他21特殊技能/特殊心情/任务/正常线索/其他模式及最新发行/Golden/断网/两小时/性能/HarmonyOS完整成熟目标保持ACTIVE，旧EXE0042不含近期源码。只读REA明文声明及匹配表，没有受保护方法恢复、文件SHA、下载校验或下载恢复；仅实际上传/合并及Git元数据。晚到回执文档随下一实质检查点保存，不循环提交纯回执。
 
 回执：.cache/building-workshop-budget-20261227/public-checkpoint-selection-v1/publication-result.json。[阶段报告](../building-workshop-selection-2026-12-27.md)。
+
+
+## 2026-12-27 指定材料玩家上传回执
+
+指定材料玩家事务源码720b173已据41个blob/tree/commit/分支及PR #15实际合并回执公开至main15d6d76/tree88d2215，检查点dc46626/codex/workshop-selected-720b173保留，父2279d79，无强推。1806自有文件/590源码提交/5598166字节历史包，44新Git对象/32新blob经路径和凭据样式审查，41项上传均一次成功。35新/4关联旧共39不同检查及18Python静态通过，无失败业务检查；导入/排序告警已修。V07714游戏/3管理ASGI完成57/58/26四笔加工，初始0AP经普通宿舍及54000秒明确QA虚拟时间恢复，无直接AP回填；精确扣料/金币/AP/主副产物/完整delta、成本字段、防重、锁定/真实精二未知附带技能拒绝及故障151表回滚/cold/新本地SQL一致有据。272精零精一terms仅6指定命中，精二未实现附带效果拒绝，不称角色全养成可用。原不可变和其他账号保持，显式QA全局时钟为全局行例外，源SQL未改；材料/角色及后补关卡条件为QA前置。v8内部context-v2和plan/receipt-v2、首次进驻/养成绑定已接，旧v1与82/23固定目录身份、schema0086/151表保持。0Android/新EXE，其他21特殊规则、低心情/返还/过载、任务、完整buff预览和原版消费及全部模式/成熟发行目标仍ACTIVE，旧EXE0042不含近期源码。一次JS旧会话助手缺失在外部写入前停止，重建本阶段助手并复用已读Git元数据后继续；原失败及恢复回执保留。仅实际上传/合并及Git元数据，没有文件SHA、下载校验或下载恢复，晚到回执随下一实质点保存。
+
+回执：.cache/building-workshop-selected-20261227/public-checkpoint-selected-v1/publication-result.json。[阶段报告](../building-workshop-selected-2026-12-27.md)。
