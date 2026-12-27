@@ -516,6 +516,7 @@ def preflight(data, path):
     if not path.is_file():
         return
     from terralocal.server.persistence.migrations import (
+        BUILDING_MEETING_COLLECTION_REVISION,
         BUILDING_MORALE_REVISION,
         BUILDING_NATURAL_REVISION,
         BUILDING_POWER_REVISION,
@@ -564,6 +565,9 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and production_state.is_meeting(row.definition.get('production')) for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_MEETING_COLLECTION_REVISION))):
+            raise ValueError('会客室采集轨迹尚未由数据库版本声明')
         if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.POWER_TRAJECTORY_SCHEMA for row in records)
                 and (version is None or not revision_at_least(version[0], BUILDING_POWER_REVISION))):
             raise ValueError('充能联合轨迹尚未由数据库版本声明')

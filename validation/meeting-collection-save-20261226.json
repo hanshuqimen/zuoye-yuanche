@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "schema": "0084_building_meeting_collection",
+  "distinct_passed": 39,
+  "new_distinct_passed": 33,
+  "related_old_distinct_passed": 6,
+  "raw_successful_executions": 40,
+  "historical_collection_errors": [
+    ".tests.test_building_meeting_shortcuts",
+    ".tests.test_building_meeting_shortcut_recovery",
+    ".tests.test_building_clue_gift_recovery"
+  ],
+  "historical_failed_business_tests": 0,
+  "runs": {
+    "save-entry-v1": {
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0
+    },
+    "save-boundaries-v1": {
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0
+    },
+    "save-late-boundaries-v1": {
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    "save-legacy-regression-v1": {
+      "exit_code": 4,
+      "passed": 0,
+      "failed": 3
+    },
+    "save-legacy-regression-v2": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0
+    }
+  },
+  "passed_test_ids": [
+    "tests.test_building_clue_gift_recovery.test_0082_upgrade_adds_three_empty_tables_and_preserves_old_rows",
+    "tests.test_building_hire_admission.test_hire_admission_accepts_an_old_cursor_without_the_later_production_column",
+    "tests.test_building_hire_save.test_native_refresh_debits_one_contact_preserves_delta_and_reuses_the_cached_result",
+    "tests.test_building_meeting_collection_save.test_0083_upgrade_only_changes_stamp_without_adopting_or_resetting_old_state",
+    "tests.test_building_meeting_collection_save.test_admin_adoption_is_csrf_protected_audited_and_cannot_reset",
+    "tests.test_building_meeting_collection_save.test_admin_rate_dto_rejects_invalid_types_before_account_changes[bool-numerator]",
+    "tests.test_building_meeting_collection_save.test_admin_rate_dto_rejects_invalid_types_before_account_changes[integer-eligibility]",
+    "tests.test_building_meeting_collection_save.test_admin_rate_dto_rejects_invalid_types_before_account_changes[unknown-field]",
+    "tests.test_building_meeting_collection_save.test_admin_rate_dto_rejects_invalid_types_before_account_changes[zero-denominator]",
+    "tests.test_building_meeting_collection_save.test_adoption_closes_old_time_without_refilling_ap_or_rewriting_old_sources",
+    "tests.test_building_meeting_collection_save.test_another_account_cannot_adopt_or_observe_the_owners_collection",
+    "tests.test_building_meeting_collection_save.test_cold_start_preserves_complete_user_pool_ap_and_all_rows",
+    "tests.test_building_meeting_collection_save.test_concurrent_adoption_has_one_source_and_never_resets_the_winner",
+    "tests.test_building_meeting_collection_save.test_durable_progress_caps_once_and_stops_ap_without_granting_inventory",
+    "tests.test_building_meeting_collection_save.test_failed_0083_stamp_migration_preserves_all_old_rows_and_does_not_adopt",
+    "tests.test_building_meeting_collection_save.test_failure_after_append_rolls_back_observation_sources_and_every_other_row",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[cursor-old-stamp]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[cursor-progress]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[initial-progress]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[missing-command]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[old-stamp]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[qualification]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[source-version]",
+    "tests.test_building_meeting_collection_save.test_inconsistent_saved_source_rejects_cold_start_before_migration_or_writes[trajectory-type]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[empty-policy]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[float-bonus]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[integer-eligibility]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[missing-room]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[missing-worker]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[negative-denominator]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[nul-policy]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[out-of-range]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[unknown-room]",
+    "tests.test_building_meeting_collection_save.test_invalid_rate_adoption_rejects_without_spending_time_or_changing_any_table[unknown-worker]",
+    "tests.test_building_meeting_collection_save.test_new_local_sql_copy_preserves_user_source_and_collection_cursor",
+    "tests.test_building_meeting_collection_save.test_repeated_observations_keep_one_source_and_exact_partial_progress",
+    "tests.test_building_meeting_shortcut_recovery.test_shortcut_sources_and_full_users_survive_cold_without_replaying_actions",
+    "tests.test_building_meeting_shortcuts.test_empty_shortcuts_return_verified_zero_counts_and_retries_are_exact",
+    "tests.test_building_skills_persistence.test_changed_qualification_closes_old_interval_and_freezes_new_skill_without_rewriting_history"
+  ],
+  "renamed_test_id_alias": {
+    "from": "tests.test_building_meeting_save.",
+    "to": "tests.test_building_meeting_collection_save.",
+    "only_runs": [
+      "save-entry-v1",
+      "save-boundaries-v1",
+      "save-late-boundaries-v1"
+    ],
+    "new_source_bytes_verified_after_import_rename": true,
+    "fixture_bytes_preserved": true,
+    "old_files_restored_from_head": true,
+    "old_tests_not_claimed_passed_by_new_tests": true,
+    "one_new_name_cold_entry_rechecked": true
+  },
+  "ruff_files": 9,
+  "ruff_passed": true,
+  "ruff_historical_findings": 3,
+  "actual_data": {
+    "passed": true,
+    "tables": 149,
+    "schema": "0084_building_meeting_collection",
+    "asgi_requests": 8,
+    "requests": [
+      {
+        "path": "/api/session",
+        "method": "GET",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/account/syncData",
+        "method": "POST",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/api/accounts/89/construction/meeting/collection/adopt",
+        "method": "POST",
+        "status": 403,
+        "expected": 403
+      },
+      {
+        "path": "/api/accounts/89/construction/meeting/collection/adopt",
+        "method": "POST",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/api/accounts/89/construction/meeting/collection/adopt",
+        "method": "POST",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "path": "/account/syncData",
+        "method": "POST",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/account/syncData",
+        "method": "POST",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "path": "/api/accounts/89/construction/meeting/collection",
+        "method": "GET",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "player_v7_adoption": true,
+    "explicit_qa_qualifications_rooms_ap_and_rates": true,
+    "one_hour_progress": 378000,
+    "one_pending_points": 7200000,
+    "exact_ap_and_no_inventory_grant": true,
+    "admin_csrf_audit_and_repeat_rejection": true,
+    "cold_and_new_local_sql_complete_user_equal": true,
+    "0083_rows_preserved_except_stamp_and_explicit_qa_clock": true,
+    "original_source_sql_unchanged": true,
+    "natural_daily_search_generation": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "player_v7_adoption": true,
+  "explicit_management_declaration_required": true,
+  "automatic_new_room_initialization": false,
+  "natural_daily_search_generation": false,
+  "staff_or_qualification_rebind_and_game_projection_complete": false,
+  "backup_service_restore_executed": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "16e2139fbb81372605b20c99e2285b8db904ca41",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import secrets
 import time
+from fractions import Fraction
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
@@ -47,6 +48,24 @@ class PrepareBuildingMorale(s.Command):
 
 class AdoptBuildingManufacture(s.Command):
     reason: str = Field(min_length=1, max_length=500)
+
+
+class ExactMeetingBonus(s.Command):
+    numerator: Annotated[StrictInt, Field(ge=-253_402_300_799, le=253_402_300_799)]
+    denominator: Annotated[StrictInt, Field(ge=1, le=253_402_300_799)]
+
+
+class MeetingRateDeclaration(s.Command):
+    policy: str = Field(strict=True, min_length=1, max_length=128, pattern=r'\S')
+    room_bonus: ExactMeetingBonus
+    worker_bonuses: dict[Annotated[str, Field(strict=True, min_length=1, max_length=10)], ExactMeetingBonus] = Field(max_length=128)
+    allow_tired: StrictBool
+
+
+class AdoptMeetingCollection(s.Command):
+    reason: str = Field(strict=True, min_length=1, max_length=500, pattern=r'\S')
+    rooms: dict[Annotated[str, Field(strict=True, min_length=1, max_length=32)], MeetingRateDeclaration] = Field(
+        min_length=1, max_length=128)
 
 
 class TradingDeclaration(s.Command):
@@ -324,6 +343,28 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
 
         with runtime.database.transaction(write=False) as session:
             return building_hire.inspect(Context(session, runtime.require_data(), account_id))
+
+    @app.post('/api/accounts/{account_id}/construction/meeting/collection/adopt', dependencies=[Depends(authorize)])
+    def adopt_meeting_collection(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptMeetingCollection):
+        from terralocal.server.domain import building_meeting_collection
+
+        extras = {slot: {'policy': row.policy, 'room_bonus': Fraction(row.room_bonus.numerator, row.room_bonus.denominator),
+            'worker_bonuses': {ident: Fraction(value.numerator, value.denominator) for ident, value in row.worker_bonuses.items()},
+            'allow_tired': row.allow_tired} for slot, row in payload.rooms.items()}
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_meeting_collection.adopt(ctx, reason=payload.reason, extras=extras)
+            ctx.profile.revision += 1
+            snapshot = building_meeting_collection.inspect(ctx)
+            audit(session, 'adopt-building-meeting-collection', account_id, reason=payload.reason, context=snapshot['context'])
+            return {'ok': True, 'collection': snapshot}
+
+    @app.get('/api/accounts/{account_id}/construction/meeting/collection', dependencies=[Depends(authorize)])
+    def inspect_meeting_collection(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
+        from terralocal.server.domain import building_meeting_collection
+
+        with runtime.database.transaction(write=False) as session:
+            return building_meeting_collection.inspect(Context(session, runtime.require_data(), account_id))
 
     @app.post('/api/accounts/{account_id}/construction/trading/adopt', dependencies=[Depends(authorize)])
     def adopt_building_trading(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingTrading):

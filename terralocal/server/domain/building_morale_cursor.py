@@ -158,6 +158,7 @@ def preflight(data, path):
     if not path.is_file():
         return
     from terralocal.server.persistence.migrations import (
+        BUILDING_MEETING_COLLECTION_REVISION,
         BUILDING_MORALE_CURSOR_REVISION,
         BUILDING_POWER_REVISION,
         BUILDING_PRODUCTION_REVISION,
@@ -175,6 +176,7 @@ def preflight(data, path):
         trading_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_TRADING_REVISION)
         skill_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_SKILL_REVISION)
         power_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_POWER_REVISION)
+        meeting_declared = stamp is not None and revision_at_least(stamp[0], BUILDING_MEETING_COLLECTION_REVISION)
         entity = m.BuildingMoraleCursor
         present = entity.__tablename__ in tables
         if not present and declared:
@@ -210,6 +212,8 @@ def preflight(data, path):
             if not trading_declared and any(row.definition.get('schema') == production_state.TRADING_TRAJECTORY_SCHEMA for row in records):
                 raise _bad()
             heads = {row['account_id']: convert(entity, row) for row in db.execute('SELECT * FROM building_morale_cursors')} if present else {}
+            if not meeting_declared and any(production_state.is_meeting(row.production) for row in heads.values()):
+                raise _bad()
             if (heads and not declared or not set(heads) <= set(latest)
                     or declared and set(heads) != set(latest)):
                 raise _bad()
