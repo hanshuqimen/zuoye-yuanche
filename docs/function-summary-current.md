@@ -1,6 +1,6 @@
 # 当前功能盘点
 
-已提交源码 `5843cbb` 已据实际上传/合并回执由 PR #12 合入公开 MIT 仓库 `hanshuqimen/zuoye-yuanche` 的 main `ed69084`。完整目标保持 ACTIVE，没有完成原游戏全部接口分析或成熟发行验收。以下均限于已接版本/规则/路径，后台通过不等于原版客户端全部验收。
+已提交源码 `663cc3c` 已据实际上传/合并回执由 PR #13 合入公开 MIT 仓库 `hanshuqimen/zuoye-yuanche` 的 main `146eafd`。完整目标保持 ACTIVE，没有完成原游戏全部接口分析或成熟发行验收。以下均限于已接版本/规则/路径，后台通过不等于原版客户端全部验收。
 
 | 系统 | 已有实现 | 尚未完成或待验收 |
 | --- | --- | --- |
@@ -30,4 +30,6 @@
 
 依据：[当前状态](project-ledger/STATE.md)、[玩家加工](building-workshop-player-2026-12-26.md)、[v8来源](building-workshop-consumer-2026-12-26.md)、[固定核心](building-workshop-staffed-2026-12-26.md)、[无干员加工](building-workshop-2026-12-26.md)。其他系统证据按账本INDEX检索，不为更新盘点重跑已过且未受影响检查。
 
-本次家具分解工作区已验证，待提交上传：67不同检查、12Python静态；V07713游戏/3管理ASGI，4分解、151表回滚/重启/新本地SQL通过，保留两类QA失败及其修正。0Android/新EXE，不重复无关已过检查。[实际范围](building-workshop-furniture-2026-12-26.md)。
+本次家具分解源码663cc3c已由PR #13公开上传合并，34对象/39次尝试含5次传输失败已补，回执保留：67不同检查、12Python静态；V07713游戏/3管理ASGI，4分解、151表回滚/重启/新本地SQL通过，保留两类QA失败及其修正。0Android/新EXE，不重复无关已过检查。[实际范围](building-workshop-furniture-2026-12-26.md)。
+
+指定材料来源目录工作区已验待上传：29新/1关联旧共30检查，V077136纯报价3命中/0零成本，当前晶体元件无配方；房间/关卡条件单独核实。两条技能玩家效果仍未启用，82/23统计不变，当前WORKSHOP buff固定效果预览仍缺；此为原版验收的具体未完成项。[阶段范围](building-workshop-selection-2026-12-27.md)。
