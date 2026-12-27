@@ -571,6 +571,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_workshop_catalog(self):
+        from terralocal.server.gamedata.building_workshop import catalog
+
+        return catalog(self)
+
+    @cached_property
     def building_trading_catalog(self):
         from terralocal.server.gamedata.building_trading import catalog
 

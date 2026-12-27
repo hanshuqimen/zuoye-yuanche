@@ -2186,3 +2186,18 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-26 自有线索回收
 
 [阶段报告](../building-meeting-recycle-2026-12-26.md)：41不同检查/11Python静态及V07718 ASGI通过，0085/150表、每次5信用与完整回滚/重启一致性；原版及正常生成仍未完成。证据.cache/building-meeting-recycle-20261226/validation-summary-v1.json，失败现场及旧夹具只读证明保留。
+
+
+## 2026-12-26 自有线索回收上传回执
+
+2026-12-26自有线索回收源码0ef04d9已由PR #8合入公开mainb87001c；41检查及V07718请求通过，正常生成/领取及完整原版验收仍未完。
+
+32上传项均一次成功，无下载校验。回执.cache/building-meeting-recycle-20261226/public-checkpoint-recycle-v1/publication-result.json，细节见[阶段报告](../building-meeting-recycle-2026-12-26.md)。
+
+
+## 2026-12-26 加工站无干员材料合成
+
+[阶段报告](../building-workshop-2026-12-26.md)：0086/151表、80不同检查、12Python静态及V07768报价/19请求通过。具体配方6/9两发电站条件、空类型审计、旧失败/改正及未完进驻/家具范围分列；原版/新EXE未验。证据.cache/building-workshop-20261226/validation-summary-v1.json及actual-v2/verification.json。
+
+
+加工站最终补验：81不同检查及v6共享生产/AP/充能保持，12Python静态通过。最新汇总.cache/building-workshop-20261226/validation-summary-v2.json；旧80项及新夹具缺powerData失败保留，未重跑实际19请求，细节见[阶段报告](../building-workshop-2026-12-26.md)。
