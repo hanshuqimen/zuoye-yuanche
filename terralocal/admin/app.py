@@ -21,6 +21,7 @@ from terralocal.server.api import schemas as s
 from terralocal.server.domain import (
     accounts,
     building_construction,
+    building_decomposition,
     building_manufacture,
     building_morale,
     building_natural,
@@ -321,6 +322,11 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
     def inspect_building_workshop(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
         with runtime.database.transaction(write=False) as session:
             return building_workshop_adoption.inspect(Context(session, runtime.require_data(), account_id))
+
+    @app.get('/api/accounts/{account_id}/construction/decomposition', dependencies=[Depends(authorize)])
+    def inspect_building_decomposition(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
+        with runtime.database.transaction(write=False) as session:
+            return building_decomposition.inspect(Context(session, runtime.require_data(), account_id))
 
     @app.get('/api/accounts/{account_id}/construction/skills', dependencies=[Depends(authorize)])
     def inspect_building_skills(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
