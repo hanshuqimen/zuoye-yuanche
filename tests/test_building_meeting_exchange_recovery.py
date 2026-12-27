@@ -68,6 +68,13 @@ def test_exchange_and_next_board_survive_cold_and_a_new_local_sql_copy(room, tmp
 def legacy(runtime):
     runtime.database.close()
     with sqlite3.connect(runtime.database.path) as db:
+        # A real 0079 save cannot contain the later receive-credit baseline or
+        # reward receipts created by the current fixture's received-clue claim.
+        assert db.execute('SELECT count(*) FROM building_clue_transfers').fetchone()[0] == 0
+        db.execute('DELETE FROM domain_events WHERE id IN (SELECT event_id FROM building_clue_receive_rewards '
+            'UNION SELECT event_id FROM building_clue_receive_baselines)')
+        db.execute('DELETE FROM building_clue_receive_rewards')
+        db.execute('DELETE FROM building_clue_receive_baselines')
         db.execute('DROP TABLE building_meeting_exchange_claims')
         db.execute('DROP TABLE building_meeting_exchanges')
         db.execute('UPDATE alembic_version SET version_num=?', (BUILDING_MEETING_BOARD_REVISION,))

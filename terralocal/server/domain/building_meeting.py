@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from sqlalchemy import select
 
 from terralocal.server.domain import building_clue_gifts as gifts
+from terralocal.server.domain import building_clue_recycle as recycle
 from terralocal.server.domain import building_construction as construction
 from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain import building_meeting_exchange as exchange
@@ -68,7 +69,7 @@ def _room(ctx):
 
 
 def _validate(data, account_id, owner_uid, grants, claims, get, event_ids, changes=(), board_event_ids=(),
-              exchanges=(), exchange_claims=(), exchange_event_ids=(), gift_state=None):
+              exchanges=(), exchange_claims=(), exchange_event_ids=(), gift_state=None, recycles=(), recycle_event_ids=()):
     try:
         rules, identity = source(data)
         owner_number = numeric_uid(owner_uid)
@@ -145,11 +146,14 @@ def _validate(data, account_id, owner_uid, grants, claims, get, event_ids, chang
         result = SimpleNamespace(stock=Stock(rules, identity), grants={row.clue_id: row for row in grants},
             claims=claimed, claimed_entries={ident: entries[ident] for ident in claimed}, at=last_at,
             gifts=gift_state, sent_ids={row.original_clue_id for row in gift_state.outgoing})
+        result.recycles = recycle.validated(account_id, owner_uid, result, recycles, exchanges, changes, get, recycle_event_ids)
+        result.recycled_ids = {row.clue_id for row in result.recycles}
         result.exchange = exchange.validated(data, account_id, owner_uid, result, exchanges, exchange_claims,
             changes, get, exchange_event_ids)
         result.board = board.validated(data, account_id, owner_uid, result, changes, get, board_event_ids)
         gifts.validate_account(result, gift_state)
-        retired = result.exchange.consumed | result.sent_ids
+        recycle.validate_account(result)
+        retired = result.exchange.consumed | result.sent_ids | result.recycled_ids
         stock = Stock(rules, identity, own=tuple(item for item in own if item.id not in retired),
             received=tuple(item for item in received if item.id not in retired))
         for row in grants:
@@ -158,7 +162,8 @@ def _validate(data, account_id, owner_uid, grants, claims, get, event_ids, chang
         result.stock = stock
         result.at = max(result.at, result.board.at, result.exchange.at,
             gift_state.baseline.observed_at if gift_state.baseline is not None else 0,
-            max((row.claimed_at for row in gift_state.rewards), default=0))
+            max((row.claimed_at for row in gift_state.rewards), default=0),
+            max((row.recycled_at for row in result.recycles), default=0))
         return result
     except (DomainError, ValueError, KeyError, TypeError, AttributeError, StopIteration) as error:
         raise _bad() from error
@@ -169,9 +174,11 @@ def history(ctx):
     grants, claims = ctx.read_rows(m.BuildingClueGrant), ctx.read_rows(m.BuildingClueClaim)
     changes = ctx.read_rows(m.BuildingClueBoardChange)
     exchanges, exchange_claims = ctx.read_rows(m.BuildingMeetingExchange), ctx.read_rows(m.BuildingMeetingExchangeClaim)
+    recycles = ctx.read_rows(m.BuildingClueRecycle)
     events = ctx.session.execute(select(m.DomainEvent.id, m.DomainEvent.event_type).where(
-        m.DomainEvent.account_id == ctx.account_id, m.DomainEvent.event_type.in_((*EVENTS, board.EVENT, *exchange.EVENTS)))).all()
-    if (not grants and not claims and not changes and not exchanges and not exchange_claims and not events
+        m.DomainEvent.account_id == ctx.account_id,
+        m.DomainEvent.event_type.in_((*EVENTS, board.EVENT, *exchange.EVENTS, recycle.EVENT)))).all()
+    if (not grants and not claims and not changes and not exchanges and not exchange_claims and not recycles and not events
             and not gift_state.outgoing and not gift_state.incoming and gift_state.baseline is None and not gift_state.rewards):
         return None
     owner = ctx.session.get(m.Account, ctx.account_id)
@@ -180,7 +187,8 @@ def history(ctx):
     return _validate(ctx.data, ctx.account_id, owner.uid, grants, claims, ctx.session.get,
         [row.id for row in events if row.event_type in EVENTS], changes,
         [row.id for row in events if row.event_type == board.EVENT], exchanges, exchange_claims,
-        [row.id for row in events if row.event_type in exchange.EVENTS], gift_state)
+        [row.id for row in events if row.event_type in exchange.EVENTS], gift_state, recycles,
+        [row.id for row in events if row.event_type == recycle.EVENT])
 
 
 def _emit(ctx, event_type, at, payload):
@@ -332,6 +340,7 @@ def preflight(data, path):
         BUILDING_MEETING_EXCHANGE_REVISION,
         BUILDING_MEETING_REVISION,
         CLUE_GIFT_REVISION,
+        CLUE_RECYCLE_REVISION,
         revision_at_least,
     )
 
@@ -353,6 +362,9 @@ def preflight(data, path):
         gift_declared = stamp is not None and revision_at_least(stamp[0], CLUE_GIFT_REVISION)
         if gift_declared and any(entity.__tablename__ not in tables for entity in gifts.ENTITIES):
             raise ValueError('线索赠送数据库版本缺少声明的表')
+        recycle_declared = stamp is not None and revision_at_least(stamp[0], CLUE_RECYCLE_REVISION)
+        if recycle_declared and m.BuildingClueRecycle.__tablename__ not in tables:
+            raise ValueError('线索回收数据库版本缺少声明的表')
 
         def rows(entity):
             if entity.__tablename__ not in tables:
@@ -360,7 +372,7 @@ def preflight(data, path):
             json_fields = {column.name for column in entity.__table__.columns if isinstance(column.type, m.JSON)}
             result = []
             columns = 'id,uid' if entity is m.Account else '*'
-            names = (*EVENTS, board.EVENT, *exchange.EVENTS, *gifts.EVENTS)
+            names = (*EVENTS, board.EVENT, *exchange.EVENTS, *gifts.EVENTS, recycle.EVENT)
             where, parameters = (' WHERE event_type IN (' + ','.join('?' for _ in names) + ')',
                 names) if entity is m.DomainEvent else ('', ())
             for row in db.execute('SELECT ' + columns + ' FROM ' + entity.__tablename__ + where, parameters):
@@ -374,13 +386,14 @@ def preflight(data, path):
             grants, claims = rows(m.BuildingClueGrant), rows(m.BuildingClueClaim)
             changes = rows(m.BuildingClueBoardChange)
             exchanges, exchange_claims = rows(m.BuildingMeetingExchange), rows(m.BuildingMeetingExchangeClaim)
+            recycles = rows(m.BuildingClueRecycle)
             all_events = rows(m.DomainEvent)
             transfers, baselines, rewards = (rows(entity) for entity in gifts.ENTITIES)
             events = [row for row in all_events if row.event_type in EVENTS]
             board_events = [row for row in all_events if row.event_type == board.EVENT]
             exchange_events = [row for row in all_events if row.event_type in exchange.EVENTS]
             if (not grants and not claims and not changes and not exchanges and not exchange_claims and not all_events
-                    and not transfers and not baselines and not rewards):
+                    and not transfers and not baselines and not rewards and not recycles):
                 return
             if not declared:
                 raise _bad()
@@ -390,6 +403,8 @@ def preflight(data, path):
                 raise _bad()
             if (transfers or baselines or rewards or any(row.event_type in gifts.EVENTS for row in all_events)) and not gift_declared:
                 raise _bad()
+            if (recycles or any(row.event_type == recycle.EVENT for row in all_events)) and not recycle_declared:
+                raise _bad()
             accounts = {row.id: row for row in rows(m.Account)}
             lookups = {m.DomainEvent: {row.id: row for row in all_events},
                 m.BuildingRoomVersion: {row.id: row for row in rows(m.BuildingRoomVersion)},
@@ -398,7 +413,7 @@ def preflight(data, path):
                 m.FriendSocialChange: {row.id: row for row in rows(m.FriendSocialChange)}}
             gifts.validate_all(data, transfers, baselines, rewards, {row.uid: row for row in accounts.values()},
                 lambda entity, key: lookups[entity].get(key), [row.id for row in all_events if row.event_type in gifts.EVENTS])
-            for account in {row.account_id for row in grants + claims + changes + exchanges + exchange_claims + all_events}:
+            for account in {row.account_id for row in grants + claims + changes + exchanges + exchange_claims + recycles + all_events}:
                 owner = accounts.get(account)
                 if owner is None:
                     raise _bad()
@@ -413,6 +428,8 @@ def preflight(data, path):
                     SimpleNamespace(outgoing=[row for row in transfers if row.sender_uid == owner.uid],
                         incoming=[row for row in transfers if row.recipient_uid == owner.uid],
                         baseline=next((row for row in baselines if row.uid == owner.uid), None),
-                        rewards=[row for row in rewards if row.uid == owner.uid]))
+                        rewards=[row for row in rewards if row.uid == owner.uid]),
+                    [row for row in recycles if row.account_id == account],
+                    [row.id for row in all_events if row.account_id == account and row.event_type == recycle.EVENT])
         except (DomainError, ValueError, TypeError, KeyError, AttributeError, sqlite3.Error) as error:
             raise ValueError('线索来源或领取记录不匹配；启动未修改保存') from error

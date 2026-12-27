@@ -2025,6 +2025,30 @@ class BuildingClueBoardChange(Base):
     event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
 
 
+class BuildingClueRecycle(Base):
+    __tablename__ = 'building_clue_recycles'
+    __table_args__ = (ForeignKeyConstraint(['account_id', 'clue_id'],
+        ['building_clue_claims.account_id', 'building_clue_claims.clue_id'], ondelete='RESTRICT'),
+        UniqueConstraint('account_id', 'sequence'), UniqueConstraint('account_id', 'clue_id'),
+        CheckConstraint('sequence > 0 AND claim_cut > 0 AND board_cut >= 0 AND exchange_cut >= 0'),
+        CheckConstraint('recycled_at >= 0 AND amount >= 0'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    owner_uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    source_identity: Mapped[str] = mapped_column(String(128))
+    clue_id: Mapped[str] = mapped_column(String(128))
+    room_version_id: Mapped[str] = mapped_column(ForeignKey('building_room_versions.id', ondelete='RESTRICT'))
+    recycled_at: Mapped[int] = mapped_column(Integer)
+    claim_cut: Mapped[int] = mapped_column(Integer)
+    board_cut: Mapped[int] = mapped_column(Integer)
+    exchange_cut: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+
+
 class BuildingVisit(Base):
     __tablename__ = 'building_visits'
     __table_args__ = (UniqueConstraint('visitor_uid', 'sequence'),

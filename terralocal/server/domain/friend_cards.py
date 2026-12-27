@@ -42,7 +42,8 @@ def _meeting(ctx):
     from terralocal.server.domain import building_meeting as meeting
 
     exists = any(ctx.session.scalar(select(entity.account_id).where(entity.account_id == ctx.account_id).limit(1))
-        for entity in (m.BuildingClueGrant, m.BuildingClueClaim, m.BuildingClueBoardChange, m.BuildingMeetingExchange))
+        for entity in (m.BuildingClueGrant, m.BuildingClueClaim, m.BuildingClueBoardChange,
+            m.BuildingMeetingExchange, m.BuildingClueRecycle))
     return meeting.history(ctx) if exists else None
 
 

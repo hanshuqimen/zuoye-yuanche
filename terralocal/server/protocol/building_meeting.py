@@ -6,6 +6,7 @@ from pydantic import Field, StrictStr
 
 from terralocal.server.api.schemas import Command
 from terralocal.server.domain import building_clue_gifts as gifts
+from terralocal.server.domain import building_clue_recycle as recycle
 from terralocal.server.domain import building_meeting as meeting
 from terralocal.server.domain import building_meeting_board as board
 from terralocal.server.domain import building_meeting_exchange as exchange
@@ -70,6 +71,10 @@ def router(runtime):
     @api.post('/building/sendClue')
     def send(payload: SendClue, request: Request):
         return mutate(request, 'building-clue-send', payload, lambda ctx: gifts.send(ctx, payload.friendId, payload.clueId))
+
+    @api.post('/building/deleteOwnClue')
+    def recycle_own(payload: PutClue, request: Request):
+        return mutate(request, 'building-clue-recycle-own', payload, lambda ctx: recycle.own(ctx, payload.clueId))
 
     @api.post('/building/sendClueAuto')
     def send_auto(payload: Command, request: Request):
