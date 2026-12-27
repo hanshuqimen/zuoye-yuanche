@@ -303,6 +303,24 @@ def hire_action(data, frame, value, action, *, get=None, account_id=None, at=Non
         meeting_context=_meeting(value)))
 
 
+def meeting_action(data, frame, value, action):
+    if (not is_hire(value) or is_meeting(value) or type(action) is not dict
+            or set(action) != {'op', 'reason', 'context'} or action['op'] != 'ADOPT'
+            or type(action['reason']) is not str or not action['reason'].strip()
+            or '\x00' in action['reason'] or len(action['reason']) > 500):
+        raise _bad()
+    base, binding = unpack(data, value)
+    qualified = {ident: {key: member[key] for key in ('phase', 'level')} for ident, member in binding['qualifications'].items()}
+    declared = meeting.unpack(data, action['context'])
+    if set(declared) != {meeting.source(data)[0].slot_id}:
+        raise meeting.bad()
+    expected = meeting.initial(data, frame, {slot: row['extra'] for slot, row in declared.items()}, qualified)
+    if not same_json_value(expected, action['context']):
+        raise meeting.bad()
+    return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
+        hire_context=_hire(value), meeting_context=expected))
+
+
 def labor_action(data, frame, value, action, *, get, account_id, at):
     """Bind room/clearing debits to their existing immutable construction rows."""
     from terralocal.server.domain.building_power_math import Battery

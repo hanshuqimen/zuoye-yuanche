@@ -36,6 +36,14 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'meeting_work' in command:
+            if (set(command) != {'meeting_work'} or not prior_joint
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            from terralocal.server.domain.building_skill_state import meeting_action
+
+            expected = meeting_action(data, frame, old['production'], command['meeting_work'])
         elif 'hire' in command:
             if (set(command) != {'hire'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])
