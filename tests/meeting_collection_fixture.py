@@ -18,7 +18,7 @@ def extras():
         'room_bonus': Fraction(0), 'worker_bonuses': {'2': Fraction(0)}, 'allow_tired': False}}
 
 
-def make_runtime(tmp_path, *, adopted=True):
+def make_runtime(tmp_path, *, adopted=True, meeting_ap=2000):
     runtime = start(tmp_path, tables())
     qualify(runtime, stage='main_00-02', stars=3)
     def prepare(ctx):
@@ -32,7 +32,7 @@ def make_runtime(tmp_path, *, adopted=True):
             reason='Explicit legacy room QA for meeting adoption, not a natural construction claim')
         staffing.assign(ctx, 'function_b', [1])
         staffing.assign(ctx, 'function_c', [2])
-        morale.prepare(ctx, {'1': 1000, '2': 2000},
+        morale.prepare(ctx, {'1': 1000, '2': meeting_ap},
             {slot: 'WORKING' if slot in {'central', 'output_a', 'function_b', 'function_c'} else 'STOPPED'
                 for slot in placements}, reason='Explicit authored meeting AP, no automatic refill')
         manufacture.adopt(ctx, reason='Existing authored manufacture source')
