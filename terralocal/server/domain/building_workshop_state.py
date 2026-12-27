@@ -7,6 +7,7 @@ from terralocal.server.json_values import same_json_value
 
 SCHEMA = "building-workshop-consumer-inputs-v1"
 SELECTED_SCHEMA = "building-workshop-consumer-inputs-v2"
+FAMILY_SCHEMA = "building-workshop-consumer-inputs-v3"
 TRAJECTORY_SCHEMA = "building-production-morale-v8"
 POLICY = {
     "scope": "version-bound-fixed-instant-workshop-consumer",
@@ -16,6 +17,7 @@ POLICY = {
     "native_consumption_verified": False,
 }
 SELECTED_POLICY = {**POLICY, "scope": "version-bound-fixed-and-specified-instant-workshop-consumer"}
+FAMILY_POLICY = {**POLICY, "scope": "version-bound-fixed-and-material-probability-with-explicit-optional-cost-selection"}
 
 
 def bad():
@@ -35,7 +37,14 @@ def enabled(value):
 
 def selection_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
-        and value["workshop_context"].get("schema") == SELECTED_SCHEMA)
+        and (value["workshop_context"].get("schema") == SELECTED_SCHEMA
+            or value["workshop_context"].get("schema") == FAMILY_SCHEMA
+            and "selection_catalog_hash" in value["workshop_context"]))
+
+
+def family_enabled(value):
+    return (enabled(value) and type(value["workshop_context"]) is dict
+        and value["workshop_context"].get("schema") == FAMILY_SCHEMA)
 
 
 def selection_source(data):
@@ -45,8 +54,15 @@ def selection_source(data):
     return value
 
 
-def context(data, qualifications, *, selection=False):
-    if type(selection) is not bool:
+def family_source(data):
+    value = getattr(data, "building_workshop_family_catalog", None)
+    if value is None or value.workshop is not source(data).workshop:
+        raise DomainError("BUILDING_WORKSHOP_FAMILY_SOURCE_REQUIRED", "材料概率加工缺少同一版本来源", 501)
+    return value
+
+
+def context(data, qualifications, *, selection=False, family=False):
+    if type(selection) is not bool or type(family) is not bool:
         raise bad()
     catalog = source(data)
     if type(qualifications) is not dict:
@@ -66,21 +82,23 @@ def context(data, qualifications, *, selection=False):
             qualified["char_id"], phase=qualified["phase"], level=qualified["level"]
         )
     result = {
-        "schema": SELECTED_SCHEMA if selection else SCHEMA,
+        "schema": FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
         "data_hash": catalog.workshop.data_hash,
         "skill_catalog_hash": catalog.hash,
         "staff_catalog_hash": catalog.staff.hash,
-        "policy": dict(SELECTED_POLICY if selection else POLICY),
+        "policy": dict(FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
         "qualifications": copy.deepcopy(qualifications),
     }
     if selection:
         result["selection_catalog_hash"] = selection_source(data).hash
+    if family:
+        result["family_catalog_hash"] = family_source(data).hash
     return result
 
 
 def bindings(data, value, qualifications):
-    selected = type(value) is dict and value.get("schema") == SELECTED_SCHEMA
-    expected = context(data, qualifications, selection=selected)
+    wrapped = {"workshop_context": value}
+    expected = context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped))
     if not same_json_value(value, expected):
         raise bad()
     return expected
@@ -90,4 +108,5 @@ def rebind(data, value, qualifications):
     if type(value) is not dict or "qualifications" not in value:
         raise bad()
     bindings(data, value, value["qualifications"])
-    return context(data, qualifications, selection=value.get("schema") == SELECTED_SCHEMA)
+    wrapped = {"workshop_context": value}
+    return context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped))

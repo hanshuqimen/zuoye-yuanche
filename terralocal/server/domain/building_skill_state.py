@@ -192,7 +192,8 @@ def details(data, frame, value, seconds):
         labor=power.unpack(data, value['power_context']) if is_power(value) else None,
         **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}),
         **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
-        workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value))
+        workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
+        workshop_family_enabled=workshop.family_enabled(value))
 
 
 def forecast(data, frame, value, seconds):
@@ -202,7 +203,8 @@ def forecast(data, frame, value, seconds):
         labor=power.unpack(data, value['power_context']) if is_power(value) else None,
         **(hire.clock_inputs(data, _hire(value), frame) if is_hire(value) else {}),
         **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
-        workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value))
+        workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
+        workshop_family_enabled=workshop.family_enabled(value))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
@@ -274,20 +276,25 @@ def adopt(data, frame, value, members, action):
 
 def workshop_action(data, frame, value, members, action):
     selected = type(action) is dict and action.get('op') == 'ADOPT_SELECTION'
-    keys = {'op', 'reason', 'catalog_hash'} | ({'selection_catalog_hash'} if selected else set())
+    family = type(action) is dict and action.get('op') == 'ADOPT_FAMILY'
+    keys = {'op', 'reason', 'catalog_hash'} | ({'selection_catalog_hash'} if selected else set()) | ({'family_catalog_hash'} if family else set())
     if (not is_state(value) or type(action) is not dict or set(action) != keys
-            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION'}
-            or (not workshop.enabled(value) or workshop.selection_enabled(value) if selected else workshop.enabled(value))
+            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION', 'ADOPT_FAMILY'}
+            or (not workshop.enabled(value) or workshop.selection_enabled(value) if selected else
+                not workshop.enabled(value) or workshop.family_enabled(value) if family else workshop.enabled(value))
             or type(action['reason']) is not str or not action['reason'].strip()
             or '\x00' in action['reason'] or len(action['reason']) > 500
             or action['catalog_hash'] != workshop.source(data).hash):
         raise workshop.bad()
     if selected and action['selection_catalog_hash'] != workshop.selection_source(data).hash:
         raise workshop.bad()
+    if family and action['family_catalog_hash'] != workshop.family_source(data).hash:
+        raise workshop.bad()
     base, binding = unpack(data, value)
     if not same_json_value(binding, context(data, members)):
         raise workshop.bad()
-    instant = workshop.context(data, binding['qualifications'], selection=selected)
+    instant = workshop.context(data, binding['qualifications'],
+        selection=selected or workshop.selection_enabled(value), family=family or workshop.family_enabled(value))
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant))
 

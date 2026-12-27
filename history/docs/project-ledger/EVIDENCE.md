@@ -3110,3 +3110,19 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-27 指定材料玩家事务与CostFormula
 
 指定材料玩家事务已验待上传：35新/4关联旧共39检查、18Python静态通过。V077两实际角色0AP经宿舍恢复，14游戏/3管理请求4加工、成本字段/完整delta/防重/151表回滚和cold/新本地SQL通过；272技能计算覆盖精零精一，精二附带未知效果明确拒绝。v8内独立context-v2及plan/receipt-v2，旧82/23、v1与151表保持。原版/新EXE及其他特殊规则和完整目标仍ACTIVE。[阶段报告](../building-workshop-selected-2026-12-27.md)。证据.cache/building-workshop-selected-20261227/validation-summary-v1.json，272矩阵、实际角色宿舍恢复、14游戏/3管理请求及独立恢复检查均在该目录。
+
+
+## 2026-12-27 指定材料玩家上传回执
+
+指定材料玩家事务源码720b173已据41个blob/tree/commit/分支及PR #15实际合并回执公开至main15d6d76/tree88d2215，检查点dc46626/codex/workshop-selected-720b173保留，父2279d79，无强推。1806自有文件/590源码提交/5598166字节历史包，44新Git对象/32新blob经路径和凭据样式审查，41项上传均一次成功。35新/4关联旧共39不同检查及18Python静态通过，无失败业务检查；导入/排序告警已修。V07714游戏/3管理ASGI完成57/58/26四笔加工，初始0AP经普通宿舍及54000秒明确QA虚拟时间恢复，无直接AP回填；精确扣料/金币/AP/主副产物/完整delta、成本字段、防重、锁定/真实精二未知附带技能拒绝及故障151表回滚/cold/新本地SQL一致有据。272精零精一terms仅6指定命中，精二未实现附带效果拒绝，不称角色全养成可用。原不可变和其他账号保持，显式QA全局时钟为全局行例外，源SQL未改；材料/角色及后补关卡条件为QA前置。v8内部context-v2和plan/receipt-v2、首次进驻/养成绑定已接，旧v1与82/23固定目录身份、schema0086/151表保持。0Android/新EXE，其他21特殊规则、低心情/返还/过载、任务、完整buff预览和原版消费及全部模式/成熟发行目标仍ACTIVE，旧EXE0042不含近期源码。一次JS旧会话助手缺失在外部写入前停止，重建本阶段助手并复用已读Git元数据后继续；原失败及恢复回执保留。仅实际上传/合并及Git元数据，没有文件SHA、下载校验或下载恢复，晚到回执随下一实质点保存。
+
+回执：.cache/building-workshop-selected-20261227/public-checkpoint-selected-v1/publication-result.json。[阶段报告](../building-workshop-selected-2026-12-27.md)。
+
+## 2026-12-27 本次功能盘点实物复核
+
+Git HEAD 720b173cb86d73f8c53389a03912de684c2dbb03；实际上传/合并回执.cache/building-workshop-selected-20261227/public-checkpoint-selected-v1/publication-result.json，公开main15d6d76/PR #15。工作区仅文档/历史归档；旧EXE路径及14,407,533字节仍匹配，未冒称新版已打包。源码入口terralocal/server/domain/building_workshop_state.py、building_workshop_adoption.py、server/protocol/workshop_projection.py及admin/app.py已只读定位。既有39检查和272计算来自原始回执，本次0业务检查/Android/下载或文件SHA。完整表见[当前功能盘点](../function-summary-current.md)，本次不修改既有验证结论或完成范围。
+
+
+## 2026-12-27 材料概率玩家事务
+
+材料概率玩家事务已验待上传：独立8规则/context-v3/plan-v3/receipt-v3，旧v1/v2、全局216/539与固定82/23身份保持。49新4关联旧共53不同检查、20Python静态通过；544报价19命中、9实际角色27资格1836terms全为正成本。V077 9游戏/3管理ASGI共3笔26/58加工，特克诺/折桠精二等级1、在岗QA解锁、概率成功失败边界、完整钱包/AP/产物/delta、防重、151表回滚重试/cold及新本地SQL通过；旧13收据/其他账号和源SQL保持，无AP回填或全局调时。初始导入/排序告警修正，路径只读定位失败保留；0失败业务检查/Android/新EXE/文件SHA/下载校验。13其他特殊规则、零/低心情/返还/过载、任务、完整buff/原版及全部模式和成熟发行目标仍ACTIVE。 [阶段报告](../building-workshop-family-2026-12-27.md)。验证清单.cache/building-workshop-family-20261227/validation-summary-v1.json；actual-v1/verification.json和terms-matrix-v1.json为实际范围。
