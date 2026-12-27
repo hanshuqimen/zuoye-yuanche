@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `4e3609e`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `720b173`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1372,3 +1372,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/building-workshop-selection-2026-12-27.md) · [验证摘要](validation/workshop-selection-source-20261227.json)。
 
 [源码历史增量](history/source-updates-4e3609e.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。
+
+## 指定材料玩家事务与成本字段
+
+将两条指定材料规则接入版本化玩家加工：v8内独立context-v2、processing/receipt-v2，普通首次进驻与养成新技能在同事务明确绑定，不在读取/启动采用、不重填AP；旧context/v1收据和82/23身份保持。扣料/金币/精确AP/主副产物/双向来源/协议防重同事务，CostFormula字段投影精确配方ID及内部减少单位。35新4关联旧共39不同检查、18Python静态通过，无失败业务检查。V077两实际角色初始0AP经普通宿舍和54000秒明确QA虚拟时钟恢复，14游戏/3管理ASGI完成57/58/26四笔加工，完整delta、防重、锁定/未知真实精二拒绝、故障全151表回滚及cold/新本地SQL完整user保持有据。272精零精一terms仅6指定命中/266不命中，真实精二附带未实现技能拒绝，不称角色全养成可用。原源SQL、旧不可变及其他账号保持，QA全局时钟为明确例外；角色/材料及后补关卡资格为明确QA。0Android/新EXE，原版客户端消费与完整buff预览仍未验或未完，其他21特殊规则/低心情/返还/过载/任务和全部未完模式及成熟交付ACTIVE。schema0086/151表、旧EXE0042保持；没有文件SHA、下载校验或下载恢复，仅实际上传回执。
+
+[阶段范围](docs/building-workshop-selected-2026-12-27.md) · [验证摘要](validation/workshop-selected-player-20261227.json)。
+
+[源码历史增量](history/source-updates-720b173.bundle)配原d40基包使用。本次不做下载或恢复验收，旧检查点保留。

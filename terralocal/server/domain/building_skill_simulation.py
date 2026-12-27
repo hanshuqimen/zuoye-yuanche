@@ -50,9 +50,10 @@ class Forecast:
 
 
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
-           workshop_enabled=False):
+           workshop_enabled=False, workshop_selection_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
-    result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled)
+    result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
+        workshop_selection_enabled=workshop_selection_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
@@ -72,7 +73,7 @@ def _rates(rules, frame, bonuses):
 
 def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None,
             hire_pools=None, hire_enabled=None, meeting_pools=None, meeting_enabled=None, meeting_sources=None,
-            workshop_enabled=False):
+            workshop_enabled=False, workshop_selection_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -144,7 +145,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     def scope():
         return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None,
                       hire_enabled=hire_rules is not None, meeting_enabled=meeting_rules is not None,
-                      workshop_enabled=workshop_enabled)
+                      workshop_enabled=workshop_enabled, workshop_selection_enabled=workshop_selection_enabled)
 
     def normalize():
         # Capacity skills depend on stationing/AP, not on the stale queue status.
@@ -305,6 +306,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-meeting-v1'
     if workshop_enabled:
         policy = policy.removesuffix('-v1') + '-workshop-v1'
+    if workshop_selection_enabled:
+        policy = policy.removesuffix('-v1') + '-selected-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])

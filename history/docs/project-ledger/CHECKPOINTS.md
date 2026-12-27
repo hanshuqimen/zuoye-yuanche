@@ -919,3 +919,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 家具分解源码663cc3c已据实际上传/PR #13合并回执公开至main146eafd/tree7301e60，检查点ee14233/codex/workshop-furniture-663cc3c保留，父ed69084，无强推。1791自有文件/588源码提交/5546302字节历史包，38新Git对象/25新blob经路径和凭据样式审查。34项成功上传，39次API尝试含5次传输失败；19号大包首次HTTP500、20—23号网络发送失败，Git元数据探测恢复后仅补失败和剩余项，旧成功回执复用，全部失败保留。63新/4受影响旧共67不同检查通过，68执行67成功/1历史bool坏档夹具失败保留并仅补该项；12Python静态通过。V077全2850项中1052准确报价/1798禁止，13游戏ASGI的4分解/两种产出，加3管理ASGI认证和只读；完整delta、防重、跨宿舍占用、故障151表回滚、cold/新本地SQL完整user一致有据。第一次人工枚举选材在0请求/写入前停，沿同一完整SQL副本续验；房间/角色/AP/家具材料为明确QA。旧不可变和其他账号、最初源SQL保持，当前QA库存按业务改变；家具独立codec/事件与旧材料混存，旧目录身份和schema0086/151表保持。0Android/新EXE，原版客户端消费及管理网页视觉未验，23特殊加工技能/特殊心情/任务来源、正常线索及其他模式和完整新发行/Golden/断网/两小时/性能/HarmonyOS成熟目标仍未完ACTIVE。旧EXE0042不含近期源码。仅实际上传/合并与Git元数据，无文件SHA、下载校验或下载恢复；晚到回执文档随下一实质点保存。
 
 回执：.cache/building-workshop-furniture-20261226/public-checkpoint-furniture-v1/publication-result.json。[阶段报告](../building-workshop-furniture-2026-12-26.md)。
+
+
+## 2026-12-27 指定材料来源上传回执
+
+指定材料选择来源源码4e3609e已据实际26个blob/tree/commit/分支及PR #14合并回执公开至main2279d79/treec2eaaf3，检查点c76e7b7/codex/workshop-selection-4e3609e保留，父146eafd，无强推。1797自有文件/589源码提交/5310126字节历史包，27新Git对象/17新blob经路径和凭据样式审查，26项均一次成功。29新/1受影响旧共30不同检查和4Python静态通过，V077两条规则乘68配方136纯报价3命中/133不命中/0零成本；晶体元件无配方保持空引用。26当前设施/关卡条件合格，57/58按各自关卡条件锁定，没有据目录存在默认开放。旧完整user、全部151表及源SQL保持，0新ASGI/Android/EXE，schema0086保持；原82/23和v8身份未变。仅来源解析/纯报价完成，两条技能玩家效果、独立扩展上下文、AP/钱包/收据和客户端预览仍未接；当前WORKSHOP buff仍中性。人工零成本边界不能推广为真实版本规则，其他21特殊技能/特殊心情/任务/正常线索/其他模式及最新发行/Golden/断网/两小时/性能/HarmonyOS完整成熟目标保持ACTIVE，旧EXE0042不含近期源码。只读REA明文声明及匹配表，没有受保护方法恢复、文件SHA、下载校验或下载恢复；仅实际上传/合并及Git元数据。晚到回执文档随下一实质检查点保存，不循环提交纯回执。
+
+回执：.cache/building-workshop-budget-20261227/public-checkpoint-selection-v1/publication-result.json。[阶段报告](../building-workshop-selection-2026-12-27.md)。

@@ -17,6 +17,7 @@ from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
 
 SCHEMA = "building-workshop-processing-plan-v1"
+SELECTED_SCHEMA = "building-workshop-processing-plan-v2"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -27,6 +28,7 @@ POLICY = {
     "ownership-wallet-prerequisites-and-history-commit": "separate-required-transaction",
     "native_consumption_verified": False,
 }
+SELECTED_POLICY = {**POLICY, "scope": "pure-fixed-and-specified-positive-cost-full-budget"}
 
 
 def bad():
@@ -52,7 +54,9 @@ class ProcessingPlan:
         return json.loads(self._definition)
 
 
-def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None):
+def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False):
+    if type(selection) is not bool:
+        raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
     if skills is None or rules is None:
@@ -88,7 +92,12 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             skills.staff.validate_qualification(worker["char_id"], **qualified)
         ident, worker = workers[0]
         recipe = skills.workshop.recipe(formula_id)
-        terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe)
+        selected = None
+        if selection:
+            from terralocal.server.domain.building_workshop_state import selection_source
+
+            selected = selection_source(data)
+        terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected)
         if (
             terms.ap_cost <= 0
             or worker["ap"] <= rules.tired_threshold
@@ -156,8 +165,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": SCHEMA,
-            "policy": dict(POLICY),
+            "schema": SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -178,6 +187,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             "frame_before": morale._pack(original),
             "frame_after": morale._pack(after),
         }
+        if selection:
+            definition["selection_catalog_hash"] = selected.hash
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -196,6 +207,8 @@ def replay(data, definition):
     try:
         if type(definition) is not dict:
             raise bad()
+        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA}:
+            raise bad()
         rebuilt = plan(
             data,
             morale._unpack(data.building_morale_rules, definition["frame_before"]),
@@ -204,6 +217,7 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
+            selection=definition["schema"] == SELECTED_SCHEMA,
         )
         if not same_json_value(rebuilt.definition(), definition):
             raise bad()

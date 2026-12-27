@@ -169,14 +169,26 @@ class WorkshopSkills:
     def definition(self):
         return json.loads(self._definition)
 
-    def terms(self, char_id, *, phase, level, recipe):
+    def terms(self, char_id, *, phase, level, recipe, selection=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
+        if selection is not None:
+            from terralocal.server.gamedata.building_workshop_selection import SelectionCatalog
+
+            if (type(selection) is not SelectionCatalog or selection.workshop is not self.workshop
+                    or selection.data_hash != self.staff.data_hash
+                    or selection.display_factor != self.staff.display_factor):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "指定材料来源与当前加工技能不匹配", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
         unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
         for buff in buffs:
             effect = self.supported.get(buff["buffId"])
+            if effect is None and selection is not None and buff["buffId"] in selection.rules:
+                picked = selection.quote(buff["buffId"], recipe.id)
+                if not picked["selected"]:
+                    continue
+                effect = Skill((recipe.formula_type,), None, Fraction(0), "REDUCE", 1, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501

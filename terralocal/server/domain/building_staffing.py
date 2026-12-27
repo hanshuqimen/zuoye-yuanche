@@ -281,6 +281,19 @@ def assign_native(ctx, slot_id, positions):
                 and getattr(ctx.data, 'building_workshop_skill_catalog', None) is not None
                 and not workshop_state.enabled(last.definition['production'])):
             workshop.adopt(ctx, reason='Ordinary workshop assignment adopts the fixed instant consumer: ' + slot_id)
+        last, _ = morale.history(ctx)
+        selection = getattr(ctx.data, 'building_workshop_selection_catalog', None)
+        if (selection is not None and workshop_state.enabled(last.definition.get('production'))
+                and not workshop_state.selection_enabled(last.definition['production'])):
+            needs_selection = False
+            for ident in positions:
+                if ident == -1:
+                    continue
+                op = ctx.operator(ident)
+                buffs = _source(ctx.data).active_buffs(op.char_id, phase=op.evolve_phase, level=op.level, room_id='WORKSHOP')
+                needs_selection = needs_selection or any(buff['buffId'] in selection.rules for buff in buffs)
+            if needs_selection:
+                workshop.adopt(ctx, reason='Ordinary workshop assignment binds specified materials: ' + slot_id, selection=True)
     return assign(ctx, slot_id, positions)
 
 

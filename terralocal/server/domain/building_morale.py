@@ -450,6 +450,14 @@ def refresh(ctx):
         return False
     last, observed = _observe(ctx, last, frame)
     point, current_frame = read(ctx, last, frame)
+    from terralocal.server.domain import building_workshop_adoption as workshop
+
+    adopted = workshop.bind_current_selection(ctx, last, point, current_frame)
+    if adopted is not None:
+        last = adopted
+        frame = _unpack(_source(ctx.data), last.definition['frame'])
+        point, current_frame = read(ctx, last, frame)
+        observed = True
     balances = {ident: worker['ap'] for ident, worker in current_frame['workers'].items()}
     _, bindings, after, members = _capture(ctx, last.definition, balances=balances, allow_new_zero=True)
     definition = _definition(bindings, after, members, last.definition['reason'],
