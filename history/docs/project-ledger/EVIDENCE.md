@@ -3012,3 +3012,15 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-26 采集投影
 
 `.cache/building-meeting-wire-20261226/validation-summary-v1.json`汇总11新/5旧全部通过；`actual-wire-v1/verification.json`为5请求全200、149表/cold/本地SQL与源保存证据；`clear-contract-v1.json`仅明文声明，枚举值未获证。
+
+
+## 2026-12-26 采集投影上传回执
+
+2026-12-26采集投影源码d680307已由PR #7合入公开mainb762992，16检查及V0775请求通过；正常生成/领取和完整原版验收仍未完。
+
+25成功上传项/26调用含一次传输失败单项重试；无下载校验。回执.cache/building-meeting-wire-20261226/public-checkpoint-wire-v1/publication-result.json，细节见[阶段报告](../building-meeting-wire-2026-12-26.md)。
+
+
+## 2026-12-26 自有线索回收
+
+[阶段报告](../building-meeting-recycle-2026-12-26.md)：41不同检查/11Python静态及V07718 ASGI通过，0085/150表、每次5信用与完整回滚/重启一致性；原版及正常生成仍未完成。证据.cache/building-meeting-recycle-20261226/validation-summary-v1.json，失败现场及旧夹具只读证明保留。

@@ -43,10 +43,13 @@ def validated(data, account_id, owner_uid, base, changes, get, event_ids):
 
         def transitions(cut):
             nonlocal values, at, cursor
-            operations = [(row.sequence, 0, row.sequence, 'EXCHANGE', row) for row in exchanges if row.board_cut == cut]
-            operations += [(row.exchange_cut, 1, row.sequence, 'GIFT', row) for row in base.gifts.outgoing if row.board_cut == cut]
-            for _, _, _, kind, row in sorted(operations, key=lambda value: value[:3]):
-                timestamp = row.started_at if kind == 'EXCHANGE' else row.sent_at
+            operations = [(row.sequence, 0, row.started_at, 'EXCHANGE', row.sequence, row)
+                for row in exchanges if row.board_cut == cut]
+            operations += [(row.exchange_cut, 1, row.sent_at, 'GIFT', row.sequence, row)
+                for row in base.gifts.outgoing if row.board_cut == cut]
+            operations += [(row.exchange_cut, 1, row.recycled_at, 'RECYCLE', row.sequence, row)
+                for row in base.recycles if row.board_cut == cut]
+            for _, _, timestamp, kind, _, row in sorted(operations, key=lambda value: value[:5]):
                 if timestamp < at:
                     raise bad()
                 values = visible(values, entries, timestamp)
@@ -57,10 +60,10 @@ def validated(data, account_id, owner_uid, base, changes, get, event_ids):
                     consumed.update(values.values())
                     values, cursor = {}, cursor + 1
                 else:
-                    if (row.exchange_cut != cursor or row.original_clue_id in values.values()
-                            or row.original_clue_id in consumed):
+                    ident = row.original_clue_id if kind == 'GIFT' else row.clue_id
+                    if row.exchange_cut != cursor or ident in values.values() or ident in consumed:
                         raise bad()
-                    consumed.add(row.original_clue_id)
+                    consumed.add(ident)
                 at = timestamp
 
         transitions(0)
@@ -95,7 +98,8 @@ def validated(data, account_id, owner_uid, base, changes, get, event_ids):
             at = row.changed_at
             expected.add(row.event_id)
             transitions(row.sequence)
-        if expected != set(event_ids) or cursor != len(exchanges) or consumed != base.exchange.consumed | base.sent_ids:
+        if (expected != set(event_ids) or cursor != len(exchanges)
+                or consumed != base.exchange.consumed | base.sent_ids | base.recycled_ids):
             raise bad()
         return SimpleNamespace(values=values, changes=changes, at=at, entries=entries)
     except (DomainError, ValueError, TypeError, KeyError, AttributeError) as error:
@@ -133,7 +137,7 @@ def put(ctx, clue_id):
     if type(clue_id) is not str or not clue_id or len(clue_id) > 128:
         raise DomainError('BUILDING_MEETING_CLUE_ID_INVALID', '上板需要明确的线索实例ID', 400)
     item = base.board.entries.get(clue_id)
-    if item is None or clue_id in base.exchange.consumed | base.sent_ids:
+    if item is None or clue_id in base.exchange.consumed | base.sent_ids | base.recycled_ids:
         raise DomainError('BUILDING_MEETING_CLUE_NOT_OWNED', '线索未由当前账号领取', 409)
     Stock._available(item, ctx.now)
     if item.type not in rules.types:

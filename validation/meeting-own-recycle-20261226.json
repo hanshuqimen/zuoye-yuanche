@@ -1,0 +1,267 @@
+{
+  "passed": true,
+  "distinct_passed": 41,
+  "new_distinct_checks": 36,
+  "affected_old_checks": 5,
+  "executions": 50,
+  "execution_statuses": {
+    "failed": 9,
+    "passed": 41
+  },
+  "runs": [
+    "recycle-core-v1",
+    "recycle-core-fix-v2",
+    "recycle-recovery-v1",
+    "recycle-new-boundaries-v1",
+    "affected-regression-v1",
+    "affected-fixture-fix-v2"
+  ],
+  "checks": [
+    {
+      "id": "tests.test_building_clue_recycle.test_recycle_retires_own_source_pays_matched_credit_and_preserves_original_receipts[DAILY]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_recycle_retires_own_source_pays_matched_credit_and_preserves_original_receipts[SEARCH]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_recycle_releases_capacity_at_claim_cut_even_in_the_same_second",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_placed_clue_requires_take_back_and_received_pending_foreign_and_missing_are_not_recyclable",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body0]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body1]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body2]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body3]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body4]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_native_contract_rejects_coercion_aliases_and_caller_selected_rewards[body5]",
+      "status": "passed",
+      "run": "recycle-core-fix-v2"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_concurrent_retirement_commands_have_one_winner_and_one_credit_source[recycle-recycle]",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_concurrent_retirement_commands_have_one_winner_and_one_credit_source[send-recycle]",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_credit_failure_or_later_failure_rolls_back_every_table_and_both_users[overflow]",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_credit_failure_or_later_failure_rolls_back_every_table_and_both_users[after-command]",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_held_peer_types_and_auto_gift_do_not_resurrect_a_recycled_instance",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_idempotency_is_stable_across_login_but_new_native_session_sequence_is_not_repaid",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_board_exchange_and_interleaved_gift_recycle_cuts_survive_shared_timestamps",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle.test_new_recycle_rejects_clock_rewind_while_cached_success_remains_valid",
+      "status": "passed",
+      "run": "recycle-core-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_full_user_all_tables_and_cached_response_survive_cold_runtime",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[amount]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[catalog]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[owner]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[claim-cut]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[board-cut]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[exchange-cut]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[timestamp]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[event-payload]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[orphan-event]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[orphan-row]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[missing-table]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_corrupt_recycle_sources_are_refused_before_startup_changes_any_table[wrong-stamp]",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_0084_upgrade_adds_one_empty_table_preserving_all_old_rows_and_clues",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_failed_0084_recycle_ddl_rolls_back_all_rows_and_version",
+      "status": "passed",
+      "run": "recycle-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_live_command_refuses_a_downgraded_stamp_without_adding_incompatible_facts",
+      "status": "passed",
+      "run": "recycle-new-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_rebound_event_cannot_make_one_source_both_recycled_and_otherwise_consumed[gift]",
+      "status": "passed",
+      "run": "recycle-new-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_rebound_event_cannot_make_one_source_both_recycled_and_otherwise_consumed[exchange]",
+      "status": "passed",
+      "run": "recycle-new-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_clue_gift_boundaries.test_send_and_exchange_order_at_same_board_cut_retires_only_their_own_instances",
+      "status": "passed",
+      "run": "affected-regression-v1"
+    },
+    {
+      "id": "tests.test_building_clue_gift_recovery.test_both_full_users_and_gift_receipts_survive_cold_and_a_new_local_sql_copy",
+      "status": "passed",
+      "run": "affected-regression-v1"
+    },
+    {
+      "id": "tests.test_building_meeting_exchange_recovery.test_0079_migration_keeps_all_old_rows_and_adds_two_empty_exchange_tables",
+      "status": "passed",
+      "run": "affected-fixture-fix-v2"
+    },
+    {
+      "id": "tests.test_building_meeting_collection_save.test_failed_0083_stamp_migration_preserves_all_old_rows_and_does_not_adopt",
+      "status": "passed",
+      "run": "affected-regression-v1"
+    },
+    {
+      "id": "tests.test_building_meeting_collection_wire.test_existing_claimed_stock_and_board_are_merged_with_collection_fields",
+      "status": "passed",
+      "run": "affected-regression-v1"
+    }
+  ],
+  "ruff_python_files": 11,
+  "ruff_findings": 0,
+  "prior_failures_preserved": true,
+  "eight_initial_test_expectation_failures": true,
+  "one_preexisting_invalid_0079_fixture_failure_confirmed_against_HEAD": true,
+  "initial_truncated_diagnostic_included_ended_qa_fixture_repr": true,
+  "later_diagnostic_export_whitelist_only": true,
+  "actual_data": {
+    "passed": true,
+    "revision": "0085_building_clue_recycle",
+    "tables": 150,
+    "asgi_requests": 18,
+    "matched_recycle_credit": 5,
+    "retirements": 2,
+    "full_deltas": true,
+    "same_second_capacity": true,
+    "cached_retry_no_sql_write": true,
+    "recycled_foreign_boarded_invalid_and_overflow_rejected": true,
+    "overflow_and_after_command_full_sql_rollback": true,
+    "0084_all_old_rows_preserved": true,
+    "cold_new_local_sql_complete_user_and_all_tables_equal": true,
+    "original_source_sql_unchanged": true,
+    "room_and_original_clues_explicit_qa": true,
+    "natural_generation": false,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "revision": "0085_building_clue_recycle",
+  "natural_generation": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "0ef04d97d56a2cdb0b066ff67cf31c155ab9f01c",
+  "old_exe_schema": "0042_squad_templates"
+}
