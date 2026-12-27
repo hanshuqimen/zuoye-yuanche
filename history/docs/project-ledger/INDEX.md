@@ -2260,3 +2260,15 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 ## 2026-12-27 指定材料来源与预算缺口
 
 指定材料选择来源已验待上传：29新/1关联旧共30检查、4Python静态，V077两条规则×68配方136纯报价仅3命中/0零成本；晶体元件无配方不补造。26当前设施关卡条件满足，57/58关卡锁定，旧完整user及151表保持。玩家效果尚未启用，82/23及旧v8身份保持，完整目标ACTIVE。[阶段报告](../building-workshop-selection-2026-12-27.md)。证据.cache/building-workshop-budget-20261227/validation-summary-v1.json；明文类型、材料双向引用、当前开放条件和136纯报价均在该阶段目录，0玩家启用。
+
+
+## 2026-12-27 指定材料来源上传回执
+
+指定材料选择来源源码4e3609e已据实际26个blob/tree/commit/分支及PR #14合并回执公开至main2279d79/treec2eaaf3，检查点c76e7b7/codex/workshop-selection-4e3609e保留，父146eafd，无强推。1797自有文件/589源码提交/5310126字节历史包，27新Git对象/17新blob经路径和凭据样式审查，26项均一次成功。29新/1受影响旧共30不同检查和4Python静态通过，V077两条规则乘68配方136纯报价3命中/133不命中/0零成本；晶体元件无配方保持空引用。26当前设施/关卡条件合格，57/58按各自关卡条件锁定，没有据目录存在默认开放。旧完整user、全部151表及源SQL保持，0新ASGI/Android/EXE，schema0086保持；原82/23和v8身份未变。仅来源解析/纯报价完成，两条技能玩家效果、独立扩展上下文、AP/钱包/收据和客户端预览仍未接；当前WORKSHOP buff仍中性。人工零成本边界不能推广为真实版本规则，其他21特殊技能/特殊心情/任务/正常线索/其他模式及最新发行/Golden/断网/两小时/性能/HarmonyOS完整成熟目标保持ACTIVE，旧EXE0042不含近期源码。只读REA明文声明及匹配表，没有受保护方法恢复、文件SHA、下载校验或下载恢复；仅实际上传/合并及Git元数据。晚到回执文档随下一实质检查点保存，不循环提交纯回执。
+
+回执：.cache/building-workshop-budget-20261227/public-checkpoint-selection-v1/publication-result.json。[阶段报告](../building-workshop-selection-2026-12-27.md)。
+
+
+## 2026-12-27 指定材料玩家事务与CostFormula
+
+指定材料玩家事务已验待上传：35新/4关联旧共39检查、18Python静态通过。V077两实际角色0AP经宿舍恢复，14游戏/3管理请求4加工、成本字段/完整delta/防重/151表回滚和cold/新本地SQL通过；272技能计算覆盖精零精一，精二附带未知效果明确拒绝。v8内独立context-v2及plan/receipt-v2，旧82/23、v1与151表保持。原版/新EXE及其他特殊规则和完整目标仍ACTIVE。[阶段报告](../building-workshop-selected-2026-12-27.md)。证据.cache/building-workshop-selected-20261227/validation-summary-v1.json，272矩阵、实际角色宿舍恢复、14游戏/3管理请求及独立恢复检查均在该目录。

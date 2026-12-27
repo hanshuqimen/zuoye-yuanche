@@ -1,0 +1,295 @@
+{
+  "passed": true,
+  "distinct_passed": 39,
+  "new_distinct_checks": 35,
+  "affected_old_checks": 4,
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[000]-build-3]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[000]-high-7]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[000]-skill-2]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[100]-skill-1]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[100]-build-4]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_native_assignment_and_material_transaction_apply_exact_selected_cost_only[workshop_formula_cost5[100]-high-8]",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_first_native_assignment_can_bind_both_versions_without_refilling_ap",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_cached_and_concurrent_processing_keep_one_plan_one_debit_and_one_receipt",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_reduced_cost_budget_is_used_before_request_rejection",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_in_room_growth_binds_selection_before_new_qualification_without_rewriting_old_receipt",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_admin_binding_requires_session_csrf_one_audit_and_preserves_other_consumers",
+      "status": "passed",
+      "run": "selected-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_specified_cost_field_changes_with_assignment_and_clears_on_release_without_read_writes[workshop_formula_cost5[000]-formulas0]",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected.test_specified_cost_field_changes_with_assignment_and_clears_on_release_without_read_writes[workshop_formula_cost5[100]-formulas1]",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_admin_adoption_requires_csrf_is_audited_once_and_inspection_never_writes",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_two_dorm_reservations_and_later_unplacement_allow_zero_stock_without_breaking_old_receipts",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selection.test_sources_are_immutable_and_existing_fixed_skill_identity_and_player_refusal_are_preserved",
+      "status": "passed",
+      "run": "projection-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_cold_new_local_sql_and_cached_player_receipt_keep_all_tables_and_complete_user",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[selection-hash]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[plan-schema]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[receipt-schema]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[trace-bool]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[response]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[extra-plan-field]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[ap-selection-hash]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[ap-selection-missing]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[ap-selection-downgrade]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[ap-event]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[craft-event]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[before-reference]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[missing-input]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[missing-craft]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_changed_context_plan_or_receipt_is_rejected_before_startup_writes[wrong-owner]",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_ap_append_fault_rolls_back_wallet_both_histories_and_protocol_then_same_key_succeeds",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_other_unsupported_workshop_statement_cannot_be_hidden_by_selection_binding",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_concurrent_different_intents_cannot_both_spend_the_same_last_selected_budget",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_matching_material_never_grants_a_locked_stage_condition",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_even_a_valid_legacy_plan_cannot_replace_selected_plan_with_identical_wallet_and_ap",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_loading_a_catalog_does_not_adopt_selected_inputs_on_startup_or_read",
+      "status": "passed",
+      "run": "selected-recovery-v1"
+    }
+  ],
+  "actual_data_pending": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "executions": 39,
+  "execution_statuses": {
+    "passed": 39
+  },
+  "runs": [
+    "selected-v1",
+    "projection-legacy-v1",
+    "selected-recovery-v1"
+  ],
+  "ruff_python_files": 18,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "game_asgi_requests": 14,
+    "game_statuses": {
+      "200": 11,
+      "409": 2,
+      "501": 1
+    },
+    "management_asgi_requests": 3,
+    "selected_recipes": [
+      "57",
+      "58",
+      "26"
+    ],
+    "successful_selected_crafts": 4,
+    "new_operator_initial_ap_zero_then_ordinary_dorm_recovery": true,
+    "explicit_qa_clock_advance_seconds": 54000,
+    "direct_ap_refill": false,
+    "native_url_auto_context_adoption": true,
+    "costFormula_exact_ids_and_raw_unit": true,
+    "exact_wallet_ap_primary_secondary_and_full_delta": true,
+    "cached_retry_no_reroll": true,
+    "stage_lock_and_unknown_real_phase_two_refuse_without_writes": true,
+    "late_fault_all_151_tables_rollback_and_same_key_retry": true,
+    "cold_and_new_local_sql_complete_user_all_tables": true,
+    "all_prior_immutable_and_other_accounts_preserved_except_explicit_global_qa_clock": true,
+    "source_sql_unchanged": true,
+    "explicit_qa_roster_materials_and_later_stage_prerequisites": true,
+    "base_fixed_catalog_supported": 82,
+    "base_fixed_catalog_unsupported": 23,
+    "selected_consumer_rules": 2,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "terms_matrix": {
+    "passed": true,
+    "terms_quotes": 272,
+    "matched_selected": 6,
+    "unselected": 266,
+    "phase_profiles": [
+      0,
+      1
+    ],
+    "phase_two_profiles_explicitly_rejected": [
+      {
+        "char_id": "char_4164_tecno",
+        "code": "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED"
+      },
+      {
+        "char_id": "char_4207_branch",
+        "code": "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED"
+      }
+    ],
+    "all_positive_cost": true,
+    "base_fixed_hash_unchanged": true,
+    "player_requests": 0,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "scope": "versioned fixed-and-specified positive full-budget player processing with CostFormula field only",
+  "player_activation": true,
+  "specified_material_consumer_rules": 2,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "other_special_rules_unimplemented": 21,
+  "full_workshop_buff_projection": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "all_workshop_rules_complete": false,
+  "source_commit": "720b173cb86d73f8c53389a03912de684c2dbb03",
+  "old_exe_schema": "0042_squad_templates"
+}

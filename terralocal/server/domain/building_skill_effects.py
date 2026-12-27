@@ -37,15 +37,21 @@ def _highest(values, key, amount):
     values[key] = max(values[key], amount) if key in values else amount
 
 
-def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False):
+def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
+            workshop_selection_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
-    if type(require_complete) is not bool or type(workshop_enabled) is not bool or type(qualifications) is not dict:
+    if (type(require_complete) is not bool or type(workshop_enabled) is not bool
+            or type(workshop_selection_enabled) is not bool or type(qualifications) is not dict
+            or workshop_selection_enabled and not workshop_enabled):
         raise _bad()
     workshop = getattr(data, 'building_workshop_skill_catalog', None) if workshop_enabled else None
     if workshop_enabled and (workshop is None or workshop.staff.hash != source.staff.hash):
         raise DomainError('BUILDING_WORKSHOP_SOURCE_REQUIRED', '加工消费者需要同一版本的独立技能来源', 501)
+    selected = getattr(data, 'building_workshop_selection_catalog', None) if workshop_selection_enabled else None
+    if workshop_selection_enabled and (selected is None or selected.workshop is not workshop.workshop):
+        raise DomainError('BUILDING_WORKSHOP_SELECTION_SOURCE_REQUIRED', '指定材料消费者需要匹配选择来源', 501)
     rules = data.building_morale_rules
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
@@ -79,6 +85,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 continue
             if workshop is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in workshop.supported:
                 continue  # Instant fixed terms are consumed by a separately bound processing transaction.
+            if selected is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in selected.rules:
+                continue  # Only the explicitly versioned selection consumer may skip these instant terms.
             effects = source.effects(buff['buffId'])
             if effects is None:
                 unsupported.append((ident, buff['buffId']))
