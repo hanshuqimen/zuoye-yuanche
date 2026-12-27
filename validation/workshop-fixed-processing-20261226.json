@@ -1,0 +1,382 @@
+{
+  "passed": true,
+  "distinct_passed": 79,
+  "new_distinct_checks": 78,
+  "affected_old_checks": 1,
+  "executions": 79,
+  "execution_statuses": {
+    "passed": 79,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_relative_bonus_uses_recipe_base_and_not_absolute_percentage_points",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_distinct_groups_add_bonuses_and_free_gold_without_changing_base_ap",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_newly_unlocked_skill_replaces_earlier_group_instead_of_stacking",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_category_and_original_cost_conditions_use_unmodified_recipe_units",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a2\\u7684\\u914d\\u65b9\\u5168\\u90e8-1\\u5fc3\\u60c5\\u6d88\\u8017-2-1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a4\\u7684\\u914d\\u65b9\\u5168\\u90e8-2\\u5fc3\\u60c5\\u6d88\\u8017-4-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a4\\u4ee5\\u4e0a\\u7684\\u914d\\u65b9\\u5168\\u90e8-2\\u5fc3\\u60c5\\u6d88\\u8017-8-6]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a4\\u4ee5\\u4e0a\\u7684\\u914d\\u65b9\\u5168\\u90e8\\u9664\\u4ee54\\u5fc3\\u60c5\\u6d88\\u8017-8-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u76f8\\u5e94\\u914d\\u65b9\\u7684\\u5fc3\\u60c5\\u6d88\\u8017\\u6052\\u5b9a\\u4e3a3-8-3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u76f8\\u5e94\\u914d\\u65b9\\u5168\\u90e8+2\\u5fc3\\u60c5\\u6d88\\u8017-8-10]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a4\\u7684\\u914d\\u65b9\\u5168\\u90e8-2\\u5fc3\\u60c5\\u6d88\\u8017-8-8]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cost_modifiers_are_exact_and_thresholds_do_not_use_room_manpower_factor[\\u5fc3\\u60c5\\u6d88\\u8017\\u4e3a4\\u4ee5\\u4e0a\\u7684\\u914d\\u65b9\\u5168\\u90e8-2\\u5fc3\\u60c5\\u6d88\\u8017-2-2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_multiple_cost_modifiers_are_not_silently_given_an_unverified_order",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_unknown_or_ambiguous_complete_statements_never_apply_only_the_known_prefix[\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u63d0\\u534780%\\uff1b\\u5982\\u679c\\u5176\\u4ed6\\u5e72\\u5458\\u5728\\u5bbf\\u820d\\uff0c\\u5219\\u989d\\u5916\\u63d0\\u534710%]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_unknown_or_ambiguous_complete_statements_never_apply_only_the_known_prefix[\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u63d0\\u534780%\\uff0c\\u540c\\u65f6\\u6bcf2\\u6b21\\u5931\\u8d25\\u6062\\u590d1\\u5fc3\\u60c5]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_unknown_or_ambiguous_complete_statements_never_apply_only_the_known_prefix[\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u989d\\u5916\\u63d0\\u534740%]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_unknown_or_ambiguous_complete_statements_never_apply_only_the_known_prefix[\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u63d0\\u534780%\\uff0c\\u540c\\u65f6\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u63d0\\u534720%]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_unknown_or_ambiguous_complete_statements_never_apply_only_the_known_prefix[\\u526f\\u4ea7\\u54c1\\u7684\\u4ea7\\u51fa\\u6982\\u7387\\u63d0\\u53471001%]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_mismatched_declared_targets_and_non_workshop_buffs_are_not_compiled",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_separate_catalog_is_immutable_and_does_not_change_legacy_global_skill_identity",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_cross_source_recipe_and_version_mismatch_are_rejected_and_optional_absence_stays_absent",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_fixed_skills.test_negative_cost_is_rejected_and_probability_is_bounded_as_a_probability",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_generated_results_are_saved_once_and_replay_exactly_without_drawing_again",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_exhaustive_success_tickets_match_exact_rational_probability",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_all_weighted_tickets_select_the_declared_counts_and_both_interval_edges",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_last_sufficient_craft_may_end_at_zero_and_unrelated_worker_ap_is_preserved",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_control_hourly_discount_does_not_reduce_instant_processing_cost",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_same_item_input_output_and_secondary_keep_gross_payment_independent_of_net_delta",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_zero_probability_has_no_outcome_draw_and_cannot_replay_a_hidden_outcome",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace0]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace1]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace2]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace3]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace4]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace5]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace6]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace7]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace8]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace9]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace10]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace11]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[trace12]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_internal_tickets_are_rejected_without_mutating_inputs[not-an-internal-list]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_unbound_budget_or_activity_rules_fail_before_any_random_draw[insufficient]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_unbound_budget_or_activity_rules_fail_before_any_random_draw[tired]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_unbound_budget_or_activity_rules_fail_before_any_random_draw[cross-tired]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_unbound_budget_or_activity_rules_fail_before_any_random_draw[zero-cost]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_unbound_budget_or_activity_rules_fail_before_any_random_draw[stopped]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[bool-count]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[zero-count]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[fractional-count]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[qualification]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[missing-worker]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[version]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_invalid_sources_or_inputs_are_not_converted_to_success[both-random-sources]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_complete_json_plan_replays_without_invoking_the_random_generator",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[schema]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[extra]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[policy]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[data-version]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[skill-version]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[recipe-version]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[worker-id]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[active-buff]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[probability]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[ap-debit]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[gross-debit]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[primary]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[secondary]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[inventory-delta]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[frame-after]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[noncanonical-ap]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[bool-ap]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[wrong-qualification]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[invalid-ticket]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_corrupt_complete_plan_is_rejected_instead_of_trusting_stored_derived_fields[non-dict]",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_materialization_limit_rejects_oversized_batch_before_randomness",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_processing_recovery.test_player_request_cannot_supply_internal_tickets_or_qualification_fields",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_complete_view_all_tables_and_receipts_survive_cold_and_new_local_sql",
+      "status": "passed"
+    }
+  ],
+  "runs": [
+    "fixed-core-v1",
+    "replay-core-v1",
+    "runtime-compat-v1"
+  ],
+  "ruff_python_files": 8,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "workshop_skills": 105,
+    "fixed_supported": 82,
+    "explicitly_unsupported": 23,
+    "pure_plans_and_json_replays": 68,
+    "by_category": {
+      "F_BUILDING": 11,
+      "F_EVOLVE": 39,
+      "F_SKILL": 2,
+      "F_ASC": 16
+    },
+    "legacy_supported": 216,
+    "legacy_unsupported": 539,
+    "legacy_catalog_unchanged": true,
+    "existing_complete_user_unchanged": true,
+    "all_tables_unchanged": 151,
+    "qa_qualification_ap_and_fixed_rolls": true,
+    "native_client_acceptance": false,
+    "player_staffed_transactions_enabled": false,
+    "new_http_requests": 0,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "actual_complete_plan_replay": {
+    "passed": true,
+    "existing_qa_full_plan_replays": 68,
+    "fresh_random_draws": 0,
+    "new_http_requests": 0,
+    "all_tables_unchanged": 151,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "native_client_acceptance": false
+  },
+  "schema": "0086 unchanged",
+  "scope": "separate fixed workshop skills and pure sufficient-positive-AP processing plans only",
+  "player_staffed_transactions_enabled": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "source_commit": "154372e771fb618c9371037a7c9c9f6c191f5a59",
+  "old_exe_schema": "0042_squad_templates"
+}
