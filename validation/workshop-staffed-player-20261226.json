@@ -1,0 +1,313 @@
+{
+  "passed": true,
+  "distinct_passed": 50,
+  "new_distinct_checks": 47,
+  "affected_old_checks": 3,
+  "executions": 53,
+  "execution_statuses": {
+    "passed": 51,
+    "failed": 2
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_player.test_all_material_categories_pay_exactly_and_atomically_save_primary_secondary_and_ap[build]",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_all_material_categories_pay_exactly_and_atomically_save_primary_secondary_and_ap[skill]",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_all_material_categories_pay_exactly_and_atomically_save_primary_secondary_and_ap[chip]",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_all_material_categories_pay_exactly_and_atomically_save_primary_secondary_and_ap[high]",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_cached_retry_keeps_identical_results_and_never_draws_or_charges_again",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_concurrent_same_key_has_one_craft_one_ap_input_and_one_random_plan",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_gross_input_shortage_cannot_be_funded_by_primary_or_secondary_output",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_output_overflow_rolls_back_payment_ap_outputs_and_both_histories",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_failure_after_ap_append_rolls_back_every_table_and_same_key_can_retry",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_first_native_workshop_assignment_adopts_v8_once_then_crafts_without_admin_step",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "strict-reference-v3"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_later_stationing_and_growth_do_not_change_the_old_processing_qualification_or_cut",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_unstaffed_and_staffed_receipts_coexist_at_their_real_staff_cuts[False]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_unstaffed_and_staffed_receipts_coexist_at_their_real_staff_cuts[True]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[before-id]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[after-id]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[trace]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[probability]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[gross]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[secondary]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[response]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[policy]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-after]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-source]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-event]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[craft-event]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[missing-craft]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[missing-ap]",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[wrong-owner]",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[room-cut]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[staff-cut]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[times]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[orphan-processing-command]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_fixed_cost_reduction_and_gold_waiver_reach_real_wallet_and_ap_transaction",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_unqualified_or_unverified_requests_leave_every_table_and_randomness_untouched[insufficient-ap]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_unqualified_or_unverified_requests_leave_every_table_and_randomness_untouched[tired]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_unqualified_or_unverified_requests_leave_every_table_and_randomness_untouched[zero-cost]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_unqualified_or_unverified_requests_leave_every_table_and_randomness_untouched[low-star]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_rules.test_unqualified_or_unverified_requests_leave_every_table_and_randomness_untouched[low-room]",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_complete_view_all_tables_and_receipts_survive_cold_and_new_local_sql",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_staffed_workshop_is_not_silently_treated_as_empty_or_paid_without_its_skill_consumer",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_consumer_wire.test_admin_adoption_requires_csrf_is_audited_once_and_inspection_never_writes",
+      "status": "passed",
+      "run": "recovery-rules-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_boundaries.test_concurrent_distinct_keys_cannot_spend_the_same_last_ap",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_boundaries.test_craft_closes_elapsed_joint_work_before_only_debiting_its_own_worker",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_boundaries.test_invalid_first_native_assignment_cannot_commit_automatic_adoption_or_foreign_operator",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_boundaries.test_rewound_clock_cannot_repeat_or_reverse_a_successful_craft",
+      "status": "passed",
+      "run": "guard-fix-boundaries-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-reference-list]",
+      "status": "passed",
+      "run": "strict-reference-v3"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[command-reference-list]",
+      "status": "passed",
+      "run": "strict-reference-v3"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_account_scoped_retry_after_new_login_reuses_the_saved_plan_without_another_debit",
+      "status": "passed",
+      "run": "intent-logins-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_same_key_cannot_be_reused_for_a_different_batch_intent",
+      "status": "passed",
+      "run": "intent-logins-v1"
+    }
+  ],
+  "runs": [
+    "player-v1",
+    "recovery-rules-v1",
+    "guard-fix-boundaries-v2",
+    "strict-reference-v3",
+    "intent-logins-v1"
+  ],
+  "ruff_python_files": 13,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "tables": 151,
+    "schema": "0086 unchanged",
+    "asgi_requests": 10,
+    "statuses": {
+      "200": 8,
+      "400": 1,
+      "409": 1
+    },
+    "matched_categories": 4,
+    "successful_crafts": 5,
+    "first_four_batches_times": 2,
+    "exact_wallet_ap_primary_secondary_and_full_delta": true,
+    "cached_retry_no_reroll": true,
+    "gross_shortage_no_reroll": true,
+    "after_ap_failure_all_tables_rollback_and_same_key_retry": true,
+    "cold_and_new_local_sql_all_tables_and_full_user": true,
+    "all_prior_immutable_and_other_account_rows_preserved": true,
+    "source_sql_unchanged": true,
+    "explicit_qa_rooms_roster_ap_stage_qualifications_and_fixed_tickets": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "scope": "fixed-skills positive full-budget staffed synthesis and atomic AP/payment/results/receipts",
+  "schema": "0086 unchanged",
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "player_staffed_transactions_enabled": true,
+  "all_workshop_rules_complete": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "live_foreign_keys_blocked_two_corrupt_fixture_edits": true,
+  "closed_sql_corruption_cases_passed_without_weakening_product_constraints": true,
+  "source_commit": "5843cbb5de0e7d77f5737bd947544b9b8d2e0a29",
+  "old_exe_schema": "0042_squad_templates"
+}

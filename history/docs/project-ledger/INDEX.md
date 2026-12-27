@@ -1,5 +1,8 @@
 # 全部项目记录索引
 
+玩家固定正足额有干员材料事务已验证待上传：50不同检查、13Python静态；V077四类5加工/10 ASGI、准确扣款/AP/主副产物/完整delta、151表回滚/cold及新本地SQL通过。普通首次进驻可采用v8，特殊预算/23加工技能、家具及原版验收仍未完成。[范围](../building-workshop-player-2026-12-26.md)。
+
+
 加工消费者v8显式持久采用/管理API已验证待上传：42不同检查、15Python静态，V07710 ASGI/60秒联合结算/151表cold及本地SQL通过；原版URL进驻已接，瞬时加工AP/钱包事务及原版客户端验收仍未完。[范围](../building-workshop-consumer-2026-12-26.md)。
 
 
@@ -2223,3 +2226,13 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 加工站独立固定处理核心154372e已由PR #10合入公开mainaff00e0；79检查、V07782固定/23未支持及68配方完整重放通过，旧151表/完整user保持。玩家心情事务及有干员游戏接口仍未接，其他模式/成熟交付保持ACTIVE。
 
 回执.cache/building-workshop-staffed-20261226/public-checkpoint-staffed-core-v1/publication-result.json，31项均一次成功，无下载校验。[阶段报告](../building-workshop-staffed-2026-12-26.md)。
+
+
+## 2026-12-26 加工消费者v8上传回执
+
+加工消费者v8源码1c1d98e已由PR #11合入公开mainf39976f；42不同检查、V07710 ASGI及151表重启/本地SQL通过。显式采用/进驻/联合计时已接，玩家瞬时加工AP/钱包事务及原版验收仍未完，完整目标ACTIVE。
+
+回执.cache/building-workshop-consumer-20261226/public-checkpoint-consumer-v1/publication-result.json，36项均一次成功，无下载校验。[阶段报告](../building-workshop-consumer-2026-12-26.md)。
+
+
+- 玩家加工在途：[事务/来源设计](../building-workshop-player-2026-12-26.md)，首轮10新检查见.cache/building-workshop-player-20261226/player-v1/summary.json；仍需保存/跨切点/匹配版本验证。

@@ -270,6 +270,17 @@ def assign_native(ctx, slot_id, positions):
     last, _ = morale.history(ctx)
     if last is None:
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
+    if room.room_id == 'WORKSHOP':
+        positions = _positions(_source(ctx.data), room, positions)
+    if room.room_id == 'WORKSHOP' and any(ident != -1 for ident in positions):
+        from terralocal.server.domain import building_production_state as production
+        from terralocal.server.domain import building_workshop_adoption as workshop
+        from terralocal.server.domain import building_workshop_state as workshop_state
+
+        if (production.is_skilled(last.definition.get('production'))
+                and getattr(ctx.data, 'building_workshop_skill_catalog', None) is not None
+                and not workshop_state.enabled(last.definition['production'])):
+            workshop.adopt(ctx, reason='Ordinary workshop assignment adopts the fixed instant consumer: ' + slot_id)
     return assign(ctx, slot_id, positions)
 
 

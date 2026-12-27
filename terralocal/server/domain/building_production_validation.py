@@ -47,7 +47,12 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                 raise morale._bad()
             from terralocal.server.domain.building_skill_state import workshop_action
 
-            expected = workshop_action(data, frame, old['production'], value['members'], command['workshop'])
+            if type(command['workshop']) is dict and command['workshop'].get('op') == 'PROCESS':
+                from terralocal.server.domain.building_workshop_staffed import apply_command
+
+                expected = apply_command(data, previous, row, frame, rooms, get=get)
+            else:
+                expected = workshop_action(data, frame, old['production'], value['members'], command['workshop'])
         elif 'meeting_work' in command:
             if (set(command) != {'meeting_work'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])
