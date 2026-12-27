@@ -1975,6 +1975,27 @@ class AuditLog(Base):
     created_at: Mapped[int] = mapped_column(Integer)
 
 
+class BuildingWorkshopCraft(Base):
+    __tablename__ = 'building_workshop_crafts'
+    __table_args__ = (UniqueConstraint('account_id', 'sequence'),
+        CheckConstraint('sequence > 0 AND times > 0 AND processed_at >= 0 AND room_cut > 0 AND staff_cut >= 0'))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    catalog_hash: Mapped[str] = mapped_column(String(64))
+    formula_id: Mapped[str] = mapped_column(String(128))
+    times: Mapped[int] = mapped_column(Integer)
+    processed_at: Mapped[int] = mapped_column(Integer)
+    room_cut: Mapped[int] = mapped_column(Integer)
+    staff_cut: Mapped[int] = mapped_column(Integer)
+    room_version_id: Mapped[str] = mapped_column(ForeignKey('building_room_versions.id', ondelete='RESTRICT'))
+    staff_version_id: Mapped[str | None] = mapped_column(ForeignKey('building_staff_versions.id', ondelete='RESTRICT'), nullable=True)
+    event_id: Mapped[str] = mapped_column(ForeignKey('domain_events.id', ondelete='RESTRICT'), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+
+
 class BuildingClueGrant(Base):
     __tablename__ = 'building_clue_grants'
     __table_args__ = (UniqueConstraint('account_id', 'origin', 'source_ref'), UniqueConstraint('account_id', 'sequence'),

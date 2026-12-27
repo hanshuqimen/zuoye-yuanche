@@ -248,6 +248,7 @@ class StartupInputs:
         self.building_diy_catalog = self.data.building_diy_catalog if self.data else None
         self.building_staff_catalog = self.data.building_staff_catalog if self.data else None
         self.building_manufacture_catalog = self.data.building_manufacture_catalog if self.data else None
+        self.building_workshop_catalog = self.data.building_workshop_catalog if self.data else None
         self.building_trading_catalog = self.data.building_trading_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog
@@ -277,6 +278,9 @@ class StartupInputs:
         from terralocal.server.domain.building_meeting import preflight as meeting_preflight
 
         meeting_preflight(self.data, database_path)
+        from terralocal.server.domain.building_workshop import preflight as workshop_preflight
+
+        workshop_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)

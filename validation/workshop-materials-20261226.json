@@ -1,0 +1,478 @@
+{
+  "passed": true,
+  "distinct_passed": 81,
+  "new_distinct_checks": 78,
+  "affected_old_checks": 3,
+  "executions": 83,
+  "execution_statuses": {
+    "passed": 81,
+    "failed": 2
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_catalog.test_full_formula_kinds_costs_units_secondary_and_rank_are_retained",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_input_output_and_recipe_attributes_cannot_mutate_the_live_catalog",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[extra-field]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[wrong-id]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[kind]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[buff-kind]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[unknown-item]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[wrong-item-type]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[negative-cost]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[boolean-cost]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[zero-cost]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[duplicate-cost]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[unknown-room]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[high-room]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[many-rooms]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[duplicate-room]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[unknown-stage]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[boolean-rank]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[zero-rank]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[duplicate-stage]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[nan-rate]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[boolean-rate]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[high-rate]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[empty-secondary]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[duplicate-secondary]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[zero-weight]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[wrong-phase]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[boolean-factor]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_no_optional_workshop_input_does_not_advertise_material_processing",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[build]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[skill]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[chip]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[high]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body0]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body1]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body2]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body3]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body4]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body5]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body6]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[material]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[gold]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[output-overflow]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[gross-self-input]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[0-0-False]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[1-1-False]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[2-0-False]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[2-1-True]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[3-1-True]",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_completed_current_workshop_level_is_required",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_staffed_workshop_is_not_silently_treated_as_empty_or_paid_without_its_skill_consumer",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_failure_after_complete_craft_rolls_back_all_tables",
+      "status": "passed",
+      "run": "workshop-rollback-fixture-v2"
+    },
+    {
+      "id": "tests.test_building_workshop.test_concurrent_distinct_requests_cannot_spend_the_same_last_materials",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_shared_time_barrier_rejects_earlier_staff_changes_after_a_successful_craft",
+      "status": "passed",
+      "run": "workshop-core-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_complete_view_all_tables_and_receipts_survive_cold_and_new_local_sql",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[cost]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[main-output]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[secondary]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[mode]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[catalog]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[room-cut]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[staff-cut]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[room-id]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[times]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[event]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[orphan-event]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[orphan-receipt]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[missing-table]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[wrong-stamp]",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_0085_upgrade_adds_one_empty_table_and_preserves_all_existing_rows",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_failed_0085_ddl_preserves_all_old_rows_and_version",
+      "status": "passed",
+      "run": "workshop-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_ambiguous_or_invalid_declared_inputs_are_rejected_without_rewriting_them[null-item-type]",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_extra_room_count_and_level_both_apply_instead_of_only_workshop_level",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_catalog.test_bad_declared_cost_type_is_rejected_before_database_creation",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[future-time]",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_live_command_rejects_downgraded_schema_without_incompatible_receipts",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_recovery.test_historical_nonempty_staff_cut_stays_valid_when_worker_moves_after_crafting",
+      "status": "passed",
+      "run": "workshop-review-boundaries-v1"
+    },
+    {
+      "id": "tests.test_building_clue_recycle_recovery.test_full_user_all_tables_and_cached_response_survive_cold_runtime",
+      "status": "passed",
+      "run": "startup-regressions-v1"
+    },
+    {
+      "id": "tests.test_building_meeting_collection_wire.test_cold_start_keeps_the_complete_new_view_and_all_source_rows",
+      "status": "passed",
+      "run": "startup-regressions-v1"
+    },
+    {
+      "id": "tests.test_building_construction.test_runtime_exposes_versioned_catalog_without_initializing_a_base",
+      "status": "passed",
+      "run": "startup-regressions-v1"
+    },
+    {
+      "id": "tests.test_building_workshop.test_processing_preserves_existing_joint_office_production_and_ap_sources",
+      "status": "passed",
+      "run": "joint-source-integration-v2"
+    }
+  ],
+  "runs": [
+    "workshop-core-v1",
+    "workshop-recovery-v1",
+    "workshop-rollback-fixture-v2",
+    "workshop-review-boundaries-v1",
+    "startup-regressions-v1",
+    "joint-source-integration-v1",
+    "joint-source-integration-v2"
+  ],
+  "ruff_python_files": 12,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "revision": "0086_building_workshop",
+    "tables": 151,
+    "recipes_quoted": 68,
+    "recipe_categories": 4,
+    "successful_batches": 4,
+    "asgi_requests": 19,
+    "full_deltas": true,
+    "exact_inputs_gold_and_outputs": true,
+    "no_unstaffed_secondary_or_ap_cost": true,
+    "cached_retry_no_sql_write": true,
+    "all_rejected_intents_and_injected_failure_rollback": true,
+    "later_staff_history_does_not_rewrite_old_crafts": true,
+    "0085_old_rows_and_original_sql_preserved": true,
+    "cold_new_local_sql_complete_user_and_all_tables_equal": true,
+    "rooms_material_balances_and_stage_qualifications_explicit_qa": true,
+    "staffed_processing_implemented": false,
+    "furniture_decomposition_implemented": false,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "full_goal_complete": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "post_review_existing_save": {
+    "passed": true,
+    "existing_v077_receipts_and_full_view_valid_after_review": true,
+    "new_http_requests": 0,
+    "tables": 151,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "one_test_baseline_order_failure_preserved": true,
+  "actual_v1_one_power_room_qa_failure_zero_http": true,
+  "actual_v2_two_required_power_rooms": true,
+  "null_material_type_review_defect_fixed": true,
+  "post_review_tool_v1_missing_closing_failed_before_runtime": true,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "android_inputs": 0,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "existing_joint_v6_processing_integration_passed": true,
+  "joint_v1_missing_explicit_power_input_fixture_preserved": true,
+  "source_commit": "f7f493693f15617bb2376327cb8570917aaccc4a",
+  "old_exe_schema": "0042_squad_templates"
+}

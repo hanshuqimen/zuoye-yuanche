@@ -877,3 +877,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 2026-12-26采集投影源码d680307已由PR #7合入公开mainb762992，16检查及V0775请求通过；正常生成/领取和完整原版验收仍未完。
 
 25成功上传项/26调用含一次传输失败单项重试；无下载校验。回执.cache/building-meeting-wire-20261226/public-checkpoint-wire-v1/publication-result.json，细节见[阶段报告](../building-meeting-wire-2026-12-26.md)。
+
+
+## 2026-12-26 自有线索回收上传回执
+
+2026-12-26自有线索回收源码0ef04d9已由PR #8合入公开mainb87001c；41检查及V07718请求通过，正常生成/领取及完整原版验收仍未完。
+
+32上传项均一次成功，无下载校验。回执.cache/building-meeting-recycle-20261226/public-checkpoint-recycle-v1/publication-result.json，细节见[阶段报告](../building-meeting-recycle-2026-12-26.md)。
