@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "schema_unchanged": "0084_building_meeting_collection",
+  "distinct_passed": 16,
+  "new_distinct_passed": 11,
+  "related_old_distinct_passed": 5,
+  "runs": {
+    "wire-entry-v1": {
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    "wire-boundaries-v1": {
+      "exit_code": 0,
+      "passed": 8,
+      "failed": 0
+    },
+    "wire-legacy-regression-v1": {
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "passed_test_ids": [
+    "tests.test_building_hire_save.test_native_refresh_debits_one_contact_preserves_delta_and_reuses_the_cached_result",
+    "tests.test_building_meeting_collection_save.test_cold_start_preserves_complete_user_pool_ap_and_all_rows",
+    "tests.test_building_meeting_collection_save.test_durable_progress_caps_once_and_stops_ap_without_granting_inventory",
+    "tests.test_building_meeting_collection_wire.test_a_mutation_restates_the_whole_dynamic_room_without_an_intermediate_sync",
+    "tests.test_building_meeting_collection_wire.test_cold_start_keeps_the_complete_new_view_and_all_source_rows",
+    "tests.test_building_meeting_collection_wire.test_existing_claimed_stock_and_board_are_merged_with_collection_fields",
+    "tests.test_building_meeting_collection_wire.test_full_pool_stops_wire_work_without_changing_clue_stocks_or_credit_flags",
+    "tests.test_building_meeting_collection_wire.test_full_view_projects_exact_source_into_typed_progress_speed_and_time",
+    "tests.test_building_meeting_collection_wire.test_no_adoption_retains_the_previous_room_path_and_does_not_create_a_source",
+    "tests.test_building_meeting_collection_wire.test_pause_resume_keeps_fractional_save_and_does_not_bank_idle_time",
+    "tests.test_building_meeting_collection_wire.test_readonly_projection_uses_future_point_without_writing_cursor_or_sources",
+    "tests.test_building_meeting_collection_wire.test_tired_rate_and_state_follow_the_explicit_saved_policy[False]",
+    "tests.test_building_meeting_collection_wire.test_tired_rate_and_state_follow_the_explicit_saved_policy[True]",
+    "tests.test_building_meeting_collection_wire.test_zero_rate_running_room_does_not_become_full_or_show_a_positive_rate",
+    "tests.test_building_meeting_save.test_empty_box_is_read_only_and_no_daily_source_cannot_create_a_reward",
+    "tests.test_building_visits.test_ordinary_visit_returns_a_real_public_base_without_granting_participation_credit"
+  ],
+  "raw_successful_executions": 16,
+  "historical_failed_business_tests": 0,
+  "ruff_files": 4,
+  "ruff_passed": true,
+  "ruff_historical_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "schema_unchanged": "0084_building_meeting_collection",
+    "tables": 149,
+    "asgi_requests": 5,
+    "requests": [
+      {
+        "path": "/account/syncData",
+        "status": 200
+      },
+      {
+        "path": "/quest/squadFormation",
+        "status": 200
+      },
+      {
+        "path": "/account/syncData",
+        "status": 200
+      },
+      {
+        "path": "/quest/squadFormation",
+        "status": 200
+      },
+      {
+        "path": "/account/syncData",
+        "status": 200
+      }
+    ],
+    "typed_full_progress_and_rate": true,
+    "native_formation_used_only_as_delta_transport": true,
+    "full_delta_without_intermediate_sync": true,
+    "exact_cached_retry_without_sql_write": true,
+    "one_hour_progress": 378000,
+    "cap": 7200000,
+    "stock_credit_flags_and_inventory_preserved": true,
+    "readonly_wire_snapshot_without_sql_write": true,
+    "cold_and_new_local_sql_complete_user_equal": true,
+    "source_sql_preserved": true,
+    "room_qualification_ap_and_extra_rates_explicit_qa": true,
+    "wire_policy": {
+      "state": "shared-public-stop-0-run-1-native-unverified",
+      "process_point": "floor-positive-exact-progress-to-wire-int",
+      "buff_speed": "relative-to-matched-phase-while-running",
+      "time": "shared-unix-seconds-projection",
+      "grants": "separate-source-required"
+    },
+    "natural_generation": false,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "wire_projection_implemented": true,
+  "wire_policy": {
+    "state": "shared-public-stop-0-run-1-native-unverified",
+    "process_point": "floor-positive-exact-progress-to-wire-int",
+    "buff_speed": "relative-to-matched-phase-while-running",
+    "time": "shared-unix-seconds-projection",
+    "grants": "separate-source-required"
+  },
+  "enum_constants_from_clear_index": false,
+  "wire_rounding_native_verified": false,
+  "natural_generation": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "android_inputs": 0,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "d6803078c3a6e939bd84b97dcb7e55934db814fb",
+  "old_exe_schema": "0042_squad_templates"
+}
