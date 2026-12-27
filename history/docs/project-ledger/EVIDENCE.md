@@ -1,5 +1,8 @@
 # 验证证据登记
 
+加工消费者v8显式持久采用/管理API已验证待上传：42不同检查、15Python静态，V07710 ASGI/60秒联合结算/151表cold及本地SQL通过；原版URL进驻已接，瞬时加工AP/钱包事务及原版客户端验收仍未完。[范围](../building-workshop-consumer-2026-12-26.md)。
+
+
 加工站独立固定技能/逐次处理纯核心已验证，待提交上传：79不同检查、8Python静态，V07782固定/23未支持、68配方纯计划及完整重放、151表/user保持；玩家有干员仍501，未完成心情事务或原版验收。[阶段报告](../building-workshop-staffed-2026-12-26.md)。
 
 
@@ -3049,3 +3052,10 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 2026-12-26无干员材料合成源码f7f4936已由PR #9合入公开main5df5105；81检查、v6联合来源及V07768报价/19请求通过，有干员/家具与原版验收仍未完。
 
 34上传项均一次成功，无下载校验。回执.cache/building-workshop-20261226/public-checkpoint-workshop-v1/publication-result.json，详细范围见[阶段报告](../building-workshop-2026-12-26.md)。
+
+
+## 2026-12-26 固定加工核心上传回执
+
+加工站独立固定处理核心154372e已由PR #10合入公开mainaff00e0；79检查、V07782固定/23未支持及68配方完整重放通过，旧151表/完整user保持。玩家心情事务及有干员游戏接口仍未接，其他模式/成熟交付保持ACTIVE。
+
+回执.cache/building-workshop-staffed-20261226/public-checkpoint-staffed-core-v1/publication-result.json，31项均一次成功，无下载校验。[阶段报告](../building-workshop-staffed-2026-12-26.md)。
