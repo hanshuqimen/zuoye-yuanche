@@ -1,5 +1,7 @@
 # 实际状态
 
+休谟斯原始2心情精英配方概率规则已验待上传：41不同检查/20Python静态，V07713游戏/3管理ASGI四加工、204计算/6适用62不变报价、151表回滚/cold/本地SQL及旧26收据保持。资格/材料/45474秒调时明确QA，无AP回填；4其他特殊规则和完整目标仍未完，0Android/新EXE。[范围](docs/building-workshop-special-2026-12-28.md)。
+
 指定T3副产物源码已验证待上传：3真实精二角色、显式v5，56不同检查/20Python静态、612计算/2340报价；V07717游戏/3管理ASGI六加工、151表回滚/cold/新本地SQL及旧20收据保持。资格/材料/45474秒调时明确QA，0Android/新EXE；其他5特殊规则及所有未完模式/成熟发行仍ACTIVE。[范围](docs/building-workshop-outcome-2026-12-27.md)。
 
 指定材料玩家事务720b173已由PR #15合入公开main15d6d76；39检查、18Python静态、V07714游戏/3管理及272技能计算通过，4加工/151表回滚和重启有据。范围限已核正成本足额，其他21特殊规则/低心情/完整预览和成熟目标仍ACTIVE。[实际范围](docs/building-workshop-selected-2026-12-27.md)。
@@ -1711,3 +1713,10 @@ REA共7不同方法1640字节：v1五个940/81049实际0/5cc620；v2的27529共2
 宿舍条件及附带人数恢复源码e23c741已据44项blob/tree/commit/分支及PR #17实际合并回执公开至maind69197f/treeed67493，检查点d4f5174/codex/workshop-environment-e23c741保留，父7da50fd，无强推。1827自有文件/592源码提交/5663335字节历史包，48新Git对象/35新blob经路径和凭据样式审查，44blob和树均一次成功。61新4关联旧共65不同检查最终通过，71执行含68通过/3夹具失败，失败及定点修正保留；21Python静态、5508真实terms/81合法环境通过。V077白铁精二/芳汀精一/凯瑟琳精二等级1共18游戏/3管理ASGI四加工，10/9人、12/20阈值、白铁同宿舍、附带恢复、准确钱包/AP/产物/完整delta、防重、151表回滚/重试/cold和新本地SQL通过。实际v1发现缺恢复依赖已补，v2完成3准备请求后发现账号12人/无零AP候选；失败副本保留，v3承接前三请求不重建/重复休息，10额外干员/资格/材料和86447秒调时明确QA，无直接AP回填，不称自然流程或真实两小时。旧16收据、其他账号、原源及失败准备SQL保持，显式QA全局时钟为全局行例外。v8内context/plan/receipt-v4可保留/后增成本/家族源；旧v1/v2/v3及全局216/539、固定82/23身份不改。独立2成本8家族5宿舍加工条件及另1同宿舍恢复有据，其他8特殊规则/低心情/返还/过载/任务/完整buff和全部未完玩法及成熟交付仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点保存。 见docs/building-workshop-environment-2026-12-27.md。
 
 回执：.cache/building-workshop-environment-20261227/public-checkpoint-environment-v1/publication-result.json。
+
+
+## 指定T3副产物实际上传与合并回执
+
+指定T3副产物源码08ef264已据41项blob/tree/commit/分支及PR #18实际合并回执公开至maind13ffb4/treef6927d9，检查点52950db/codex/workshop-outcome-08ef264保留，父d69197f，无强推。1835自有文件/593源码提交/5687322字节历史包，45新Git对象/32新blob经路径和凭据样式审查，41blob及树均一次成功。归一化PR首读mergeable=false时未合并，保留该回执；随后新读PR实际元数据为mergeable=true/clean且head/base一致，才按期望head合并。52新4关联旧共56不同检查最终通过，60执行含4夹具失败及定点修正保留，20Python静态通过。V077三角色9资格68配方612计算/2340报价（1323适用/1017不变）有据。实际独立副本17游戏ASGI（15正常200/1来源字段422/1晚故障409）和3管理ASGI六加工，三目标30033/30043/30013、T2/T4及主产物不变、完整delta、防重、151表回滚重试/cold/新本地SQL保持。旧20收据、其他账号和原源SQL保持，全局clock为明确QA例外；资格/材料和45474秒正常宿舍恢复虚拟调时为QA，无直接AP回填，不称自然养成或真实两小时。显式v5保留/后增成本/家族/环境来源，旧v1至v4及全局216/539、固定82/23身份保持；其他5特殊规则、零/不足心情/返还/过载、任务、完整buff/原版消费、新EXE及全部未完模式和成熟目标仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。 见docs/building-workshop-outcome-2026-12-27.md。
+
+回执：.cache/building-workshop-outcome-20261227/public-checkpoint-outcome-v1/publication-result.json。

@@ -1,6 +1,6 @@
 # 指定T3副产物规则
 
-当前已验证待提交上传：3规则在正成本/整批足额AP范围接通玩家事务，52新4关联旧共56不同检查最终通过；60执行含4夹具假设失败及定点修正保留，20Python静态通过。V077三真实角色612 terms/2340报价，actual-v1共17游戏/3管理ASGI六加工、全151表回滚/cold/新本地SQL通过。原版/新EXE及全部系统未完目标保持ACTIVE。以下研究/初期状态按各自阶段保留。
+当前源码08ef264已由PR #18合入公开maind13ffb4：3规则在正成本/整批足额AP范围接通玩家事务，52新4关联旧共56不同检查最终通过；60执行含4夹具假设失败及定点修正保留，20Python静态通过。V077三真实角色612 terms/2340报价，actual-v1共17游戏/3管理ASGI六加工、全151表回滚/cold/新本地SQL通过。原版/新EXE及全部系统未完目标保持ACTIVE。以下研究/初期状态按各自阶段保留。
 
 2026-12-27开始：继续完整服务端目标，当前来源核对及初步实现尚未检查/接通玩家事务，不标完成。
 
@@ -26,4 +26,10 @@ actual-v1已成功结束。由前宿舍环境actual-v3/data独立只读SQL复制
 
 冷启动和新本地SQL副本的完整用户与151表保持，旧20笔收据及旧不可变历史保留；其他账号保持，明确QA全局clock行为为例外，原源SQL逐表未改。该本地SQL检查不是下载恢复验收。没有Android/原版输入或新EXE。独立来源不更改全局216/539、加工固定82/23及已发布成本/家族/环境目录身份；新增3消费者后其他5特殊加工规则、零/不足心情/返还/过载、任务、完整buff/原版/新发行和所有未完模式仍未完成。
 
-证据：`.cache/building-workshop-outcome-20261227/validation-summary-v1.json`、各独立run的summary.json/JUnit/私有原始输出、ruff-final-v2.json及ruff-recovery-added-v1.json；实际`actual-v1/verification.json`、actual-source-matrix.json、clock-preparation.json、calls-1至17.json、私有响应/收据、data及copy。全部原始客户端/资源/实际GameData/保存/令牌/缓存仅本地，不进入Git。无文件SHA/下载校验或下载恢复。源码待提交上传。
+证据：`.cache/building-workshop-outcome-20261227/validation-summary-v1.json`、各独立run的summary.json/JUnit/私有原始输出、ruff-final-v2.json及ruff-recovery-added-v1.json；实际`actual-v1/verification.json`、actual-source-matrix.json、clock-preparation.json、calls-1至17.json、私有响应/收据、data及copy。全部原始客户端/资源/实际GameData/保存/令牌/缓存仅本地，不进入Git。无文件SHA/下载校验或下载恢复。源码08ef264已由PR #18合入公开maind13ffb4。
+
+## 实际上传回执
+
+指定T3副产物源码08ef264已据41项blob/tree/commit/分支及PR #18实际合并回执公开至maind13ffb4/treef6927d9，检查点52950db/codex/workshop-outcome-08ef264保留，父d69197f，无强推。1835自有文件/593源码提交/5687322字节历史包，45新Git对象/32新blob经路径和凭据样式审查，41blob及树均一次成功。归一化PR首读mergeable=false时未合并，保留该回执；随后新读PR实际元数据为mergeable=true/clean且head/base一致，才按期望head合并。52新4关联旧共56不同检查最终通过，60执行含4夹具失败及定点修正保留，20Python静态通过。V077三角色9资格68配方612计算/2340报价（1323适用/1017不变）有据。实际独立副本17游戏ASGI（15正常200/1来源字段422/1晚故障409）和3管理ASGI六加工，三目标30033/30043/30013、T2/T4及主产物不变、完整delta、防重、151表回滚重试/cold/新本地SQL保持。旧20收据、其他账号和原源SQL保持，全局clock为明确QA例外；资格/材料和45474秒正常宿舍恢复虚拟调时为QA，无直接AP回填，不称自然养成或真实两小时。显式v5保留/后增成本/家族/环境来源，旧v1至v4及全局216/539、固定82/23身份保持；其他5特殊规则、零/不足心情/返还/过载、任务、完整buff/原版消费、新EXE及全部未完模式和成熟目标仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。
+
+回执.cache/building-workshop-outcome-20261227/public-checkpoint-outcome-v1/publication-result.json。

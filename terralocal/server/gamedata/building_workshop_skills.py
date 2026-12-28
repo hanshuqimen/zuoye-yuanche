@@ -169,7 +169,8 @@ class WorkshopSkills:
     def definition(self):
         return json.loads(self._definition)
 
-    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None, outcome=None):
+    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None, outcome=None,
+            original_cost=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -201,6 +202,12 @@ class WorkshopSkills:
                     or outcome.staff is not self.staff or outcome.data_hash != self.staff.data_hash):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "指定副产物需要同版配方和干员来源", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
+        if original_cost is not None:
+            from terralocal.server.gamedata.building_workshop_original_cost import OriginalCostCatalog
+
+            if (type(original_cost) is not OriginalCostCatalog or original_cost.workshop is not self.workshop
+                    or original_cost.staff is not self.staff or original_cost.data_hash != self.staff.data_hash):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "原始心情概率条件需要同版技能与配方来源", 503)
         unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
         for buff in buffs:
@@ -225,6 +232,12 @@ class WorkshopSkills:
                     "REDUCE" if amount else "NONE", amount, None, False, False)
             if effect is None and outcome is not None and buff["buffId"] in outcome.rules:
                 effect = Skill(("F_EVOLVE",), None, Fraction(0), "NONE", 0, None, False, False)
+            if effect is None and original_cost is not None and buff["buffId"] in original_cost.rules:
+                picked = original_cost.quote(buff["buffId"], recipe.id)
+                if not picked["selected"]:
+                    continue
+                effect = Skill(("F_EVOLVE",), None, original_cost.rules[buff["buffId"]].probability_bonus,
+                    "NONE", 0, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501

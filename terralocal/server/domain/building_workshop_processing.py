@@ -21,6 +21,7 @@ SELECTED_SCHEMA = "building-workshop-processing-plan-v2"
 FAMILY_SCHEMA = "building-workshop-processing-plan-v3"
 ENVIRONMENT_SCHEMA = "building-workshop-processing-plan-v4"
 OUTCOME_SCHEMA = "building-workshop-processing-plan-v5"
+ORIGINAL_COST_SCHEMA = "building-workshop-processing-plan-v6"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -35,6 +36,7 @@ SELECTED_POLICY = {**POLICY, "scope": "pure-fixed-and-specified-positive-cost-fu
 FAMILY_POLICY = {**POLICY, "scope": "pure-fixed-and-material-probability-with-explicit-optional-cost-selection"}
 ENVIRONMENT_POLICY = {**POLICY, "scope": "pure-exact-dorm-environment-with-explicit-optional-material-sources"}
 OUTCOME_POLICY = {**POLICY, "scope": "pure-specified-T3-outcomes-with-explicit-optional-prior-sources"}
+ORIGINAL_COST_POLICY = {**POLICY, "scope": "pure-original-cost-probability-with-explicit-optional-prior-sources"}
 
 
 def bad():
@@ -61,9 +63,9 @@ class ProcessingPlan:
 
 
 def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False,
-        family=False, environment=False, outcome=False):
+        family=False, environment=False, outcome=False, original_cost=False):
     if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
-            or type(outcome) is not bool):
+            or type(outcome) is not bool or type(original_cost) is not bool):
         raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
@@ -120,8 +122,14 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             from terralocal.server.domain.building_workshop_state import outcome_source as specified_source
 
             outcome_source = specified_source(data)
+        original_cost_catalog = None
+        if original_cost:
+            from terralocal.server.domain.building_workshop_state import original_cost_source
+
+            original_cost_catalog = original_cost_source(data)
         terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source,
-            environment=environment_source, frame=original if environment else None, outcome=outcome_source)
+            environment=environment_source, frame=original if environment else None, outcome=outcome_source,
+            original_cost=original_cost_catalog)
         outcome_buffs = [buff for buff in terms.active_buff_ids if outcome_source is not None and buff in outcome_source.rules]
         outcome_configuration = outcome_source.configuration(outcome_buffs, recipe.id) if outcome else None
         if (
@@ -196,8 +204,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
-            "policy": dict(OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+            "schema": ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -230,6 +238,10 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             definition["outcome_catalog_hash"] = outcome_source.hash
             definition["outcome_configuration"] = outcome_configuration
             definition["outcome_quotes"] = outcome_quotes
+        if original_cost:
+            definition["original_cost_catalog_hash"] = original_cost_catalog.hash
+            definition["original_cost_quotes"] = {buff: original_cost_catalog.quote(buff, recipe.id)
+                for buff in terms.active_buff_ids if buff in original_cost_catalog.rules}
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -248,7 +260,7 @@ def replay(data, definition):
     try:
         if type(definition) is not dict:
             raise bad()
-        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}:
+        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}:
             raise bad()
         rebuilt = plan(
             data,
@@ -258,13 +270,15 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
-            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}
+            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
                 and "selection_catalog_hash" in definition,
-            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}
+            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
                 and "family_catalog_hash" in definition,
-            environment=definition["schema"] == ENVIRONMENT_SCHEMA or definition["schema"] == OUTCOME_SCHEMA
+            environment=definition["schema"] == ENVIRONMENT_SCHEMA or definition["schema"] in {OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
                 and "environment_catalog_hash" in definition,
-            outcome=definition["schema"] == OUTCOME_SCHEMA,
+            outcome=definition["schema"] == OUTCOME_SCHEMA or definition["schema"] == ORIGINAL_COST_SCHEMA
+                and "outcome_catalog_hash" in definition,
+            original_cost=definition["schema"] == ORIGINAL_COST_SCHEMA,
         )
         if not same_json_value(rebuilt.definition(), definition):
             raise bad()
