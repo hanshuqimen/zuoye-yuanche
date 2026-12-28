@@ -1,13 +1,14 @@
 """Exact fixed-skill joint production/AP clock with explicitly bound consumers.
 
-Only effects with actual consumers are admitted. Positive work-AP regimes and
-other room jobs need their own bound rules before they can enter this clock.
+Only effects with actual consumers are admitted. Positive control AP requires
+the separately bound R6 regime; other positive work rates remain unverified.
 """
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 
 from terralocal.server.domain import building_base_simulation as base
+from terralocal.server.domain import building_control_recovery as control_recovery
 from terralocal.server.domain import building_hire_math as hire
 from terralocal.server.domain import building_manufacture_math as factory
 from terralocal.server.domain import building_meeting_math as meeting
@@ -51,12 +52,13 @@ class Forecast:
 
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
-           workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False):
+           workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
+           workshop_r6_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
         workshop_environment_enabled=workshop_environment_enabled, workshop_outcome_enabled=workshop_outcome_enabled,
-        workshop_original_cost_enabled=workshop_original_cost_enabled)
+        workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
@@ -64,12 +66,13 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
     return result
 
 
-def _rates(rules, frame, bonuses):
+def _rates(rules, frame, bonuses, *, positive_control=False):
     result = morale.base_rates(rules, frame)
     for ident, delta in bonuses.ap_rate_delta.items():
         result[ident] += delta
         room = frame['rooms'].get(frame['workers'][ident]['slot_id'])
-        if room is not None and room['status'] == 'WORKING' and result[ident] > 0:
+        if (room is not None and room['status'] == 'WORKING' and result[ident] > 0
+                and not (positive_control and room['kind'] == 'CONTROL')):
             raise DomainError('BUILDING_SKILL_POSITIVE_WORK_AP_UNVERIFIED', '工作区恢复与涣散重新激活的规则尚未绑定', 501)
     return result
 
@@ -77,7 +80,8 @@ def _rates(rules, frame, bonuses):
 def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, trading_enabled, labor=None,
             hire_pools=None, hire_enabled=None, meeting_pools=None, meeting_enabled=None, meeting_sources=None,
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
-            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False):
+            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
+            workshop_r6_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -146,16 +150,20 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             for slot in meeting_slots}
     generated = stored = overflow = 0
 
-    def scope():
-        return _scope(data, frame, qualifications, queues, power_enabled=power_rules is not None,
+    def scope(current):
+        return _scope(data, current, qualifications, queues, power_enabled=power_rules is not None,
                       hire_enabled=hire_rules is not None, meeting_enabled=meeting_rules is not None,
                       workshop_enabled=workshop_enabled, workshop_selection_enabled=workshop_selection_enabled,
                       workshop_family_enabled=workshop_family_enabled, workshop_environment_enabled=workshop_environment_enabled,
-                      workshop_outcome_enabled=workshop_outcome_enabled, workshop_original_cost_enabled=workshop_original_cost_enabled)
+                      workshop_outcome_enabled=workshop_outcome_enabled, workshop_original_cost_enabled=workshop_original_cost_enabled,
+                      workshop_r6_enabled=workshop_r6_enabled)
+
+    def interval_scope():
+        return control_recovery.view(rules, frame, scope) if workshop_r6_enabled else (frame, scope(frame))
 
     def normalize():
         # Capacity skills depend on stationing/AP, not on the stale queue status.
-        bonuses = scope()
+        _, bonuses = interval_scope()
         for slot in factory_workers:
             queue = queues[slot]
             capacity = factory._int(manufacture.phase(frame['rooms'][slot]['level'])[0]
@@ -182,7 +190,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 or any(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers)))
             running = meeting_enabled[slot] and pool is not None and not pool.ready and eligible
             frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
-        return scope()
+        return interval_scope()
 
     def move_trade(slot, duration, active, bonuses):
         station = stations[slot]
@@ -199,7 +207,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 active = sum(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in trade_workers[slot])
                 move_trade(slot, Fraction(0), active, bonuses)
 
-    bonuses = normalize()
+    calculation_frame, bonuses = normalize()
     if power_rules is not None:
         power.speed(power_rules, rules, frame, bonuses)
     begin_ready(bonuses)
@@ -207,9 +215,13 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     contacts_completed = Counter()
     clues_completed, clue_deadlines = Counter(), {}
     contact_deadlines, elapsed = {}, Fraction(0)
-    # Fixed work rates are nonpositive. Each worker can become tired once; the
-    # positive parts of all active capacity bonuses bound all future order slots.
+    # Legacy fixed work rates remain nonpositive. Explicit R6 control recovery
+    # adds a small finite active-set budget; no numerical time step is used.
     maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers) + len(meeting_workers)
+    if workshop_r6_enabled:
+        count = sum(room['kind'] == 'CONTROL' for worker in frame['workers'].values()
+            if (room := frame['rooms'].get(worker['slot_id'])) is not None)
+        maximum += (count + 1) * (1 << count)
     for slot in slots:
         source = data.building_skill_effects_catalog
         positive = sum(int(effect.amount) for ident in trade_workers[slot]
@@ -218,12 +230,16 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         maximum += max(0, trading.phase(frame['rooms'][slot]['level'])[0] + positive
             - (len(stations[slot].queue.stock) if stations[slot] is not None else 0))
     while remaining:
-        rates = _rates(rules, frame, bonuses)
+        rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled)
         duration = remaining
         for ident, worker in frame['workers'].items():
             room = frame['rooms'].get(worker['slot_id'])
             if room is not None and room['status'] == 'WORKING' and worker['ap'] > rules.tired_threshold and rates[ident] < 0:
                 duration = min(duration, (worker['ap'] - rules.tired_threshold) / -rates[ident])
+            if (workshop_r6_enabled and room is not None and room['kind'] == 'CONTROL' and room['status'] == 'WORKING'
+                    and worker['ap'] < rules.tired_threshold < rules.characters[worker['char_id']]['maximum_ap']
+                    and rates[ident] > 0):
+                duration = min(duration, (rules.tired_threshold - worker['ap']) / rates[ident])
         factory_running = {slot for slot in factory_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         trade_running = {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
         hire_running = {slot for slot in hire_workers if frame['rooms'][slot]['status'] == 'WORKING'}
@@ -296,7 +312,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             result = move_trade(slot, duration, active[slot], bonuses)
             orders[slot].extend(result.completed)
             finished.extend((slot, order.inst_id) for order in result.completed)
-        bonuses = normalize()
+        calculation_frame, bonuses = normalize()
         begin_ready(bonuses)
         running_after = {slot for slot in set(factory_workers) | slots | set(hire_workers) | set(meeting_workers)
             if frame['rooms'][slot]['status'] == 'WORKING'}
@@ -322,12 +338,14 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-outcome-v1'
     if workshop_original_cost_enabled:
         policy = policy.removesuffix('-v1') + '-original-cost-v1'
+    if workshop_r6_enabled:
+        policy = policy.removesuffix('-v1') + '-r6-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
         if meeting_pools[slot] is not None else Fraction(0) for slot in meeting_workers}
         if meeting_rules is not None else None)
-    return Forecast(morale.normalise(rules, frame), _rates(rules, frame, bonuses), queues, stations,
+    return Forecast(morale.normalise(rules, frame), _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled), queues, stations,
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
         {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
         policy=policy, labor=labor_projection, hire_pools=hire_pools,

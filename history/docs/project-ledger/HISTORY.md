@@ -3165,3 +3165,25 @@ actual-v1实际exec已exit0收取，17游戏ASGI（15正常200、额外来源字
 ## 休谟斯实际版本事务完成，待源码上传
 
 exec35155已exit0收取，actual-original-v1共13游戏/3管理ASGI四加工、精零15%→精一原始2AP19%/原始4AP15%、成功失败票和在岗解锁不回填AP，完整钱包/产物/delta、热冷防重、151表晚故障回滚/cold/新本地SQL通过；旧26收据/其他账号及原源保持，QA全局clock为例外。三资格68配方204计算、6适用/62不变报价有据，不把报价当全部解锁。角色资格/材料/45474秒普通宿舍恢复调时明确QA，0Android/原版/新EXE/文件SHA/下载校验。41不同检查全部通过，20Python静态，源码待提交上传；其余4技能、特殊心情、完整buff/任务及所有未完模式/成熟目标保持ACTIVE。详细docs/building-workshop-special-2026-12-28.md，汇总.cache/building-workshop-special-20261228/validation-summary-v1.json。
+
+
+## 休谟斯原始成本规则实际上传回执
+
+休谟斯原始成本概率源码23ec933已据41项blob/tree/commit/分支及PR #19实际合并回执公开至main116a1fb/treec0bb2dd，检查点f8eb153/codex/workshop-original-23ec933保留，父d13ffb4，无强推。1843自有文件/594源码提交/5716994字节历史包，45新Git对象/32新blob经路径和凭据样式审查，41blob及树均一次成功，PR新元数据clean且head/base一致后按期望head合并。38新3关联旧共41不同检查/41执行全部通过，20Python静态通过；补丁前上下文拒绝和初次I001修正均保留。V077三资格68配方204计算/68报价（6适用62不变），13游戏ASGI（11正常200/1来源字段422/1晚故障409）和3管理ASGI四加工，精零15%→精一原始2AP19%/原始4AP仍15%，在岗解锁无AP回填。完整钱包/AP/产物/delta、防重、151表回滚重试/cold/新本地SQL及旧26收据/其他账号/原源保持，全局clock为明确QA例外；资格/材料及45474秒普通宿舍恢复调时为QA，不称自然养成或真实两小时。显式v6可保留或后增旧成本/家族/环境/副产物来源，旧v1至v5和全局216/539、固定82/23身份保持；4其他特殊技能、零/不足心情/返还/过载、任务、完整buff/原版、新EXE及全部未完模式/成熟目标仍ACTIVE。workshopRarities复数字段已核，旧空探针不能证明不存在，旧T3消费不依赖该阴性；只读7类型REA明文声明，不恢复受保护体。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。 [阶段报告](../building-workshop-special-2026-12-28.md)。
+
+回执：.cache/building-workshop-special-20261228/public-checkpoint-original-v1/publication-result.json。
+
+## R6共同条件来源与完整成员集合
+
+继续完整目标，上一休谟斯41检查/V077四加工及PR #19公开为实质进展，无待续任务。只读同版明文核对霜华条件由灰烬/战车控制室提供，并被闪击/导火索/双月共同消费；R6与学生群体恢复必须一起考虑。角色teamId=rainbow8人/student7人（含怒潮凛冬），groupId为空，旧网页成员/最高值不能覆盖本版，不按nationId=ursus扩充。公共辅助浏览不能证明疲劳或棘刺/九色鹿历史算法；准备独立条件来源及明确工作/资格/AP帧绑定，不读取保护方法/认证，不控制Android。详细docs/building-r6-conditions-2026-12-28.md，证据.cache/building-workshop-r6-20261228/clear-r6-sources-v1.json及clear-r6-population-v2.json；当前研究/实现未验，完整目标ACTIVE，无文件SHA/下载校验。
+
+## 2026-12-28 用户要求全系统盘点及R6失败回执核对
+
+本次核对README/REQUIREMENTS/STATE、全系统清单、实际Git及现有检查/上传回执。HEAD仍23ec933，公开main116a1fb/PR #19；R6源码和测试未提交，来源29项通过，组合18项执行17通过/1失败，净正控制室心情速率断言尚未定位原因。修正STATE和R6报告原先“尚未检查”的过时描述，不把草稿、HTTP成功或QA验证推广为完整原版验收。已有基础系统、部分战斗/肉鸽/剿灭/危机合约与三种未形成闭环模式按当前总览分别报告；旧EXE0042路径/字节数只读核对，不含近期0086源码。没有新增业务代码、重跑检查、Android操作、文件SHA或下载校验，完整目标ACTIVE。详细docs/function-summary-current.md及docs/building-r6-conditions-2026-12-28.md。
+
+账本追加的末行CRLF曾令git diff --check报空白告警，仅规范本次追加段换行后重新检查；不改变旧记录或业务实现。
+
+
+## R6共同条件和正向控制室心情核心验证
+
+R6独立8规则/完整成员及显式CONTROL正向心情联合核心已验证，59新4关联旧63不同检查最终通过，88执行含17历史失败保留，10Python静态通过。V077辅助v2四段断言后失败，v3仅续两段4预测成功；实际旧保存启动/两次sync/cold的完整user和151表保持，未启用玩家R6。玩家采用/加工/收据/管理/原版仍未接，全部完整目标ACTIVE，源码待提交上传。 [范围与证据](../building-r6-conditions-2026-12-28.md)。证据.cache/building-workshop-r6-20261228/validation-summary-v1.json。

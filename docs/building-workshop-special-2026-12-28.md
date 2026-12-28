@@ -1,6 +1,6 @@
 # 剩余加工技能与原始成本概率条件
 
-当前休谟斯原始成本规则源码已验证待提交上传：38新3关联旧共41不同检查全部成功，20Python静态；V07713游戏/3管理ASGI四加工、精零→精一/原始2与4AP边界、151表回滚/cold/新本地SQL通过，旧26收据和原源保持。上一已公开源码08ef264/main d13ffb4/PR #18及旧保存/失败/发行/Git历史保持，完整目标ACTIVE。以下初期/在途段落保留各自阶段范围。
+当前休谟斯原始成本规则源码23ec933已由PR #19合入公开main116a1fb：38新3关联旧共41不同检查全部成功，20Python静态；V07713游戏/3管理ASGI四加工、精零→精一/原始2与4AP边界、151表回滚/cold/新本地SQL通过，旧26收据和原源保持。上一已公开源码08ef264/main d13ffb4/PR #18及旧保存/失败/发行/Git历史保持，完整目标ACTIVE。以下初期/在途段落保留各自阶段范围。
 
 匹配V077 105条WORKSHOP技能中，82固定及独立2成本/8家族/5宿舍/3指定副产物之外剩余5条：workshop_formula_rub[000]（休谟斯精一）、workshop_formula_recovery[000]（棘刺精二）、workshop_formula_frost[000]（霜华精二）、workshop_formula_bonus1[000]/bonus2[000]（九色鹿精零/精二）。各自完整描述、实际角色/解锁与workshopBonus/ws_bonus1_40/ws_bonus2_80资料在`.cache/building-workshop-special-20261228/clear-special-sources-v1.json`。只读本地明文资料及既有REA声明，没有恢复受保护方法。
 
@@ -28,4 +28,10 @@ actual-original-v1已exit0收取。源为已验指定副产物actual-v1/data的�
 
 业务41不同检查/41执行全部通过，无业务失败；初次补丁拒绝及导入格式问题已修、证据保留。其他4特殊技能（棘刺返还、霜华跨房间、九色鹿双累计）、零/不足心情/过载、任务、完整buff/原版、新发行及全部未完模式和成熟目标仍未完成。schema0086/151表和旧EXE0042不变，0Android/新EXE/文件SHA/下载校验。
 
-证据`.cache/building-workshop-special-20261228/validation-summary-v1.json`、3个独立run的summary/JUnit/私有输出、ruff-v1及ruff-final-v2、actual-original-v1/verification.json、actual-source-matrix.json、clock-preparation.json、calls-1至13、私有响应/收据、data与copy。原始GameData/官方材料、保存、令牌和缓存仅本地；新本地SQL是局部持久化证据，不是下载恢复验收。源码待提交上传。
+证据`.cache/building-workshop-special-20261228/validation-summary-v1.json`、3个独立run的summary/JUnit/私有输出、ruff-v1及ruff-final-v2、actual-original-v1/verification.json、actual-source-matrix.json、clock-preparation.json、calls-1至13、私有响应/收据、data与copy。原始GameData/官方材料、保存、令牌和缓存仅本地；新本地SQL是局部持久化证据，不是下载恢复验收。源码23ec933已由PR #19合入公开main116a1fb。
+
+## 实际上传与合并回执
+
+休谟斯原始成本概率源码23ec933已据41项blob/tree/commit/分支及PR #19实际合并回执公开至main116a1fb/treec0bb2dd，检查点f8eb153/codex/workshop-original-23ec933保留，父d13ffb4，无强推。1843自有文件/594源码提交/5716994字节历史包，45新Git对象/32新blob经路径和凭据样式审查，41blob及树均一次成功，PR新元数据clean且head/base一致后按期望head合并。38新3关联旧共41不同检查/41执行全部通过，20Python静态通过；补丁前上下文拒绝和初次I001修正均保留。V077三资格68配方204计算/68报价（6适用62不变），13游戏ASGI（11正常200/1来源字段422/1晚故障409）和3管理ASGI四加工，精零15%→精一原始2AP19%/原始4AP仍15%，在岗解锁无AP回填。完整钱包/AP/产物/delta、防重、151表回滚重试/cold/新本地SQL及旧26收据/其他账号/原源保持，全局clock为明确QA例外；资格/材料及45474秒普通宿舍恢复调时为QA，不称自然养成或真实两小时。显式v6可保留或后增旧成本/家族/环境/副产物来源，旧v1至v5和全局216/539、固定82/23身份保持；4其他特殊技能、零/不足心情/返还/过载、任务、完整buff/原版、新EXE及全部未完模式/成熟目标仍ACTIVE。workshopRarities复数字段已核，旧空探针不能证明不存在，旧T3消费不依赖该阴性；只读7类型REA明文声明，不恢复受保护体。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。
+
+回执.cache/building-workshop-special-20261228/public-checkpoint-original-v1/publication-result.json。
