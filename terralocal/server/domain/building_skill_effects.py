@@ -39,7 +39,7 @@ def _highest(values, key, amount):
 
 def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
-            workshop_outcome_enabled=False):
+            workshop_outcome_enabled=False, workshop_original_cost_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -47,9 +47,10 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(workshop_selection_enabled) is not bool or type(workshop_family_enabled) is not bool
             or type(workshop_environment_enabled) is not bool
             or type(workshop_outcome_enabled) is not bool
+            or type(workshop_original_cost_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
-                or workshop_outcome_enabled) and not workshop_enabled):
+                or workshop_outcome_enabled or workshop_original_cost_enabled) and not workshop_enabled):
         raise _bad()
     workshop = getattr(data, 'building_workshop_skill_catalog', None) if workshop_enabled else None
     if workshop_enabled and (workshop is None or workshop.staff.hash != source.staff.hash):
@@ -67,6 +68,10 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     outcome = getattr(data, 'building_workshop_outcome_catalog', None) if workshop_outcome_enabled else None
     if workshop_outcome_enabled and (outcome is None or outcome.workshop is not workshop.workshop or outcome.staff is not source.staff):
         raise DomainError('BUILDING_WORKSHOP_OUTCOME_SOURCE_REQUIRED', '指定副产物需要匹配来源', 501)
+    original_cost = getattr(data, 'building_workshop_original_cost_catalog', None) if workshop_original_cost_enabled else None
+    if workshop_original_cost_enabled and (original_cost is None or original_cost.workshop is not workshop.workshop
+            or original_cost.staff is not source.staff):
+        raise DomainError('BUILDING_WORKSHOP_ORIGINAL_COST_SOURCE_REQUIRED', '原始心情概率条件需要匹配来源', 501)
     rules = data.building_morale_rules
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
@@ -112,6 +117,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 continue
             if outcome is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in outcome.rules:
                 continue  # Only a separately bound realized-outcome plan consumes these rules.
+            if original_cost is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in original_cost.rules:
+                continue  # Original-cost probability belongs to an explicitly bound instant plan.
             effects = source.effects(buff['buffId'])
             if effects is None:
                 unsupported.append((ident, buff['buffId']))
