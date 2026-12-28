@@ -195,7 +195,7 @@ def details(data, frame, value, seconds):
         workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
         workshop_family_enabled=workshop.family_enabled(value), workshop_environment_enabled=workshop.environment_enabled(value),
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
-        workshop_r6_enabled=workshop.r6_enabled(value))
+        workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value))
 
 
 def forecast(data, frame, value, seconds):
@@ -208,7 +208,7 @@ def forecast(data, frame, value, seconds):
         workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
         workshop_family_enabled=workshop.family_enabled(value), workshop_environment_enabled=workshop.environment_enabled(value),
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
-        workshop_r6_enabled=workshop.r6_enabled(value))
+        workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
@@ -285,16 +285,18 @@ def workshop_action(data, frame, value, members, action):
     outcome = type(action) is dict and action.get('op') == 'ADOPT_OUTCOME'
     original_cost = type(action) is dict and action.get('op') == 'ADOPT_ORIGINAL_COST'
     r6 = type(action) is dict and action.get('op') == 'ADOPT_R6'
+    bonus = type(action) is dict and action.get('op') == 'ADOPT_BONUS'
     keys = ({'op', 'reason', 'catalog_hash'} | ({'selection_catalog_hash'} if selected else set())
         | ({'family_catalog_hash'} if family else set()) | ({'environment_catalog_hash'} if environment else set())
         | ({'outcome_catalog_hash'} if outcome else set()) | ({'original_cost_catalog_hash'} if original_cost else set())
-        | ({'r6_catalog_hash'} if r6 else set()))
-    adopting_extension = selected or family or environment or outcome or original_cost or r6
+        | ({'r6_catalog_hash'} if r6 else set()) | ({'bonus_catalog_hash'} if bonus else set()))
+    adopting_extension = selected or family or environment or outcome or original_cost or r6 or bonus
     already_bound = (workshop.selection_enabled(value) if selected else workshop.family_enabled(value) if family
         else workshop.environment_enabled(value) if environment else workshop.outcome_enabled(value) if outcome
-        else workshop.original_cost_enabled(value) if original_cost else workshop.r6_enabled(value) if r6 else False)
+        else workshop.original_cost_enabled(value) if original_cost else workshop.r6_enabled(value) if r6
+        else workshop.bonus_enabled(value) if bonus else False)
     if (not is_state(value) or type(action) is not dict or set(action) != keys
-            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION', 'ADOPT_FAMILY', 'ADOPT_ENVIRONMENT', 'ADOPT_OUTCOME', 'ADOPT_ORIGINAL_COST', 'ADOPT_R6'}
+            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION', 'ADOPT_FAMILY', 'ADOPT_ENVIRONMENT', 'ADOPT_OUTCOME', 'ADOPT_ORIGINAL_COST', 'ADOPT_R6', 'ADOPT_BONUS'}
             or (not workshop.enabled(value) or already_bound if adopting_extension else workshop.enabled(value))
             or type(action['reason']) is not str or not action['reason'].strip()
             or '\x00' in action['reason'] or len(action['reason']) > 500
@@ -312,13 +314,18 @@ def workshop_action(data, frame, value, members, action):
         raise workshop.bad()
     if r6 and action['r6_catalog_hash'] != workshop.r6_source(data).hash:
         raise workshop.bad()
+    if bonus and action['bonus_catalog_hash'] != workshop.bonus_source(data).hash:
+        raise workshop.bad()
     base, binding = unpack(data, value)
     if not same_json_value(binding, context(data, members)):
         raise workshop.bad()
     instant = workshop.context(data, binding['qualifications'],
         selection=selected or workshop.selection_enabled(value), family=family or workshop.family_enabled(value),
         environment=environment or workshop.environment_enabled(value), outcome=outcome or workshop.outcome_enabled(value),
-        original_cost=original_cost or workshop.original_cost_enabled(value), r6=r6 or workshop.r6_enabled(value))
+        original_cost=original_cost or workshop.original_cost_enabled(value), r6=r6 or workshop.r6_enabled(value),
+        bonus=bonus or workshop.bonus_enabled(value),
+        bonus_state=workshop.bonus_source(data).initial() if bonus else value['workshop_context']['bonus']
+            if workshop.bonus_enabled(value) else None)
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant))
 

@@ -42,9 +42,25 @@ def snapshot(ctx):
                             original_cost=source.original_cost_source(ctx.data) if source.original_cost_enabled(predicted.production) else None,
                             r6=source.r6_source(ctx.data) if source.r6_enabled(predicted.production) else None,
                             qualifications={key: {name: value[name] for name in ('phase', 'level')} for key, value in qualified.items()}
-                                if source.r6_enabled(predicted.production) else None)
+                                if source.r6_enabled(predicted.production) else None,
+                            bonus=source.bonus_source(ctx.data) if source.bonus_enabled(predicted.production) else None)
                         if terms.ap_cost != recipe.ap_cost - catalog.display_factor:
                             raise DomainError("BUILDING_WORKSHOP_PROJECTION_INVALID", "指定材料预览与实际加工成本不一致", 503)
                         formulas.add(formula)
         result[slot] = {"formulaIds": sorted(formulas), "reduction": catalog.display_factor} if formulas else None
     return result
+
+
+def bonus_snapshot(ctx):
+    """Project only the adopted bank and owned characters; observation never initializes it."""
+    from terralocal.server.persistence import models as m
+
+    last, root = morale.history(ctx)
+    if last is None or not source.bonus_enabled(last.definition.get("production")):
+        return None
+    point, frame = cursor.read(ctx, last, root)
+    at = max(ctx.now, point.observed_at)
+    predicted = cursor.project(ctx.data, last, frame, at - point.observed_at, point.production)
+    bank = source.bonus_source(ctx.data).validate(predicted.production["workshop_context"]["bonus"])
+    owned = {row.char_id for row in ctx.rows(m.Operator)}
+    return {char_id: counters for char_id, counters in bank.items() if char_id in owned}

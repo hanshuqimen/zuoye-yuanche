@@ -53,12 +53,13 @@ class Forecast:
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
-           workshop_r6_enabled=False):
+           workshop_r6_enabled=False, workshop_bonus_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
         workshop_environment_enabled=workshop_environment_enabled, workshop_outcome_enabled=workshop_outcome_enabled,
-        workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled)
+        workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled,
+        workshop_bonus_enabled=workshop_bonus_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
@@ -81,7 +82,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             hire_pools=None, hire_enabled=None, meeting_pools=None, meeting_enabled=None, meeting_sources=None,
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
-            workshop_r6_enabled=False):
+            workshop_r6_enabled=False, workshop_bonus_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
@@ -156,7 +157,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       workshop_enabled=workshop_enabled, workshop_selection_enabled=workshop_selection_enabled,
                       workshop_family_enabled=workshop_family_enabled, workshop_environment_enabled=workshop_environment_enabled,
                       workshop_outcome_enabled=workshop_outcome_enabled, workshop_original_cost_enabled=workshop_original_cost_enabled,
-                      workshop_r6_enabled=workshop_r6_enabled)
+                      workshop_r6_enabled=workshop_r6_enabled, workshop_bonus_enabled=workshop_bonus_enabled)
 
     def interval_scope():
         return control_recovery.view(rules, frame, scope) if workshop_r6_enabled else (frame, scope(frame))
@@ -340,6 +341,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-original-cost-v1'
     if workshop_r6_enabled:
         policy = policy.removesuffix('-v1') + '-r6-v1'
+    if workshop_bonus_enabled:
+        policy = policy.removesuffix('-v1') + '-bonus-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])

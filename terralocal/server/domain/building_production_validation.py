@@ -31,6 +31,8 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
         raise morale._bad()
     if (prior_joint and workshop.r6_enabled(old['production']) and not workshop.r6_enabled(value['production'])):
         raise morale._bad()
+    if (prior_joint and workshop.bonus_enabled(old['production']) and not workshop.bonus_enabled(value['production'])):
+        raise morale._bad()
     if row.origin == 'OBSERVE':
         if (not prior_joint or row.observed_at <= previous.observed_at or value['command']
                 or not same_json_value(value['bindings'], old['bindings'])

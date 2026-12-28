@@ -170,7 +170,7 @@ class WorkshopSkills:
         return json.loads(self._definition)
 
     def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None, outcome=None,
-            original_cost=None, r6=None, qualifications=None):
+            original_cost=None, r6=None, qualifications=None, bonus=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -215,13 +215,19 @@ class WorkshopSkills:
                     or outcome.staff is not self.staff or outcome.data_hash != self.staff.data_hash):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "指定副产物需要同版配方和干员来源", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
+        if bonus is not None:
+            from terralocal.server.gamedata.building_workshop_bonus import BonusCatalog
+
+            if (type(bonus) is not BonusCatalog or bonus.workshop is not self.workshop or bonus.staff is not self.staff
+                    or bonus.data_hash != self.staff.data_hash):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工累计需要同版完整来源", 503)
         if original_cost is not None:
             from terralocal.server.gamedata.building_workshop_original_cost import OriginalCostCatalog
 
             if (type(original_cost) is not OriginalCostCatalog or original_cost.workshop is not self.workshop
                     or original_cost.staff is not self.staff or original_cost.data_hash != self.staff.data_hash):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "原始心情概率条件需要同版技能与配方来源", 503)
-        unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
+        unit, cost, probability_bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
         for buff in buffs:
             effect = self.supported.get(buff["buffId"])
@@ -255,6 +261,10 @@ class WorkshopSkills:
                 picked = r6_quotes[buff["buffId"]]
                 effect = Skill(tuple(picked["formula_types"]), None, Fraction(**picked["probability_bonus"]),
                     "NONE", 0, None, False, False)
+            if effect is None and bonus is not None and buff["buffId"] in bonus.rules:
+                if char_id not in bonus.owners:
+                    raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工累计干员与专属计数来源不匹配", 503)
+                effect = Skill(tuple(TYPES), None, Fraction(0), "NONE", 0, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501
@@ -265,7 +275,7 @@ class WorkshopSkills:
                 and recipe.ap_cost != effect.original_cost * unit
             ):
                 continue
-            bonus += effect.probability_bonus
+            probability_bonus += effect.probability_bonus
             free = free or effect.gold_free
             if effect.cost_kind != "NONE" and (
                 effect.threshold is None
@@ -293,7 +303,7 @@ class WorkshopSkills:
             raise DomainError(
                 "BUILDING_WORKSHOP_NEGATIVE_COST_UNVERIFIED", "修改后的负心情成本未绑定处理规则", 501
             )
-        probability = min(Fraction(1), recipe.secondary_rate * (1 + bonus))
+        probability = min(Fraction(1), recipe.secondary_rate * (1 + probability_bonus))
         return Terms(
             cost, probability, 0 if free else recipe.gold_cost, tuple(buff["buffId"] for buff in buffs)
         )

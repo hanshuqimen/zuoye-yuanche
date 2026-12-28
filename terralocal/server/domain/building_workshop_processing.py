@@ -23,6 +23,7 @@ ENVIRONMENT_SCHEMA = "building-workshop-processing-plan-v4"
 OUTCOME_SCHEMA = "building-workshop-processing-plan-v5"
 ORIGINAL_COST_SCHEMA = "building-workshop-processing-plan-v6"
 R6_SCHEMA = "building-workshop-processing-plan-v7"
+BONUS_SCHEMA = "building-workshop-processing-plan-v8"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -39,6 +40,8 @@ ENVIRONMENT_POLICY = {**POLICY, "scope": "pure-exact-dorm-environment-with-expli
 OUTCOME_POLICY = {**POLICY, "scope": "pure-specified-T3-outcomes-with-explicit-optional-prior-sources"}
 ORIGINAL_COST_POLICY = {**POLICY, "scope": "pure-original-cost-probability-with-explicit-optional-prior-sources"}
 R6_POLICY = {**POLICY, "scope": "pure-qualified-R6-condition-with-explicit-optional-prior-sources"}
+BONUS_POLICY = {**POLICY, "scope": "pure-independent-counters-with-explicit-optional-prior-sources",
+    "rolls": "all-natural-success-tickets-then-realized-weighted-outcome-tickets"}
 
 
 def bad():
@@ -65,9 +68,10 @@ class ProcessingPlan:
 
 
 def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False,
-        family=False, environment=False, outcome=False, original_cost=False, r6=False):
+        family=False, environment=False, outcome=False, original_cost=False, r6=False, bonus=False, bonus_state=None):
     if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
-            or type(outcome) is not bool or type(original_cost) is not bool or type(r6) is not bool):
+            or type(outcome) is not bool or type(original_cost) is not bool or type(r6) is not bool or type(bonus) is not bool
+            or not bonus and bonus_state is not None):
         raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
@@ -134,9 +138,15 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             from terralocal.server.domain.building_workshop_state import r6_source
 
             r6_catalog = r6_source(data)
+        bonus_catalog = None
+        if bonus:
+            from terralocal.server.domain.building_workshop_state import bonus_source
+
+            bonus_catalog = bonus_source(data)
         terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source,
             environment=environment_source, frame=original if environment or r6 else None, outcome=outcome_source,
-            original_cost=original_cost_catalog, r6=r6_catalog, qualifications=qualifications if r6 else None)
+            original_cost=original_cost_catalog, r6=r6_catalog, qualifications=qualifications if r6 else None,
+            bonus=bonus_catalog)
         outcome_buffs = [buff for buff in terms.active_buff_ids if outcome_source is not None and buff in outcome_source.rules]
         outcome_configuration = outcome_source.configuration(outcome_buffs, recipe.id) if outcome else None
         if (
@@ -172,6 +182,30 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         total_weight = sum(weight for _, _, weight in recipe.secondary)
         if probability and total_weight < 1:
             raise bad()
+        natural_rolls, bonus_plan, bonus_before, bonus_after = None, None, None, None
+        if bonus:
+            from terralocal.server.domain import building_workshop_bonus as counters
+
+            bonus_before = bonus_catalog.validate(bonus_state)
+            bonus_after = bonus_catalog.validate(bonus_before)
+            active_bonus = any(buff in bonus_catalog.rules for buff in terms.active_buff_ids)
+            if active_bonus:
+                quote = bonus_catalog.quote(worker["char_id"], **qualifications[ident], formula_id=recipe.id,
+                    paid_ap_cost=terms.ap_cost)
+                if any(rule["eligible"] for rule in quote["rules"]) and total_weight < 1:
+                    raise DomainError("BUILDING_WORKSHOP_BONUS_OUTCOME_REQUIRED", "累计保底需要明确的同版副产物池", 501)
+            natural_rolls = []
+            for index in range(times):
+                given = trace[index] if trace is not None else None
+                if trace is not None and (type(given) is not dict or set(given) != {"success", "outcome"}):
+                    raise bad()
+                natural_rolls.append(_ticket(given["success"] if given is not None else generator(probability.denominator),
+                    probability.denominator))
+            if active_bonus:
+                bonus_plan = counters.plan(bonus_catalog, worker["char_id"], **qualifications[ident], formula_id=recipe.id,
+                    paid_ap_cost=terms.ap_cost, before=bonus_before,
+                    natural_successes=[roll < probability.numerator for roll in natural_rolls]).definition()
+                bonus_after = bonus_plan["after"]
         tickets, secondary, outcome_quotes = [], [], []
         for index in range(times):
             given = trace[index] if trace is not None else None
@@ -179,12 +213,13 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
                 raise bad()
             if trace is not None and given is None:
                 raise bad()
-            roll = _ticket(
+            roll = natural_rolls[index] if bonus else _ticket(
                 given["success"] if given is not None else generator(probability.denominator),
                 probability.denominator,
             )
             outcome_ticket = None
-            if roll < probability.numerator:
+            produces_secondary = bonus_plan["steps"][index]["produces_secondary"] if bonus_plan is not None else roll < probability.numerator
+            if produces_secondary:
                 outcome_ticket = _ticket(
                     given["outcome"] if given is not None else generator(total_weight), total_weight
                 )
@@ -211,8 +246,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": R6_SCHEMA if r6 else ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
-            "policy": dict(R6_POLICY if r6 else ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+            "schema": BONUS_SCHEMA if bonus else R6_SCHEMA if r6 else ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(BONUS_POLICY if bonus else R6_POLICY if r6 else ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -253,6 +288,9 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             definition["r6_catalog_hash"] = r6_catalog.hash
             definition["r6_quotes"] = {buff: r6_catalog.workshop_quote(buff, recipe.id, original, qualifications)
                 for buff in terms.active_buff_ids if buff in r6_catalog.rules}
+        if bonus:
+            definition.update(bonus_catalog_hash=bonus_catalog.hash, bonus_before=bonus_before,
+                bonus_after=bonus_after, bonus_plan=bonus_plan)
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -272,13 +310,14 @@ def features(definition):
 
     schemas = {SCHEMA: source.SCHEMA, SELECTED_SCHEMA: source.SELECTED_SCHEMA, FAMILY_SCHEMA: source.FAMILY_SCHEMA,
         ENVIRONMENT_SCHEMA: source.ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA: source.OUTCOME_SCHEMA,
-        ORIGINAL_COST_SCHEMA: source.ORIGINAL_COST_SCHEMA, R6_SCHEMA: source.R6_SCHEMA}
+        ORIGINAL_COST_SCHEMA: source.ORIGINAL_COST_SCHEMA, R6_SCHEMA: source.R6_SCHEMA, BONUS_SCHEMA: source.BONUS_SCHEMA}
     if type(definition) is not dict or type(definition.get("schema")) is not str or definition["schema"] not in schemas:
         raise bad()
     wrapped = {"workshop_context": {**definition, "schema": schemas[definition["schema"]]}}
     return {"selection": source.selection_enabled(wrapped), "family": source.family_enabled(wrapped),
         "environment": source.environment_enabled(wrapped), "outcome": source.outcome_enabled(wrapped),
-        "original_cost": source.original_cost_enabled(wrapped), "r6": source.r6_enabled(wrapped)}
+        "original_cost": source.original_cost_enabled(wrapped), "r6": source.r6_enabled(wrapped),
+        "bonus": source.bonus_enabled(wrapped)}
 
 
 def replay(data, definition):
@@ -295,6 +334,7 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
+            bonus_state=definition.get("bonus_before") if flags["bonus"] else None,
             **flags,
         )
         if not same_json_value(rebuilt.definition(), definition):
