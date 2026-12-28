@@ -11,6 +11,7 @@ FAMILY_SCHEMA = "building-workshop-consumer-inputs-v3"
 ENVIRONMENT_SCHEMA = "building-workshop-consumer-inputs-v4"
 OUTCOME_SCHEMA = "building-workshop-consumer-inputs-v5"
 ORIGINAL_COST_SCHEMA = "building-workshop-consumer-inputs-v6"
+R6_SCHEMA = "building-workshop-consumer-inputs-v7"
 TRAJECTORY_SCHEMA = "building-production-morale-v8"
 POLICY = {
     "scope": "version-bound-fixed-instant-workshop-consumer",
@@ -24,6 +25,7 @@ FAMILY_POLICY = {**POLICY, "scope": "version-bound-fixed-and-material-probabilit
 ENVIRONMENT_POLICY = {**POLICY, "scope": "version-bound-exact-dorm-environment-with-explicit-optional-material-sources"}
 OUTCOME_POLICY = {**POLICY, "scope": "version-bound-specified-T3-outcomes-with-explicit-optional-prior-sources"}
 ORIGINAL_COST_POLICY = {**POLICY, "scope": "version-bound-original-cost-probability-with-explicit-optional-prior-sources"}
+R6_POLICY = {**POLICY, "scope": "version-bound-qualified-R6-cross-room-with-explicit-optional-prior-sources"}
 
 
 def bad():
@@ -45,7 +47,7 @@ def selection_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
         and type(value["workshop_context"].get("schema")) is str
         and (value["workshop_context"].get("schema") == SELECTED_SCHEMA
-            or value["workshop_context"].get("schema") in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
+            or value["workshop_context"].get("schema") in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA, R6_SCHEMA}
             and "selection_catalog_hash" in value["workshop_context"]))
 
 
@@ -53,7 +55,7 @@ def family_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
         and type(value["workshop_context"].get("schema")) is str
         and (value["workshop_context"].get("schema") == FAMILY_SCHEMA
-            or value["workshop_context"].get("schema") in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
+            or value["workshop_context"].get("schema") in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA, R6_SCHEMA}
             and "family_catalog_hash" in value["workshop_context"]))
 
 
@@ -61,20 +63,28 @@ def environment_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
         and type(value["workshop_context"].get("schema")) is str
         and (value["workshop_context"].get("schema") == ENVIRONMENT_SCHEMA
-            or value["workshop_context"].get("schema") in {OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
+            or value["workshop_context"].get("schema") in {OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA, R6_SCHEMA}
             and "environment_catalog_hash" in value["workshop_context"]))
 
 
 def outcome_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
+        and type(value["workshop_context"].get("schema")) is str
         and (value["workshop_context"].get("schema") == OUTCOME_SCHEMA
-            or value["workshop_context"].get("schema") == ORIGINAL_COST_SCHEMA
+            or value["workshop_context"].get("schema") in {ORIGINAL_COST_SCHEMA, R6_SCHEMA}
             and "outcome_catalog_hash" in value["workshop_context"]))
 
 
 def original_cost_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
-        and value["workshop_context"].get("schema") == ORIGINAL_COST_SCHEMA)
+        and (value["workshop_context"].get("schema") == ORIGINAL_COST_SCHEMA
+            or value["workshop_context"].get("schema") == R6_SCHEMA
+            and "original_cost_catalog_hash" in value["workshop_context"]))
+
+
+def r6_enabled(value):
+    return (enabled(value) and type(value["workshop_context"]) is dict
+        and value["workshop_context"].get("schema") == R6_SCHEMA)
 
 
 def selection_source(data):
@@ -116,9 +126,20 @@ def original_cost_source(data):
     return value
 
 
-def context(data, qualifications, *, selection=False, family=False, environment=False, outcome=False, original_cost=False):
+def r6_source(data):
+    from terralocal.server.gamedata.building_r6_conditions import R6Conditions
+
+    value = getattr(data, "building_r6_conditions_catalog", None)
+    catalog = source(data)
+    if (type(value) is not R6Conditions or value.workshop is not catalog.workshop or value.staff is not catalog.staff
+            or value.morale_rules.hash != data.building_morale_rules.hash):
+        raise DomainError("BUILDING_R6_SOURCE_REQUIRED", "R6共同条件需要同版完整干员、心情和加工来源", 501)
+    return value
+
+
+def context(data, qualifications, *, selection=False, family=False, environment=False, outcome=False, original_cost=False, r6=False):
     if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
-            or type(outcome) is not bool or type(original_cost) is not bool):
+            or type(outcome) is not bool or type(original_cost) is not bool or type(r6) is not bool):
         raise bad()
     catalog = source(data)
     if type(qualifications) is not dict:
@@ -138,11 +159,11 @@ def context(data, qualifications, *, selection=False, family=False, environment=
             qualified["char_id"], phase=qualified["phase"], level=qualified["level"]
         )
     result = {
-        "schema": ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+        "schema": R6_SCHEMA if r6 else ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
         "data_hash": catalog.workshop.data_hash,
         "skill_catalog_hash": catalog.hash,
         "staff_catalog_hash": catalog.staff.hash,
-        "policy": dict(ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+        "policy": dict(R6_POLICY if r6 else ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
         "qualifications": copy.deepcopy(qualifications),
     }
     if selection:
@@ -155,13 +176,15 @@ def context(data, qualifications, *, selection=False, family=False, environment=
         result["outcome_catalog_hash"] = outcome_source(data).hash
     if original_cost:
         result["original_cost_catalog_hash"] = original_cost_source(data).hash
+    if r6:
+        result["r6_catalog_hash"] = r6_source(data).hash
     return result
 
 
 def bindings(data, value, qualifications):
     wrapped = {"workshop_context": value}
     expected = context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped),
-        environment=environment_enabled(wrapped), outcome=outcome_enabled(wrapped), original_cost=original_cost_enabled(wrapped))
+        environment=environment_enabled(wrapped), outcome=outcome_enabled(wrapped), original_cost=original_cost_enabled(wrapped), r6=r6_enabled(wrapped))
     if not same_json_value(value, expected):
         raise bad()
     return expected
@@ -173,4 +196,4 @@ def rebind(data, value, qualifications):
     bindings(data, value, value["qualifications"])
     wrapped = {"workshop_context": value}
     return context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped),
-        environment=environment_enabled(wrapped), outcome=outcome_enabled(wrapped), original_cost=original_cost_enabled(wrapped))
+        environment=environment_enabled(wrapped), outcome=outcome_enabled(wrapped), original_cost=original_cost_enabled(wrapped), r6=r6_enabled(wrapped))

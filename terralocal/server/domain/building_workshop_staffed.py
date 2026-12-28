@@ -20,6 +20,7 @@ FAMILY_SCHEMA = "building-workshop-staffed-receipt-v3"
 ENVIRONMENT_SCHEMA = "building-workshop-staffed-receipt-v4"
 OUTCOME_SCHEMA = "building-workshop-staffed-receipt-v5"
 ORIGINAL_COST_SCHEMA = "building-workshop-staffed-receipt-v6"
+R6_SCHEMA = "building-workshop-staffed-receipt-v7"
 POLICY = {
     "scope": "fixed-skills-positive-full-budget",
     "payment": "gross-inputs-before-output",
@@ -34,6 +35,7 @@ FAMILY_POLICY = {**POLICY, "scope": "fixed-and-material-probability-with-explici
 ENVIRONMENT_POLICY = {**POLICY, "scope": "exact-dorm-environment-with-explicit-optional-material-sources"}
 OUTCOME_POLICY = {**POLICY, "scope": "specified-T3-outcomes-with-explicit-optional-prior-sources"}
 ORIGINAL_COST_POLICY = {**POLICY, "scope": "original-cost-probability-with-explicit-optional-prior-sources"}
+R6_POLICY = {**POLICY, "scope": "qualified-R6-condition-with-explicit-optional-prior-sources"}
 
 
 def _uuid(value):
@@ -48,15 +50,13 @@ def _uuid(value):
 
 
 def definition(base, plan, before_id, after_id):
-    selected = plan.get("schema") == processing.SELECTED_SCHEMA
-    family = plan.get("schema") == processing.FAMILY_SCHEMA
-    environment = plan.get("schema") == processing.ENVIRONMENT_SCHEMA
-    outcome = plan.get("schema") == processing.OUTCOME_SCHEMA
-    original_cost = plan.get("schema") == processing.ORIGINAL_COST_SCHEMA
+    flags = processing.features(plan)
+    selected, family, environment, outcome, original_cost, r6 = [flags[name] for name in (
+        "selection", "family", "environment", "outcome", "original_cost", "r6")]
     return {
-        "schema": ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selected else SCHEMA,
+        "schema": R6_SCHEMA if r6 else ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selected else SCHEMA,
         "mode": "STAFFED",
-        "policy": dict(ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selected else POLICY),
+        "policy": dict(R6_POLICY if r6 else ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selected else POLICY),
         "data_hash": base["data_hash"],
         "catalog_hash": base["catalog_hash"],
         "room_ids": copy.deepcopy(base["room_ids"]),
@@ -81,6 +81,7 @@ def validate_receipt(data, row, room, current, layout, get):
         if row.data_hash != catalog.data_hash or row.catalog_hash != catalog.hash:
             raise workshop.bad()
         plan = processing.replay(data, value["processing"]).definition()
+        flags = processing.features(plan)
         declared_room = plan["frame_before"]["rooms"].get(room.slot_id)
         if (
             declared_room is None
@@ -117,16 +118,10 @@ def validate_receipt(data, row, room, current, layout, get):
                 raise workshop.bad()
         if (
             after.previous_id != before.id
-            or source.selection_enabled(before.definition["production"]) != (
-                plan["schema"] == processing.SELECTED_SCHEMA or plan["schema"] in {processing.FAMILY_SCHEMA, processing.ENVIRONMENT_SCHEMA, processing.OUTCOME_SCHEMA, processing.ORIGINAL_COST_SCHEMA}
-                and "selection_catalog_hash" in plan)
-            or source.family_enabled(before.definition["production"]) != (plan["schema"] == processing.FAMILY_SCHEMA
-                or plan["schema"] in {processing.ENVIRONMENT_SCHEMA, processing.OUTCOME_SCHEMA, processing.ORIGINAL_COST_SCHEMA} and "family_catalog_hash" in plan)
-            or source.environment_enabled(before.definition["production"]) != (plan["schema"] == processing.ENVIRONMENT_SCHEMA
-                or plan["schema"] in {processing.OUTCOME_SCHEMA, processing.ORIGINAL_COST_SCHEMA} and "environment_catalog_hash" in plan)
-            or source.outcome_enabled(before.definition["production"]) != (plan["schema"] == processing.OUTCOME_SCHEMA
-                or plan["schema"] == processing.ORIGINAL_COST_SCHEMA and "outcome_catalog_hash" in plan)
-            or source.original_cost_enabled(before.definition["production"]) != (plan["schema"] == processing.ORIGINAL_COST_SCHEMA)
+            or any(check(before.definition["production"]) != flags[name] for name, check in (
+                ("selection", source.selection_enabled), ("family", source.family_enabled),
+                ("environment", source.environment_enabled), ("outcome", source.outcome_enabled),
+                ("original_cost", source.original_cost_enabled), ("r6", source.r6_enabled)))
             or after.sequence != before.sequence + 1
             or after.origin != "INPUTS"
             or after.definition["command"] != {"workshop": {"op": "PROCESS", "craft_id": row.id}}
@@ -238,12 +233,14 @@ def synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, base):
     environment = source.environment_enabled(point.production)
     outcome = source.outcome_enabled(point.production)
     original_cost = source.original_cost_enabled(point.production)
+    r6 = source.r6_enabled(point.production)
     terms = source.source(ctx.data).terms(assigned[0]["char_id"], **qualified[worker_id], recipe=recipe,
         selection=source.selection_source(ctx.data) if selected else None,
         family=source.family_source(ctx.data) if family else None,
-        environment=source.environment_source(ctx.data) if environment else None, frame=frame if environment else None,
+        environment=source.environment_source(ctx.data) if environment else None, frame=frame if environment or r6 else None,
         outcome=source.outcome_source(ctx.data) if outcome else None,
-        original_cost=source.original_cost_source(ctx.data) if original_cost else None)
+        original_cost=source.original_cost_source(ctx.data) if original_cost else None,
+        r6=source.r6_source(ctx.data) if r6 else None, qualifications=qualified if r6 else None)
     gross = [
         {"id": value.item_id, "type": value.item_type, "count": value.count * times} for value in recipe.costs
     ]
@@ -253,7 +250,7 @@ def synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, base):
         if ctx.balance(value["id"]) < value["count"]:
             raise DomainError("INSUFFICIENT_ITEM", "加工所需原料或龙门币不足", 400)
     plan = processing.plan(ctx.data, frame, qualified, room.slot_id, recipe.id, times,
-        selection=selected, family=family, environment=environment, outcome=outcome, original_cost=original_cost).definition()
+        selection=selected, family=family, environment=environment, outcome=outcome, original_cost=original_cost, r6=r6).definition()
     last = morale._freeze_observation(ctx, last, point, frame)
     after_id = str(uuid.uuid4())
     row = m.BuildingWorkshopCraft(

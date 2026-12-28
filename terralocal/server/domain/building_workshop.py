@@ -137,7 +137,7 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
             schema = row.definition.get("schema")
             if schema == decomposition.SCHEMA:
                 catalog = decomposition.source(data)
-            elif schema in {SCHEMA, staffed.SCHEMA, staffed.SELECTED_SCHEMA, staffed.FAMILY_SCHEMA, staffed.ENVIRONMENT_SCHEMA, staffed.OUTCOME_SCHEMA, staffed.ORIGINAL_COST_SCHEMA}:
+            elif schema in {SCHEMA, staffed.SCHEMA, staffed.SELECTED_SCHEMA, staffed.FAMILY_SCHEMA, staffed.ENVIRONMENT_SCHEMA, staffed.OUTCOME_SCHEMA, staffed.ORIGINAL_COST_SCHEMA, staffed.R6_SCHEMA}:
                 catalog = source(data)
             else:
                 raise bad()
@@ -207,7 +207,7 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
                 if cut < previous_diy_cut:
                     raise bad()
                 previous_diy_cut = cut
-            elif schema in {staffed.SCHEMA, staffed.SELECTED_SCHEMA, staffed.FAMILY_SCHEMA, staffed.ENVIRONMENT_SCHEMA, staffed.OUTCOME_SCHEMA, staffed.ORIGINAL_COST_SCHEMA}:
+            elif schema in {staffed.SCHEMA, staffed.SELECTED_SCHEMA, staffed.FAMILY_SCHEMA, staffed.ENVIRONMENT_SCHEMA, staffed.OUTCOME_SCHEMA, staffed.ORIGINAL_COST_SCHEMA, staffed.R6_SCHEMA}:
                 staffed.validate_receipt(data, row, room, current, layout, get)
             else:
                 if any(ident != -1 for ident in layout.get(room.slot_id, [])):

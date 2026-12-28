@@ -1,0 +1,388 @@
+{
+  "passed": true,
+  "distinct_passed": 52,
+  "new_distinct_checks": 47,
+  "affected_old_checks": 5,
+  "executions": 60,
+  "historical_failed_executions": 8,
+  "checks": [
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control0-0-0-bonus0]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control1-1-0-bonus1]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control2-5-0-bonus2]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control3-0-3-bonus3]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control4-0-4-bonus4]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_success_boundary_uses_complete_control_quote_and_is_saved_for_replay[control5-2-3-bonus5]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_r6_changes_probability_only_for_all_declared_recipe_categories[build]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_r6_changes_probability_only_for_all_declared_recipe_categories[skill]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_r6_changes_probability_only_for_all_declared_recipe_categories[chip]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_r6_changes_probability_only_for_all_declared_recipe_categories[high]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_r6_changes_probability_only_for_all_declared_recipe_categories[self]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_provider_ineligibility_removes_only_the_conditional_part[locked]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_provider_ineligibility_removes_only_the_conditional_part[tired]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_provider_ineligibility_removes_only_the_conditional_part[stopped]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_term_caller_cannot_use_another_qualification_or_unassigned_role",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[source]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[quote-counter]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[quote-role]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[quote-missing]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[quote-bool]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_changed_r6_plan_cannot_replay_even_when_output_would_match[qualification]",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_unknown_workshop_skill_is_not_hidden_by_r6_and_draws_nothing",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_v7_source_keeps_all_optional_prior_sources_and_v6_identity",
+      "status": "passed",
+      "run": "r6-plans-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_r6_success_boundary_wallet_AP_complete_delta_and_cached_intent",
+      "status": "passed",
+      "run": "r6-player-v3"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_control_change_requotes_new_craft_without_rewriting_previous_receipt",
+      "status": "passed",
+      "run": "r6-player-v3"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_admin_R6_session_CSRF_duplicate_and_single_audit",
+      "status": "passed",
+      "run": "r6-player-v2"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_ordinary_assignment_adopts_once_without_refill_or_client_source_fields",
+      "status": "passed",
+      "run": "r6-player-v2"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_cold_v7_and_new_local_SQL_keep_all_tables",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[source]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[counter]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[provider]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[missing-quote]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[working-int]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[context-drop]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[receipt-old]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_corrupt_v7_rejects_startup_without_writes[event]",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_failure_after_AP_append_rolls_back_and_retries",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_concurrent_same_key_draws_and_commits_once",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_concurrent_keys_cannot_double_spend_AP",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_equal_legacy_plan_cannot_replace_explicit_v7",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_recovery.test_read_and_startup_never_adopt_R6",
+      "status": "passed",
+      "run": "r6-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_learning_order_preserves_every_prior_source_and_old_receipt[False]",
+      "status": "passed",
+      "run": "r6-learning-v2"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_learning_order_preserves_every_prior_source_and_old_receipt[True]",
+      "status": "passed",
+      "run": "r6-learning-v2"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_office_manufacture_and_finite_ETA_use_the_bound_R6_source",
+      "status": "passed",
+      "run": "r6-player-extra-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_positive_control_recovery_persists_across_hour_and_cold_restart",
+      "status": "passed",
+      "run": "r6-player-extra-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_unknown_skill_rolls_back_assignment_and_capability_adoption[WORKSHOP-frost-function_a]",
+      "status": "passed",
+      "run": "r6-player-extra-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_unknown_skill_rolls_back_assignment_and_capability_adoption[CONTROL-ela-central]",
+      "status": "passed",
+      "run": "r6-player-extra-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost_player.test_unlock_order_keeps_all_prior_sources_and_old_receipt[1-3-building-workshop-staffed-receipt-v6]",
+      "status": "passed",
+      "run": "r6-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost_player.test_unlock_order_keeps_all_prior_sources_and_old_receipt[3-1-building-workshop-staffed-receipt-v5]",
+      "status": "passed",
+      "run": "r6-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_outcome_recovery.test_cold_new_local_SQL_and_cached_v5_receipt_preserve_complete_user_and_all_tables",
+      "status": "passed",
+      "run": "r6-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_player.test_learning_cost_selector_later_keeps_existing_family_v3_and_old_source_exact",
+      "status": "passed",
+      "run": "r6-legacy-v1"
+    },
+    {
+      "id": "tests.test_building_skills_persistence.test_elapsed_skill_work_reaches_original_collect_and_delivery_routes_and_survives_cold",
+      "status": "passed",
+      "run": "r6-legacy-v1"
+    }
+  ],
+  "failed_executions_preserved": [
+    {
+      "id": "tests.test_building_r6_player.test_r6_success_boundary_wallet_AP_complete_delta_and_cached_intent",
+      "status": "failed",
+      "run": "r6-player-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_control_change_requotes_new_craft_without_rewriting_previous_receipt",
+      "status": "failed",
+      "run": "r6-player-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_admin_R6_session_CSRF_duplicate_and_single_audit",
+      "status": "failed",
+      "run": "r6-player-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_ordinary_assignment_adopts_once_without_refill_or_client_source_fields",
+      "status": "failed",
+      "run": "r6-player-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_r6_success_boundary_wallet_AP_complete_delta_and_cached_intent",
+      "status": "failed",
+      "run": "r6-player-v2"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_control_change_requotes_new_craft_without_rewriting_previous_receipt",
+      "status": "failed",
+      "run": "r6-player-v2"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_learning_order_preserves_every_prior_source_and_old_receipt[False]",
+      "status": "failed",
+      "run": "r6-player-extra-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_learning_order_preserves_every_prior_source_and_old_receipt[True]",
+      "status": "failed",
+      "run": "r6-player-extra-v1"
+    }
+  ],
+  "ruff_python_files": 15,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "game_ASGI_requests": 13,
+    "game_statuses": {
+      "200": 11,
+      "422": 1,
+      "409": 1
+    },
+    "management_ASGI_requests": 3,
+    "successful_crafts": 4,
+    "old_thirty_receipts_preserved": true,
+    "source_SQL_unchanged": true,
+    "in_place_qualification_and_control_shift_keep_all_AP": true,
+    "baseline_probability": "3/20",
+    "four_drink_probability": "33/200",
+    "two_intelligence_three_drink_probability": "4/25",
+    "complete_delta_wallet_AP_outputs_exact": true,
+    "late_fault_all_tables_rollback_retry": true,
+    "cold_cached_no_reroll_and_new_local_SQL_all_tables": true,
+    "prior_capabilities_preserved": {
+      "selection": true,
+      "family": true,
+      "environment": true,
+      "outcome": true,
+      "original_cost": true
+    },
+    "new_roles": 7,
+    "resumed_prepared_roles_no_reacquisition": true,
+    "failed_v1_SQL_unchanged": true,
+    "explicit_QA_qualifications_and_materials": true,
+    "normal_dorm_rest": true,
+    "explicit_global_QA_clock_advance_seconds": 49372,
+    "direct_AP_refill": false,
+    "terms": 204,
+    "other_account_rows_preserved_except_explicit_global_QA_clock": true,
+    "R6_meeting_normal_roster_rate_source_complete": false,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "R6_workshop_consumer_rules": 1,
+  "R6_source_rules": 8,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "specified_material_consumer_rules": 2,
+  "family_consumer_rules": 8,
+  "environment_consumer_rules": 5,
+  "outcome_consumer_rules": 3,
+  "original_cost_probability_rules": 1,
+  "conditional_dorm_recovery_rules": 1,
+  "remaining_special_rules_unimplemented": 3,
+  "full_workshop_buff_projection": false,
+  "R6_meeting_normal_roster_rate_source_complete": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "actual_failures_preserved": [
+    "v1-local-QA-session-expired-before-first-game-request-after-seven-zero-AP-acquisitions"
+  ],
+  "test_failure_causes": [
+    "initCharIdList-expanded-squad-slot-fixture",
+    "wrong-test-AuditLog-class",
+    "manufacture-ETA-fixed-catalog-KeyError-fixed",
+    "authored-iron-F_EVOLVE-family-90-percent-assertion-corrected"
+  ],
+  "source_commit": "5e41f1636f9eca8a3b027ef934bf7a7c25d32860",
+  "old_exe_schema": "0042_squad_templates"
+}
