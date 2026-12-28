@@ -1,0 +1,804 @@
+{
+  "passed": true,
+  "distinct_passed": 86,
+  "new_distinct_checks": 86,
+  "affected_old_checks": 0,
+  "executions": 172,
+  "historical_failed_executions": 72,
+  "runs": [
+    {
+      "run": "bonus-v1",
+      "passed": 14,
+      "failed": 72,
+      "skipped": 0
+    },
+    {
+      "run": "bonus-v2",
+      "passed": 86,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[1-True-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[2-True-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[3-True-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[4-True-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[5-False-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[6-False-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[7-False-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[8-False-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[9-False-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[1-before0-after0-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[2-before1-after1-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[3-before2-after2-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[4-before3-after3-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[4-before4-after4-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before5-after5-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before6-after6-False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before7-after7-True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[1]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[2]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[3]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[4]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[8]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_cause_and_karma_are_independent_across_recipe_categories_and_batches",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_six_step_paid_batch_matches_every_split_without_success_reset",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_locked_second_skill_and_non_owner_cannot_accrue_karma",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[5]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[6]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[7]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[9]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_explicit_initial_bank_and_immutable_sources_do_not_modify_fixed_catalog",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[description]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[extra-clause]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[term]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[term-id]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[targets]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[duplicate-target]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[room]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[missing-rule]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[key-order]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[unknown-key]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[missing-owner]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[unknown-owner]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[duplicate-skill]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_incomplete_semantics_or_mapping_are_rejected[unmapped-owner]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_absence_remains_optional_and_source_version_must_match",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[True]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[False]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[0]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[-3600]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[1800.0]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[cost5]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[3600]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[None]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before1]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before2]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before3]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before4]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before5]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before6]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before7]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before8]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before9]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before10]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before11]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[None]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes1]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes2]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes3]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes4]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes5]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes6]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_plan_and_returned_bank_are_detached_from_all_callers",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[source]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[schema]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[qualification]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[cost]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[units]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[before]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[after]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[gain]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[guaranteed]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[secondary]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[natural-flag]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[bool-counter]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[extra]",
+      "status": "passed",
+      "run": "bonus-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_another_data_version_cannot_replay_a_matching_numeric_result",
+      "status": "passed",
+      "run": "bonus-v2"
+    }
+  ],
+  "failed_executions_preserved": [
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[1-True-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[2-True-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[3-True-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[4-True-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[5-False-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[6-False-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[7-False-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[8-False-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_paid_cost_eligibility_has_inclusive_four_and_exact_eight[9-False-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[1-before0-after0-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[2-before1-after1-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[3-before2-after2-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[4-before3-after3-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[4-before4-after4-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before5-after5-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before6-after6-False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_failure_threshold_triggers_on_this_step_and_preserves_remainder[8-before7-after7-True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[1]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[2]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[3]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[4]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_natural_success_does_not_consume_or_increase_near_threshold_counters[8]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_cause_and_karma_are_independent_across_recipe_categories_and_batches",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_six_step_paid_batch_matches_every_split_without_success_reset",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_locked_second_skill_and_non_owner_cannot_accrue_karma",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[5]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[6]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[7]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_unmatched_costs_preserve_both_counters[9]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_explicit_initial_bank_and_immutable_sources_do_not_modify_fixed_catalog",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_absence_remains_optional_and_source_version_must_match",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[True]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[False]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[0]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[-3600]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[1800.0]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[cost5]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus.test_invalid_or_fractional_display_costs_are_not_rounded_or_defaulted[3600]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[None]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before1]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before2]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before3]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before4]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before5]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before6]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before7]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before8]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before9]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before10]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_missing_or_invalid_bank_is_rejected_without_mutating_input[before11]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[None]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes1]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes2]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes3]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes4]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes5]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_unbound_or_non_boolean_rolls_are_not_accepted[successes6]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_plan_and_returned_bank_are_detached_from_all_callers",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[source]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[schema]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[qualification]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[cost]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[units]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[before]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[after]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[gain]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[guaranteed]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[secondary]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[natural-flag]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[bool-counter]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_replay_rejects_tampering_even_for_equal_secondary_output[extra]",
+      "run": "bonus-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_replay.test_another_data_version_cannot_replay_a_matching_numeric_result",
+      "run": "bonus-v1"
+    }
+  ],
+  "ruff_python_files": 6,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "scope": "read-only-V077-source-and-pure-counter-kernel",
+    "version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "counter_source_rules": 2,
+    "counter_player_rules": 0,
+    "recipes": 68,
+    "qualified_quotes": 204,
+    "opening_counts": {
+      "open": 52,
+      "BUILDING_WORKSHOP_STAGE_LOCKED": 14,
+      "BUILDING_WORKSHOP_LOCKED": 2
+    },
+    "selected_formulas": {
+      "4": "11",
+      "8": "12"
+    },
+    "selected_room": {
+      "slot": "slot_13",
+      "level": 3
+    },
+    "pure_plans": 5,
+    "pure_steps": 10,
+    "all_tables_unchanged": 151,
+    "old_context_schema_unchanged": "building-workshop-consumer-inputs-v7",
+    "actual_QA_owner_owned_count": 0,
+    "qualification_and_counter_inputs_explicit_QA": true,
+    "no_AP_or_material_grant": true,
+    "fixed_global_supported": 216,
+    "fixed_global_unsupported": 539,
+    "fixed_workshop_supported": 82,
+    "fixed_workshop_unsupported": 23,
+    "legacy_catalogs_unchanged": true,
+    "game_requests": 0,
+    "native_client_acceptance": false,
+    "player_counter_persistence_complete": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "counter_source_rules": 2,
+  "counter_player_rules": 0,
+  "player_counter_persistence_complete": false,
+  "remaining_special_player_rules_unimplemented": 3,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "actual_failures_preserved": [
+    "v1-verifier-called-dict-definition-as-method-before-counter-audit"
+  ],
+  "test_failure_causes": [
+    "source-TYPES-dict-versus-set-comparison-corrected-before-full-rerun"
+  ],
+  "source_commit": "2eca04db7294864742b068732f8d844691efb949",
+  "old_exe_schema": "0042_squad_templates"
+}
