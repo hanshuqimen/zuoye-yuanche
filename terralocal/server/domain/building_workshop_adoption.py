@@ -20,7 +20,8 @@ def _append_adoption(ctx, last, point, frame, action):
 
 def bind_current_selection(ctx, last, point, frame):
     """Bind old qualifications before saving a newly learned material effect."""
-    if not workshop.enabled(point.production) and getattr(ctx.data, "building_workshop_environment_catalog", None) is None:
+    if (not workshop.enabled(point.production) and getattr(ctx.data, "building_workshop_environment_catalog", None) is None
+            and getattr(ctx.data, "building_workshop_outcome_catalog", None) is None):
         return None
     extensions = [
         (getattr(ctx.data, "building_workshop_selection_catalog", None), workshop.selection_enabled,
@@ -29,6 +30,8 @@ def bind_current_selection(ctx, last, point, frame):
             "ADOPT_FAMILY", "family_catalog_hash"),
         (getattr(ctx.data, "building_workshop_environment_catalog", None), workshop.environment_enabled,
             "ADOPT_ENVIRONMENT", "environment_catalog_hash"),
+        (getattr(ctx.data, "building_workshop_outcome_catalog", None), workshop.outcome_enabled,
+            "ADOPT_OUTCOME", "outcome_catalog_hash"),
     ]
     active = set()
     for ident, worker in frame["workers"].items():
@@ -41,8 +44,10 @@ def bind_current_selection(ctx, last, point, frame):
     adopted = False
     environment = getattr(ctx.data, "building_workshop_environment_catalog", None)
     needs_environment = environment is not None and bool(active.intersection(environment.rules.keys() | environment.dorm_rules.keys()))
+    outcome = getattr(ctx.data, "building_workshop_outcome_catalog", None)
+    needs_outcome = outcome is not None and bool(active.intersection(outcome.rules))
     if not workshop.enabled(point.production):
-        if not needs_environment or not skills.is_state(point.production):
+        if not (needs_environment or needs_outcome) or not skills.is_state(point.production):
             return None
         last = _append_adoption(ctx, last, point, frame, {"op": "ADOPT", "reason": "Current member gains an environmental skill",
             "catalog_hash": workshop.source(ctx.data).hash})
@@ -60,9 +65,9 @@ def bind_current_selection(ctx, last, point, frame):
     return last if adopted else None
 
 
-def adopt(ctx, *, reason, selection=False, family=False, environment=False):
+def adopt(ctx, *, reason, selection=False, family=False, environment=False, outcome=False):
     if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
-            or sum((selection, family, environment)) > 1):
+            or type(outcome) is not bool or sum((selection, family, environment, outcome)) > 1):
         raise workshop.bad()
     from terralocal.server.persistence.migrations import BUILDING_WORKSHOP_REVISION, revision_at_least
 
@@ -70,7 +75,7 @@ def adopt(ctx, *, reason, selection=False, family=False, environment=False):
     if not revision_at_least(stamp, BUILDING_WORKSHOP_REVISION):
         raise DomainError("BUILDING_WORKSHOP_SCHEMA_REQUIRED", "加工消费者需要先完成对应存档迁移", 503)
     last, point, frame = manufacture._point(ctx)
-    if (selection or family or environment) and not workshop.enabled(point.production):
+    if (selection or family or environment or outcome) and not workshop.enabled(point.production):
         raise DomainError("BUILDING_WORKSHOP_ADOPTION_REQUIRED", "先采用原加工消费者再绑定指定材料来源", 409)
     if selection and workshop.selection_enabled(point.production):
         raise DomainError("BUILDING_WORKSHOP_SELECTION_ALREADY_ADOPTED", "指定材料来源已绑定，不能重填或覆盖", 409)
@@ -78,9 +83,11 @@ def adopt(ctx, *, reason, selection=False, family=False, environment=False):
         raise DomainError("BUILDING_WORKSHOP_FAMILY_ALREADY_ADOPTED", "材料概率来源已绑定，不能重填或覆盖", 409)
     if environment and workshop.environment_enabled(point.production):
         raise DomainError("BUILDING_WORKSHOP_ENVIRONMENT_ALREADY_ADOPTED", "宿舍条件来源已绑定，不能重填或覆盖", 409)
-    if not selection and not family and not environment and workshop.enabled(point.production):
+    if outcome and workshop.outcome_enabled(point.production):
+        raise DomainError("BUILDING_WORKSHOP_OUTCOME_ALREADY_ADOPTED", "指定副产物来源已绑定，不能重填或覆盖", 409)
+    if not selection and not family and not environment and not outcome and workshop.enabled(point.production):
         raise DomainError("BUILDING_WORKSHOP_ALREADY_ADOPTED", "加工消费者已采用，不能重填或覆盖", 409)
-    action = {"op": "ADOPT_ENVIRONMENT" if environment else "ADOPT_FAMILY" if family else "ADOPT_SELECTION" if selection else "ADOPT",
+    action = {"op": "ADOPT_OUTCOME" if outcome else "ADOPT_ENVIRONMENT" if environment else "ADOPT_FAMILY" if family else "ADOPT_SELECTION" if selection else "ADOPT",
         "reason": reason, "catalog_hash": workshop.source(ctx.data).hash}
     if selection:
         action["selection_catalog_hash"] = workshop.selection_source(ctx.data).hash
@@ -88,6 +95,8 @@ def adopt(ctx, *, reason, selection=False, family=False, environment=False):
         action["family_catalog_hash"] = workshop.family_source(ctx.data).hash
     if environment:
         action["environment_catalog_hash"] = workshop.environment_source(ctx.data).hash
+    if outcome:
+        action["outcome_catalog_hash"] = workshop.outcome_source(ctx.data).hash
     _append_adoption(ctx, last, point, frame, action)
     morale.history(ctx)
     return {}
@@ -100,9 +109,11 @@ def inspect(ctx):
     selected = last is not None and workshop.selection_enabled(last.definition.get("production"))
     family = last is not None and workshop.family_enabled(last.definition.get("production"))
     environment = last is not None and workshop.environment_enabled(last.definition.get("production"))
+    outcome = last is not None and workshop.outcome_enabled(last.definition.get("production"))
     selection = getattr(ctx.data, "building_workshop_selection_catalog", None)
     family_catalog = getattr(ctx.data, "building_workshop_family_catalog", None)
     environment_catalog = getattr(ctx.data, "building_workshop_environment_catalog", None)
+    outcome_catalog = getattr(ctx.data, "building_workshop_outcome_catalog", None)
     result = {
         "adopted": adopted,
         "catalogHash": source.hash,
@@ -116,12 +127,16 @@ def inspect(ctx):
         "environmentRules": len(environment_catalog.rules) if environment_catalog is not None else 0,
         "conditionalDormRecoveryRules": len(environment_catalog.dorm_rules) if environment_catalog is not None else 0,
         "environmentCatalogHash": environment_catalog.hash if environment_catalog is not None else None,
+        "specifiedOutcomeAdopted": outcome,
+        "specifiedOutcomeRules": len(outcome_catalog.rules) if outcome_catalog is not None else 0,
+        "specifiedOutcomeCatalogHash": outcome_catalog.hash if outcome_catalog is not None else None,
         "specifiedMaterialRules": len(selection.rules) if selection is not None else 0,
         "specifiedCostProjectionImplemented": True,
         "fullWorkshopBuffProjectionImplemented": False,
         "selectionCatalogHash": selection.hash if selection is not None else None,
         "staffedSynthesisImplemented": True,
-        "supportedProcessingScope": 'fixed-with-material-probability-and-optional-cost-selection-positive-full-budget'
+        "supportedProcessingScope": 'specified-T3-outcomes-with-optional-prior-sources-positive-full-budget' if outcome
+            else 'fixed-with-material-probability-and-optional-cost-selection-positive-full-budget'
             if family and not environment else 'exact-dorm-environment-with-optional-material-sources-positive-full-budget'
             if environment else 'fixed-and-specified-positive-full-budget' if selected else 'fixed-skills-positive-full-budget',
         "nativeAcceptanceVerified": False,

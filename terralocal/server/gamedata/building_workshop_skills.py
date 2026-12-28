@@ -169,7 +169,7 @@ class WorkshopSkills:
     def definition(self):
         return json.loads(self._definition)
 
-    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None):
+    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None, outcome=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -194,6 +194,12 @@ class WorkshopSkills:
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "宿舍加工条件需要同版来源和完整心情帧", 503)
         elif frame is not None:
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "未绑定宿舍条件时不能传入额外心情帧", 503)
+        if outcome is not None:
+            from terralocal.server.gamedata.building_workshop_outcome import OutcomeCatalog
+
+            if (type(outcome) is not OutcomeCatalog or outcome.workshop is not self.workshop
+                    or outcome.staff is not self.staff or outcome.data_hash != self.staff.data_hash):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "指定副产物需要同版配方和干员来源", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
         unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
@@ -217,6 +223,8 @@ class WorkshopSkills:
                 amount = picked["ap_reduction"] // unit
                 effect = Skill((recipe.formula_type,), None, Fraction(**picked["probability_bonus"]),
                     "REDUCE" if amount else "NONE", amount, None, False, False)
+            if effect is None and outcome is not None and buff["buffId"] in outcome.rules:
+                effect = Skill(("F_EVOLVE",), None, Fraction(0), "NONE", 0, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501

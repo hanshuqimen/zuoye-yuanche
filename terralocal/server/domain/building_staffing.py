@@ -310,6 +310,7 @@ def assign_native(ctx, slot_id, positions):
             ('building_workshop_selection_catalog', workshop_state.selection_enabled, 'selection'),
             ('building_workshop_family_catalog', workshop_state.family_enabled, 'family'),
             ('building_workshop_environment_catalog', workshop_state.environment_enabled, 'environment'),
+            ('building_workshop_outcome_catalog', workshop_state.outcome_enabled, 'outcome'),
         ]
         for attribute, enabled, flag in extensions:
             last, _ = morale.history(ctx)

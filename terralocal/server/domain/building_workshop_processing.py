@@ -20,6 +20,7 @@ SCHEMA = "building-workshop-processing-plan-v1"
 SELECTED_SCHEMA = "building-workshop-processing-plan-v2"
 FAMILY_SCHEMA = "building-workshop-processing-plan-v3"
 ENVIRONMENT_SCHEMA = "building-workshop-processing-plan-v4"
+OUTCOME_SCHEMA = "building-workshop-processing-plan-v5"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -33,6 +34,7 @@ POLICY = {
 SELECTED_POLICY = {**POLICY, "scope": "pure-fixed-and-specified-positive-cost-full-budget"}
 FAMILY_POLICY = {**POLICY, "scope": "pure-fixed-and-material-probability-with-explicit-optional-cost-selection"}
 ENVIRONMENT_POLICY = {**POLICY, "scope": "pure-exact-dorm-environment-with-explicit-optional-material-sources"}
+OUTCOME_POLICY = {**POLICY, "scope": "pure-specified-T3-outcomes-with-explicit-optional-prior-sources"}
 
 
 def bad():
@@ -59,8 +61,9 @@ class ProcessingPlan:
 
 
 def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False,
-        family=False, environment=False):
-    if type(selection) is not bool or type(family) is not bool or type(environment) is not bool:
+        family=False, environment=False, outcome=False):
+    if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
+            or type(outcome) is not bool):
         raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
@@ -112,8 +115,15 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             from terralocal.server.domain.building_workshop_state import environment_source as dorm_source
 
             environment_source = dorm_source(data)
+        outcome_source = None
+        if outcome:
+            from terralocal.server.domain.building_workshop_state import outcome_source as specified_source
+
+            outcome_source = specified_source(data)
         terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source,
-            environment=environment_source, frame=original if environment else None)
+            environment=environment_source, frame=original if environment else None, outcome=outcome_source)
+        outcome_buffs = [buff for buff in terms.active_buff_ids if outcome_source is not None and buff in outcome_source.rules]
+        outcome_configuration = outcome_source.configuration(outcome_buffs, recipe.id) if outcome else None
         if (
             terms.ap_cost <= 0
             or worker["ap"] <= rules.tired_threshold
@@ -147,7 +157,7 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         total_weight = sum(weight for _, _, weight in recipe.secondary)
         if probability and total_weight < 1:
             raise bad()
-        tickets, secondary = [], []
+        tickets, secondary, outcome_quotes = [], [], []
         for index in range(times):
             given = trace[index] if trace is not None else None
             if given is not None and (type(given) is not dict or set(given) != {"success", "outcome"}):
@@ -158,20 +168,25 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
                 given["success"] if given is not None else generator(probability.denominator),
                 probability.denominator,
             )
-            outcome = None
+            outcome_ticket = None
             if roll < probability.numerator:
-                outcome = _ticket(
+                outcome_ticket = _ticket(
                     given["outcome"] if given is not None else generator(total_weight), total_weight
                 )
                 cursor = 0
                 for item_id, count, weight in recipe.secondary:
                     cursor += weight
-                    if outcome < cursor:
-                        secondary.append({"id": item_id, "type": "MATERIAL", "count": count})
+                    if outcome_ticket < cursor:
+                        result = {"id": item_id, "type": "MATERIAL", "count": count}
+                        if outcome:
+                            quote = outcome_source.quote(outcome_buffs, recipe.id, item_id=item_id, count=count)
+                            outcome_quotes.append({"index": index, **quote})
+                            result = quote["result"]
+                        secondary.append(result)
                         break
             elif given is not None and given["outcome"] is not None:
                 raise bad()
-            tickets.append({"success": roll, "outcome": outcome})
+            tickets.append({"success": roll, "outcome": outcome_ticket})
         after = copy.deepcopy(original)
         after["workers"][ident]["ap"] -= terms.ap_cost * times
         delta = Counter({value["id"]: -value["count"] for value in debits})
@@ -181,8 +196,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
-            "policy": dict(ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+            "schema": OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -211,6 +226,10 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             definition["environment_catalog_hash"] = environment_source.hash
             definition["environment_quotes"] = {ident: environment_source.quote(ident, recipe.id, original)
                 for ident in terms.active_buff_ids if ident in environment_source.rules}
+        if outcome:
+            definition["outcome_catalog_hash"] = outcome_source.hash
+            definition["outcome_configuration"] = outcome_configuration
+            definition["outcome_quotes"] = outcome_quotes
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -229,7 +248,7 @@ def replay(data, definition):
     try:
         if type(definition) is not dict:
             raise bad()
-        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA}:
+        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}:
             raise bad()
         rebuilt = plan(
             data,
@@ -239,11 +258,13 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
-            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA}
+            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}
                 and "selection_catalog_hash" in definition,
-            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] == ENVIRONMENT_SCHEMA
+            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA}
                 and "family_catalog_hash" in definition,
-            environment=definition["schema"] == ENVIRONMENT_SCHEMA,
+            environment=definition["schema"] == ENVIRONMENT_SCHEMA or definition["schema"] == OUTCOME_SCHEMA
+                and "environment_catalog_hash" in definition,
+            outcome=definition["schema"] == OUTCOME_SCHEMA,
         )
         if not same_json_value(rebuilt.definition(), definition):
             raise bad()

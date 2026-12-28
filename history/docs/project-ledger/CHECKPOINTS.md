@@ -940,3 +940,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 材料概率玩家事务源码abc9a92已据43项blob/tree/commit/分支及PR #16实际合并回执公开至main7da50fd/tree3d8c5e9，检查点efa97e0/codex/workshop-family-abc9a92保留，父15d6d76，无强推。1816自有文件/591源码提交/5357417字节历史包，47新Git对象/34新blob经路径和凭据样式审查。43个blob均一次上传成功；创建树首次连接器返回UNKNOWN，原失败回执保留，仅重试该步骤成功，没有重传blob。49新4关联旧共53不同检查、20Python静态通过，无失败业务检查；初始导入/排序告警修正。V077 9游戏/3管理ASGI三笔26/58加工、实际特克诺/折桠精二等级1、在岗QA解锁、概率成功失败边界、准确扣款/AP/产物/完整delta、防重、151表回滚重试/cold和新本地SQL保持有据。沿用旧AP无补充/调时，旧13收据、其他账号及源SQL保持；资格准备明确QA，不称完整自然养成。544报价19命中、9角色27资格1836terms全正成本；v8内context/plan/receipt-v3可保持或后增成本源，旧v1/v2及全局216/539、固定82/23身份不改。另2成本8概率消费者有据，其余13特殊规则、零/低心情/返还/过载、任务、完整buff/原版消费及全部未完模式和成熟发行目标仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。 [阶段报告](../building-workshop-family-2026-12-27.md)。
 
 回执：.cache/building-workshop-family-20261227/public-checkpoint-family-v1/publication-result.json。
+
+
+## 2026-12-27 宿舍条件及人数恢复上传回执
+
+宿舍条件及附带人数恢复源码e23c741已据44项blob/tree/commit/分支及PR #17实际合并回执公开至maind69197f/treeed67493，检查点d4f5174/codex/workshop-environment-e23c741保留，父7da50fd，无强推。1827自有文件/592源码提交/5663335字节历史包，48新Git对象/35新blob经路径和凭据样式审查，44blob和树均一次成功。61新4关联旧共65不同检查最终通过，71执行含68通过/3夹具失败，失败及定点修正保留；21Python静态、5508真实terms/81合法环境通过。V077白铁精二/芳汀精一/凯瑟琳精二等级1共18游戏/3管理ASGI四加工，10/9人、12/20阈值、白铁同宿舍、附带恢复、准确钱包/AP/产物/完整delta、防重、151表回滚/重试/cold和新本地SQL通过。实际v1发现缺恢复依赖已补，v2完成3准备请求后发现账号12人/无零AP候选；失败副本保留，v3承接前三请求不重建/重复休息，10额外干员/资格/材料和86447秒调时明确QA，无直接AP回填，不称自然流程或真实两小时。旧16收据、其他账号、原源及失败准备SQL保持，显式QA全局时钟为全局行例外。v8内context/plan/receipt-v4可保留/后增成本/家族源；旧v1/v2/v3及全局216/539、固定82/23身份不改。独立2成本8家族5宿舍加工条件及另1同宿舍恢复有据，其他8特殊规则/低心情/返还/过载/任务/完整buff和全部未完玩法及成熟交付仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点保存。 [阶段报告](../building-workshop-environment-2026-12-27.md)。
+
+回执：.cache/building-workshop-environment-20261227/public-checkpoint-environment-v1/publication-result.json。

@@ -350,6 +350,15 @@ def create_admin_app(runtime, request_log=None) -> FastAPI:
             audit(session, 'adopt-building-workshop-environment', account_id, reason=payload.reason)
             return {'ok': True, 'workshop': building_workshop_adoption.inspect(ctx)}
 
+    @app.post('/api/accounts/{account_id}/construction/workshop/outcome/adopt', dependencies=[Depends(authorize)])
+    def adopt_building_workshop_outcome(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)], payload: AdoptBuildingManufacture):
+        with runtime.maintenance, runtime.database.transaction() as session:
+            ctx = Context(session, runtime.require_data(), account_id)
+            building_workshop_adoption.adopt(ctx, reason=payload.reason, outcome=True)
+            ctx.profile.revision += 1
+            audit(session, 'adopt-building-workshop-outcome', account_id, reason=payload.reason)
+            return {'ok': True, 'workshop': building_workshop_adoption.inspect(ctx)}
+
     @app.get('/api/accounts/{account_id}/construction/decomposition', dependencies=[Depends(authorize)])
     def inspect_building_decomposition(account_id: Annotated[int, RequestPath(ge=1, le=2**63 - 1)]):
         with runtime.database.transaction(write=False) as session:
