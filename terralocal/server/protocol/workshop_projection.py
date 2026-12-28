@@ -35,7 +35,9 @@ def snapshot(ctx):
                     if catalog.quote(buff["buffId"], formula)["selected"]:
                         recipe = catalog.workshop.recipe(formula)
                         terms = skills.terms(worker["char_id"], phase=member["phase"], level=member["level"], recipe=recipe, selection=catalog,
-                            family=source.family_source(ctx.data) if source.family_enabled(predicted.production) else None)
+                            family=source.family_source(ctx.data) if source.family_enabled(predicted.production) else None,
+                            environment=source.environment_source(ctx.data) if source.environment_enabled(predicted.production) else None,
+                            frame=frame if source.environment_enabled(predicted.production) else None)
                         if terms.ap_cost != recipe.ap_cost - catalog.display_factor:
                             raise DomainError("BUILDING_WORKSHOP_PROJECTION_INVALID", "指定材料预览与实际加工成本不一致", 503)
                         formulas.add(formula)

@@ -8,6 +8,7 @@ from terralocal.server.json_values import same_json_value
 SCHEMA = "building-workshop-consumer-inputs-v1"
 SELECTED_SCHEMA = "building-workshop-consumer-inputs-v2"
 FAMILY_SCHEMA = "building-workshop-consumer-inputs-v3"
+ENVIRONMENT_SCHEMA = "building-workshop-consumer-inputs-v4"
 TRAJECTORY_SCHEMA = "building-production-morale-v8"
 POLICY = {
     "scope": "version-bound-fixed-instant-workshop-consumer",
@@ -18,6 +19,7 @@ POLICY = {
 }
 SELECTED_POLICY = {**POLICY, "scope": "version-bound-fixed-and-specified-instant-workshop-consumer"}
 FAMILY_POLICY = {**POLICY, "scope": "version-bound-fixed-and-material-probability-with-explicit-optional-cost-selection"}
+ENVIRONMENT_POLICY = {**POLICY, "scope": "version-bound-exact-dorm-environment-with-explicit-optional-material-sources"}
 
 
 def bad():
@@ -37,14 +39,22 @@ def enabled(value):
 
 def selection_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
+        and type(value["workshop_context"].get("schema")) is str
         and (value["workshop_context"].get("schema") == SELECTED_SCHEMA
-            or value["workshop_context"].get("schema") == FAMILY_SCHEMA
+            or value["workshop_context"].get("schema") in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA}
             and "selection_catalog_hash" in value["workshop_context"]))
 
 
 def family_enabled(value):
     return (enabled(value) and type(value["workshop_context"]) is dict
-        and value["workshop_context"].get("schema") == FAMILY_SCHEMA)
+        and (value["workshop_context"].get("schema") == FAMILY_SCHEMA
+            or value["workshop_context"].get("schema") == ENVIRONMENT_SCHEMA
+            and "family_catalog_hash" in value["workshop_context"]))
+
+
+def environment_enabled(value):
+    return (enabled(value) and type(value["workshop_context"]) is dict
+        and value["workshop_context"].get("schema") == ENVIRONMENT_SCHEMA)
 
 
 def selection_source(data):
@@ -61,8 +71,17 @@ def family_source(data):
     return value
 
 
-def context(data, qualifications, *, selection=False, family=False):
-    if type(selection) is not bool or type(family) is not bool:
+def environment_source(data):
+    value = getattr(data, "building_workshop_environment_catalog", None)
+    catalog = source(data)
+    if (value is None or value.workshop is not catalog.workshop or value.staff is not catalog.staff
+            or value.morale_rules.hash != data.building_morale_rules.hash):
+        raise DomainError("BUILDING_WORKSHOP_ENVIRONMENT_SOURCE_REQUIRED", "宿舍加工条件需要同版完整来源", 501)
+    return value
+
+
+def context(data, qualifications, *, selection=False, family=False, environment=False):
+    if type(selection) is not bool or type(family) is not bool or type(environment) is not bool:
         raise bad()
     catalog = source(data)
     if type(qualifications) is not dict:
@@ -82,23 +101,26 @@ def context(data, qualifications, *, selection=False, family=False):
             qualified["char_id"], phase=qualified["phase"], level=qualified["level"]
         )
     result = {
-        "schema": FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+        "schema": ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
         "data_hash": catalog.workshop.data_hash,
         "skill_catalog_hash": catalog.hash,
         "staff_catalog_hash": catalog.staff.hash,
-        "policy": dict(FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+        "policy": dict(ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
         "qualifications": copy.deepcopy(qualifications),
     }
     if selection:
         result["selection_catalog_hash"] = selection_source(data).hash
     if family:
         result["family_catalog_hash"] = family_source(data).hash
+    if environment:
+        result["environment_catalog_hash"] = environment_source(data).hash
     return result
 
 
 def bindings(data, value, qualifications):
     wrapped = {"workshop_context": value}
-    expected = context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped))
+    expected = context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped),
+        environment=environment_enabled(wrapped))
     if not same_json_value(value, expected):
         raise bad()
     return expected
@@ -109,4 +131,5 @@ def rebind(data, value, qualifications):
         raise bad()
     bindings(data, value, value["qualifications"])
     wrapped = {"workshop_context": value}
-    return context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped))
+    return context(data, qualifications, selection=selection_enabled(wrapped), family=family_enabled(wrapped),
+        environment=environment_enabled(wrapped))
