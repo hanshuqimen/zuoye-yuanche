@@ -148,6 +148,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         )
 
         validate_workshop_original_cost(tables["building_data"], chars, items, stages)
+        from terralocal.server.gamedata.building_workshop_bonus import (
+            validate_table as validate_workshop_bonus,
+        )
+
+        validate_workshop_bonus(tables["building_data"], tables["gamedata_const"], chars, items, stages)
         from terralocal.server.gamedata.building_r6_conditions import (
             validate_table as validate_r6_conditions,
         )
@@ -648,6 +653,12 @@ class GameData:
     @cached_property
     def building_workshop_original_cost_catalog(self):
         from terralocal.server.gamedata.building_workshop_original_cost import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_workshop_bonus_catalog(self):
+        from terralocal.server.gamedata.building_workshop_bonus import catalog
 
         return catalog(self)
 
