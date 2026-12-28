@@ -133,6 +133,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         )
 
         validate_workshop_family(tables["building_data"], items, stages)
+        from terralocal.server.gamedata.building_workshop_environment import (
+            validate_table as validate_workshop_environment,
+        )
+
+        validate_workshop_environment(tables["building_data"], chars, items, stages)
     if "clue_data" in tables:
         from terralocal.server.gamedata.building_meeting import MeetingRules
 
@@ -610,6 +615,12 @@ class GameData:
     @cached_property
     def building_workshop_family_catalog(self):
         from terralocal.server.gamedata.building_workshop_family import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_workshop_environment_catalog(self):
+        from terralocal.server.gamedata.building_workshop_environment import catalog
 
         return catalog(self)
 

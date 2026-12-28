@@ -17,6 +17,7 @@ from terralocal.server.persistence import models as m
 SCHEMA = "building-workshop-staffed-receipt-v1"
 SELECTED_SCHEMA = "building-workshop-staffed-receipt-v2"
 FAMILY_SCHEMA = "building-workshop-staffed-receipt-v3"
+ENVIRONMENT_SCHEMA = "building-workshop-staffed-receipt-v4"
 POLICY = {
     "scope": "fixed-skills-positive-full-budget",
     "payment": "gross-inputs-before-output",
@@ -28,6 +29,7 @@ POLICY = {
 }
 SELECTED_POLICY = {**POLICY, "scope": "fixed-and-specified-positive-full-budget"}
 FAMILY_POLICY = {**POLICY, "scope": "fixed-and-material-probability-with-explicit-optional-cost-selection"}
+ENVIRONMENT_POLICY = {**POLICY, "scope": "exact-dorm-environment-with-explicit-optional-material-sources"}
 
 
 def _uuid(value):
@@ -44,10 +46,11 @@ def _uuid(value):
 def definition(base, plan, before_id, after_id):
     selected = plan.get("schema") == processing.SELECTED_SCHEMA
     family = plan.get("schema") == processing.FAMILY_SCHEMA
+    environment = plan.get("schema") == processing.ENVIRONMENT_SCHEMA
     return {
-        "schema": FAMILY_SCHEMA if family else SELECTED_SCHEMA if selected else SCHEMA,
+        "schema": ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selected else SCHEMA,
         "mode": "STAFFED",
-        "policy": dict(FAMILY_POLICY if family else SELECTED_POLICY if selected else POLICY),
+        "policy": dict(ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selected else POLICY),
         "data_hash": base["data_hash"],
         "catalog_hash": base["catalog_hash"],
         "room_ids": copy.deepcopy(base["room_ids"]),
@@ -109,9 +112,11 @@ def validate_receipt(data, row, room, current, layout, get):
         if (
             after.previous_id != before.id
             or source.selection_enabled(before.definition["production"]) != (
-                plan["schema"] == processing.SELECTED_SCHEMA or plan["schema"] == processing.FAMILY_SCHEMA
+                plan["schema"] == processing.SELECTED_SCHEMA or plan["schema"] in {processing.FAMILY_SCHEMA, processing.ENVIRONMENT_SCHEMA}
                 and "selection_catalog_hash" in plan)
-            or source.family_enabled(before.definition["production"]) != (plan["schema"] == processing.FAMILY_SCHEMA)
+            or source.family_enabled(before.definition["production"]) != (plan["schema"] == processing.FAMILY_SCHEMA
+                or plan["schema"] == processing.ENVIRONMENT_SCHEMA and "family_catalog_hash" in plan)
+            or source.environment_enabled(before.definition["production"]) != (plan["schema"] == processing.ENVIRONMENT_SCHEMA)
             or after.sequence != before.sequence + 1
             or after.origin != "INPUTS"
             or after.definition["command"] != {"workshop": {"op": "PROCESS", "craft_id": row.id}}
@@ -220,9 +225,11 @@ def synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, base):
     worker_id = next(ident for ident, value in frame["workers"].items() if value["slot_id"] == room.slot_id)
     selected = source.selection_enabled(point.production)
     family = source.family_enabled(point.production)
+    environment = source.environment_enabled(point.production)
     terms = source.source(ctx.data).terms(assigned[0]["char_id"], **qualified[worker_id], recipe=recipe,
         selection=source.selection_source(ctx.data) if selected else None,
-        family=source.family_source(ctx.data) if family else None)
+        family=source.family_source(ctx.data) if family else None,
+        environment=source.environment_source(ctx.data) if environment else None, frame=frame if environment else None)
     gross = [
         {"id": value.item_id, "type": value.item_type, "count": value.count * times} for value in recipe.costs
     ]
@@ -231,7 +238,8 @@ def synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, base):
     for value in gross:
         if ctx.balance(value["id"]) < value["count"]:
             raise DomainError("INSUFFICIENT_ITEM", "加工所需原料或龙门币不足", 400)
-    plan = processing.plan(ctx.data, frame, qualified, room.slot_id, recipe.id, times, selection=selected, family=family).definition()
+    plan = processing.plan(ctx.data, frame, qualified, room.slot_id, recipe.id, times,
+        selection=selected, family=family, environment=environment).definition()
     last = morale._freeze_observation(ctx, last, point, frame)
     after_id = str(uuid.uuid4())
     row = m.BuildingWorkshopCraft(

@@ -1,0 +1,456 @@
+{
+  "passed": true,
+  "distinct_passed": 65,
+  "new_distinct_checks": 61,
+  "affected_old_checks": 4,
+  "executions": 71,
+  "execution_statuses": {
+    "failed": 3,
+    "passed": 68
+  },
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_environment.test_each_inclusive_threshold_uses_fractions_and_only_dorm_occupancy[workshop_formula_dorm[000]-4]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_each_inclusive_threshold_uses_fractions_and_only_dorm_occupancy[workshop_formula_dorm[002]-12]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_each_inclusive_threshold_uses_fractions_and_only_dorm_occupancy[workshop_formula_dorm[001]-20]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_complete_ten_person_groups_reduce_only_original_four_cost[0-0]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_complete_ten_person_groups_reduce_only_original_four_cost[9-0]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_complete_ten_person_groups_reduce_only_original_four_cost[10-1]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_complete_ten_person_groups_reduce_only_original_four_cost[19-1]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_complete_ten_person_groups_reduce_only_original_four_cost[20-2]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_twelfth_unit_boundary_excludes_a_rounded_up_member_and_worker_outside_dorm",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_named_companion_is_a_dorm_condition_and_keeps_base_bonus_for_every_category[False-probability0]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_named_companion_is_a_dorm_condition_and_keeps_base_bonus_for_every_category[True-probability1]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_cost_and_probability_conditions_share_one_unchanged_twenty_person_snapshot",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_catalog_does_not_mutate_fixed_family_or_selection_definitions_and_is_immutable",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[statement]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[targets]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[duplicate-target]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[room]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[buff-id]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[missing-companion]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[ambiguous-companion]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_changed_semantics_or_named_identity_refuses_the_whole_source[missing-base-companion]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_absence_remains_optional_and_cross_version_or_cross_object_terms_are_rejected",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_never_substitutes_empty_dorm_for_missing_or_invalid_full_frame[missing]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_never_substitutes_empty_dorm_for_missing_or_invalid_full_frame[bool-ap]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_never_substitutes_empty_dorm_for_missing_or_invalid_full_frame[over-capacity]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_never_substitutes_empty_dorm_for_missing_or_invalid_full_frame[unknown-slot]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment.test_environment_never_substitutes_empty_dorm_for_missing_or_invalid_full_frame[unknown-worker]",
+      "status": "passed",
+      "run": "environment-source-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_ten_exact_dorm_members_reduce_cost_and_boost_probability_then_recovery_changes_only_later_craft",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_named_companion_move_updates_probability_and_keeps_old_dorm_receipt_exact",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_environment_and_material_sources_can_be_learned_in_either_order_without_dropping_flags_or_old_receipts[1-3-building-workshop-staffed-receipt-v3]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_environment_and_material_sources_can_be_learned_in_either_order_without_dropping_flags_or_old_receipts[3-1-building-workshop-staffed-receipt-v4]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_first_native_assignment_binds_environment_without_refill_or_client_source_fields",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_admin_environment_adoption_requires_session_csrf_once_audit_and_does_not_reset_other_sources",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_player.test_another_unknown_active_condition_is_not_hidden_by_new_environment_source",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_cold_new_local_sql_and_cached_v4_receipt_preserve_complete_user_and_all_tables",
+      "status": "passed",
+      "run": "environment-recovery-fixed-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[environment-hash]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[quote-members]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[quote-groups-bool]",
+      "status": "passed",
+      "run": "environment-bool-proof-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[quote-extra]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[dorm-ap]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[context-hash]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[context-schema-list]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[context-downgrade]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[receipt-schema]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_altered_environment_frame_or_quote_is_rejected_before_startup_writes[event]",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_failure_after_ap_append_rolls_back_dorm_inputs_wallet_histories_and_receipt_then_retries",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_concurrent_same_intent_reuses_one_environment_plan_without_new_draw",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_distinct_intents_cannot_spend_same_environment_adjusted_remaining_budget",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_valid_old_plan_with_identical_wallet_ap_and_outputs_cannot_replace_v4_source",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_environment_recovery.test_read_and_startup_do_not_adopt_environment_source_or_fabricate_population",
+      "status": "passed",
+      "run": "environment-player-recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_selected_recovery.test_cold_new_local_sql_and_cached_player_receipt_keep_all_tables_and_complete_user",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_family_recovery.test_cold_new_local_sql_and_cached_v3_receipt_preserve_complete_user_and_every_table",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_decomposition.test_two_dorm_reservations_and_later_unplacement_allow_zero_stock_without_breaking_old_receipts",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_recovery_excludes_self_other_rooms_and_unassigned_people_without_ap_filter[0-expected0]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_recovery_excludes_self_other_rooms_and_unassigned_people_without_ap_filter[1-expected1]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_recovery_excludes_self_other_rooms_and_unassigned_people_without_ap_filter[4-expected2]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_first_ordinary_dorm_assignment_binds_known_recovery_and_projects_exact_ap_without_refill[False]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_first_ordinary_dorm_assignment_binds_known_recovery_and_projects_exact_ap_without_refill[True]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_learning_dorm_rule_in_place_binds_old_boundary_before_new_qualification",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_conditional_recovery_requires_complete_matching_statement[prefix-only]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_conditional_recovery_requires_complete_matching_statement[target]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_conditional_recovery_requires_complete_matching_statement[room]",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_missing_optional_dorm_source_preserves_the_prior_five_rule_definition_shape",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    },
+    {
+      "id": "tests.test_building_dorm_environment.test_conditional_recovery_survives_observation_and_cold_restart_with_complete_user_and_all_rows",
+      "status": "passed",
+      "run": "conditional-dorm-v1"
+    }
+  ],
+  "ruff_python_files": 21,
+  "ruff_findings": 0,
+  "actual_data_pending": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "game_asgi_requests": 18,
+    "previous_run_requests": 3,
+    "current_run_requests": 15,
+    "explicit_low_roster_qa_grants": 10,
+    "game_statuses": {
+      "200": 16,
+      "422": 1,
+      "409": 1
+    },
+    "management_asgi_requests": 3,
+    "successful_environment_crafts": 4,
+    "real_profiles": {
+      "white": [
+        "char_4072_ironmn",
+        2
+      ],
+      "arene": [
+        "char_271_spikes",
+        1
+      ],
+      "cathy": [
+        "char_4162_cathy",
+        2
+      ]
+    },
+    "recipes": [
+      "58",
+      "26",
+      "57"
+    ],
+    "ordinary_second_dorm_build": true,
+    "conditional_dorm_recovery_dependency": true,
+    "failed_preparation_preserved": true,
+    "ten_to_nine_dorm_boundary": true,
+    "exact_ap_between_twelve_and_twenty": true,
+    "named_whiteiron_dorm_with_cathy": true,
+    "new_operators_initial_ap_zero_then_ordinary_rest": true,
+    "qa_clock_advance_seconds": 86447,
+    "direct_ap_refill": false,
+    "explicit_qa_qualification_and_materials": true,
+    "exact_wallet_ap_outputs_full_delta": true,
+    "cached_no_reroll": true,
+    "late_after_ap_fault_all_tables_rollback_retry": true,
+    "old_sixteen_receipts_and_other_accounts_preserved_except_explicit_global_qa_clock": true,
+    "source_sql_unchanged": true,
+    "cold_and_new_local_sql_complete_user_all_tables": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "terms_matrix": {
+    "passed": true,
+    "environment_rules": 5,
+    "real_characters": 3,
+    "qualifications": 9,
+    "distinct_environment_frames": 81,
+    "recipe_terms": 5508,
+    "scenarios": [
+      "empty",
+      "low4",
+      "above4",
+      "mixed9",
+      "mixed10",
+      "twenty",
+      "above20"
+    ],
+    "all_positive_cost": true,
+    "all_frame_character_identities_unique": true,
+    "actual_room_limit": 4,
+    "actual_capacity": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "old_fixed_selection_family_definitions_unchanged": true,
+    "player_requests": 0,
+    "sql_writes": 0,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_code_read": false,
+    "full_goal_complete": false
+  },
+  "player_activation": true,
+  "environment_consumer_rules": 5,
+  "conditional_dorm_recovery_rules": 1,
+  "specified_material_consumer_rules": 2,
+  "family_consumer_rules": 8,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "remaining_special_rules_unimplemented": 8,
+  "full_workshop_buff_projection": false,
+  "native_client_acceptance": false,
+  "all_workshop_rules_complete": false,
+  "new_exe": false,
+  "actual_failed_runs_preserved": 2,
+  "actual_failure_scope": [
+    "Arene conditional dorm recovery missing before any game request; implemented and verified",
+    "Actual account had 12 operators and no unassigned zero AP population; 3 preparation requests retained, 10 explicit QA grants added"
+  ],
+  "scope": "exact instant dorm workshop conditions plus same-room conditional recovery in explicit v4; positive full-budget processing",
+  "source_commit": "e23c7414957352067a03c81522dfa4fe23970ea7",
+  "old_exe_schema": "0042_squad_templates"
+}

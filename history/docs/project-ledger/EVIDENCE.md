@@ -3126,3 +3126,17 @@ Git HEAD 720b173cb86d73f8c53389a03912de684c2dbb03；实际上传/合并回执.ca
 ## 2026-12-27 材料概率玩家事务
 
 材料概率玩家事务已验待上传：独立8规则/context-v3/plan-v3/receipt-v3，旧v1/v2、全局216/539与固定82/23身份保持。49新4关联旧共53不同检查、20Python静态通过；544报价19命中、9实际角色27资格1836terms全为正成本。V077 9游戏/3管理ASGI共3笔26/58加工，特克诺/折桠精二等级1、在岗QA解锁、概率成功失败边界、完整钱包/AP/产物/delta、防重、151表回滚重试/cold及新本地SQL通过；旧13收据/其他账号和源SQL保持，无AP回填或全局调时。初始导入/排序告警修正，路径只读定位失败保留；0失败业务检查/Android/新EXE/文件SHA/下载校验。13其他特殊规则、零/低心情/返还/过载、任务、完整buff/原版及全部模式和成熟发行目标仍ACTIVE。 [阶段报告](../building-workshop-family-2026-12-27.md)。验证清单.cache/building-workshop-family-20261227/validation-summary-v1.json；actual-v1/verification.json和terms-matrix-v1.json为实际范围。
+
+
+## 2026-12-27 材料概率玩家事务上传回执
+
+材料概率玩家事务源码abc9a92已据43项blob/tree/commit/分支及PR #16实际合并回执公开至main7da50fd/tree3d8c5e9，检查点efa97e0/codex/workshop-family-abc9a92保留，父15d6d76，无强推。1816自有文件/591源码提交/5357417字节历史包，47新Git对象/34新blob经路径和凭据样式审查。43个blob均一次上传成功；创建树首次连接器返回UNKNOWN，原失败回执保留，仅重试该步骤成功，没有重传blob。49新4关联旧共53不同检查、20Python静态通过，无失败业务检查；初始导入/排序告警修正。V077 9游戏/3管理ASGI三笔26/58加工、实际特克诺/折桠精二等级1、在岗QA解锁、概率成功失败边界、准确扣款/AP/产物/完整delta、防重、151表回滚重试/cold和新本地SQL保持有据。沿用旧AP无补充/调时，旧13收据、其他账号及源SQL保持；资格准备明确QA，不称完整自然养成。544报价19命中、9角色27资格1836terms全正成本；v8内context/plan/receipt-v3可保持或后增成本源，旧v1/v2及全局216/539、固定82/23身份不改。另2成本8概率消费者有据，其余13特殊规则、零/低心情/返还/过载、任务、完整buff/原版消费及全部未完模式和成熟发行目标仍ACTIVE。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。 [阶段报告](../building-workshop-family-2026-12-27.md)。
+
+回执：.cache/building-workshop-family-20261227/public-checkpoint-family-v1/publication-result.json。
+
+
+## 2026-12-27 宿舍条件及人数恢复验证
+
+5条加工宿舍条件与1条同宿舍恢复已验待上传：显式v4来源，旧v1/v2/v3和固定目录身份保持。61新4关联旧共65不同检查最终通过，71执行含3夹具失败保留，21Python静态；5508真实terms/81合法环境。V07718游戏/3管理ASGI四加工，白铁精二10/9人、芳汀精一12/20阈值、凯瑟琳精二白铁同宿舍、准确钱包/AP/产物/delta、防重、151表回滚/重试/cold及新本地SQL保持；旧16收据和其他账号保留，QA全局时钟为显式例外。实际两次准备失败保留并修正依赖/人数前置，v3承接3请求不重建/重复休息；10额外干员/资格/材料及86447秒虚拟时间是QA，不称自然全流程，无AP回填。原源与失败准备SQL未改。0Android/新EXE/文件SHA/下载校验；8其他特殊规则/低心情/返还/过载/任务/完整buff及全部未完模式和成熟交付仍ACTIVE。 [阶段报告](../building-workshop-environment-2026-12-27.md)。
+
+证据.cache/building-workshop-environment-20261227/validation-summary-v1.json。

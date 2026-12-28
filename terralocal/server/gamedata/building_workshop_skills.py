@@ -169,7 +169,7 @@ class WorkshopSkills:
     def definition(self):
         return json.loads(self._definition)
 
-    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None):
+    def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -185,6 +185,15 @@ class WorkshopSkills:
             if (type(family) is not FamilyCatalog or family.workshop is not self.workshop
                     or family.data_hash != self.staff.data_hash or family.display_factor != self.staff.display_factor):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "材料概率来源与当前加工技能不匹配", 503)
+        if environment is not None:
+            from terralocal.server.gamedata.building_workshop_environment import EnvironmentCatalog
+
+            if (type(environment) is not EnvironmentCatalog or environment.workshop is not self.workshop
+                    or environment.staff is not self.staff or environment.data_hash != self.staff.data_hash
+                    or environment.display_factor != self.staff.display_factor or type(frame) is not dict):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "宿舍加工条件需要同版来源和完整心情帧", 503)
+        elif frame is not None:
+            raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "未绑定宿舍条件时不能传入额外心情帧", 503)
         buffs = self.staff.active_buffs(char_id, phase=phase, level=level, room_id="WORKSHOP")
         unit, cost, bonus, free = self.staff.display_factor, Fraction(recipe.ap_cost), Fraction(0), False
         changes = []
@@ -201,6 +210,13 @@ class WorkshopSkills:
                     continue
                 effect = Skill((recipe.formula_type,), None, family.rules[buff["buffId"]].probability_bonus,
                     "NONE", 0, None, False, False)
+            if effect is None and environment is not None and buff["buffId"] in environment.rules:
+                picked = environment.quote(buff["buffId"], recipe.id, frame)
+                if not picked["matching_recipe"]:
+                    continue
+                amount = picked["ap_reduction"] // unit
+                effect = Skill((recipe.formula_type,), None, Fraction(**picked["probability_bonus"]),
+                    "REDUCE" if amount else "NONE", amount, None, False, False)
             if effect is None:
                 raise DomainError(
                     "BUILDING_WORKSHOP_SKILL_UNIMPLEMENTED", "当前加工技能含未实现的条件或历史规则", 501

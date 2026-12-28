@@ -19,6 +19,7 @@ from terralocal.server.json_values import same_json_value
 SCHEMA = "building-workshop-processing-plan-v1"
 SELECTED_SCHEMA = "building-workshop-processing-plan-v2"
 FAMILY_SCHEMA = "building-workshop-processing-plan-v3"
+ENVIRONMENT_SCHEMA = "building-workshop-processing-plan-v4"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -31,6 +32,7 @@ POLICY = {
 }
 SELECTED_POLICY = {**POLICY, "scope": "pure-fixed-and-specified-positive-cost-full-budget"}
 FAMILY_POLICY = {**POLICY, "scope": "pure-fixed-and-material-probability-with-explicit-optional-cost-selection"}
+ENVIRONMENT_POLICY = {**POLICY, "scope": "pure-exact-dorm-environment-with-explicit-optional-material-sources"}
 
 
 def bad():
@@ -56,8 +58,9 @@ class ProcessingPlan:
         return json.loads(self._definition)
 
 
-def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False, family=False):
-    if type(selection) is not bool or type(family) is not bool:
+def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False,
+        family=False, environment=False):
+    if type(selection) is not bool or type(family) is not bool or type(environment) is not bool:
         raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
@@ -104,7 +107,13 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             from terralocal.server.domain.building_workshop_state import family_source as material_source
 
             family_source = material_source(data)
-        terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source)
+        environment_source = None
+        if environment:
+            from terralocal.server.domain.building_workshop_state import environment_source as dorm_source
+
+            environment_source = dorm_source(data)
+        terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source,
+            environment=environment_source, frame=original if environment else None)
         if (
             terms.ap_cost <= 0
             or worker["ap"] <= rules.tired_threshold
@@ -172,8 +181,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
-            "policy": dict(FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+            "schema": ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -198,6 +207,10 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             definition["selection_catalog_hash"] = selected.hash
         if family:
             definition["family_catalog_hash"] = family_source.hash
+        if environment:
+            definition["environment_catalog_hash"] = environment_source.hash
+            definition["environment_quotes"] = {ident: environment_source.quote(ident, recipe.id, original)
+                for ident in terms.active_buff_ids if ident in environment_source.rules}
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -216,7 +229,7 @@ def replay(data, definition):
     try:
         if type(definition) is not dict:
             raise bad()
-        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA}:
+        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA}:
             raise bad()
         rebuilt = plan(
             data,
@@ -226,9 +239,11 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
-            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] == FAMILY_SCHEMA
+            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA}
                 and "selection_catalog_hash" in definition,
-            family=definition["schema"] == FAMILY_SCHEMA,
+            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] == ENVIRONMENT_SCHEMA
+                and "family_catalog_hash" in definition,
+            environment=definition["schema"] == ENVIRONMENT_SCHEMA,
         )
         if not same_json_value(rebuilt.definition(), definition):
             raise bad()

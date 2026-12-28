@@ -270,8 +270,26 @@ def assign_native(ctx, slot_id, positions):
     last, _ = morale.history(ctx)
     if last is None:
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
-    if room.room_id == 'WORKSHOP':
+    if room.room_id in {'WORKSHOP', 'DORMITORY'}:
         positions = _positions(_source(ctx.data), room, positions)
+    if room.room_id == 'DORMITORY' and any(ident != -1 for ident in positions):
+        from terralocal.server.domain import building_production_state as production
+        from terralocal.server.domain import building_workshop_adoption as workshop
+        from terralocal.server.domain import building_workshop_state as workshop_state
+
+        environment = getattr(ctx.data, 'building_workshop_environment_catalog', None)
+        needs_environment = environment is not None and any(
+            buff['buffId'] in environment.dorm_rules for ident in positions if ident != -1
+            for buff in _source(ctx.data).active_buffs(ctx.operator(ident).char_id,
+                phase=ctx.operator(ident).evolve_phase, level=ctx.operator(ident).level, room_id='DORMITORY'))
+        if needs_environment:
+            if not production.is_skilled(last.definition.get('production')):
+                raise DomainError('BUILDING_DORM_ENVIRONMENT_ADOPTION_REQUIRED', '条件宿舍恢复需要已绑定的联合技能来源', 501)
+            if not workshop_state.enabled(last.definition['production']):
+                workshop.adopt(ctx, reason='Ordinary dorm assignment binds conditional recovery base: ' + slot_id)
+            last, _ = morale.history(ctx)
+            if not workshop_state.environment_enabled(last.definition['production']):
+                workshop.adopt(ctx, reason='Ordinary dorm assignment binds conditional recovery: ' + slot_id, environment=True)
     if room.room_id == 'WORKSHOP' and any(ident != -1 for ident in positions):
         from terralocal.server.domain import building_production_state as production
         from terralocal.server.domain import building_workshop_adoption as workshop
@@ -291,6 +309,7 @@ def assign_native(ctx, slot_id, positions):
         extensions = [
             ('building_workshop_selection_catalog', workshop_state.selection_enabled, 'selection'),
             ('building_workshop_family_catalog', workshop_state.family_enabled, 'family'),
+            ('building_workshop_environment_catalog', workshop_state.environment_enabled, 'environment'),
         ]
         for attribute, enabled, flag in extensions:
             last, _ = morale.history(ctx)
