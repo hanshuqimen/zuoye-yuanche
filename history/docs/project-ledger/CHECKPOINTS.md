@@ -975,3 +975,8 @@ R6共同条件与正向控制室心情核心源码c33df16已据33项blob/tree/co
 R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并回执公开至maind18f312/tree9af0c21，检查点f02dfeb/codex/r6-player-5e41f16保留，父186b6cb，无强推。1863自有文件/596源码提交/5796512字节历史包，41新Git对象/29新blob经路径和凭据样式审查，38blob及树均一次成功。47新5关联旧52不同检查最终通过，60执行含8历史失败保留，15Python静态一次通过；制造ETA固定目录KeyError已修，编队/审计类型/配方实际类别夹具或断言已纠正。V077实际13游戏/3管理ASGI四加工、15%→16.5%→16%、204计算、完整delta/钱包/AP、151表晚故障回滚重试/cold/新本地SQL及旧30收据保持。七名新角色从0AP普通宿舍恢复，49372秒全局调时/资格/材料明确QA，无直接AP回填；v1在首个游戏请求前本地旧会话过期，v2另复制准备并正常登录续验，无重复获得，原源及失败SQL均保持。v7保留/后增五类旧来源，普通换班/在岗解锁/受保护管理已接；固定216/539、加工82/23和旧v1至v6身份不改，独立增加1R6加工消费者。双月正常会客室换班额外率/资格重绑、3其他特殊加工、特殊心情/任务/完整buff/原版及全部未完模式和成熟目标继续ACTIVE。0Android/新EXE，schema0086/151表与旧EXE0042不变；不称自然养成或真实两小时。无文件SHA/下载校验或下载恢复，仅记录实际上传/合并和Git元数据，晚到回执随下一实质点收录。 [阶段范围](../building-r6-player-2026-12-28.md)。
 
 回执：.cache/building-r6-player-20261228/public-checkpoint-r6-player-v1/publication-result.json。
+
+
+## 九色鹿累计纯核心实际上传回执
+
+源码2eca04db7294864742b068732f8d844691efb949 → public main9cc8af4b0087f219750a81a87a4d3562aa841866，tree99f74c088a22867eb44e642d8112835b804f7001，checkpoint820ab249b5852b6c802c4e0c47609f90dcb401ac，codex/workshop-counter-core-2eca04d，PR #22。28上传及1树均一次成功，1872自有文件/597历史提交，回执.cache/building-workshop-counters-20261228/public-checkpoint-counter-core-v1/publication-result.json。只记录实际上传/Git元数据；readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。

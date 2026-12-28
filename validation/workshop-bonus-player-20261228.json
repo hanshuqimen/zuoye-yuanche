@@ -1,0 +1,544 @@
+{
+  "passed": true,
+  "distinct_passed": 58,
+  "new_distinct_checks": 47,
+  "affected_old_checks": 11,
+  "executions": 82,
+  "historical_failed_executions": 18,
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_failure_at_threshold_draws_exact_weighted_secondary_and_keeps_remainder",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_natural_success_preserves_pending_guarantee_and_does_not_double_output",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_all_natural_rolls_precede_realized_outputs_and_are_replayed_without_reroll",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_karma_uses_qualified_second_skill_only[0-after0-False]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_karma_uses_qualified_second_skill_only[1-after1-True]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[build-4]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[skill-2]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[chip-2]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[self-1]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[high-8]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_optional_prior_sources_and_rebinding_preserve_full_bank_without_rewriting_v6",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[before]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[after]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[kernel]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[bool]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[source]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[legacy-plan]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_invalid_counter_or_budget_source_fails_before_any_random_draw[missing-bank]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_invalid_counter_or_budget_source_fails_before_any_random_draw[boolean-bank]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_invalid_counter_or_budget_source_fails_before_any_random_draw[insufficient-AP]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_invalid_counter_or_budget_source_fails_before_any_random_draw[unknown-skill]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_invalid_counter_or_budget_source_fails_before_any_random_draw[missing-pool]",
+      "status": "passed",
+      "run": "processing-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_failed_natural_roll_commits_wallet_AP_bank_complete_delta_and_idempotence",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_guaranteed_secondary_and_natural_success_preserve_pending_counter_across_rest",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_karma_accumulates_across_three_normal_rests_and_triggers_on_tenth_failure",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_qualified_learning_keeps_cause_and_new_optional_sources_keep_bank_and_receipts",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_ordinary_assignment_adopts_once_with_no_AP_refill_or_client_state_fields",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_unassigned_and_unstaffed_crafts_do_not_reset_or_advance_owned_bank",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_unknown_skill_rolls_back_assignment_and_initial_bank_adoption",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_player.test_admin_session_CSRF_duplicate_and_single_audit",
+      "status": "passed",
+      "run": "player-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_cold_and_new_local_SQL_keep_bank_complete_user_all_tables_and_cached_response",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[source]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[bank-before]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[bank-after]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[bool-bank]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[kernel-step]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[context-end]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[context-drop]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[receipt-v7]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_corrupt_v8_counters_or_endpoints_fail_startup_without_writes[event]",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_late_failure_after_AP_append_rolls_back_bank_wallet_and_retry_once",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_concurrent_same_key_has_one_counter_transition_and_one_draw_sequence",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_concurrent_distinct_keys_cannot_double_spend_AP_or_duplicate_counter_gain",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_internally_valid_plan_cannot_replace_the_bound_incoming_bank",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_equal_legacy_plan_cannot_remove_explicit_counter_capability",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_reads_and_cold_start_never_adopt_or_initialize_counter_bank",
+      "status": "passed",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_other_account_cannot_observe_or_mutate_counter_state",
+      "status": "passed",
+      "run": "isolation-v3"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_exact_original_cost_and_category[skill-True-probability0]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_exact_original_cost_and_category[build-False-probability1]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_exact_original_cost_and_category[high-False-probability2]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_exact_original_cost_and_category[chip-False-probability3]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_exact_original_cost_and_category[self-False-probability4]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_cost_modifiers_do_not_change_original_eligibility[reduce-two-skill-1-probability0]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost.test_cost_modifiers_do_not_change_original_eligibility[divide-four-build-2-probability1]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_r6_processing.test_v7_source_keeps_all_optional_prior_sources_and_v6_identity",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_processing.test_generated_results_are_saved_once_and_replay_exactly_without_drawing_again",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_original_cost_recovery.test_cold_v6_and_new_local_SQL_keep_all_tables",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_r6_player.test_office_manufacture_and_finite_ETA_use_the_bound_R6_source",
+      "status": "passed",
+      "run": "legacy-v1"
+    }
+  ],
+  "runs": [
+    {
+      "run": "processing-v1",
+      "passed": 6,
+      "failed": 16,
+      "skipped": 0
+    },
+    {
+      "run": "processing-v2",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "run": "player-v1",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "run": "recovery-v1",
+      "passed": 16,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "run": "isolation-v2",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "run": "isolation-v3",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "run": "legacy-v1",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "failed_executions_preserved": [
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_failure_at_threshold_draws_exact_weighted_secondary_and_keeps_remainder",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_natural_success_preserves_pending_guarantee_and_does_not_double_output",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_all_natural_rolls_precede_realized_outputs_and_are_replayed_without_reroll",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_karma_uses_qualified_second_skill_only[0-after0-False]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_karma_uses_qualified_second_skill_only[1-after1-True]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[build-4]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[skill-2]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[chip-2]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[self-1]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_recipe_categories_keep_gross_payment_and_AP_when_guaranteed[high-8]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[before]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[after]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[kernel]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[bool]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[source]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_processing.test_altered_plan_is_rejected_even_with_identical_outputs[legacy-plan]",
+      "run": "processing-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_other_account_cannot_observe_or_mutate_counter_state",
+      "run": "recovery-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_other_account_cannot_observe_or_mutate_counter_state",
+      "run": "isolation-v2"
+    }
+  ],
+  "ruff_python_files": 18,
+  "ruff_latest_findings": 0,
+  "ruff_paths": [
+    "terralocal/admin/app.py",
+    "terralocal/server/domain/building_production_validation.py",
+    "terralocal/server/domain/building_skill_effects.py",
+    "terralocal/server/domain/building_skill_simulation.py",
+    "terralocal/server/domain/building_skill_state.py",
+    "terralocal/server/domain/building_staffing.py",
+    "terralocal/server/domain/building_workshop.py",
+    "terralocal/server/domain/building_workshop_adoption.py",
+    "terralocal/server/domain/building_workshop_processing.py",
+    "terralocal/server/domain/building_workshop_staffed.py",
+    "terralocal/server/domain/building_workshop_state.py",
+    "terralocal/server/gamedata/building_workshop_skills.py",
+    "terralocal/server/protocol/building_state.py",
+    "terralocal/server/protocol/workshop_projection.py",
+    "tests/test_building_workshop_bonus_player.py",
+    "tests/test_building_workshop_bonus_processing.py",
+    "tests/test_building_workshop_bonus_recovery.py",
+    "tests/workshop_bonus_player_fixture.py"
+  ],
+  "counter_player_rules": 2,
+  "remaining_special_player_rules_unimplemented": 1,
+  "actual_data_verified": true,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "test_failure_causes": [
+    "bonus-source-parameter-shadowed-by-probability-Fraction-corrected",
+    "test-forced-randbelow-UID-collision",
+    "uninitialized-other-account-has-no-building-subtree"
+  ],
+  "actual_data": {
+    "passed": true,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "game_ASGI_requests": 25,
+    "management_ASGI_requests": 3,
+    "successful_crafts": 10,
+    "counter_player_rules": 2,
+    "old_thirty_four_receipts_preserved": true,
+    "cause_39_natural_preserved_then_guaranteed_remainder_3": true,
+    "karma_tenth_failure_guaranteed": true,
+    "complete_delta_wallet_AP_outputs_exact": true,
+    "late_fault_all_tables_rollback_retry": true,
+    "cold_cached_no_reroll_and_new_local_SQL_all_tables": true,
+    "prior_six_capabilities_preserved": true,
+    "source_SQL_unchanged": true,
+    "failed_v1_SQL_unchanged": true,
+    "recipe_probabilities": {
+      "1": {
+        "numerator": 1,
+        "denominator": 10
+      },
+      "11": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "12": {
+        "numerator": 1,
+        "denominator": 10
+      }
+    },
+    "other_account_rows_preserved": true,
+    "global_QA_clock_explicit_exception": true,
+    "new_role_zero_AP": true,
+    "ordinary_dorm_rests": 6,
+    "explicit_global_QA_clock_advance_seconds": 518400,
+    "direct_AP_refill": false,
+    "explicit_QA_materials_and_E2_qualification": true,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false,
+    "game_statuses": {
+      "200": 23,
+      "422": 1,
+      "409": 1
+    }
+  },
+  "actual_matrix": {
+    "passed": true,
+    "terms": 136,
+    "recipes": 68,
+    "saved_qualifications": [
+      0,
+      2
+    ],
+    "existing_six_sources_retained": true,
+    "opening_counts": {
+      "open": 52,
+      "BUILDING_WORKSHOP_STAGE_LOCKED": 14,
+      "BUILDING_WORKSHOP_LOCKED": 2
+    },
+    "AP_gold_and_recipe_probabilities_unchanged": true,
+    "tables_unchanged": 151,
+    "game_requests": 0,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "ruff_findings": 0,
+  "counter_source_rules": 2,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "global_fixed_catalog_supported": 216,
+  "global_fixed_catalog_unsupported": 539,
+  "specified_material_consumer_rules": 2,
+  "family_consumer_rules": 8,
+  "environment_consumer_rules": 5,
+  "outcome_consumer_rules": 3,
+  "original_cost_probability_rules": 1,
+  "R6_workshop_consumer_rules": 1,
+  "conditional_dorm_recovery_rules": 1,
+  "actual_failures_preserved": [
+    "v1-verifier-assumed-all-selected-recipes-10-percent;actual-formula11-5-percent;preparation-transaction-rolled-back-before-role-or-game-request"
+  ],
+  "full_workshop_buff_projection": false,
+  "source_commit": "707711b77e7fc1e89b65e5f62a9f4e3532ef4db5",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -167,6 +167,7 @@ def snapshot(ctx):
         visited = visited_users(ctx)
         for node in result['rooms']['MEETING'].values():
             node['visitedUser'] = list(visited)
+    from terralocal.server.protocol.workshop_projection import bonus_snapshot
     from terralocal.server.protocol.workshop_projection import snapshot as workshop_snapshot
 
     workshop = workshop_snapshot(ctx)
@@ -175,4 +176,7 @@ def snapshot(ctx):
             raise DomainError('BUILDING_WORKSHOP_PROJECTION_INVALID', '加工站成本预览与当前房间不匹配', 503)
         for slot, formula in workshop.items():
             result['rooms']['WORKSHOP'][slot]['buff']['costFormula'] = formula
+    bonus = bonus_snapshot(ctx)
+    if bonus is not None:
+        result['status']['workshop']['bonus'] = bonus
     return result

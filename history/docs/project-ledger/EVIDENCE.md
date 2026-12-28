@@ -3218,3 +3218,15 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 九色鹿因果/业报独立来源与纯计数计划已验待上传：86不同新检查最终通过，172执行含72历史失败保留，6Python静态无告警。V077明文术语/两有序键与REA保存声明已核，68配方3资格204纯报价、当前QA52开放/14关卡锁/2设施锁；开放11/12配方五纯计划10步验证阈值当步触发、概率成功不耗累计、余数及独立计数。来源SQL151表及旧目录保持，当前账号未拥有九色鹿，资格/计数为明确QA，0游戏请求/Android/新EXE。玩家采用、抽选/钱包/AP同事务、版本收据与bonus投影仍未接，不能称九色鹿已可玩；棘刺连续/跨批仍待证，3特殊加工玩家缺口及全部未完模式/成熟目标保持ACTIVE。无文件SHA/下载校验。[本阶段](../building-workshop-counters-2026-12-28.md)。
 
 证据：.cache/building-workshop-counters-20261228/validation-summary-v1.json、actual-catalog-v2/verification.json；v1失败及来源诊断保留。下一采用/抽选/AP钱包/收据/同步独立推进，不重跑无关已过内容。
+
+
+## 九色鹿累计纯核心实际上传回执
+
+玩家v8后续证据：[玩家阶段](../building-workshop-bonus-player-2026-12-28.md)，.cache/building-workshop-bonus-player-20261228/pytest-*.xml与ruff-v*.json。58不同检查最终通过，旧失败保留；实际V077验证将使用新actual-v1目录，当前尚未完成。
+
+源码2eca04db7294864742b068732f8d844691efb949、公开main9cc8af4b0087f219750a81a87a4d3562aa841866、PR #22及28实际上传/1树回执已核，公开树99f74c088a22867eb44e642d8112835b804f7001。验证86/204报价/151表只读及未完玩家范围见阶段报告；没有下载验证。回执.cache/building-workshop-counters-20261228/public-checkpoint-counter-core-v1/publication-result.json。[阶段范围](../building-workshop-counters-2026-12-28.md)。
+
+
+## 九色鹿累计玩家v8后台与同版事务验证
+
+玩家v8证据.cache/building-workshop-bonus-player-20261228/validation-summary-v1.json、actual-v2/verification.json、matrix-v1/verification.json。58不同检查、25游戏/3管理ASGI十加工、136计算及151表通过，18历史失败和actual-v1失败保持；没有原版或新EXE验收。[阶段范围](../building-workshop-bonus-player-2026-12-28.md)。

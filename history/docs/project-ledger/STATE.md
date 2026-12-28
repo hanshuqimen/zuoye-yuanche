@@ -1,7 +1,7 @@
 # 当前状态与按需入口
 
-九色鹿因果/业报独立来源与纯计数计划已验待上传：86不同新检查最终通过，172执行含72历史失败保留，6Python静态无告警。V077明文术语/两有序键与REA保存声明已核，68配方3资格204纯报价、当前QA52开放/14关卡锁/2设施锁；开放11/12配方五纯计划10步验证阈值当步触发、概率成功不耗累计、余数及独立计数。来源SQL151表及旧目录保持，当前账号未拥有九色鹿，资格/计数为明确QA，0游戏请求/Android/新EXE。玩家采用、抽选/钱包/AP同事务、版本收据与bonus投影仍未接，不能称九色鹿已可玩；棘刺连续/跨批仍待证，3特殊加工玩家缺口及全部未完模式/成熟目标保持ACTIVE。无文件SHA/下载校验。[本阶段](../building-workshop-counters-2026-12-28.md)。
+九色鹿累计玩家v8已验证待上传：47新11受影响旧共58不同检查最终通过，82执行含18历史失败保留，18Python最新静态覆盖无告警。V07725游戏/3管理ASGI十加工、因果39自然成功保持后保底余3、原地精二无AP/计数回填、业报第十次失败保底，完整钱包/AP/delta、151表回滚重试/cold/新本地SQL和旧34收据保持。136真实配方计算、当前52开放/14关卡锁/2设施锁及1/11/12分别10%/5%/10%原始概率有据。一新角色0AP、材料/精二资格及6次普通宿舍恢复518400秒虚拟调时明确QA，不称自然养成或真实两小时。旧六类来源与v1至v7保持，独立增加2累计玩家消费者；棘刺1特殊规则、特殊预算/任务/完整buff/原版及全部未完模式和成熟交付仍ACTIVE。actual-v1统一概率假设已撤回，原源与失败SQL保持；0Android/新EXE，schema0086/151表与旧EXE0042不变，无文件SHA/下载校验。[阶段范围](../building-workshop-bonus-player-2026-12-28.md)。
 
-当前已公开基线5e41f16/main d18f312/PR #21。schema0086/151表、旧EXE0042保持；无运行句柄。本阶段.cache/building-workshop-counters-20261228/validation-summary-v1.json及actual-catalog-v2/verification.json。
+已公开基线仍2eca04d/main9cc8af4/PR #22，玩家源码待提交上传。会话47401实际exit0已收取，matrix也exit0，无运行句柄；证据.cache/building-workshop-bonus-player-20261228/validation-summary-v1.json、actual-v2/verification.json及matrix-v1/verification.json。
 
-下一将九色鹿计数绑定玩家加工每次抽选、心情/钱包提交、双端版本收据、养成换班保留和原版bonus字段；其他2成本8家族5宿舍3指定产物1原成本1R6玩家消费者保持。固定216/539与加工82/23不改；双月会客室来源、所有未完模式和发行/Golden/断网/真实两小时/性能/HarmonyOS仍未完。仅项目内新增，Esc停止未归还，不控制Android或被阻止页面；旧保存/失败/发行/Git历史保留。[全系统盘点](../function-summary-current.md)。
+下一继续棘刺返还与其他尚未完成玩法；双月会客室来源、卫戍/生息/保全、集成首主题完整通关、完整原版及最新发行/Golden/断网/真实两小时/性能/HarmonyOS均未完成。固定216/539、加工82/23保持，完整目标ACTIVE。仅项目内新增，Esc停止未归还，不控制Android或被阻止页面，旧保存/失败/发行/Git历史保留。[全系统盘点](../function-summary-current.md)。
