@@ -1,0 +1,496 @@
+{
+  "passed": true,
+  "distinct_passed": 63,
+  "new_distinct_checks": 59,
+  "affected_old_checks": 4,
+  "executions": 88,
+  "historical_failed_executions": 17,
+  "final_checks": [
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control0-0-0-bonus0]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control1-1-0-bonus1]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control2-5-0-bonus2]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control3-0-3-bonus3]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control4-0-4-bonus4]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_real_population_shapes_and_four_drink_threshold[control5-2-3-bonus5]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_provider_admission_is_not_replaced_by_population_alone[locked]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_provider_admission_is_not_replaced_by_population_alone[stopped]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_provider_admission_is_not_replaced_by_population_alone[tired]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_exact_AP_boundary_and_nonprovider_tired_members_are_separate",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_all_consumers_share_the_same_qualified_instant",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_membership_is_complete_team_identity_not_nation_or_historical_name_list",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[missing-frame]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[missing-qualification]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[extra-qualification]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[wrong-phase-type]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[duplicate-character]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[unknown-slot]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[over-capacity]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_missing_or_invalid_complete_inputs_never_mean_zero[AP-bool]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[statement]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[targets]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[room]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[anchor-missing]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[anchor-ambiguous]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[team-marker]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_changed_source_is_rejected_as_a_whole[unknown-dependent]",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_duplicate_counter_provider_composition_is_explicitly_unverified",
+      "status": "passed",
+      "run": "r6-source-v1"
+    },
+    {
+      "id": "tests.test_building_r6_conditions.test_immutable_catalog_keeps_all_prior_definitions_and_optional_absence",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_joint_metrics_use_one_complete_snapshot",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_each_student_and_R6_recovery_provider_contributes_to_its_room",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_four_original_R6_providers_can_make_control_AP_positive",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_stopped_consumers_keep_nominal_capacity_and_speed_for_normalization",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_manufacture_speed_follows_declared_targets_but_capacity_is_independent",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_no_active_provider_keeps_only_each_consumer_base_effect[locked]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_no_active_provider_keeps_only_each_consumer_base_effect[stopped]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_no_active_provider_keeps_only_each_consumer_base_effect[tired]",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_tired_consumers_have_no_skill_benefit_and_do_not_hide_missing_sources",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_other_unknown_control_skill_is_not_skipped_as_part_of_the_group",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_source_is_explicit_and_cross_object_or_cross_version_source_is_rejected",
+      "status": "passed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_positive_control_recovers_exactly_without_changing_input",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_recovery_clamps_without_banking_and_is_exact_when_time_is_split",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_exact_tired_threshold_uses_right_limit_but_never_grants_probe_AP",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_provider_recovers_from_below_threshold_and_reactivates_at_exact_instant",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_provider_fatigue_changes_all_rates_at_the_exact_boundary",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_all_tired_providers_do_not_restart_each_other_or_receive_free_AP",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_stopped_control_neither_recovers_nor_enables_providers",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_conflicting_on_off_boundary_is_rejected_without_epsilon_or_AP_grant[0.25]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_conflicting_on_off_boundary_is_rejected_without_epsilon_or_AP_grant[2]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_source_presence_does_not_implicitly_enable_new_clock_regime",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[None]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[0]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[1]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[yes]",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_positive_manufacture_AP_is_still_rejected_with_r6_enabled",
+      "status": "passed",
+      "run": "r6-clock-v2"
+    },
+    {
+      "id": "tests.test_building_skill_simulation.test_positive_work_ap_is_not_clamped_or_silently_settled_as_an_unbound_regime",
+      "status": "passed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_provider_fatigue_updates_manufacture_office_and_meeting_in_one_interval",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_drink_capacity_loss_preserves_existing_stock_and_stops_further_AP_cost",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_effects_still_require_their_continuous_consumer[HIRE-blitz-h]",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_effects_still_require_their_continuous_consumer[MEETING-iana-q]",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_skill_simulation.test_partitioned_forecasts_preserve_exact_ap_queue_and_choices",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_skill_simulation.test_shrinking_capacity_keeps_existing_outputs_and_charges_no_stopped_time",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    },
+    {
+      "id": "tests.test_building_meeting_clock.test_partitioned_offline_forecasts_preserve_exact_progress_ap_and_completion",
+      "status": "passed",
+      "run": "r6-joint-v1"
+    }
+  ],
+  "failed_executions_preserved": [
+    {
+      "id": "tests.test_building_r6_effects.test_four_original_R6_providers_can_make_control_AP_positive",
+      "status": "failed",
+      "run": "r6-effects-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_positive_control_recovers_exactly_without_changing_input",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_recovery_clamps_without_banking_and_is_exact_when_time_is_split",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_exact_tired_threshold_uses_right_limit_but_never_grants_probe_AP",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_provider_recovers_from_below_threshold_and_reactivates_at_exact_instant",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_provider_fatigue_changes_all_rates_at_the_exact_boundary",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_all_tired_providers_do_not_restart_each_other_or_receive_free_AP",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_stopped_control_neither_recovers_nor_enables_providers",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_conflicting_on_off_boundary_is_rejected_without_epsilon_or_AP_grant[0.25]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_conflicting_on_off_boundary_is_rejected_without_epsilon_or_AP_grant[2]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_source_presence_does_not_implicitly_enable_new_clock_regime",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[None]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[0]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[1]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_r6_clock_flag_is_an_explicit_boolean[yes]",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_clock.test_positive_manufacture_AP_is_still_rejected_with_r6_enabled",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    },
+    {
+      "id": "tests.test_building_r6_effects.test_four_original_R6_providers_can_make_control_AP_positive",
+      "status": "failed",
+      "run": "r6-clock-v1"
+    }
+  ],
+  "ruff_python_files": 10,
+  "ruff_findings": 0,
+  "actual_clock_partial_v2": {
+    "complete": false,
+    "earlier_assertion_sections_completed_before_harness_error": 4,
+    "clock_calls_before_harness_error": 7,
+    "confirmation": "Python terminal traceback reached line115 recipe.id after the four assertion sections; no saved intermediate Forecast objects",
+    "error": "Verifier used Recipe.id instead of Recipe.formula_id; no production change",
+    "continued_remaining_only": "actual-clock-v3",
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "actual_clock_remaining_v3": {
+    "passed": true,
+    "checks": [
+      "actual-shared-provider-fatigue-manufacture-office-meeting-exact-partition",
+      "actual-four-drink-Frost-instant-quote-loss-at-provider-fatigue"
+    ],
+    "clock_calls": [
+      {
+        "seconds": "3",
+        "policy": "fixed-skills-manufacture-trading-office-ap-clock-meeting-workshop-r6-v1",
+        "boundaries": 2
+      },
+      {
+        "seconds": "1",
+        "policy": "fixed-skills-manufacture-trading-office-ap-clock-meeting-workshop-r6-v1",
+        "boundaries": 1
+      },
+      {
+        "seconds": "2",
+        "policy": "fixed-skills-manufacture-trading-office-ap-clock-meeting-workshop-r6-v1",
+        "boundaries": 1
+      },
+      {
+        "seconds": "2",
+        "policy": "fixed-skills-manufacture-trading-ap-clock-workshop-r6-v1",
+        "boundaries": 2
+      }
+    ],
+    "actual_data_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "rainbow_members": 8,
+    "student_members": 7,
+    "control_capacity": 5,
+    "display_factor": 360000,
+    "control_basic_cost": -5,
+    "tired_threshold": 100,
+    "explicit_QA_frames_and_qualifications": true,
+    "meeting_extra_rate_and_tired_policy_explicit_QA": true,
+    "player_transactions": false,
+    "SQL_save_mutations": 0,
+    "HTTP_calls": 0,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "actual_legacy_startup": {
+    "passed": true,
+    "tables": 151,
+    "schema": "0086 unchanged",
+    "source_SQL_unchanged": true,
+    "complete_existing_user_and_cold_reopen_unchanged": true,
+    "all_existing_contexts_and_receipts_unchanged": true,
+    "explicit_R6_adoptions": 0,
+    "HTTP_calls": 0,
+    "android_inputs": 0,
+    "native_client_acceptance": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "R6_player_adoption": false,
+  "R6_player_processing": false,
+  "R6_saved_context_plan_receipt": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "source_commit": "c33df16c35f623acc550cfdfc8877cf6aa4913eb",
+  "old_exe_schema": "0042_squad_templates"
+}

@@ -148,6 +148,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         )
 
         validate_workshop_original_cost(tables["building_data"], chars, items, stages)
+        from terralocal.server.gamedata.building_r6_conditions import (
+            validate_table as validate_r6_conditions,
+        )
+
+        validate_r6_conditions(tables["building_data"], chars, items, stages)
     if "clue_data" in tables:
         from terralocal.server.gamedata.building_meeting import MeetingRules
 
@@ -643,6 +648,12 @@ class GameData:
     @cached_property
     def building_workshop_original_cost_catalog(self):
         from terralocal.server.gamedata.building_workshop_original_cost import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def building_r6_conditions_catalog(self):
+        from terralocal.server.gamedata.building_r6_conditions import catalog
 
         return catalog(self)
 

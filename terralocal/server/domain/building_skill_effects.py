@@ -39,7 +39,7 @@ def _highest(values, key, amount):
 
 def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
-            workshop_outcome_enabled=False, workshop_original_cost_enabled=False):
+            workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -48,9 +48,10 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(workshop_environment_enabled) is not bool
             or type(workshop_outcome_enabled) is not bool
             or type(workshop_original_cost_enabled) is not bool
+            or type(workshop_r6_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
-                or workshop_outcome_enabled or workshop_original_cost_enabled) and not workshop_enabled):
+                or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled) and not workshop_enabled):
         raise _bad()
     workshop = getattr(data, 'building_workshop_skill_catalog', None) if workshop_enabled else None
     if workshop_enabled and (workshop is None or workshop.staff.hash != source.staff.hash):
@@ -72,10 +73,15 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     if workshop_original_cost_enabled and (original_cost is None or original_cost.workshop is not workshop.workshop
             or original_cost.staff is not source.staff):
         raise DomainError('BUILDING_WORKSHOP_ORIGINAL_COST_SOURCE_REQUIRED', '原始心情概率条件需要匹配来源', 501)
+    r6 = getattr(data, 'building_r6_conditions_catalog', None) if workshop_r6_enabled else None
+    if workshop_r6_enabled and (r6 is None or r6.workshop is not workshop.workshop or r6.staff is not source.staff
+            or r6.morale_rules.hash != data.building_morale_rules.hash):
+        raise DomainError('BUILDING_R6_SOURCE_REQUIRED', 'R6条件消费者需要完整同版来源', 501)
     rules = data.building_morale_rules
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
         raise _bad()
+    r6_quotes = r6.quotes(frame, qualifications) if r6 is not None else {}
     formulas = {} if formulas is None else formulas
     if type(formulas) is not dict or not set(formulas) <= set(frame['rooms']):
         raise _bad()
@@ -119,6 +125,25 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 continue  # Only a separately bound realized-outcome plan consumes these rules.
             if original_cost is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in original_cost.rules:
                 continue  # Original-cost probability belongs to an explicitly bound instant plan.
+            if r6 is not None and buff['buffId'] in r6.rules:
+                if room['kind'] == 'WORKSHOP':
+                    continue  # Instant probability must be consumed by the bound processing plan.
+                if worker['ap'] <= rules.tired_threshold:
+                    continue
+                if room['kind'] == 'CONTROL' and room['status'] != 'WORKING':
+                    continue
+                quote = r6_quotes[buff['buffId']]
+                if 'control_room_recovery' in quote:
+                    control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + Fraction(**quote['control_room_recovery'])
+                if 'hire_speed' in quote:
+                    result.rooms[slot].hire_speed += Fraction(**quote['hire_speed'])
+                if 'meeting_speed' in quote:
+                    result.rooms[slot].meeting_speed += Fraction(**quote['meeting_speed'])
+                if 'manufacture_capacity' in quote:
+                    result.rooms[slot].manufacture_capacity += quote['manufacture_capacity']
+                    if formula_types.get(slot) in quote['formula_types']:
+                        result.rooms[slot].manufacture_speed += Fraction(**quote['manufacture_speed'])
+                continue
             effects = source.effects(buff['buffId'])
             if effects is None:
                 unsupported.append((ident, buff['buffId']))
