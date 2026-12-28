@@ -194,7 +194,8 @@ def details(data, frame, value, seconds):
         **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
         workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
         workshop_family_enabled=workshop.family_enabled(value), workshop_environment_enabled=workshop.environment_enabled(value),
-        workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value))
+        workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
+        workshop_r6_enabled=workshop.r6_enabled(value))
 
 
 def forecast(data, frame, value, seconds):
@@ -206,7 +207,8 @@ def forecast(data, frame, value, seconds):
         **(meeting.clock_inputs(data, _meeting(value), frame, qualified) if is_meeting(value) else {}),
         workshop_enabled=workshop.enabled(value), workshop_selection_enabled=workshop.selection_enabled(value),
         workshop_family_enabled=workshop.family_enabled(value), workshop_environment_enabled=workshop.environment_enabled(value),
-        workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value))
+        workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
+        workshop_r6_enabled=workshop.r6_enabled(value))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
@@ -282,15 +284,17 @@ def workshop_action(data, frame, value, members, action):
     environment = type(action) is dict and action.get('op') == 'ADOPT_ENVIRONMENT'
     outcome = type(action) is dict and action.get('op') == 'ADOPT_OUTCOME'
     original_cost = type(action) is dict and action.get('op') == 'ADOPT_ORIGINAL_COST'
+    r6 = type(action) is dict and action.get('op') == 'ADOPT_R6'
     keys = ({'op', 'reason', 'catalog_hash'} | ({'selection_catalog_hash'} if selected else set())
         | ({'family_catalog_hash'} if family else set()) | ({'environment_catalog_hash'} if environment else set())
-        | ({'outcome_catalog_hash'} if outcome else set()) | ({'original_cost_catalog_hash'} if original_cost else set()))
-    adopting_extension = selected or family or environment or outcome or original_cost
+        | ({'outcome_catalog_hash'} if outcome else set()) | ({'original_cost_catalog_hash'} if original_cost else set())
+        | ({'r6_catalog_hash'} if r6 else set()))
+    adopting_extension = selected or family or environment or outcome or original_cost or r6
     already_bound = (workshop.selection_enabled(value) if selected else workshop.family_enabled(value) if family
         else workshop.environment_enabled(value) if environment else workshop.outcome_enabled(value) if outcome
-        else workshop.original_cost_enabled(value) if original_cost else False)
+        else workshop.original_cost_enabled(value) if original_cost else workshop.r6_enabled(value) if r6 else False)
     if (not is_state(value) or type(action) is not dict or set(action) != keys
-            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION', 'ADOPT_FAMILY', 'ADOPT_ENVIRONMENT', 'ADOPT_OUTCOME', 'ADOPT_ORIGINAL_COST'}
+            or action['op'] not in {'ADOPT', 'ADOPT_SELECTION', 'ADOPT_FAMILY', 'ADOPT_ENVIRONMENT', 'ADOPT_OUTCOME', 'ADOPT_ORIGINAL_COST', 'ADOPT_R6'}
             or (not workshop.enabled(value) or already_bound if adopting_extension else workshop.enabled(value))
             or type(action['reason']) is not str or not action['reason'].strip()
             or '\x00' in action['reason'] or len(action['reason']) > 500
@@ -306,13 +310,15 @@ def workshop_action(data, frame, value, members, action):
         raise workshop.bad()
     if original_cost and action['original_cost_catalog_hash'] != workshop.original_cost_source(data).hash:
         raise workshop.bad()
+    if r6 and action['r6_catalog_hash'] != workshop.r6_source(data).hash:
+        raise workshop.bad()
     base, binding = unpack(data, value)
     if not same_json_value(binding, context(data, members)):
         raise workshop.bad()
     instant = workshop.context(data, binding['qualifications'],
         selection=selected or workshop.selection_enabled(value), family=family or workshop.family_enabled(value),
         environment=environment or workshop.environment_enabled(value), outcome=outcome or workshop.outcome_enabled(value),
-        original_cost=original_cost or workshop.original_cost_enabled(value))
+        original_cost=original_cost or workshop.original_cost_enabled(value), r6=r6 or workshop.r6_enabled(value))
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant))
 
@@ -459,15 +465,29 @@ def bonuses(data, frame, value):
 
 def deadlines(data, frame, value):
     """Conservative finite bound, then exact first-stop events from this same clock."""
-    _, binding, _, queues, _, _, _ = _inputs(data, frame, value)
+    _, binding, qualified, queues, _, _, _ = _inputs(data, frame, value)
     source = _catalog(data)
     # Validate the active context before enumerating its individual modifiers.
     details(data, frame, value, 0)
-    def worker_effects(ident, kind):
+    r6 = workshop.r6_source(data) if workshop.r6_enabled(value) else None
+    # A control provider can recover later. The static assigned student count
+    # bounds every possible drink state; this is only an ETA horizon, not a grant.
+    r6_capacity_bound = 2 * len(r6.state(frame, qualified)['student_worker_ids']) if r6 is not None else 0
+    from terralocal.server.gamedata.building_r6_conditions import FUZE
+
+    def worker_buffs(ident, kind):
         qualification = binding['qualifications'][ident]
-        buffs = source.staff.active_buffs(qualification['char_id'], phase=qualification['phase'],
+        return source.staff.active_buffs(qualification['char_id'], phase=qualification['phase'],
             level=qualification['level'], room_id=kind)
-        return [effect for buff in buffs for effect in source.supported[buff['buffId']]]
+
+    def worker_effects(ident, kind):
+        result = []
+        for buff in worker_buffs(ident, kind):
+            if buff['buffId'] in source.supported:
+                result.extend(source.supported[buff['buffId']])
+            elif r6 is None or buff['buffId'] not in r6.rules:
+                raise _bad()
+        return result
     global_minimum = min([Fraction(0), *(effect.amount for ident, worker in frame['workers'].items()
         if worker['slot_id'] and frame['rooms'][worker['slot_id']]['kind'] == 'CONTROL'
         for effect in worker_effects(ident, 'CONTROL') if effect.metric == 'global_manufacture_speed')])
@@ -488,6 +508,8 @@ def deadlines(data, frame, value):
                     minimum += min(Fraction(0), effect.amount)
                 elif effect.metric == 'manufacture_capacity':
                     extra_capacity += max(0, int(effect.amount))
+            if r6 is not None and any(buff['buffId'] == FUZE for buff in worker_buffs(ident, 'MANUFACTURE')):
+                extra_capacity += r6_capacity_bound
         if minimum <= 0:
             continue  # No proved finite ETA; the wire uses its existing -1 sentinel.
         count = min(queue.remaining, max(0, (capacity + extra_capacity) // recipe.weight - queue.output))

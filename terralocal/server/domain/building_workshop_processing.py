@@ -22,6 +22,7 @@ FAMILY_SCHEMA = "building-workshop-processing-plan-v3"
 ENVIRONMENT_SCHEMA = "building-workshop-processing-plan-v4"
 OUTCOME_SCHEMA = "building-workshop-processing-plan-v5"
 ORIGINAL_COST_SCHEMA = "building-workshop-processing-plan-v6"
+R6_SCHEMA = "building-workshop-processing-plan-v7"
 # Local resource bound for materialized random records, not a retail batch rule.
 MAX_STEPS = 10_000
 POLICY = {
@@ -37,6 +38,7 @@ FAMILY_POLICY = {**POLICY, "scope": "pure-fixed-and-material-probability-with-ex
 ENVIRONMENT_POLICY = {**POLICY, "scope": "pure-exact-dorm-environment-with-explicit-optional-material-sources"}
 OUTCOME_POLICY = {**POLICY, "scope": "pure-specified-T3-outcomes-with-explicit-optional-prior-sources"}
 ORIGINAL_COST_POLICY = {**POLICY, "scope": "pure-original-cost-probability-with-explicit-optional-prior-sources"}
+R6_POLICY = {**POLICY, "scope": "pure-qualified-R6-condition-with-explicit-optional-prior-sources"}
 
 
 def bad():
@@ -63,9 +65,9 @@ class ProcessingPlan:
 
 
 def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None, randbelow=None, selection=False,
-        family=False, environment=False, outcome=False, original_cost=False):
+        family=False, environment=False, outcome=False, original_cost=False, r6=False):
     if (type(selection) is not bool or type(family) is not bool or type(environment) is not bool
-            or type(outcome) is not bool or type(original_cost) is not bool):
+            or type(outcome) is not bool or type(original_cost) is not bool or type(r6) is not bool):
         raise bad()
     skills = getattr(data, "building_workshop_skill_catalog", None)
     rules = getattr(data, "building_morale_rules", None)
@@ -127,9 +129,14 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             from terralocal.server.domain.building_workshop_state import original_cost_source
 
             original_cost_catalog = original_cost_source(data)
+        r6_catalog = None
+        if r6:
+            from terralocal.server.domain.building_workshop_state import r6_source
+
+            r6_catalog = r6_source(data)
         terms = skills.terms(worker["char_id"], **qualifications[ident], recipe=recipe, selection=selected, family=family_source,
-            environment=environment_source, frame=original if environment else None, outcome=outcome_source,
-            original_cost=original_cost_catalog)
+            environment=environment_source, frame=original if environment or r6 else None, outcome=outcome_source,
+            original_cost=original_cost_catalog, r6=r6_catalog, qualifications=qualifications if r6 else None)
         outcome_buffs = [buff for buff in terms.active_buff_ids if outcome_source is not None and buff in outcome_source.rules]
         outcome_configuration = outcome_source.configuration(outcome_buffs, recipe.id) if outcome else None
         if (
@@ -204,8 +211,8 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         if any(abs(value) > 2_000_000_000 for value in delta.values()):
             raise bad()
         definition = {
-            "schema": ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
-            "policy": dict(ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
+            "schema": R6_SCHEMA if r6 else ORIGINAL_COST_SCHEMA if original_cost else OUTCOME_SCHEMA if outcome else ENVIRONMENT_SCHEMA if environment else FAMILY_SCHEMA if family else SELECTED_SCHEMA if selection else SCHEMA,
+            "policy": dict(R6_POLICY if r6 else ORIGINAL_COST_POLICY if original_cost else OUTCOME_POLICY if outcome else ENVIRONMENT_POLICY if environment else FAMILY_POLICY if family else SELECTED_POLICY if selection else POLICY),
             "data_hash": skills.workshop.data_hash,
             "workshop_catalog_hash": skills.workshop.hash,
             "skill_catalog_hash": skills.hash,
@@ -242,6 +249,10 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
             definition["original_cost_catalog_hash"] = original_cost_catalog.hash
             definition["original_cost_quotes"] = {buff: original_cost_catalog.quote(buff, recipe.id)
                 for buff in terms.active_buff_ids if buff in original_cost_catalog.rules}
+        if r6:
+            definition["r6_catalog_hash"] = r6_catalog.hash
+            definition["r6_quotes"] = {buff: r6_catalog.workshop_quote(buff, recipe.id, original, qualifications)
+                for buff in terms.active_buff_ids if buff in r6_catalog.rules}
         return ProcessingPlan(json.dumps(definition, ensure_ascii=False, allow_nan=False, sort_keys=True))
     except (
         ValueError,
@@ -255,13 +266,27 @@ def plan(data, frame, qualifications, slot_id, formula_id, times, *, trace=None,
         raise bad() from error
 
 
+def features(definition):
+    """Use one schema/optional-source interpretation for plans, replay and receipts."""
+    from terralocal.server.domain import building_workshop_state as source
+
+    schemas = {SCHEMA: source.SCHEMA, SELECTED_SCHEMA: source.SELECTED_SCHEMA, FAMILY_SCHEMA: source.FAMILY_SCHEMA,
+        ENVIRONMENT_SCHEMA: source.ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA: source.OUTCOME_SCHEMA,
+        ORIGINAL_COST_SCHEMA: source.ORIGINAL_COST_SCHEMA, R6_SCHEMA: source.R6_SCHEMA}
+    if type(definition) is not dict or type(definition.get("schema")) is not str or definition["schema"] not in schemas:
+        raise bad()
+    wrapped = {"workshop_context": {**definition, "schema": schemas[definition["schema"]]}}
+    return {"selection": source.selection_enabled(wrapped), "family": source.family_enabled(wrapped),
+        "environment": source.environment_enabled(wrapped), "outcome": source.outcome_enabled(wrapped),
+        "original_cost": source.original_cost_enabled(wrapped), "r6": source.r6_enabled(wrapped)}
+
+
 def replay(data, definition):
     """Check complete internal consistency; the owning transaction must bind authenticity."""
     try:
         if type(definition) is not dict:
             raise bad()
-        if definition.get("schema") not in {SCHEMA, SELECTED_SCHEMA, FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}:
-            raise bad()
+        flags = features(definition)
         rebuilt = plan(
             data,
             morale._unpack(data.building_morale_rules, definition["frame_before"]),
@@ -270,15 +295,7 @@ def replay(data, definition):
             definition["formula_id"],
             definition["times"],
             trace=definition["trace"],
-            selection=definition["schema"] == SELECTED_SCHEMA or definition["schema"] in {FAMILY_SCHEMA, ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
-                and "selection_catalog_hash" in definition,
-            family=definition["schema"] == FAMILY_SCHEMA or definition["schema"] in {ENVIRONMENT_SCHEMA, OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
-                and "family_catalog_hash" in definition,
-            environment=definition["schema"] == ENVIRONMENT_SCHEMA or definition["schema"] in {OUTCOME_SCHEMA, ORIGINAL_COST_SCHEMA}
-                and "environment_catalog_hash" in definition,
-            outcome=definition["schema"] == OUTCOME_SCHEMA or definition["schema"] == ORIGINAL_COST_SCHEMA
-                and "outcome_catalog_hash" in definition,
-            original_cost=definition["schema"] == ORIGINAL_COST_SCHEMA,
+            **flags,
         )
         if not same_json_value(rebuilt.definition(), definition):
             raise bad()

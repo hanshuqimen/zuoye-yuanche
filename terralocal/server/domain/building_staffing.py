@@ -272,6 +272,26 @@ def assign_native(ctx, slot_id, positions):
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
     if room.room_id in {'WORKSHOP', 'DORMITORY'}:
         positions = _positions(_source(ctx.data), room, positions)
+    if room.room_id in {'CONTROL', 'WORKSHOP', 'HIRE', 'MANUFACTURE', 'MEETING'}:
+        from terralocal.server.domain import building_production_state as production
+        from terralocal.server.domain import building_workshop_adoption as workshop
+        from terralocal.server.domain import building_workshop_state as workshop_state
+
+        r6 = getattr(ctx.data, 'building_r6_conditions_catalog', None)
+        if r6 is not None:
+            positions = _positions(_source(ctx.data), room, positions)
+            needed = any(buff['buffId'] in r6.rules for ident in positions if ident != -1
+                for op in [ctx.operator(ident)]
+                for buff in _source(ctx.data).active_buffs(op.char_id, phase=op.evolve_phase, level=op.level, room_id=room.room_id))
+            if needed:
+                if not production.is_skilled(last.definition.get('production')):
+                    raise DomainError('BUILDING_R6_ADOPTION_REQUIRED', 'R6进驻需要已绑定的联合技能来源', 501)
+                if not workshop_state.enabled(last.definition['production']):
+                    workshop.adopt(ctx, reason='Ordinary R6 assignment binds the shared consumer base: ' + slot_id)
+                last, _ = morale.history(ctx)
+                if not workshop_state.r6_enabled(last.definition['production']):
+                    workshop.adopt(ctx, reason='Ordinary R6 assignment binds complete shared conditions: ' + slot_id, r6=True)
+                last, _ = morale.history(ctx)
     if room.room_id == 'DORMITORY' and any(ident != -1 for ident in positions):
         from terralocal.server.domain import building_production_state as production
         from terralocal.server.domain import building_workshop_adoption as workshop

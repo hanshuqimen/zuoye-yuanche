@@ -37,9 +37,12 @@ def snapshot(ctx):
                         terms = skills.terms(worker["char_id"], phase=member["phase"], level=member["level"], recipe=recipe, selection=catalog,
                             family=source.family_source(ctx.data) if source.family_enabled(predicted.production) else None,
                             environment=source.environment_source(ctx.data) if source.environment_enabled(predicted.production) else None,
-                            frame=frame if source.environment_enabled(predicted.production) else None,
+                            frame=frame if source.environment_enabled(predicted.production) or source.r6_enabled(predicted.production) else None,
                             outcome=source.outcome_source(ctx.data) if source.outcome_enabled(predicted.production) else None,
-                            original_cost=source.original_cost_source(ctx.data) if source.original_cost_enabled(predicted.production) else None)
+                            original_cost=source.original_cost_source(ctx.data) if source.original_cost_enabled(predicted.production) else None,
+                            r6=source.r6_source(ctx.data) if source.r6_enabled(predicted.production) else None,
+                            qualifications={key: {name: value[name] for name in ('phase', 'level')} for key, value in qualified.items()}
+                                if source.r6_enabled(predicted.production) else None)
                         if terms.ap_cost != recipe.ap_cost - catalog.display_factor:
                             raise DomainError("BUILDING_WORKSHOP_PROJECTION_INVALID", "指定材料预览与实际加工成本不一致", 503)
                         formulas.add(formula)

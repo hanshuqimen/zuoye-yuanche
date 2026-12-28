@@ -961,3 +961,10 @@ source1af77d575c0d9f80bc201a2d210c60c14657866f→公开MIT main037bbaed4acbccd78
 休谟斯原始成本概率源码23ec933已据41项blob/tree/commit/分支及PR #19实际合并回执公开至main116a1fb/treec0bb2dd，检查点f8eb153/codex/workshop-original-23ec933保留，父d13ffb4，无强推。1843自有文件/594源码提交/5716994字节历史包，45新Git对象/32新blob经路径和凭据样式审查，41blob及树均一次成功，PR新元数据clean且head/base一致后按期望head合并。38新3关联旧共41不同检查/41执行全部通过，20Python静态通过；补丁前上下文拒绝和初次I001修正均保留。V077三资格68配方204计算/68报价（6适用62不变），13游戏ASGI（11正常200/1来源字段422/1晚故障409）和3管理ASGI四加工，精零15%→精一原始2AP19%/原始4AP仍15%，在岗解锁无AP回填。完整钱包/AP/产物/delta、防重、151表回滚重试/cold/新本地SQL及旧26收据/其他账号/原源保持，全局clock为明确QA例外；资格/材料及45474秒普通宿舍恢复调时为QA，不称自然养成或真实两小时。显式v6可保留或后增旧成本/家族/环境/副产物来源，旧v1至v5和全局216/539、固定82/23身份保持；4其他特殊技能、零/不足心情/返还/过载、任务、完整buff/原版、新EXE及全部未完模式/成熟目标仍ACTIVE。workshopRarities复数字段已核，旧空探针不能证明不存在，旧T3消费不依赖该阴性；只读7类型REA明文声明，不恢复受保护体。0Android/新EXE，schema0086/151表、旧EXE0042保持；仅实际上传/合并及Git元数据，无文件SHA/下载校验或下载恢复，晚到回执随下一实质检查点收录。 [阶段报告](../building-workshop-special-2026-12-28.md)。
 
 回执：.cache/building-workshop-special-20261228/public-checkpoint-original-v1/publication-result.json。
+
+
+## R6共同条件与正向控制室心情核心实际上传回执
+
+R6共同条件与正向控制室心情核心源码c33df16已据33项blob/tree/commit/分支及PR #20实际合并回执公开至main186b6cb/tree06c4f19，检查点4f4e070/codex/r6-clock-c33df16保留，父116a1fb，无强推。1854自有文件/595源码提交/5763275字节历史包，35新Git对象/24新blob经路径和凭据样式审查，33blob及树均一次成功。59新4关联旧共63不同检查最终通过，88执行含17历史失败保留，10Python静态通过。V077辅助v2在四段断言/7预测后因Recipe字段误用失败，v3仅续两段4预测成功，不把v2整轮标通过；旧保存启动/两次sync/cold的完整user、151表和旧context/收据均保持，原源SQL未改，玩家R6采用0。8条完整明文独立来源与完整rainbow8/student7，显式标志下CONTROL正向AP/阈值右侧激活及制造/办公室/会客室共同计时已接纯核心；临时谓词视图不写余额或补epsilon，冲突状态拒绝，计时策略不冒称原版完整算法。玩家采用/霜华加工/版本计划收据重放/管理/原版尚未接，固定216/539、加工82/23及v1至v6保持；4特殊加工规则的玩家缺口及全部未完模式/成熟交付继续ACTIVE。0HTTP/Android/新EXE，schema0086/151表与旧EXE0042保持；无文件SHA/下载校验或下载恢复，仅记录实际上传/合并与Git元数据，晚到回执随下一实质点收录。 [阶段范围](../building-r6-conditions-2026-12-28.md)。
+
+回执：.cache/building-workshop-r6-20261228/public-checkpoint-r6-clock-v1/publication-result.json。

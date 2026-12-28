@@ -170,7 +170,7 @@ class WorkshopSkills:
         return json.loads(self._definition)
 
     def terms(self, char_id, *, phase, level, recipe, selection=None, family=None, environment=None, frame=None, outcome=None,
-            original_cost=None):
+            original_cost=None, r6=None, qualifications=None):
         if recipe is not self.workshop.recipe(recipe.id):
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "加工技能需要同一版本的配方", 503)
         if selection is not None:
@@ -193,8 +193,21 @@ class WorkshopSkills:
                     or environment.staff is not self.staff or environment.data_hash != self.staff.data_hash
                     or environment.display_factor != self.staff.display_factor or type(frame) is not dict):
                 raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "宿舍加工条件需要同版来源和完整心情帧", 503)
-        elif frame is not None:
+        elif frame is not None and r6 is None:
             raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "未绑定宿舍条件时不能传入额外心情帧", 503)
+        if r6 is not None:
+            from terralocal.server.gamedata.building_r6_conditions import R6Conditions
+
+            if (type(r6) is not R6Conditions or r6.workshop is not self.workshop or r6.staff is not self.staff
+                    or r6.data_hash != self.staff.data_hash or type(frame) is not dict or type(qualifications) is not dict):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "R6加工条件需要同版完整心情帧和资格", 503)
+            r6_quotes = r6.quotes(frame, qualifications)
+            matches = [ident for ident, worker in frame["workers"].items() if worker["char_id"] == char_id]
+            if (len(matches) != 1 or qualifications[matches[0]] != {"phase": phase, "level": level}
+                    or frame["rooms"].get(frame["workers"][matches[0]]["slot_id"], {}).get("kind") != "WORKSHOP"):
+                raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "R6加工干员的进驻和资格必须与同一帧一致", 503)
+        elif qualifications is not None:
+            raise DomainError("BUILDING_WORKSHOP_SKILL_SOURCE_INVALID", "未绑定R6条件时不能传入额外资格帧", 503)
         if outcome is not None:
             from terralocal.server.gamedata.building_workshop_outcome import OutcomeCatalog
 
@@ -237,6 +250,10 @@ class WorkshopSkills:
                 if not picked["selected"]:
                     continue
                 effect = Skill(("F_EVOLVE",), None, original_cost.rules[buff["buffId"]].probability_bonus,
+                    "NONE", 0, None, False, False)
+            if effect is None and r6 is not None and buff["buffId"] in r6.rules:
+                picked = r6_quotes[buff["buffId"]]
+                effect = Skill(tuple(picked["formula_types"]), None, Fraction(**picked["probability_bonus"]),
                     "NONE", 0, None, False, False)
             if effect is None:
                 raise DomainError(
