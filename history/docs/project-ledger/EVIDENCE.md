@@ -3283,3 +3283,12 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 训练协助来源/0087：[报告](../building-training-player-2026-12-29.md)，.cache/building-training-player-20261229/validation-summary-v1.json，40新5旧/45不同通过，136执行含1夹具失败，11Python静态；V077151→153表本地迁移与后续冷准入保持。0助手玩家写入/原版/新EXE，无文件SHA/下载校验。
+
+
+训练协助来源/0087公开：[PR #27](https://github.com/hanshuqimen/zuoye-yuanche/pull/27)，源码c9fa9a8/main981e58d。上述45检查/153表本地迁移的准确范围见[报告](../building-training-player-2026-12-29.md)；33/33实际上传响应和Git树/双父合并元数据保留于本阶段public-checkpoint-journal-v1，readback_verified=false，无下载恢复。
+
+
+训练助手普通玩家：[报告](../building-training-player-actions-2026-12-29.md)，.cache/building-training-player-actions-20261229/validation-summary-v1.json。29不同最终通过/7Python，V0778游戏/5准备/12同步/153表回滚冷恢复、53旧加工记录保持。成功v1完成由服务sync先触发，M2另补实际HTTP发放/增量与慢调用采样；不冒称原版或性能达标。
+
+
+M2成功HTTP/自然耗尽/零AP冷恢复：.cache/building-training-player-actions-20261229/actual-grade2-v1/verification.json及validation-summary-v2.json。[范围](../building-training-player-actions-2026-12-29.md)。10累计游戏ASGI/29不同检查；cProfile开训49/完成57秒含仪器开销，snapshot/equality千万级调用，性能未通过。

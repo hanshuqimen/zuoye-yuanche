@@ -43,8 +43,10 @@ def _catalog(ctx):
 
 
 def _payload(job):
+    due = (job.definition['assistance']['initial_due_at'] if 'assistance' in job.definition
+        else job.started_at + job.definition['duration'])
     return {"job_id": job.id, "operator_id": job.operator_id, "skill_index": job.skill_index,
-            "target_level": job.target_level, "definition_hash": job.definition_hash, "due_at": job.due_at}
+            "target_level": job.target_level, "definition_hash": job.definition_hash, "due_at": due}
 
 
 def _event(get, ident, name, account_id, at, payload):
@@ -128,6 +130,12 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
                 raise _bad()
             expected["building_version_id"] = job_room["building_version_id"]
         expected["room_definition_hash"] = fingerprint(job_room)
+        paid = get(m.TrainingAssistJob, job.id)
+        if paid is not None and paid.mode == 'NEW':
+            from terralocal.server.domain.building_training_journal import JOB_SCHEMA
+
+            expected['assistance'] = {'schema': JOB_SCHEMA, 'source_version_id': paid.version_id,
+                'initial_due_at': paid.initial_due_at}
         if (job.skill_id != expected["skill_id"] or _int(job.target_level, 1, 3) != expected["target_level"]
                 or job.target_level > job_room["specialization_limit"] or not same_json_value(job.definition, expected)
                 or job.definition_hash != fingerprint(expected)):
@@ -138,7 +146,12 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
         _int(job.started_at, room.created_at)
         _int(job.due_at, job.started_at + 1)
         _int(job.last_observed_at, job.started_at, room.last_observed_at)
-        if job.due_at != job.started_at + expected["duration"]:
+        completion_source = {}
+        if paid is not None:
+            from terralocal.server.domain.building_training_assist import validate_job
+
+            completion_source = validate_job(data, room, job, paid, get)
+        elif job.due_at != job.started_at + expected["duration"]:
             raise _bad()
         if (op.skill_level != 7 or op.evolve_phase < 2
                 or not check_condition(op, expected["source"]["unlockCond"])):
@@ -160,7 +173,7 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
             if skill.mastery < job.target_level or job.last_observed_at != job.completed_at:
                 raise _bad()
             _event(get, job.completion_event_id, COMPLETED, room.account_id, job.completed_at,
-                   {**_payload(job), "completed_at": job.due_at})
+                   {**_payload(job), "completed_at": job.due_at, **completion_source})
             references.add(job.completion_event_id)
         intervals.append((job.started_at, job.completed_at if job.state == "COMPLETED" else MAX_TIME))
     if len(running) > 1 or len(references) != 1 + len(jobs) + sum(j.state == "COMPLETED" for j in jobs):
@@ -306,8 +319,10 @@ def assign(ctx, slot_id, positions):
     if len(selected) != len(set(selected)):
         raise DomainError("TRAINING_DUPLICATE_OPERATOR", "同一干员不能占两个训练室位置", 409)
     owned = {ident: ctx.operator(ident) for ident in selected}
-    if positions and positions[0] != -1:
-        raise DomainError("TRAINING_INSTRUCTOR_PENDING", "训练协助者的技能及心情结算尚未接通", 501)
+    from terralocal.server.domain import building_training_assist as assist
+
+    if assist.active(ctx) or positions and positions[0] != -1:
+        return assist.assign(ctx, room, positions, owned)
     trainee = positions[1] if len(positions) > 1 and positions[1] != -1 else None
     if any(job.state == "RUNNING" for job in jobs) and trainee != room.trainee_id:
         raise DomainError("TRAINING_TRAINEE_LOCKED", "训练中的学员不能移出或替换", 409)
@@ -355,6 +370,10 @@ def start(ctx, skill_index):
     due = _int(ctx.now + definition["duration"], ctx.now + 1)
     if any(j.operator_id == op.id and j.skill_id == skill.skill_id and j.target_level == definition["target_level"] for j in jobs):
         raise _bad()
+    from terralocal.server.domain import building_training_assist as assist
+
+    if assist.active(ctx):
+        return assist.start(ctx, room, op, skill, definition)
     ctx.consume(definition["source"]["levelUpCost"])
     job = m.TrainingJob(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
         room_slot=room.slot_id, operator_id=op.id, char_id=op.char_id, skill_id=skill.skill_id,
@@ -370,6 +389,10 @@ def start(ctx, skill_index):
 
 
 def reconcile(ctx):
+    from terralocal.server.domain import building_training_assist as assist
+
+    if assist.active(ctx):
+        return assist.reconcile(ctx)
     room, jobs, skills = history(ctx)
     if room is None or ctx.now < room.last_observed_at:
         return False
@@ -402,6 +425,9 @@ def snapshot(ctx):
     if room is None:
         return None
     active = next((job for job in jobs if job.state == "RUNNING"), None)
+    from terralocal.server.domain import building_training_assist as assist
+
+    assisted = assist.view(ctx) if assist.active(ctx) else None
     at = max(ctx.now, room.last_observed_at) if active else room.last_observed_at
     training = {"buff": {"speed": 0.0, "reduceTimeBd": {"activated": False, "cnt": 0}},
         "lastUpdateTime": at, "trainer": {"state": 0, "charInstId": -1},
@@ -410,8 +436,17 @@ def snapshot(ctx):
             "processPoint": float(max(0, active.due_at - at)) if active else 0.0,
             "speed": 1.0, "targetSkill": active.skill_index if active else -1},
         "completeWorkTime": active.due_at if active else -1}
+    trainer_id = -1
+    if assisted is not None:
+        trainer_id = int(assisted.station.trainer_id) if assisted.station.trainer_id is not None else -1
+        training['lastUpdateTime'] = assisted.at
+        training['trainer'] = {'state': 1 if active and trainer_id != -1 else 3 if trainer_id != -1 else 0,
+            'charInstId': trainer_id}
+        training['buff']['speed'] = float(assisted.speed - 1)
+        training['trainee']['speed'] = float(assisted.speed)
+        training['trainee']['processPoint'] = float(assisted.station.work.remaining_work) if assisted.station.work else 0.0
     return {"roomSlots": {room.slot_id: {"level": room.level, "state": 2, "roomId": "TRAINING",
-                "charInstIds": [-1, room.trainee_id if room.trainee_id is not None else -1], "completeConstructTime": -1}},
+                "charInstIds": [trainer_id, room.trainee_id if room.trainee_id is not None else -1], "completeConstructTime": -1}},
             "rooms": {"TRAINING": {room.slot_id: training}}}
 
 
@@ -419,10 +454,14 @@ def inspect(ctx):
     """Read-only management view; showing a due plan does not grant its level."""
     source = configured(ctx.data)
     room, jobs, _ = history(ctx)
+    from terralocal.server.domain import building_training_assist as assist
+
+    assisted = assist.view(ctx) if assist.active(ctx) else None
     return {"available": source is not None, "serverTime": ctx.now,
         "slotChoices": sorted(source.slots) if source else [], "maxRoomLevel": len(source.limits) if source else 0,
-        "instructorsSupported": False,
+        "instructorsSupported": assisted is not None, "instructorRulesComplete": False,
         "room": {"slotId": room.slot_id, "level": room.level, "traineeId": room.trainee_id,
+                 "trainerId": int(assisted.station.trainer_id) if assisted and assisted.station.trainer_id else None,
                  "preparedAt": room.created_at,
                  "preparation": room.definition.get("preparation", "来自已记录的房间建造"),
                  "buildingVersionId": room.definition.get("building_version_id")} if room else None,
@@ -467,6 +506,8 @@ def preflight(data, path):
             return SimpleNamespace(**values)
 
         def get(model, ident):
+            if model in (m.TrainingAssistVersion, m.TrainingAssistJob) and model.__tablename__ not in tables:
+                return None
             columns = list(model.__table__.primary_key.columns)
             args = ident if isinstance(ident, tuple) else (ident,)
             if len(columns) != len(args):

@@ -244,6 +244,9 @@ def assign(ctx, slot_id, positions):
     selected = {ident for ident in positions if ident != -1}
     for ident in selected:
         ctx.operator(ident)
+    from terralocal.server.domain.building_training_assist import release_for_assignment
+
+    release_for_assignment(ctx, selected)
     training_room = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
     if training_room is not None and training_room.trainee_id in selected:
         training.assign(ctx, training_room.slot_id, [-1, -1])

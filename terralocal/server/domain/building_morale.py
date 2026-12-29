@@ -289,9 +289,10 @@ def _capture(ctx, old, *, states=None, balances=None, allow_new_zero=False):
         raise DomainError('BUILDING_MORALE_BASE_REQUIRED', '心情保存需要明确的基建来源', 409)
     diy = ctx.rows(m.BuildingDiyVersion)
     trainee = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
+    from terralocal.server.domain.building_training_assist import current_binding
+
     bindings = {'room_cut': len(rooms), 'staff_cut': len(staff), 'diy_cut': len(diy),
-        'training': {'slot_id': trainee.slot_id, 'trainee_id': trainee.trainee_id}
-        if trainee is not None and trainee.trainee_id is not None else None}
+        'training': current_binding(trainee, ctx.rows(m.TrainingAssistVersion))}
     rules, source = _source(ctx.data), ctx.data.building_staff_catalog
     members = {str(op.id): _member(source, op) for op in ctx.rows(m.Operator)}
     before = _unpack(rules, old['frame']) if old else {'rooms': {}, 'workers': {}}
@@ -330,6 +331,8 @@ def history(ctx, *, check_current=True):
     proof = memo.value(ctx, 'construction')[4]
     inputs = {'native': base, 'rooms': rooms, 'staff': staff, 'diy': diy, 'records': records,
         'operators': ctx.rows(m.Operator), 'training': ctx.session.get(m.NativeTrainingRoom, ctx.account_id),
+        'training_versions': ctx.rows(m.TrainingAssistVersion), 'training_paid': ctx.rows(m.TrainingAssistJob),
+        'training_jobs': ctx.rows(m.TrainingJob),
         'cursor': ctx.session.get(m.BuildingMoraleCursor, ctx.account_id), 'events': sorted(actual),
         'office_events': sorted(office_events),
         'construction_witness': memo.witness(ctx, 'construction')}
@@ -377,6 +380,9 @@ def _append(ctx, previous, origin, definition, *, version_id=None):
     from terralocal.server.domain.building_morale_cursor import bind
 
     bind(ctx, row)
+    from terralocal.server.domain.building_training_assist import refresh_eta
+
+    refresh_eta(ctx, row)
     return row
 
 
@@ -438,7 +444,8 @@ def _inputs(value):
             if (room['kind'] == 'MANUFACTURE'
                     or production_state.is_trading(value['production']) and room['kind'] == 'TRADING'
                     or production_state.is_hire(value['production']) and room['kind'] == 'HIRE'
-                    or production_state.is_meeting(value['production']) and room['kind'] == 'MEETING'):
+                    or production_state.is_meeting(value['production']) and room['kind'] == 'MEETING'
+                    or 'training_context' in value['production'] and room['kind'] == 'TRAINING'):
                 room['status'] = 'DERIVED'
     return result
 
@@ -542,6 +549,7 @@ def preflight(data, path):
         BUILDING_POWER_REVISION,
         BUILDING_SKILL_REVISION,
         BUILDING_TRADING_REVISION,
+        BUILDING_TRAINING_ASSIST_REVISION,
         BUILDING_WORKSHOP_REVISION,
         revision_at_least,
     )
@@ -586,6 +594,10 @@ def preflight(data, path):
             return convert(entity, raw) if raw else None
 
         records = rows(model)
+        if (any(type(row.definition) is dict and type(row.definition.get('production')) is dict
+                and 'training_context' in row.definition['production'] for row in records)
+                and (version is None or not revision_at_least(version[0], BUILDING_TRAINING_ASSIST_REVISION))):
+            raise ValueError('训练协助轨迹尚未由数据库版本声明')
         if (any(type(row.definition) is dict and row.definition.get('schema') == production_state.WORKSHOP_TRAJECTORY_SCHEMA
                 for row in records)
                 and (version is None or not revision_at_least(version[0], BUILDING_WORKSHOP_REVISION))):
@@ -628,7 +640,9 @@ def preflight(data, path):
                         if not same_json_value(_member(data.building_staff_catalog, op), last['members'][str(op.id)]):
                             raise _bad()
                     room = get(m.NativeTrainingRoom, account)
-                    trainee = {'slot_id': room.slot_id, 'trainee_id': room.trainee_id} if room and room.trainee_id is not None else None
+                    from terralocal.server.domain.building_training_assist import current_binding
+
+                    trainee = current_binding(room, rows(m.TrainingAssistVersion, account))
                     if not same_json_value(trainee, last['bindings']['training']):
                         raise _bad()
         except (DomainError, ValueError, TypeError, KeyError, AttributeError, IndexError, OverflowError) as error:
