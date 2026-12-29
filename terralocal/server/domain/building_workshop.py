@@ -130,8 +130,15 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
         records = sorted(records, key=lambda row: row.sequence)
         rooms = sorted(rooms, key=lambda row: row.sequence)
         staffing = sorted(staffing, key=lambda row: row.sequence)
+        # A later training assignment is not part of an earlier staff cut.
+        # Replay the largest referenced history once, not once per craft.
+        layouts = staff.prefix_layouts(
+            data, state, rooms, staffing,
+            lambda entity, key: None if entity is m.NativeTrainingRoom else get(entity, key),
+            [(row.room_cut, row.staff_cut) for row in records],
+        )
         expected, previous, previous_diy_cut = set(), None, 0
-        for sequence, row in enumerate(records, 1):
+        for sequence, (row, layout) in enumerate(zip(records, layouts, strict=True), 1):
             if type(row.definition) is not dict:
                 raise bad()
             schema = row.definition.get("schema")
@@ -192,14 +199,6 @@ def validate(data, account_id, uid, state, rooms, staffing, records, get, event_
                 or row.staff_version_id != (staffing[row.staff_cut - 1].id if row.staff_cut else None)
             ):
                 raise bad()
-            # A later training assignment is not part of an earlier staff cut.
-            layout, _ = staff.validate(
-                data,
-                state,
-                prefix,
-                staffing[: row.staff_cut],
-                lambda entity, key: None if entity is m.NativeTrainingRoom else get(entity, key),
-            )
             if schema == decomposition.SCHEMA:
                 if diy_records is None:
                     raise bad()

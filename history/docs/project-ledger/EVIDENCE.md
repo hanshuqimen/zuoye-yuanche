@@ -3301,3 +3301,12 @@ M2成功HTTP/自然耗尽/零AP冷恢复：.cache/building-training-player-actio
 
 
 .cache/building-validation-memo-20261229/validation-summary-v1.json；checks-types-v1/checks-player-v1/checks-shared-v1/checks-types-v2/checks-player-v2 JUnit；baseline-v3/optimized-v3/optimized-v4 verification及user；key-probe-v2。65不同最终通过/123执行，完整类型user和153表保持，第一轮/第二轮额外收益未证明；基线v1/v2和probe-v1现场保留，不记原版或性能达标。
+
+
+缓存优化已公开：source84cc508/PR29/mainf777fae；25/25实际上传响应及Git树/双父合并元数据见本阶段public-checkpoint-memo-v1，readback_verified=false。65不同/123执行、完整user/153表及10.599→7.751秒三样本中位的限制见validation-summary-v1.json；无下载校验、文件SHA或原版/性能达标结论。
+
+
+PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.json。24761 get中workshop staff包装9185、memo依赖8580；construction冷验证1次6.705仪器秒。一次pstats Path参数失败改str读取，未重跑。
+
+
+.cache/building-workshop-prefix-20261229/validation-summary-v1.json；checks-smoke/prefixes/corrections/legacy/r6 JUnit及optimized-prefix-v1。28新/80关联旧；四次夹具失败保留。旧84cc508 optimized-v4作同源比较，不重新运行无影响基线。profile进驻53→5/get24761→15979；非原版/P95/EXE。

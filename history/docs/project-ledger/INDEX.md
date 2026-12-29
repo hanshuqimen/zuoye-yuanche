@@ -2476,3 +2476,15 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 校验缓存类型状态优化：[报告](../building-validation-memo-performance-2026-12-29.md)。65不同最终通过/123执行、两Python静态；固定M2存档153表与完整user一致，10.599→7.751秒三样本中位，P95仍未过。全部失败/中间版本保留。
+
+
+缓存类型状态优化已公开：[PR #29](https://github.com/hanshuqimen/zuoye-yuanche/pull/29)，84cc508/mainf777fae。65检查/153表与完整user保持，P95及全目标未完，详见[报告](../building-validation-memo-performance-2026-12-29.md)。
+
+
+冷历史校验调用者：本阶段cold-validation-callers-v1.json及cold-workshop-prefix-analysis-v1.json，仅既有profile/只读SQL证据，未实现额外优化。
+
+
+加工历史进驻前缀优化开始：接84cc508/PR29/mainf777fae，按既有profile与49加工/22前缀证据，尝试一次完整重放最长相关前缀并逐笔还原历史布局，保持全部字段/成员/事件/时间校验，不按cut或版本跳过。报告docs/building-workshop-prefix-validation-2026-12-29.md，开始尚未改代码/取得结果，完整目标ACTIVE。
+
+
+加工历史前缀：[报告](../building-workshop-prefix-validation-2026-12-29.md)。108不同最终通过/112执行含4修复后夹具失败；完整user/153表保持，7.751→7.428秒三样本中位，未证明P95。
