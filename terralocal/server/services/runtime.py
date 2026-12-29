@@ -237,6 +237,16 @@ class StartupInputs:
         self.roster_mission_catalog = roster_catalog(self.data)
         if self.data:
             self.data.roster_mission_catalog = self.roster_mission_catalog
+        from terralocal.server.gamedata.workshop_missions import catalog as workshop_mission_catalog
+
+        self.workshop_mission_catalog = workshop_mission_catalog(self.data)
+        if self.data:
+            self.data.workshop_mission_catalog = self.workshop_mission_catalog
+        from terralocal.server.gamedata.room_missions import catalog as room_mission_catalog
+
+        self.room_mission_catalog = room_mission_catalog(self.data)
+        if self.data:
+            self.data.room_mission_catalog = self.room_mission_catalog
         self.construction_catalog = self.data.construction_catalog if self.data else None
         self.building_natural_catalog = self.data.building_natural_catalog if self.data else None
         self.building_skill_effects_catalog = self.data.building_skill_effects_catalog if self.data else None
@@ -289,6 +299,9 @@ class StartupInputs:
         from terralocal.server.domain.building_workshop import preflight as workshop_preflight
 
         workshop_preflight(self.data, database_path)
+        from terralocal.server.domain.workshop_missions import preflight as workshop_mission_preflight
+
+        workshop_mission_preflight(self.data, database_path)
         from terralocal.server.domain.battle_templates import preflight as battle_template_preflight
 
         battle_template_preflight(self.data, database_path)
@@ -482,6 +495,12 @@ class Runtime(StartupInputs):
             from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
 
             reconcile_guide(ctx)
+            from terralocal.server.domain.room_missions import reconcile as reconcile_rooms
+
+            reconcile_rooms(ctx)
+            from terralocal.server.domain.workshop_missions import reconcile as reconcile_workshop
+
+            reconcile_workshop(ctx)
             from terralocal.server.domain.crisis_v2 import initialize as initialize_crisis
 
             initialize_crisis(ctx)
@@ -503,6 +522,8 @@ class Runtime(StartupInputs):
             result = action(ctx)
             reconcile_roster(ctx)
             reconcile_guide(ctx)
+            reconcile_rooms(ctx)
+            reconcile_workshop(ctx)
             from terralocal.server.domain.mission_stages import reconcile as reconcile_stage_missions
 
             reconcile_stage_missions(ctx)
@@ -606,6 +627,14 @@ class Runtime(StartupInputs):
             if reconcile_roster(ctx):
                 ctx.profile.revision += 1
             if reconcile_guide(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.room_missions import reconcile as reconcile_rooms
+
+            if reconcile_rooms(ctx):
+                ctx.profile.revision += 1
+            from terralocal.server.domain.workshop_missions import reconcile as reconcile_workshop
+
+            if reconcile_workshop(ctx):
                 ctx.profile.revision += 1
             if reconcile_stage_missions(ctx):
                 ctx.profile.revision += 1

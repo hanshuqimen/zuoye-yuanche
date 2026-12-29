@@ -339,6 +339,9 @@ def synthesize(ctx, formula_id, times):
     ctx.change_item(result["id"], result["count"])
     ctx.session.flush()
     history(ctx)
+    from terralocal.server.domain.workshop_missions import record as record_missions
+
+    record_missions(ctx, row)
     return definition["response"]
 
 

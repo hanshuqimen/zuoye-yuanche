@@ -304,4 +304,7 @@ def synthesize(ctx, recipe, times, state, rooms, room, staffing, prior, base):
     ctx.session.flush()
     morale.history(ctx)
     workshop.history(ctx)
+    from terralocal.server.domain.workshop_missions import record as record_missions
+
+    record_missions(ctx, row)
     return row.definition["response"]
