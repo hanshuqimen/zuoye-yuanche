@@ -3255,3 +3255,13 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 加工与房间任务联动已验证待上传：同版31项加工任务（30主产物数量/1副产物次数）及22项HasRoom（GUIDE7/MAIN5/SUB10）有明确来源。合成从真实收据同事务计数，房间从当前已完成建设版本判断数量/最低等级；前置/组/关卡门槛、单项与批量领取和全量/增量同步已接。首次新加工建立本地既有进度基线，观察不采用、不补旧历史；profile标志与基线/逐笔事件绑定，支持防重、回滚及坏档启动拒绝。67新6受影响旧共73不同检查最终通过，76执行含3测试工具/夹具失败保留，14Python最终静态无告警。V077实际副本13游戏ASGI（12正常200/1注入409）、5笔合成/5任务来源，GUIDE副产物及指定材料、SUB数量/家具零件、完整钱包/AP/delta、151表回滚/重试/cold/新本地SQL和旧44收据保持。原NCD源与actual-v1失败SQL、其他账号及全局时钟保持。前置组/关卡/材料准备明确QA，不称自然通关或原版验收；家具拆解排除有新耦合检查、未重复实际旧拆解。actual-v1首个游戏请求前暴露MAIN/SUB房间前置投影缺口，补整类后由v2新副本续原准备，无重复前置领奖。初始35项误减5项已纠正为减4项/31加工，失败均保留。棘刺成功清零口径、特殊心情预算/完整buff、其他未完玩法及成熟交付仍ACTIVE。schema0086/151表、固定216/539与加工82/23不变，0Android/新EXE，无文件SHA/下载校验或下载恢复。[阶段范围](../building-workshop-tasks-2026-12-28.md)。
 
 证据.cache/building-workshop-tasks-20261228/validation-summary-v1.json、actual-v2/verification.json及ruff-final-v1.txt；失败实际v1与所有检查失败保留。CLI56411已exit0收取，无运行句柄。源码待公开检查点，完整目标未完成ACTIVE。
+
+
+## 加工与房间任务实际上传回执
+
+源码888ba07cd71dafa75dcca214ff4c74fdaa3529a7、公开main38a99cc29b11072cc79b9e1503dfc4dda756cd6b、PR #24和36上传回执已核，公开树028626f2cf58f0bd84a0487dafcd11465bcfb0c2。73检查/31加工和22房间规则/实际五合成/151表与未完原版范围见阶段报告；没有下载验证。回执.cache/building-workshop-tasks-20261228/public-checkpoint-tasks-v1/publication-result.json。[阶段范围](../building-workshop-tasks-2026-12-28.md)。
+
+
+## 训练协助来源与分段核心
+
+本地.cache/building-training-assist-20261228/validation-summary-v1.json及source-actual-v1.json：77不同检查/78执行、95来源/13拒绝、6096预测/816拒绝、0保存写入/原版。[阶段范围](../building-training-assist-2026-12-28.md)。
