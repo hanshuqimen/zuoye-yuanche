@@ -178,6 +178,44 @@ def validate(data, state, rooms, records, get):
     return layout, references
 
 
+def prefix_layouts(data, state, rooms, records, get, cuts):
+    """Validate one complete history, then derive monotone historical layouts.
+
+    Every referenced row/member/event is replayed by validate on this call.
+    Cuts select earlier views of that checked graph; they are not validity
+    witnesses and no result is reused between calls or transactions.
+    """
+    cuts = list(cuts)
+    if not cuts:
+        return []
+    ordered_rooms = sorted(rooms, key=lambda row: row.sequence)
+    ordered = sorted(records, key=lambda row: row.sequence)
+    previous_room, previous_staff = 0, 0
+    for room_cut, staff_cut in cuts:
+        _int(room_cut, 1, len(ordered_rooms))
+        _int(staff_cut, 0, len(ordered))
+        if room_cut < previous_room or staff_cut < previous_staff:
+            raise _bad()
+        previous_room, previous_staff = room_cut, staff_cut
+    validate(data, state, ordered_rooms[:previous_room], ordered[:previous_staff], get)
+    if not previous_staff:
+        return [{} for _ in cuts]
+    source, layouts = _source(data), []
+    for room_cut, staff_cut in cuts:
+        if not staff_cut:
+            layouts.append({})
+            continue
+        last = ordered[staff_cut - 1]
+        _int(last.after_version_sequence, 0, room_cut)
+        current = {row.slot_id: row for row in ordered_rooms[:room_cut]}
+        layout = _normalise(source, current, last.definition['layout'])
+        training = get(m.NativeTrainingRoom, state.account_id)
+        if training is not None and training.trainee_id in {ident for values in layout.values() for ident in values}:
+            raise _bad()
+        layouts.append(layout)
+    return layouts
+
+
 def history(ctx, *, base=None):
     from terralocal.server.domain import building_construction as building
 

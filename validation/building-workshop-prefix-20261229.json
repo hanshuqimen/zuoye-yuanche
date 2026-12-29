@@ -1,0 +1,1038 @@
+{
+  "passed": true,
+  "distinct_passed": 108,
+  "distinct_new_checks": 28,
+  "distinct_affected_prior_checks": 80,
+  "test_executions": 112,
+  "successful_test_executions": 108,
+  "failed_test_executions_preserved": 4,
+  "runs": [
+    {
+      "run": "checks-smoke-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_staff_prefixes.test_zero_repeated_and_growing_prefixes_match_the_original_replay_at_the_same_time",
+          "passed": true
+        }
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "run": "checks-prefixes-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_staff_prefixes.test_unreferenced_later_staff_and_room_changes_are_not_historical_craft_inputs",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[event-payload]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[member-type]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[room-time]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[member-character]",
+          "passed": false
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[missing-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[room-backwards]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[staff-backwards]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[room-zero]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[room-bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[staff-bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[staff-negative]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[staff-future]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[room-future]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_invalid_or_nonmonotone_requests_cannot_select_an_unchecked_layout[assignment-before-room]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_training_exclusion_is_checked_for_earlier_layouts_as_well_as_the_last",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_staff_prefixes.test_empty_requests_do_not_require_or_validate_an_unreferenced_staff_history",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_complete_craft_history_has_one_staff_replay_and_matches_the_original_per_craft_path",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[nonmonotone-staff]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[staff-type]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[staff-cut]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[staff-event]",
+          "passed": false
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[craft-event]",
+          "passed": false
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[craft-definition]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[room-boundary]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[member-character]",
+          "passed": false
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_later_invalid_assignment_does_not_become_an_earlier_crafts_qualification",
+          "passed": true
+        }
+      ],
+      "passed": 23,
+      "failed": 4
+    },
+    {
+      "run": "checks-corrections-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_staff_prefixes.test_same_prefix_is_rechecked_after_untracked_JSON_or_related_row_changes_and_rolls_back[member-character]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[staff-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[craft-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_staff_prefixes.test_original_and_single_replay_reject_the_same_damaged_graph_and_rollback[member-character]",
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "run": "checks-legacy-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[build]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[skill]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[chip]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_material_categories_debit_exact_gross_inputs_and_credit_main_output_without_worker_or_ap[high]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body3]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body4]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body5]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_native_request_rejects_coercion_aliases_and_client_chosen_rewards[body6]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[material]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[gold]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[output-overflow]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_failure_never_spends_materials_gold_or_adds_receipts[gross-self-input]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[0-0-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[1-1-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[2-0-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[2-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_extra_stage_requirement_is_saved_two_star_clear_not_merely_an_unlocked_stage[3-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_completed_current_workshop_level_is_required",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_staffed_workshop_is_not_silently_treated_as_empty_or_paid_without_its_skill_consumer",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_failure_after_complete_craft_rolls_back_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_concurrent_distinct_requests_cannot_spend_the_same_last_materials",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_shared_time_barrier_rejects_earlier_staff_changes_after_a_successful_craft",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop.test_processing_preserves_existing_joint_office_production_and_ap_sources",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_complete_view_all_tables_and_receipts_survive_cold_and_new_local_sql",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[cost]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[main-output]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[secondary]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[mode]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[catalog]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[room-cut]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[staff-cut]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[room-id]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[times]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[future-time]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[orphan-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[orphan-receipt]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[missing-table]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_bad_receipts_are_rejected_before_startup_changes_any_table[wrong-stamp]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_0085_upgrade_adds_one_empty_table_and_preserves_all_existing_rows",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_failed_0085_ddl_preserves_all_old_rows_and_version",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_live_command_rejects_downgraded_schema_without_incompatible_receipts",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_recovery.test_historical_nonempty_staff_cut_stays_valid_when_worker_moves_after_crafting",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_cold_and_new_local_sql_keep_complete_user_ap_both_histories_and_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_later_stationing_and_growth_do_not_change_the_old_processing_qualification_or_cut",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_unstaffed_and_staffed_receipts_coexist_at_their_real_staff_cuts[False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_unstaffed_and_staffed_receipts_coexist_at_their_real_staff_cuts[True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[before-id]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[after-id]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[trace]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[probability]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[gross]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[secondary]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[response]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[policy]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-after]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-source]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[craft-event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[missing-craft]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[missing-ap]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[wrong-owner]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[room-cut]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[staff-cut]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[times]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[orphan-processing-command]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[ap-reference-list]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_player_recovery.test_corrupt_cross_links_and_results_are_rejected_before_startup_can_write[command-reference-list]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_selected_recovery.test_cold_new_local_sql_and_cached_player_receipt_keep_all_tables_and_complete_user",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_family_recovery.test_cold_new_local_sql_and_cached_v3_receipt_preserve_complete_user_and_every_table",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_environment_recovery.test_cold_new_local_sql_and_cached_v4_receipt_preserve_complete_user_and_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_outcome_recovery.test_cold_new_local_SQL_and_cached_v5_receipt_preserve_complete_user_and_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_original_cost_recovery.test_cold_v6_and_new_local_SQL_keep_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_bonus_recovery.test_cold_and_new_local_SQL_keep_bank_complete_user_all_tables_and_cached_response",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_workshop_bonus_recovery.test_late_failure_after_AP_append_rolls_back_bank_wallet_and_retry_once",
+          "passed": true
+        }
+      ],
+      "passed": 78,
+      "failed": 0
+    },
+    {
+      "run": "checks-r6-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_r6_recovery.test_cold_v7_and_new_local_SQL_keep_all_tables",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_r6_recovery.test_failure_after_AP_append_rolls_back_and_retries",
+          "passed": true
+        }
+      ],
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "failure_scope": "Two untracked event mutations lost weak ORM references; two character mutations collided with account uniqueness. Fixed fixtures, original checks retained; no product rule changed",
+  "ruff_files": 4,
+  "ruff_passed": true,
+  "actual_data": {
+    "tables": 153,
+    "actor": 94,
+    "crafts": 49,
+    "distinct_historical_prefixes": 22,
+    "full_user_exact_typed_match": true,
+    "all_tables_preserved_after_first_login": true,
+    "source_SQL_unchanged": true,
+    "same_completed_M2_source": true,
+    "method": "Runtime.sync on a new accepted-data SQLite copy; no new gameplay"
+  },
+  "baseline": {
+    "passed": true,
+    "label": "optimized-v4",
+    "samples": 3,
+    "ordinary_sync_seconds": [
+      9.732447800000955,
+      7.7506339000028674,
+      7.15387770000234
+    ],
+    "ordinary_median_seconds": 7.7506339000028674,
+    "P95_verified": false,
+    "profiled_wall_seconds": 15.989258699999482,
+    "profiled_CPU_seconds": 15.849766900000017,
+    "profiled_calls": 40523522,
+    "full_user_stable": true,
+    "all_153_tables_preserved": true,
+    "source_SQL_unchanged": true,
+    "fixed_at": 1802548851,
+    "new_gameplay": false,
+    "first_login_seconds": 9.913983799997368,
+    "first_login_changes": {
+      "player_profiles": [
+        "revision"
+      ],
+      "retro_accounts": [
+        "last_login_id",
+        "last_login_binding"
+      ]
+    },
+    "functions": [
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\services\\runtime.py",
+        "line": 587,
+        "function": "sync",
+        "calls": 1,
+        "own_seconds": 0.0028380000000000002,
+        "cumulative_seconds": 15.984505500000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 345,
+        "function": "history",
+        "calls": 23,
+        "own_seconds": 0.0054932,
+        "cumulative_seconds": 10.0177701
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+        "line": 86,
+        "function": "evaluate",
+        "calls": 53,
+        "own_seconds": 0.0323088,
+        "cumulative_seconds": 9.7633212
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 444,
+        "function": "reconcile",
+        "calls": 1,
+        "own_seconds": 0.0018649,
+        "cumulative_seconds": 6.759189800000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 364,
+        "function": "check",
+        "calls": 1,
+        "own_seconds": 4.8e-05,
+        "cumulative_seconds": 6.7049475
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 127,
+        "function": "_validated",
+        "calls": 1,
+        "own_seconds": 0.0022836,
+        "cumulative_seconds": 6.704899500000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_power_ledger.py",
+        "line": 28,
+        "function": "__init__",
+        "calls": 1,
+        "own_seconds": 7.890000000000001e-05,
+        "cumulative_seconds": 5.6638921
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+        "line": 164,
+        "function": "validate",
+        "calls": 1,
+        "own_seconds": 0.0139305,
+        "cumulative_seconds": 5.6634093000000005
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+        "line": 3591,
+        "function": "get",
+        "calls": 24761,
+        "own_seconds": 0.0177898,
+        "cumulative_seconds": 4.1059018
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+        "line": 3764,
+        "function": "_get_impl",
+        "calls": 24761,
+        "own_seconds": 0.136488,
+        "cumulative_seconds": 4.088112000000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+        "line": 228,
+        "function": "reconcile",
+        "calls": 1,
+        "own_seconds": 0.0017112000000000002,
+        "cumulative_seconds": 4.0342927
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+        "line": 182,
+        "function": "history",
+        "calls": 1,
+        "own_seconds": 0.0009202,
+        "cumulative_seconds": 3.9720992
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+        "line": 242,
+        "function": "history",
+        "calls": 1,
+        "own_seconds": 0.0020343,
+        "cumulative_seconds": 3.9517596000000004
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+        "line": 527,
+        "function": "load_on_pk_identity",
+        "calls": 18331,
+        "own_seconds": 0.0989555,
+        "cumulative_seconds": 3.6424254
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.all>",
+        "calls": 484836,
+        "own_seconds": 0.24284630000000001,
+        "cumulative_seconds": 3.6167387000000004
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+        "line": 118,
+        "function": "deepcopy",
+        "calls": 2840366,
+        "own_seconds": 1.606371,
+        "cumulative_seconds": 3.5672987000000003
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+        "line": 313,
+        "function": "history",
+        "calls": 15,
+        "own_seconds": 0.0039587,
+        "cumulative_seconds": 3.5459330000000002
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+        "line": 125,
+        "function": "validate",
+        "calls": 1,
+        "own_seconds": 0.004367800000000001,
+        "cumulative_seconds": 3.4494941000000003
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+        "line": 217,
+        "function": "_deepcopy_dict",
+        "calls": 340481,
+        "own_seconds": 0.8437785000000001,
+        "cumulative_seconds": 3.4414324
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_validation.py",
+        "line": 8,
+        "function": "step",
+        "calls": 137,
+        "own_seconds": 0.004015,
+        "cumulative_seconds": 3.3086663
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_skill_state.py",
+        "line": 210,
+        "function": "forecast",
+        "calls": 322,
+        "own_seconds": 0.0063971,
+        "cumulative_seconds": 3.2845179
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+        "line": 175,
+        "function": "forecast",
+        "calls": 312,
+        "own_seconds": 0.0021519,
+        "cumulative_seconds": 3.1542120000000002
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\sync.py",
+        "line": 60,
+        "function": "assemble",
+        "calls": 1,
+        "own_seconds": 0.0029411000000000003,
+        "cumulative_seconds": 2.8068858000000003
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\building_state.py",
+        "line": 68,
+        "function": "snapshot",
+        "calls": 1,
+        "own_seconds": 0.00234,
+        "cumulative_seconds": 2.6827184
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_staffing.py",
+        "line": 134,
+        "function": "validate",
+        "calls": 53,
+        "own_seconds": 0.020447200000000002,
+        "cumulative_seconds": 2.572619
+      }
+    ],
+    "file_sha_computed": false,
+    "download_verification": false,
+    "native_acceptance": false,
+    "new_exe": false,
+    "full_goal_complete": false
+  },
+  "final": {
+    "passed": true,
+    "label": "optimized-prefix-v1",
+    "samples": 3,
+    "ordinary_sync_seconds": [
+      7.4278639999974985,
+      7.62308689999918,
+      7.357674500002759
+    ],
+    "ordinary_median_seconds": 7.4278639999974985,
+    "P95_verified": false,
+    "profiled_wall_seconds": 15.566777799998817,
+    "profiled_CPU_seconds": 15.464039699999967,
+    "profiled_calls": 36569496,
+    "full_user_stable": true,
+    "all_153_tables_preserved": true,
+    "source_SQL_unchanged": true,
+    "fixed_at": 1802548851,
+    "new_gameplay": false,
+    "first_login_seconds": 7.797018900004332,
+    "first_login_changes": {
+      "player_profiles": [
+        "revision"
+      ],
+      "retro_accounts": [
+        "last_login_id",
+        "last_login_binding"
+      ]
+    },
+    "functions": [
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\services\\runtime.py",
+        "line": 587,
+        "function": "sync",
+        "calls": 1,
+        "own_seconds": 0.0053252,
+        "cumulative_seconds": 15.562991100000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 345,
+        "function": "history",
+        "calls": 23,
+        "own_seconds": 0.0057561,
+        "cumulative_seconds": 11.6444273
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+        "line": 86,
+        "function": "evaluate",
+        "calls": 53,
+        "own_seconds": 0.0450684,
+        "cumulative_seconds": 10.8668598
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 444,
+        "function": "reconcile",
+        "calls": 1,
+        "own_seconds": 0.0032441,
+        "cumulative_seconds": 7.4240795
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 364,
+        "function": "check",
+        "calls": 1,
+        "own_seconds": 5.9600000000000005e-05,
+        "cumulative_seconds": 7.357512000000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+        "line": 127,
+        "function": "_validated",
+        "calls": 1,
+        "own_seconds": 0.0034402,
+        "cumulative_seconds": 7.357452400000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_power_ledger.py",
+        "line": 28,
+        "function": "__init__",
+        "calls": 1,
+        "own_seconds": 0.0001034,
+        "cumulative_seconds": 6.222407400000001
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+        "line": 164,
+        "function": "validate",
+        "calls": 1,
+        "own_seconds": 0.0214974,
+        "cumulative_seconds": 6.2217298
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+        "line": 313,
+        "function": "history",
+        "calls": 15,
+        "own_seconds": 0.0045306,
+        "cumulative_seconds": 4.1633772
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.all>",
+        "calls": 460597,
+        "own_seconds": 0.2378479,
+        "cumulative_seconds": 3.8934765000000002
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+        "line": 118,
+        "function": "deepcopy",
+        "calls": 2807624,
+        "own_seconds": 1.7026682000000002,
+        "cumulative_seconds": 3.7962166
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+        "line": 217,
+        "function": "_deepcopy_dict",
+        "calls": 338497,
+        "own_seconds": 0.9280108,
+        "cumulative_seconds": 3.6642837000000004
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_validation.py",
+        "line": 8,
+        "function": "step",
+        "calls": 137,
+        "own_seconds": 0.006652000000000001,
+        "cumulative_seconds": 3.6158784
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_skill_state.py",
+        "line": 210,
+        "function": "forecast",
+        "calls": 322,
+        "own_seconds": 0.008635,
+        "cumulative_seconds": 3.5823695000000004
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+        "line": 175,
+        "function": "forecast",
+        "calls": 312,
+        "own_seconds": 0.0028758,
+        "cumulative_seconds": 3.4421173
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\sync.py",
+        "line": 60,
+        "function": "assemble",
+        "calls": 1,
+        "own_seconds": 0.0035004000000000003,
+        "cumulative_seconds": 3.3999499
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\building_state.py",
+        "line": 68,
+        "function": "snapshot",
+        "calls": 1,
+        "own_seconds": 0.0053783,
+        "cumulative_seconds": 3.2526821000000004
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+        "line": 3591,
+        "function": "get",
+        "calls": 15979,
+        "own_seconds": 0.012338900000000002,
+        "cumulative_seconds": 2.6731804
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+        "line": 3764,
+        "function": "_get_impl",
+        "calls": 15979,
+        "own_seconds": 0.09526040000000001,
+        "cumulative_seconds": 2.6608415
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+        "line": 214,
+        "function": "normalize",
+        "calls": 150,
+        "own_seconds": 0.000808,
+        "cumulative_seconds": 2.4319644
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop_staffed.py",
+        "line": 84,
+        "function": "validate_receipt",
+        "calls": 84,
+        "own_seconds": 0.0071086000000000005,
+        "cumulative_seconds": 2.4067511
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+        "line": 527,
+        "function": "load_on_pk_identity",
+        "calls": 9549,
+        "own_seconds": 0.0564124,
+        "cumulative_seconds": 2.3369343000000002
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+        "line": 102,
+        "function": "<genexpr>",
+        "calls": 8629,
+        "own_seconds": 0.025399300000000003,
+        "cumulative_seconds": 2.2837508
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+        "line": 97,
+        "function": "unchanged",
+        "calls": 8580,
+        "own_seconds": 0.0342208,
+        "cumulative_seconds": 2.2476311
+      },
+      {
+        "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+        "line": 208,
+        "function": "chunks",
+        "calls": 20470,
+        "own_seconds": 0.0212618,
+        "cumulative_seconds": 2.1958362
+      }
+    ],
+    "file_sha_computed": false,
+    "download_verification": false,
+    "native_acceptance": false,
+    "new_exe": false,
+    "full_goal_complete": false,
+    "staff_prefix_optimization": true
+  },
+  "profile_metrics": {
+    "baseline": {
+      "building_workshop.py:validate": {
+        "calls": 1,
+        "cumulative_seconds": 3.4494941000000003
+      },
+      "session.py:get": {
+        "calls": 24761,
+        "cumulative_seconds": 4.1059018
+      },
+      "building_staff.py:active_buffs": {
+        "calls": 39782,
+        "cumulative_seconds": 0.8799334000000001
+      },
+      "building_staffing.py:validate": {
+        "calls": 53,
+        "cumulative_seconds": 2.572619
+      }
+    },
+    "new": {
+      "session.py:get": {
+        "calls": 15979,
+        "cumulative_seconds": 2.6731804
+      },
+      "building_staff.py:active_buffs": {
+        "calls": 31994,
+        "cumulative_seconds": 0.8789521
+      },
+      "building_staffing.py:validate": {
+        "calls": 5,
+        "cumulative_seconds": 0.4424736
+      },
+      "building_workshop.py:validate": {
+        "calls": 1,
+        "cumulative_seconds": 1.3991632
+      }
+    }
+  },
+  "P95_verified": false,
+  "API_performance_verified": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "schema": "0087_building_training_assist",
+  "global_fixed_rules_supported": 216,
+  "global_fixed_rules_uncompiled": 539,
+  "workshop_fixed_rules": 82,
+  "workshop_fixed_rules_uncompiled": 23,
+  "training_ordinary_rules": 95,
+  "training_special_rules_pending": 13,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_body_read": false,
+  "full_goal_complete": false,
+  "source_commit": "d597d6a2a2e2773a16b51f813cf0fec36d1334bb",
+  "old_exe_schema": "0042_squad_templates"
+}
