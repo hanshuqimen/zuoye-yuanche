@@ -1,0 +1,1144 @@
+{
+  "passed": true,
+  "distinct_passed": 29,
+  "distinct_new_checks": 24,
+  "distinct_affected_prior_checks": 5,
+  "test_executions": 31,
+  "successful_test_executions": 29,
+  "failed_test_executions_preserved": [
+    {
+      "id": "tests.test_building_training_assist_player.test_paid_training_helper_progress_completion_and_retry_use_one_source",
+      "run": "checks-player-smoke-v1",
+      "status": "failed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_insufficient_materials_do_not_leave_a_job_or_payment_source",
+      "run": "checks-recovery-v1",
+      "status": "failed"
+    }
+  ],
+  "collection_errors": 0,
+  "cases": [
+    {
+      "id": "tests.test_building_training_assist_player.test_paid_training_helper_progress_completion_and_retry_use_one_source",
+      "run": "checks-player-smoke-v1",
+      "status": "failed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_paid_training_helper_progress_completion_and_retry_use_one_source",
+      "run": "checks-player-smoke-v2",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_mid_job_helper_change_preserves_paid_work_and_original_start_event",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_training_and_ordinary_rooms_release_the_same_operator_in_both_directions",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[0-260]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[100-230]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_live_legacy_job_is_adopted_at_remaining_work_without_another_payment",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_all_three_paid_masteries_keep_their_distinct_material_sources",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[True]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[False]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[start]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[complete]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_unsupported_idle_helper_is_rejected_without_adopting_or_refilling_AP",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_readonly_view_never_completes_and_backwards_clock_never_advances_the_job",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[False]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[True]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[deadline]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[placement]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[work]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[event]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[removed_consumer]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_completed_source_and_old_start_receipt_survive_cold_start",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_insufficient_materials_do_not_leave_a_job_or_payment_source",
+      "run": "checks-recovery-v1",
+      "status": "failed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_foreign_owned_operator_cannot_enter_either_training_role",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_no_existing_AP_source_never_creates_a_maximum_balance",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_insufficient_materials_do_not_leave_a_job_or_payment_source",
+      "run": "checks-material-v2",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_three_masteries_remain_bound_to_the_room_version_that_started_them",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[False]",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[True]",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_morale_cursor.test_polling_updates_one_cursor_without_appending_immutable_versions_or_events",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_morale_cursor.test_input_change_freezes_one_old_endpoint_after_many_polls_then_starts_new_rate",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    }
+  ],
+  "final_cases": [
+    {
+      "id": "tests.test_building_training_assist_player.test_paid_training_helper_progress_completion_and_retry_use_one_source",
+      "run": "checks-player-smoke-v2",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_mid_job_helper_change_preserves_paid_work_and_original_start_event",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_training_and_ordinary_rooms_release_the_same_operator_in_both_directions",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[0-260]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[100-230]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_live_legacy_job_is_adopted_at_remaining_work_without_another_payment",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_all_three_paid_masteries_keep_their_distinct_material_sources",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[True]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[False]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[start]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[complete]",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_unsupported_idle_helper_is_rejected_without_adopting_or_refilling_AP",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_readonly_view_never_completes_and_backwards_clock_never_advances_the_job",
+      "run": "checks-player-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[False]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[True]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[deadline]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[placement]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[work]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[event]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[removed_consumer]",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player_recovery.test_completed_source_and_old_start_receipt_survive_cold_start",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_insufficient_materials_do_not_leave_a_job_or_payment_source",
+      "run": "checks-material-v2",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_foreign_owned_operator_cannot_enter_either_training_role",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_training_assist_player.test_no_existing_AP_source_never_creates_a_maximum_balance",
+      "run": "checks-recovery-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_three_masteries_remain_bound_to_the_room_version_that_started_them",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[False]",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_training_construction_bridge.test_upgrade_requires_ending_training_and_unassigning_without_changing_old_job[True]",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_morale_cursor.test_polling_updates_one_cursor_without_appending_immutable_versions_or_events",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    },
+    {
+      "id": "tests.test_building_morale_cursor.test_input_change_freezes_one_old_endpoint_after_many_polls_then_starts_new_rate",
+      "run": "checks-legacy-v1",
+      "status": "passed"
+    }
+  ],
+  "ruff_python_files": 7,
+  "ruff_findings": 0,
+  "actual_data": {
+    "passed": true,
+    "account_id": 94,
+    "slot_id": "slot_32",
+    "selected": {
+      "learner_id": 514,
+      "learner_char_id": "char_4164_tecno",
+      "learner_phase_before": 2,
+      "learner_level_before": 1,
+      "learner_skill_level_before": 1,
+      "helper_id": 527,
+      "helper_char_id": "char_1020_reed2",
+      "helper_phase": 0,
+      "helper_level": 1,
+      "helper_AP": {
+        "numerator": 6164930,
+        "denominator": 1
+      },
+      "skill_index": 0,
+      "initial_level": 0,
+      "quote": {
+        "schema": "building-training-skill-source-v1",
+        "data_hash": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+        "catalog_hash": "cec7c4ff3c8fa812b83c0f49c52d3d4252013fc3308bdac94800df763c14a98a",
+        "active_buffs": [
+          "train_spd_doubleProf[100]"
+        ],
+        "working": true,
+        "effective": true,
+        "speed": {
+          "numerator": 27,
+          "denominator": 20
+        },
+        "basic_speed": {
+          "numerator": 1,
+          "denominator": 20
+        },
+        "skill_speed": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "additional_ap_per_hour": {
+          "numerator": 0,
+          "denominator": 1
+        }
+      }
+    },
+    "game_requests": 8,
+    "preparation_domain_commands": 5,
+    "service_syncs": 12,
+    "calls": [
+      {
+        "name": "assign",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "full_delta_matches": true
+      },
+      {
+        "name": "start",
+        "route": "upgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "full_delta_matches": true
+      },
+      {
+        "name": "detach",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "full_delta_matches": true
+      },
+      {
+        "name": "reattach",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "full_delta_matches": true
+      },
+      {
+        "name": "start-retry",
+        "route": "upgradeSpecialization",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "name": "finish-fault",
+        "route": "sync",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "name": "finish",
+        "route": "sync",
+        "status": 200,
+        "expected": 200,
+        "full_delta_matches": true
+      },
+      {
+        "name": "finish-retry",
+        "route": "sync",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "preparation": [
+      {
+        "name": "room-funds",
+        "payload": {
+          "items": {
+            "3131": 2,
+            "3132": 6,
+            "3133": 10
+          },
+          "qa": true
+        },
+        "passed": true
+      },
+      {
+        "name": "room-1",
+        "payload": {
+          "slot": "slot_32",
+          "level": 1
+        },
+        "passed": true
+      },
+      {
+        "name": "room-2",
+        "payload": {
+          "slot": "slot_32",
+          "level": 2
+        },
+        "passed": true
+      },
+      {
+        "name": "room-3",
+        "payload": {
+          "slot": "slot_32",
+          "level": 3
+        },
+        "passed": true
+      },
+      {
+        "name": "qualification",
+        "payload": {
+          "learner": 514,
+          "items": {
+            "3303": 5,
+            "31064": 3,
+            "31073": 3
+          },
+          "qa": true
+        },
+        "passed": true
+      }
+    ],
+    "tables": 153,
+    "matched_version": "V077/77.6.0 inherited accepted snapshot",
+    "old_craft_receipts_preserved": 53,
+    "source_SQL_unchanged": true,
+    "other_account_rows_preserved": true,
+    "all_tables_rollback_and_retry": true,
+    "whole_user_cold_and_new_local_SQL_copy": true,
+    "materials_paid_once": true,
+    "mastery_granted_once": true,
+    "learner_AP_preserved": true,
+    "helper_AP_never_refilled": true,
+    "qa": "Funds/learner E2 L1 skill7 and virtual elapsed time are explicit prerequisites, not natural progression or real-time play",
+    "trainer_active_numeric_state_native_verified": false,
+    "native_acceptance": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_body_read": false,
+    "full_goal_complete": false
+  },
+  "additional_grade2_scope": {
+    "passed": true,
+    "game_requests": 2,
+    "calls": [
+      {
+        "name": "start",
+        "status": 200,
+        "elapsed_seconds": 49.308128900000156,
+        "exact_before_after_delta": true
+      },
+      {
+        "name": "finish",
+        "status": 200,
+        "elapsed_seconds": 57.132360399999015,
+        "exact_before_after_delta": true
+      }
+    ],
+    "tables": 153,
+    "actual_successful_HTTP_triggered_M2_completion": true,
+    "exact_before_after_full_delta": true,
+    "helper_naturally_exhausted": true,
+    "AP_refilled": false,
+    "source_M1_copy_unchanged": true,
+    "whole_user_and_zero_AP_cold_preserved": true,
+    "qa": "Only matched M2 material funds and virtual clock advance; inherited qualification/AP, not real-time play",
+    "profiling_overhead_included": true,
+    "native_acceptance": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_body_read": false,
+    "full_goal_complete": false,
+    "other_account_rows_preserved_readonly_followup": true,
+    "account_scoped_tables_compared": 129,
+    "old_training_and_workshop_rows_preserved": true
+  },
+  "actual_v1_scope_correction": "Faulting completion HTTP rolled back, but successful v1 completion was triggered by its before-snapshot service sync; the separate M2 case captures actual before/after inside the HTTP mutation",
+  "pure_deadline_profile_seconds": 0.0278367,
+  "API_performance_verified": false,
+  "schema": "0087_building_training_assist",
+  "tables": 153,
+  "global_fixed_catalog_supported": 216,
+  "global_fixed_catalog_unsupported": 539,
+  "workshop_fixed_catalog_supported": 82,
+  "workshop_fixed_catalog_unsupported": 23,
+  "training_source_supported": 95,
+  "training_source_unsupported": 13,
+  "player_assistant_backend_enabled": true,
+  "native_client_acceptance": false,
+  "trainer_active_numeric_state_native_verified": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_body_read": false,
+  "full_goal_complete": false,
+  "unaffected_prior_checks_repeated": 0,
+  "failures_preserved": [
+    "Product used a tuple for OperatorSkill's single primary key; corrected to an exact operator/skill query",
+    "Test expected 409 instead of the existing 400 material-shortage contract; corrected expectation, not the API",
+    "Initial Ruff found one unused import and one sorting issue; fixed",
+    "One guessed assembler.py lookup was not a listed file; inventory selected protocol/sync.py"
+  ],
+  "scope": "Ordinary assistant backend including actual M1/M2, natural AP exhaustion, HTTP completion delta and cold recovery; 13 special rules/native/EXE/API targets unfinished",
+  "combined_game_requests": 10,
+  "handler_profiles": {
+    "start": {
+      "total_seconds": 49.071626200000075,
+      "total_calls": 164389754,
+      "functions": [
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\services\\runtime.py",
+          "line": 445,
+          "function": "mutate",
+          "calls": 1,
+          "own_seconds": 0.0042851,
+          "cumulative_seconds": 49.2494894
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 31,
+          "function": "evaluate",
+          "calls": 94,
+          "own_seconds": 0.0056787,
+          "cumulative_seconds": 36.6168397
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 345,
+          "function": "history",
+          "calls": 42,
+          "own_seconds": 0.1211697,
+          "cumulative_seconds": 32.554262900000005
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+          "line": 313,
+          "function": "history",
+          "calls": 27,
+          "own_seconds": 0.057732500000000006,
+          "cumulative_seconds": 27.3782706
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.cache\\building-training-player-actions-20261229\\verify_grade2_profile_v1.py",
+          "line": 88,
+          "function": "assemble",
+          "calls": 2,
+          "own_seconds": 0.000119,
+          "cumulative_seconds": 22.862143600000003
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\sync.py",
+          "line": 60,
+          "function": "assemble",
+          "calls": 2,
+          "own_seconds": 0.005897100000000001,
+          "cumulative_seconds": 22.8350076
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\building_state.py",
+          "line": 68,
+          "function": "snapshot",
+          "calls": 2,
+          "own_seconds": 0.0068427,
+          "cumulative_seconds": 22.5861847
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.all>",
+          "calls": 4000682,
+          "own_seconds": 1.8550645000000001,
+          "cumulative_seconds": 19.505832400000003
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 4,
+          "function": "same_json_value",
+          "calls": 14501677,
+          "own_seconds": 5.969908500000001,
+          "cumulative_seconds": 13.682527200000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 15,
+          "function": "<genexpr>",
+          "calls": 17201924,
+          "own_seconds": 3.5444186,
+          "cumulative_seconds": 13.473698700000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 364,
+          "function": "check",
+          "calls": 2,
+          "own_seconds": 7.620000000000001e-05,
+          "cumulative_seconds": 11.9405958
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 127,
+          "function": "_validated",
+          "calls": 2,
+          "own_seconds": 0.0038927000000000002,
+          "cumulative_seconds": 11.9405196
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\building_training.py",
+          "line": 50,
+          "function": "<lambda>",
+          "calls": 1,
+          "own_seconds": 7.65e-05,
+          "cumulative_seconds": 11.110777800000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_training.py",
+          "line": 343,
+          "function": "start",
+          "calls": 1,
+          "own_seconds": 0.0001377,
+          "cumulative_seconds": 11.110634200000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_training_assist.py",
+          "line": 257,
+          "function": "start",
+          "calls": 1,
+          "own_seconds": 0.0033798,
+          "cumulative_seconds": 10.618002200000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_power_ledger.py",
+          "line": 28,
+          "function": "__init__",
+          "calls": 2,
+          "own_seconds": 0.0001372,
+          "cumulative_seconds": 10.5852793
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+          "line": 164,
+          "function": "validate",
+          "calls": 2,
+          "own_seconds": 0.025161700000000002,
+          "cumulative_seconds": 10.584258100000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 36,
+          "function": "<genexpr>",
+          "calls": 15315,
+          "own_seconds": 0.0802856,
+          "cumulative_seconds": 10.308413700000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 11,
+          "function": "snapshot",
+          "calls": 12447851,
+          "own_seconds": 7.792875700000001,
+          "cumulative_seconds": 8.8970357
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 7129880,
+          "own_seconds": 3.9158044000000003,
+          "cumulative_seconds": 7.9240903000000005
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 860101,
+          "own_seconds": 1.3766748,
+          "cumulative_seconds": 7.680374400000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+          "line": 228,
+          "function": "reconcile",
+          "calls": 2,
+          "own_seconds": 0.0026102,
+          "cumulative_seconds": 7.6708705
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+          "line": 182,
+          "function": "history",
+          "calls": 2,
+          "own_seconds": 0.0015721,
+          "cumulative_seconds": 7.594087
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+          "line": 242,
+          "function": "history",
+          "calls": 2,
+          "own_seconds": 0.0072598,
+          "cumulative_seconds": 7.553350200000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+          "line": 3591,
+          "function": "get",
+          "calls": 46881,
+          "own_seconds": 0.0313391,
+          "cumulative_seconds": 7.4268969
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+          "line": 3764,
+          "function": "_get_impl",
+          "calls": 46881,
+          "own_seconds": 0.2564937,
+          "cumulative_seconds": 7.395557800000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 11,
+          "function": "<genexpr>",
+          "calls": 1222155,
+          "own_seconds": 0.2386145,
+          "cumulative_seconds": 7.0202638
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+          "line": 527,
+          "function": "load_on_pk_identity",
+          "calls": 34707,
+          "own_seconds": 0.1768452,
+          "cumulative_seconds": 6.5727469
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+          "line": 125,
+          "function": "validate",
+          "calls": 2,
+          "own_seconds": 0.0082144,
+          "cumulative_seconds": 6.4598043
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_skill_state.py",
+          "line": 210,
+          "function": "forecast",
+          "calls": 643,
+          "own_seconds": 0.012259,
+          "cumulative_seconds": 6.2945402
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_validation.py",
+          "line": 8,
+          "function": "step",
+          "calls": 269,
+          "own_seconds": 0.007470200000000001,
+          "cumulative_seconds": 6.225773
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+          "line": 175,
+          "function": "forecast",
+          "calls": 623,
+          "own_seconds": 0.0039276,
+          "cumulative_seconds": 6.044356100000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_staffing.py",
+          "line": 134,
+          "function": "validate",
+          "calls": 105,
+          "own_seconds": 0.038312900000000004,
+          "cumulative_seconds": 4.6628017
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+          "line": 214,
+          "function": "normalize",
+          "calls": 306,
+          "own_seconds": 0.0010771,
+          "cumulative_seconds": 4.4505818
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+          "line": 208,
+          "function": "chunks",
+          "calls": 71856,
+          "own_seconds": 0.052112000000000006,
+          "cumulative_seconds": 4.3840129
+        }
+      ]
+    },
+    "finish": {
+      "total_seconds": 56.893090999999956,
+      "total_calls": 197049721,
+      "functions": [
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\services\\runtime.py",
+          "line": 445,
+          "function": "mutate",
+          "calls": 1,
+          "own_seconds": 0.004184800000000001,
+          "cumulative_seconds": 57.0937908
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 31,
+          "function": "evaluate",
+          "calls": 95,
+          "own_seconds": 0.0084322,
+          "cumulative_seconds": 44.5359111
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 345,
+          "function": "history",
+          "calls": 43,
+          "own_seconds": 0.1391128,
+          "cumulative_seconds": 39.231965300000006
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.cache\\building-training-player-actions-20261229\\verify_grade2_profile_v1.py",
+          "line": 88,
+          "function": "assemble",
+          "calls": 2,
+          "own_seconds": 0.00012230000000000002,
+          "cumulative_seconds": 23.352177700000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\sync.py",
+          "line": 60,
+          "function": "assemble",
+          "calls": 2,
+          "own_seconds": 0.0060436000000000005,
+          "cumulative_seconds": 23.3251478
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\protocol\\building_state.py",
+          "line": 68,
+          "function": "snapshot",
+          "calls": 2,
+          "own_seconds": 0.0086875,
+          "cumulative_seconds": 23.075313400000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+          "line": 313,
+          "function": "history",
+          "calls": 27,
+          "own_seconds": 0.0683758,
+          "cumulative_seconds": 22.2132206
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method builtins.all>",
+          "calls": 4363428,
+          "own_seconds": 2.0279128,
+          "cumulative_seconds": 20.6038974
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_training.py",
+          "line": 391,
+          "function": "reconcile",
+          "calls": 1,
+          "own_seconds": 0.00017,
+          "cumulative_seconds": 19.129640000000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_training_assist.py",
+          "line": 293,
+          "function": "reconcile",
+          "calls": 1,
+          "own_seconds": 0.0032186000000000003,
+          "cumulative_seconds": 19.1289634
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 364,
+          "function": "check",
+          "calls": 3,
+          "own_seconds": 0.00010680000000000001,
+          "cumulative_seconds": 18.0602939
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_construction.py",
+          "line": 127,
+          "function": "_validated",
+          "calls": 3,
+          "own_seconds": 0.007384600000000001,
+          "cumulative_seconds": 18.0601871
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_power_ledger.py",
+          "line": 28,
+          "function": "__init__",
+          "calls": 3,
+          "own_seconds": 0.0002157,
+          "cumulative_seconds": 15.936914000000002
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_morale.py",
+          "line": 164,
+          "function": "validate",
+          "calls": 3,
+          "own_seconds": 0.0375954,
+          "cumulative_seconds": 15.9353166
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_training.py",
+          "line": 191,
+          "function": "history",
+          "calls": 4,
+          "own_seconds": 0.015059200000000002,
+          "cumulative_seconds": 15.4325629
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 4,
+          "function": "same_json_value",
+          "calls": 15751216,
+          "own_seconds": 6.465589100000001,
+          "cumulative_seconds": 14.8210379
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 15,
+          "function": "<genexpr>",
+          "calls": 18719402,
+          "own_seconds": 3.8241474,
+          "cumulative_seconds": 14.5570766
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+          "line": 118,
+          "function": "deepcopy",
+          "calls": 10213349,
+          "own_seconds": 5.5130295,
+          "cumulative_seconds": 11.7804114
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\tools\\local\\python\\cpython-3.12.13-windows-x86_64-none\\Lib\\copy.py",
+          "line": 217,
+          "function": "_deepcopy_dict",
+          "calls": 1226441,
+          "own_seconds": 2.5669111,
+          "cumulative_seconds": 11.435204200000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 36,
+          "function": "<genexpr>",
+          "calls": 15577,
+          "own_seconds": 0.0786376,
+          "cumulative_seconds": 10.331299900000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\validation_memo.py",
+          "line": 11,
+          "function": "snapshot",
+          "calls": 13055597,
+          "own_seconds": 8.4262563,
+          "cumulative_seconds": 9.5629538
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_validation.py",
+          "line": 8,
+          "function": "step",
+          "calls": 407,
+          "own_seconds": 0.0109984,
+          "cumulative_seconds": 9.333407900000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_skill_state.py",
+          "line": 210,
+          "function": "forecast",
+          "calls": 918,
+          "own_seconds": 0.016967700000000002,
+          "cumulative_seconds": 9.1231
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+          "line": 175,
+          "function": "forecast",
+          "calls": 889,
+          "own_seconds": 0.0054689000000000005,
+          "cumulative_seconds": 8.744988300000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+          "line": 3591,
+          "function": "get",
+          "calls": 52175,
+          "own_seconds": 0.0327913,
+          "cumulative_seconds": 7.5428319
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+          "line": 228,
+          "function": "reconcile",
+          "calls": 2,
+          "own_seconds": 0.0025423,
+          "cumulative_seconds": 7.520559
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\session.py",
+          "line": 3764,
+          "function": "_get_impl",
+          "calls": 52175,
+          "own_seconds": 0.2623978,
+          "cumulative_seconds": 7.510040600000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\workshop_missions.py",
+          "line": 182,
+          "function": "history",
+          "calls": 2,
+          "own_seconds": 0.0017298,
+          "cumulative_seconds": 7.4452055
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+          "line": 242,
+          "function": "history",
+          "calls": 2,
+          "own_seconds": 0.0083114,
+          "cumulative_seconds": 7.406114400000001
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\json_values.py",
+          "line": 11,
+          "function": "<genexpr>",
+          "calls": 1294095,
+          "own_seconds": 0.25885220000000003,
+          "cumulative_seconds": 7.2405182
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\.venv\\Lib\\site-packages\\sqlalchemy\\orm\\loading.py",
+          "line": 527,
+          "function": "load_on_pk_identity",
+          "calls": 35678,
+          "own_seconds": 0.17670070000000002,
+          "cumulative_seconds": 6.6534237
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop.py",
+          "line": 125,
+          "function": "validate",
+          "calls": 2,
+          "own_seconds": 0.008371400000000001,
+          "cumulative_seconds": 6.3054245
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_production_state.py",
+          "line": 214,
+          "function": "normalize",
+          "calls": 414,
+          "own_seconds": 0.0014218000000000002,
+          "cumulative_seconds": 5.9220005
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_skill_simulation.py",
+          "line": 85,
+          "function": "advance",
+          "calls": 1077,
+          "own_seconds": 0.043888500000000004,
+          "cumulative_seconds": 5.4455407000000005
+        },
+        {
+          "file": "D:\\CODE\\VibeCoding\\test\\TerraLocal\\terralocal\\server\\domain\\building_workshop_staffed.py",
+          "line": 84,
+          "function": "validate_receipt",
+          "calls": 210,
+          "own_seconds": 0.012331900000000002,
+          "cumulative_seconds": 5.2283315
+        }
+      ]
+    }
+  },
+  "performance_limitation": "Profiled handlers include cProfile overhead; repeated typed graph snapshot/equality dominates. No unprofiled P95 or performance pass claimed",
+  "source_commit": "569c07340f6acdff239f4ccdcbec9aeef142503a",
+  "old_exe_schema": "0042_squad_templates"
+}

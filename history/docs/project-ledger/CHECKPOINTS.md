@@ -1000,3 +1000,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 ## 训练共同时间轴与v9实际上传回执
 
 源码e1c0adaff85b25dabe8de582e109786b4e9fac7b → public main00d0b28e38a9c3b0c9ac771abca21aec87349827，tree0bf4f55ef441b01b099d9a77c762eb6a6458b934，checkpoint2f6f6da4f0eb02bea864bd30dfbfbb7e412140ed，codex/training-joint-e1c0ada，PR #26。35成功上传响应/38请求记录/3旧结果未知/1树请求，1912自有文件/601源码提交；回执.cache/building-training-clock-20261229/public-checkpoint-joint-v1/publication-result.json。仅上传/Git元数据，readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。
+
+
+训练协助来源/0087实际上传：源码c9fa9a866a5ca8f51a8b4b019aab12bd26e17a6b，PR #27，公开main981e58df7d6bdde7d41fdbc203c52a8fe90b5e6b，树168d4351b229a4f9bb3fa5104dc07bced5595939，检查点abb7ef46f86d31c3b965b6a5618f654b9feae6a9。33项blob与树均一次成功，1920自有文件/602提交/5722226字节历史包。回执.cache/building-training-player-20261229/public-checkpoint-journal-v1/publication-result.json；无强推/下载校验/文件SHA，不称下载恢复通过。
