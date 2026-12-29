@@ -597,6 +597,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_training_skill_catalog(self):
+        from terralocal.server.gamedata.building_training_skills import catalog
+
+        return catalog(self)
+
+    @cached_property
     def building_morale_rules(self):
         from terralocal.server.gamedata.building_morale import catalog
 

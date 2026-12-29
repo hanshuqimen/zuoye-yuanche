@@ -985,3 +985,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 ## 九色鹿累计玩家v8实际上传回执
 
 源码707711b77e7fc1e89b65e5f62a9f4e3532ef4db5 → public mainda0e5237e3558feb58447d00831e5e13847cd5b9，tree4868f468beb38bc0501b9531cf66af94d281df2f，checkpointede5f69a7544225237b9808d155ad5052beb54f7，codex/workshop-bonus-player-707711b，PR #23。40上传/40尝试/1树请求，1880自有文件/598历史提交，回执.cache/building-workshop-bonus-player-20261228/public-checkpoint-bonus-player-v1/publication-result.json。仅实际上传/Git元数据；readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。
+
+
+## 加工与房间任务实际上传回执
+
+源码888ba07cd71dafa75dcca214ff4c74fdaa3529a7 → public main38a99cc29b11072cc79b9e1503dfc4dda756cd6b，tree028626f2cf58f0bd84a0487dafcd11465bcfb0c2，checkpointa8d4fa21db5bf876ef00b177adc91fd7f8f67fd5，codex/workshop-tasks-888ba07，PR #24。36上传/36尝试/1树请求，1892自有文件/599历史提交，回执.cache/building-workshop-tasks-20261228/public-checkpoint-tasks-v1/publication-result.json。仅实际上传/Git元数据；readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。
