@@ -23,7 +23,7 @@ POLICY = {
 }
 
 
-def view(rules, frame, compose):
+def view(rules, frame, compose, *, training_enabled=False):
     """Return the interval's calculation view and effects; frame is untouched."""
     members = {ident for ident, worker in frame['workers'].items()
         if (room := frame['rooms'].get(worker['slot_id'])) is not None and room['kind'] == 'CONTROL'}
@@ -33,7 +33,7 @@ def view(rules, frame, compose):
     calculation, promoted = frame, set()
     for _ in range(len(working) + 1):
         bonuses = compose(calculation)
-        rates = morale.base_rates(rules, calculation)
+        rates = morale.base_rates(rules, calculation, training_enabled=training_enabled)
         for ident, delta in bonuses.ap_rate_delta.items():
             rates[ident] += delta
         additional = {ident for ident in working - promoted

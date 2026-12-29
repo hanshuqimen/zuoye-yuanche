@@ -990,3 +990,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 ## 加工与房间任务实际上传回执
 
 源码888ba07cd71dafa75dcca214ff4c74fdaa3529a7 → public main38a99cc29b11072cc79b9e1503dfc4dda756cd6b，tree028626f2cf58f0bd84a0487dafcd11465bcfb0c2，checkpointa8d4fa21db5bf876ef00b177adc91fd7f8f67fd5，codex/workshop-tasks-888ba07，PR #24。36上传/36尝试/1树请求，1892自有文件/599历史提交，回执.cache/building-workshop-tasks-20261228/public-checkpoint-tasks-v1/publication-result.json。仅实际上传/Git元数据；readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。
+
+
+## 训练协助来源与分段核心实际上传回执
+
+源码610493d65c061c8b1d633b0c77f99f8b9badd845 → public main37ed80fc094f5cda0fbc89808dcbbb4157e7820b，tree8e1717501b78d80f103a1cb5d57bb495e532a188，checkpoint6b771ddf7f24db37430a39df04ae25dbfbcaf206，codex/training-core-610493d，PR #25。29上传/29尝试/1树请求，1902自有文件/600源码提交；回执.cache/building-training-assist-20261228/public-checkpoint-core-v1/publication-result.json。仅上传/Git元数据，readback_verified=false，无文件SHA/下载校验或恢复，旧检查点保留。

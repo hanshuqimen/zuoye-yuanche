@@ -40,7 +40,7 @@ def _highest(values, key, amount):
 def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
-            workshop_bonus_enabled=False):
+            workshop_bonus_enabled=False, training_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -51,6 +51,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(workshop_original_cost_enabled) is not bool
             or type(workshop_r6_enabled) is not bool
             or type(workshop_bonus_enabled) is not bool
+            or type(training_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -83,6 +84,11 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     if workshop_bonus_enabled and (bonus is None or bonus.workshop is not workshop.workshop or bonus.staff is not source.staff):
         raise DomainError('BUILDING_WORKSHOP_BONUS_SOURCE_REQUIRED', '加工累计消费者需要完整同版来源', 501)
     rules = data.building_morale_rules
+    training = getattr(data, 'building_training_skill_catalog', None) if training_enabled else None
+    if training_enabled and (training is None or training.staff_catalog_hash != source.staff.hash
+            or training.data_hash != rules.data_hash or training.display_factor != rules.display_factor
+            or training.tired_threshold != rules.tired_threshold):
+        raise DomainError('BUILDING_TRAINING_SOURCE_REQUIRED', '训练消费者需要同版独立技能及心情来源', 501)
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
         raise _bad()
@@ -111,6 +117,11 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         room = frame['rooms'][slot]
         if room['kind'] == 'TRAINING' and worker['index'] == 1:
             continue  # The trainee does not provide an instructor's base skill.
+        if room['kind'] == 'TRAINING':
+            if training is None:
+                raise DomainError('BUILDING_TRAINING_CONSUMER_REQUIRED', '训练协助技能需要明确的共同时间轴消费者', 501)
+            training.active_buffs(worker['char_id'], **qualification)
+            continue  # The bound training clock consumes every complete training effect.
         for buff in buffs:
             if buff['roomType'] != room['kind']:
                 continue

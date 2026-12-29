@@ -49,7 +49,7 @@ def normalise(rules, frame):
         level = _int(room['level'], 1, len(rules.capacities[kind]))
         status = room['status']
         allowed = ({'REST'} if kind == 'DORMITORY' else {'INSTANT', 'STOPPED'} if kind == 'WORKSHOP'
-                   else {'TRAINEE', 'STOPPED'} if kind == 'TRAINING' else {'WORKING', 'STOPPED'})
+                   else {'TRAINEE', 'STOPPED', 'WORKING'} if kind == 'TRAINING' else {'WORKING', 'STOPPED'})
         if type(status) is not str or status not in allowed:
             raise _bad('需要明确匹配的设施工作状态，不能由进驻推断正在生产')
         comfort = _int(room['comfort'])
@@ -84,14 +84,17 @@ def normalise(rules, frame):
             if (slot, worker['index']) in occupied:
                 raise _bad('同一位置存在重复干员')
             occupied.add((slot, worker['index']))
-            if room['kind'] == 'TRAINING' and worker['index'] != 1:
-                raise DomainError('BUILDING_MORALE_INSTRUCTOR_UNVERIFIED', '训练协助心情尚待独立接线', 501)
         clean_workers[ident] = {**worker, 'ap': value}
     return {'rooms': clean_rooms, 'workers': clean_workers}
 
 
-def _rates(rules, frame):
+def _rates(rules, frame, *, training_enabled=False):
+    if type(training_enabled) is not bool:
+        raise _bad()
     rooms, workers = frame['rooms'], frame['workers']
+    if not training_enabled and (any(room['kind'] == 'TRAINING' and room['status'] == 'WORKING' for room in rooms.values())
+            or any(worker['index'] == 0 and rooms.get(worker['slot_id'], {}).get('kind') == 'TRAINING' for worker in workers.values())):
+        raise DomainError('BUILDING_MORALE_INSTRUCTOR_UNVERIFIED', '训练协助心情需要独立的共同时间轴消费者', 501)
     active = Counter(worker['slot_id'] for worker in workers.values() if worker['slot_id']
         and rooms[worker['slot_id']]['status'] == 'WORKING' and worker['ap'] > rules.tired_threshold)
     control = sum(active[slot] for slot, room in rooms.items() if room['kind'] == 'CONTROL')
@@ -100,7 +103,8 @@ def _rates(rules, frame):
     for ident, worker in workers.items():
         slot = worker['slot_id']
         room = rooms.get(slot)
-        if room is None or room['status'] in {'STOPPED', 'INSTANT', 'TRAINEE'}:
+        if (room is None or room['status'] in {'STOPPED', 'INSTANT', 'TRAINEE'}
+                or room['kind'] == 'TRAINING' and worker['index'] == 1):
             rate = Fraction(0)
         elif room['kind'] == 'DORMITORY':
             rate = Fraction(rules.dorm_recovery[room['level'] - 1]) + Fraction(room['comfort'], rules.comfort_factor)
@@ -114,9 +118,9 @@ def _rates(rules, frame):
     return rates
 
 
-def base_rates(rules, frame):
+def base_rates(rules, frame, *, training_enabled=False):
     """Nominal base AP units/second; dorm/zero clamps do not change the quoted facility rate."""
-    return _rates(rules, normalise(rules, frame))
+    return _rates(rules, normalise(rules, frame), training_enabled=training_enabled)
 
 
 @dataclass(frozen=True)
