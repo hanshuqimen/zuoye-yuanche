@@ -3275,3 +3275,11 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 ## 训练共同时间轴与v9上下文
 
 证据.cache/building-training-clock-20261229/validation-summary-v1.json、actual-v2/verification.json；145检查、历史加载/夹具/验证脚本失败保留，V0770游戏请求/新训练写入，v9仅序列化预测。[阶段范围](../building-training-joint-clock-2026-12-29.md)。
+
+
+## 训练共同时间轴与v9实际上传回执
+
+源码e1c0adaff85b25dabe8de582e109786b4e9fac7b、公开main00d0b28e38a9c3b0c9ac771abca21aec87349827、PR #26、35成功上传响应/38本地请求记录/3旧结果未知及Git元数据已核。145检查、V077七设施三预测、v9 JSON及旧151表范围见报告；回执.cache/building-training-clock-20261229/public-checkpoint-joint-v1/publication-result.json。[阶段范围](../building-training-joint-clock-2026-12-29.md)。
+
+
+训练协助来源/0087：[报告](../building-training-player-2026-12-29.md)，.cache/building-training-player-20261229/validation-summary-v1.json，40新5旧/45不同通过，136执行含1夹具失败，11Python静态；V077151→153表本地迁移与后续冷准入保持。0助手玩家写入/原版/新EXE，无文件SHA/下载校验。

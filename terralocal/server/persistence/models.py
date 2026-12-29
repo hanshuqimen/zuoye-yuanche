@@ -1018,6 +1018,41 @@ class TrainingJob(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class TrainingAssistVersion(Base):
+    __tablename__ = "training_assist_versions"
+    __table_args__ = (UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("sequence > 0 AND observed_at >= 0"),
+        CheckConstraint("origin IN ('ADOPT', 'ASSIGN', 'START', 'COMPLETE')"))
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    sequence: Mapped[int] = mapped_column(Integer)
+    previous_id: Mapped[str | None] = mapped_column(
+        ForeignKey("training_assist_versions.id", ondelete="RESTRICT"), nullable=True)
+    origin: Mapped[str] = mapped_column(String(16))
+    observed_at: Mapped[int] = mapped_column(Integer)
+    event_id: Mapped[str] = mapped_column(String(36), unique=True)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
+class TrainingAssistJob(Base):
+    __tablename__ = "training_assist_jobs"
+    __table_args__ = (CheckConstraint("mode IN ('NEW', 'LEGACY')"),
+        CheckConstraint("adopted_at >= 0 AND initial_due_at > adopted_at"))
+    job_id: Mapped[str] = mapped_column(ForeignKey("training_jobs.id", ondelete="RESTRICT"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    data_hash: Mapped[str] = mapped_column(String(64))
+    version_id: Mapped[str] = mapped_column(ForeignKey("training_assist_versions.id", ondelete="RESTRICT"), unique=True)
+    mode: Mapped[str] = mapped_column(String(8))
+    adopted_at: Mapped[int] = mapped_column(Integer)
+    initial_due_at: Mapped[int] = mapped_column(Integer)
+    definition: Mapped[dict] = mapped_column(JSON)
+    definition_hash: Mapped[str] = mapped_column(String(64))
+
+
 class Mail(Base):
     __tablename__ = "mails"
     id: Mapped[int] = mapped_column(primary_key=True)

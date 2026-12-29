@@ -121,12 +121,19 @@ def _frame(rules, rooms, staff, diy, bindings, statuses, members, balances):
             positions[str(ident)] = (slot, index)
     training = bindings['training']
     if training is not None:
-        if type(training) is not dict or set(training) != {'slot_id', 'trainee_id'}:
+        from terralocal.server.domain import building_training_journal as journal
+
+        if type(training) is dict and training.get('schema') == journal.BINDING_SCHEMA:
+            roles = journal.positions(training)
+            slot = training['slot_id']
+        else:
+            if type(training) is not dict or set(training) != {'slot_id', 'trainee_id'}:
+                raise _bad()
+            slot, ident = training['slot_id'], _int(training['trainee_id'], 1, 2_147_483_647)
+            roles = {str(ident): (slot, 1)}
+        if slot not in facilities or facilities[slot]['kind'] != 'TRAINING' or set(roles) & set(positions):
             raise _bad()
-        slot, ident = training['slot_id'], _int(training['trainee_id'], 1, 2_147_483_647)
-        if slot not in facilities or facilities[slot]['kind'] != 'TRAINING' or str(ident) in positions:
-            raise _bad()
-        positions[str(ident)] = (slot, 1)
+        positions.update(roles)
     if set(balances) != set(members) or not set(positions) <= set(members):
         raise _bad()
     workers = {ident: {'char_id': member['char_id'], 'slot_id': positions.get(ident, ('', -1))[0],
@@ -206,6 +213,9 @@ def validate(data, base, rooms, staff, diy, records, get):
                            {ident: worker['ap'] for ident, worker in frame['workers'].items()})
         if not same_json_value(_pack(canonical), value['frame']):
             raise _bad()
+        from terralocal.server.domain.building_training_journal import validate_bound_state
+
+        validate_bound_state(data, row, get)
         for name, entries, at in (('room_cut', rooms, 'started_at'), ('staff_cut', staff, 'assigned_at'), ('diy_cut', diy, 'saved_at')):
             cut = bindings[name]
             minimum = previous.definition['bindings'][name] if previous else 0

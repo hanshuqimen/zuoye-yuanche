@@ -10,7 +10,17 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
 
     old, value = previous.definition, row.definition
     prior_joint = production.is_joint(old)
+    from terralocal.server.domain import building_training_state as training
     from terralocal.server.domain import building_workshop_state as workshop
+
+    if prior_joint and training.enabled(old['production']) and not training.enabled(value['production']):
+        raise morale._bad()
+    if (training.enabled(value['production']) and not (prior_joint and training.enabled(old['production']))
+            and set(value['command']) != {'training'}):
+        raise morale._bad()
+    if (prior_joint and training.enabled(old['production']) and 'training' not in value['command']
+            and not same_json_value(old['bindings']['training'], value['bindings']['training'])):
+        raise morale._bad()
 
     if (prior_joint and workshop.enabled(old['production']) and not workshop.enabled(value['production'])):
         raise morale._bad()
@@ -59,6 +69,10 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                               value['members'], balances)
         if row.origin == 'ACTIVITY':
             expected = production.activity(data, frame, old['production'], command['states'])
+        elif 'training' in command:
+            from terralocal.server.domain.building_training_journal import apply
+
+            expected = apply(data, previous, row, frame, get=get)
         elif 'workshop' in command:
             if (set(command) != {'workshop'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])

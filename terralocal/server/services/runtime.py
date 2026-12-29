@@ -269,6 +269,7 @@ class StartupInputs:
         self.building_r6_conditions_catalog = self.data.building_r6_conditions_catalog if self.data else None
         self.building_trading_catalog = self.data.building_trading_catalog if self.data else None
         from terralocal.server.domain.building_training import preflight as training_preflight
+        from terralocal.server.domain.building_training_journal import preflight as training_assist_preflight
         from terralocal.server.gamedata.building_training import catalog as training_catalog
 
         self.training_catalog = training_catalog(self.data)
@@ -278,6 +279,7 @@ class StartupInputs:
 
         construction_preflight(self.data, database_path)
         training_preflight(self.data, database_path)
+        training_assist_preflight(self.data, database_path)
         from terralocal.server.domain.building_staffing import preflight as staff_preflight
 
         staff_preflight(self.data, database_path)

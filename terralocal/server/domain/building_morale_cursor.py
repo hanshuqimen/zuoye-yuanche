@@ -39,6 +39,10 @@ def _hash(values):
 
         if enabled(values['production']):
             body['schema'] = 'building-production-observation-v8'
+        from terralocal.server.domain.building_training_state import enabled as training_enabled
+
+        if training_enabled(values['production']):
+            body['schema'] = 'building-production-observation-v9'
     return fingerprint(body)
 
 
