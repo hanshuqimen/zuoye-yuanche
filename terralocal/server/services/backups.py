@@ -468,9 +468,13 @@ class BackupService:
                 from terralocal.server.domain.building_natural import preflight as preflight_natural
                 from terralocal.server.domain.building_staffing import preflight as preflight_staff
                 from terralocal.server.domain.building_training import preflight as preflight_training
+                from terralocal.server.domain.building_training_journal import (
+                    preflight as preflight_training_assist,
+                )
 
                 preflight_construction(self.runtime.data, candidate.path)
                 preflight_training(self.runtime.data, candidate.path)
+                preflight_training_assist(self.runtime.data, candidate.path)
                 preflight_staff(self.runtime.data, candidate.path)
                 preflight_natural(self.runtime.data, candidate.path)
                 preflight_morale(self.runtime.data, candidate.path)
