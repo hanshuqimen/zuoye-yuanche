@@ -1003,3 +1003,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 训练协助来源/0087实际上传：源码c9fa9a866a5ca8f51a8b4b019aab12bd26e17a6b，PR #27，公开main981e58df7d6bdde7d41fdbc203c52a8fe90b5e6b，树168d4351b229a4f9bb3fa5104dc07bced5595939，检查点abb7ef46f86d31c3b965b6a5618f654b9feae6a9。33项blob与树均一次成功，1920自有文件/602提交/5722226字节历史包。回执.cache/building-training-player-20261229/public-checkpoint-journal-v1/publication-result.json；无强推/下载校验/文件SHA，不称下载恢复通过。
+
+
+普通训练助手玩家实际上传：源码569c07340f6acdff239f4ccdcbec9aeef142503a，PR #28，公开maine691f9c765e1b8f7056552ee5c606da4e9d8b9b6，树ad40a253207fb1ab3c157ea67127f1535f728417，检查点e2935eb15c6373be2fa64055d9209045efeadfcb。30blob与树均一次成功，1929自有文件/603提交/5750376字节历史包；回执.cache/building-training-player-actions-20261229/public-checkpoint-actions-v1/publication-result.json。无强推、文件SHA、下载校验或下载恢复。
