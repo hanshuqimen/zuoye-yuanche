@@ -2465,3 +2465,14 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 训练助手当前M1/M2及性能范围：[阶段](../building-training-player-actions-2026-12-29.md)，validation-summary-v2.json。普通玩家后台与零AP/冷恢复有据，性能重复快照、13特殊与原版等仍未完；70397已exit0收取。
+
+
+普通训练助手已公开：[阶段](../building-training-player-actions-2026-12-29.md)，569c073/PR #28/maine691f9c。派驻/付费/接续/完成/同步、29检查与153表本地恢复有据；下一优化已采样重复快照，13特殊/原版等完整目标保持。实际上传回执已记录，无下载校验。
+
+校验缓存性能：[阶段](../building-validation-memo-performance-2026-12-29.md)，从M2实际profile推进，保留完整类型/JSON/缺失引用检查；开始未验证。
+
+
+2026-12-29 20:36 用户当前全系统总结：[简明清单](../function-summary-2026-12-29-2036.md)。基于HEAD569c073、PR #28实际回执和旧EXE实物；最新缓存性能改动未验证，不计完成，完整目标保持。
+
+
+校验缓存类型状态优化：[报告](../building-validation-memo-performance-2026-12-29.md)。65不同最终通过/123执行、两Python静态；固定M2存档153表与完整user一致，10.599→7.751秒三样本中位，P95仍未过。全部失败/中间版本保留。

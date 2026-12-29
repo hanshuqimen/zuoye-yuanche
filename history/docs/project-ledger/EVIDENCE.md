@@ -3292,3 +3292,12 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 M2成功HTTP/自然耗尽/零AP冷恢复：.cache/building-training-player-actions-20261229/actual-grade2-v1/verification.json及validation-summary-v2.json。[范围](../building-training-player-actions-2026-12-29.md)。10累计游戏ASGI/29不同检查；cProfile开训49/完成57秒含仪器开销，snapshot/equality千万级调用，性能未通过。
+
+
+普通训练助手已公开：[PR #28](https://github.com/hanshuqimen/zuoye-yuanche/pull/28)，569c073/maine691f9c。29不同检查/10实际ASGI及M1/M2/零AP冷恢复范围见[报告](../building-training-player-actions-2026-12-29.md)。30/30实际上传响应及Git树/双父合并元数据存本阶段public-checkpoint-actions-v1，readback_verified=false，性能/原版仍未通过。
+
+
+2026-12-29 20:36 功能汇总：[报告](../function-summary-2026-12-29-2036.md)。只读核实际HEAD/worktree、validation-summary-v2.json（29不同最终通过/31执行）、public-checkpoint-actions-v1/publication-result.json（PR28/source569c073/publice691f9c）、旧EXE实物14407533字节。性能基线20841未知句柄、无verification.json且无匹配Python进程，仅导入标志/分析文件不能标成功；未重跑已过检查或补造原版/发行证据。
+
+
+.cache/building-validation-memo-20261229/validation-summary-v1.json；checks-types-v1/checks-player-v1/checks-shared-v1/checks-types-v2/checks-player-v2 JUnit；baseline-v3/optimized-v3/optimized-v4 verification及user；key-probe-v2。65不同最终通过/123执行，完整类型user和153表保持，第一轮/第二轮额外收益未证明；基线v1/v2和probe-v1现场保留，不记原版或性能达标。
