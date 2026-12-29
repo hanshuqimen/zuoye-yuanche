@@ -152,6 +152,7 @@ class TrainingTerms:
 @dataclass(frozen=True, init=False)
 class TrainingSkillCatalog:
     data_hash: str
+    staff_catalog_hash: str
     hash: str
     display_factor: int
     tired_threshold: int
@@ -204,6 +205,7 @@ class TrainingSkillCatalog:
                 "unsupported": list(unsupported), "policy": dict(POLICY)}
             encoded = json.dumps(definition, ensure_ascii=False, sort_keys=True, allow_nan=False)
             for key, value in {"data_hash": data_hash, "hash": fingerprint(json.loads(encoded)),
+                "staff_catalog_hash": staff.hash,
                 "display_factor": staff.display_factor, "tired_threshold": staff.tired_threshold,
                 "basic_speed": basic, "rules": MappingProxyType(rules), "unsupported": unsupported,
                 "training_buff_ids": frozenset(raw_buffs),
@@ -214,6 +216,25 @@ class TrainingSkillCatalog:
 
     def definition(self):
         return json.loads(self._definition)
+
+    def active_buffs(self, char_id, *, phase, level):
+        """Validate a placed assistant even while no trainee or plan is present."""
+        if type(char_id) is not str or char_id not in self.instructors:
+            raise DomainError("TRAINING_ASSIST_CHARACTER", "协助者没有匹配的基建定义", 501)
+        source = self.instructors[char_id]
+        if (type(phase) is not int or not 0 <= phase < len(source.level_limits)
+                or type(level) is not int or not 1 <= level <= source.level_limits[phase]):
+            raise DomainError("TRAINING_ASSIST_INPUT", "协助者养成资格非法", 409)
+        active = []
+        for group in source.groups:
+            eligible = [entry for entry in group if entry[:2] <= (phase, level)]
+            if eligible and (ident := eligible[-1][2]) in self.training_buff_ids:
+                active.append(ident)
+        if len(active) != len(set(active)):
+            raise DomainError("TRAINING_ASSIST_SOURCE_INVALID", "同一训练技能被重复解锁组引用，不能重复叠加", 503)
+        if any(ident not in self.rules for ident in active):
+            raise DomainError("TRAINING_ASSIST_SKILL_UNSUPPORTED", "协助者含尚未完整接通的训练技能，不能丢弃条件", 501)
+        return tuple(active)
 
     def quote(self, instructor, *, trainee_char_id, target_level, running):
         if type(target_level) is not int or not 1 <= target_level <= 3 or type(running) is not bool:
@@ -235,15 +256,7 @@ class TrainingSkillCatalog:
                 or type(level) is not int or not 1 <= level <= source.level_limits[phase]
                 or type(ap) not in (int, Fraction) or not 0 <= ap <= source.maximum_ap):
             raise DomainError("TRAINING_ASSIST_INPUT", "协助者养成资格或精确心情非法", 409)
-        active = []
-        for group in source.groups:
-            eligible = [entry for entry in group if entry[:2] <= (phase, level)]
-            if eligible and (ident := eligible[-1][2]) in self.training_buff_ids:
-                active.append(ident)
-        if len(active) != len(set(active)):
-            raise DomainError("TRAINING_ASSIST_SOURCE_INVALID", "同一训练技能被重复解锁组引用，不能重复叠加", 503)
-        if any(ident not in self.rules for ident in active):
-            raise DomainError("TRAINING_ASSIST_SKILL_UNSUPPORTED", "协助者含尚未完整接通的训练技能，不能丢弃条件", 501)
+        active = self.active_buffs(char, phase=phase, level=level)
         effective = running and ap > self.tired_threshold
         speed, cost = Fraction(0), Fraction(0)
         if effective:

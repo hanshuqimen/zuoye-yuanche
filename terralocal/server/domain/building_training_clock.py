@@ -1,0 +1,162 @@
+"""A validated training work item for the existing joint base/AP clock.
+
+This pure consumer has no authority to assign operators, debit mastery materials
+or update a saved skill. Those require separate version-bound transactions.
+"""
+
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from terralocal.server.domain.errors import DomainError
+from terralocal.server.gamedata.building_training import catalog as training_catalog
+from terralocal.server.gamedata.building_training_skills import ratio
+
+SCHEMA = "building-training-joint-work-v1"
+
+
+def bad(message="训练共同时间轴的位置、工作量或技能来源不匹配"):
+    return DomainError("BUILDING_TRAINING_CLOCK_INPUT", message, 409)
+
+
+@dataclass(frozen=True)
+class Work:
+    skill_index: int
+    initial_level: int
+    remaining_work: Fraction
+
+    def definition(self):
+        return {"skill_index": self.skill_index, "initial_level": self.initial_level,
+            "remaining_work": ratio(self.remaining_work)}
+
+
+@dataclass(frozen=True)
+class Station:
+    slot_id: str
+    trainer_id: str | None
+    trainee_id: str | None
+    work: Work | None
+
+    def definition(self):
+        return {"schema": SCHEMA, "slot_id": self.slot_id, "trainer_id": self.trainer_id,
+            "trainee_id": self.trainee_id, "work": self.work.definition() if self.work is not None else None}
+
+
+def _ident(value):
+    if value is None:
+        return
+    if (type(value) is not str or not value.isascii() or not value.isdigit() or str(int(value)) != value
+            or not 1 <= int(value) <= 2_147_483_647):
+        raise bad()
+
+
+def source(data):
+    result = getattr(data, "building_training_skill_catalog", None)
+    if result is None:
+        raise DomainError("BUILDING_TRAINING_SOURCE_REQUIRED", "训练共同时间轴缺少独立技能目录", 501)
+    return result
+
+
+def standard(data):
+    result = getattr(data, "training_catalog", None) or training_catalog(data)
+    if result is None or result.data_hash != source(data).data_hash:
+        raise DomainError("BUILDING_TRAINING_CLOCK_SOURCE", "训练工作量缺少同版标准材料/时长来源", 503)
+    return result
+
+
+def bind(data, station, members, room_level):
+    """Validate source/qualification inputs without inventing an AP frame."""
+    if type(station) is not Station or type(station.slot_id) is not str:
+        raise bad()
+    _ident(station.trainer_id)
+    _ident(station.trainee_id)
+    if station.trainer_id is not None and station.trainer_id == station.trainee_id:
+        raise bad("同一持有实例不能同时训练和协助")
+    for ident in (station.trainer_id, station.trainee_id):
+        if ident is None:
+            continue
+        qualification = members.get(ident) if type(members) is dict else None
+        if (type(qualification) is not dict or set(qualification) != {"char_id", "phase", "level"}
+                or type(qualification["phase"]) is not int or type(qualification["level"]) is not int):
+            raise bad("训练资格需要明确整数阶段和等级")
+        data.building_staff_catalog.validate_qualification(**qualification)
+    skills, morale = source(data), data.building_morale_rules
+    if (skills.data_hash != morale.data_hash or skills.display_factor != morale.display_factor
+            or skills.tired_threshold != morale.tired_threshold):
+        raise DomainError("BUILDING_TRAINING_CLOCK_SOURCE", "训练和心情不是同版来源", 503)
+    if station.trainer_id is not None:
+        skills.active_buffs(**members[station.trainer_id])
+    room = standard(data).room(station.slot_id, room_level)
+    if station.work is None:
+        return station
+    if type(station.work) is not Work or station.trainee_id is None:
+        raise bad()
+    work, ident = station.work, station.trainee_id
+    definition = standard(data).skill(members[ident]["char_id"], work.skill_index, work.initial_level)
+    if (type(work.remaining_work) not in (int, Fraction) or not 0 <= work.remaining_work <= definition["duration"]
+            or definition["target_level"] > room["specialization_limit"]):
+        raise bad("训练剩余工作量或目标专精阶段不在匹配来源内")
+    qualification = members[ident]
+    condition = definition["source"]["unlockCond"]
+    phase = condition["phase"]
+    if type(phase) is str and phase in {"PHASE_0", "PHASE_1", "PHASE_2"}:
+        phase = int(phase[-1])
+    if (qualification["phase"] < 2
+            or (qualification["phase"], qualification["level"]) < (phase, condition["level"])):
+        raise bad("学员未达到匹配的精英二专精资格")
+    return replace(station, work=replace(work, remaining_work=Fraction(work.remaining_work)))
+
+
+def validate(data, frame, qualifications, station):
+    if type(station) is not Station:
+        raise bad()
+    _ident(station.trainer_id)
+    _ident(station.trainee_id)
+    rooms = {slot: room for slot, room in frame["rooms"].items() if room["kind"] == "TRAINING"}
+    if set(rooms) != {station.slot_id}:
+        raise bad("训练消费者需要匹配唯一的实际训练室")
+    actual = {worker["index"]: ident for ident, worker in frame["workers"].items() if worker["slot_id"] == station.slot_id}
+    expected = {index: ident for index, ident in enumerate((station.trainer_id, station.trainee_id)) if ident is not None}
+    if actual != expected or any(ident not in qualifications for ident in expected.values()):
+        raise bad("训练角色和已绑定的进驻位置不一致")
+    members = {}
+    for ident in expected.values():
+        qualification = qualifications[ident]
+        if type(qualification) is not dict or set(qualification) != {"phase", "level"}:
+            raise bad()
+        members[ident] = {"char_id": frame["workers"][ident]["char_id"], **qualification}
+    return bind(data, station, members, rooms[station.slot_id]["level"])
+
+
+def running(station):
+    return station is not None and station.work is not None and station.work.remaining_work > 0
+
+
+def normalize(frame, station):
+    frame["rooms"][station.slot_id]["status"] = "WORKING" if running(station) else "TRAINEE"
+
+
+def terms(data, frame, qualifications, station):
+    if station.work is None:
+        return None
+    member = None
+    if station.trainer_id is not None:
+        worker = frame["workers"][station.trainer_id]
+        member = {"char_id": worker["char_id"], **qualifications[station.trainer_id], "ap": worker["ap"]}
+    return source(data).quote(member, trainee_char_id=frame["workers"][station.trainee_id]["char_id"],
+        target_level=station.work.initial_level + 1, running=running(station))
+
+
+def rates(data, station, quote, base_rates):
+    result = dict(base_rates)
+    if station.trainer_id is not None and quote is not None:
+        result[station.trainer_id] -= quote.additional_ap_per_hour * source(data).display_factor / 3600
+    return result
+
+
+def advance(station, duration, quote):
+    if not running(station):
+        return station
+    remaining = station.work.remaining_work - duration * quote.speed
+    if remaining < 0:
+        raise DomainError("BUILDING_TRAINING_CLOCK_BOUNDARY", "训练工作量越过完成边界", 503)
+    return replace(station, work=replace(station.work, remaining_work=remaining))

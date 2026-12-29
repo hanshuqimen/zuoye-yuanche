@@ -3265,3 +3265,13 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 ## 训练协助来源与分段核心
 
 本地.cache/building-training-assist-20261228/validation-summary-v1.json及source-actual-v1.json：77不同检查/78执行、95来源/13拒绝、6096预测/816拒绝、0保存写入/原版。[阶段范围](../building-training-assist-2026-12-28.md)。
+
+
+## 训练协助来源与分段核心实际上传回执
+
+源码610493d65c061c8b1d633b0c77f99f8b9badd845、公开main37ed80fc094f5cda0fbc89808dcbbb4157e7820b、PR #25、29上传回执及Git元数据已核。77检查/6096同版纯预测，玩家保存/原版未接；回执.cache/building-training-assist-20261228/public-checkpoint-core-v1/publication-result.json。[阶段范围](../building-training-assist-2026-12-28.md)。
+
+
+## 训练共同时间轴与v9上下文
+
+证据.cache/building-training-clock-20261229/validation-summary-v1.json、actual-v2/verification.json；145检查、历史加载/夹具/验证脚本失败保留，V0770游戏请求/新训练写入，v9仅序列化预测。[阶段范围](../building-training-joint-clock-2026-12-29.md)。
