@@ -18,18 +18,22 @@ def _definition(table: dict, mission_id: str) -> dict:
     if not isinstance(definition, dict) or definition.get("id") != mission_id:
         raise DomainError("MISSION_DEFINITION_INVALID", "任务定义与任务编号不一致", 503)
     category = definition.get("type")
+    from terralocal.server.gamedata.room_missions import applies as room_applies
     from terralocal.server.gamedata.roster_missions import applies
+    from terralocal.server.gamedata.workshop_missions import applies as workshop_applies
 
     roster = category in {"GUIDE", "SUB"} and applies(definition)
+    workshop = workshop_applies(definition)
+    room = room_applies(definition)
     supported_category = category in {"MAIN", "SUB", "GUIDE"} or (
         category == "RETRO" and definition.get("template") == "CompleteAnyStage")
     unlock = definition.get("unlockParam")
-    stage_unlock = ((definition.get("template") == "CompleteAnyStage" or category == "GUIDE" or roster)
+    stage_unlock = ((definition.get("template") == "CompleteAnyStage" or category == "GUIDE" or roster or workshop or room)
                     and definition.get("unlockCondition") == "StageCondition"
                     and isinstance(unlock, list) and len(unlock) == 2
                     and unlock[0] in {"2", "3"} and isinstance(unlock[1], str))
     if (not supported_category
-            or category != "GUIDE" and not roster and definition.get("template") not in PERMANENT_TEMPLATES
+            or category != "GUIDE" and not roster and not workshop and not room and definition.get("template") not in PERMANENT_TEMPLATES
             or definition.get("periodicalPoint") != 0
             or definition.get("countEndTs") != -1
             or not stage_unlock and (definition.get("unlockCondition") is not None
@@ -181,6 +185,8 @@ def auto_confirm(ctx: Context, category: str) -> dict:
     from terralocal.server.domain.guide_missions import reconcile as reconcile_guide
     from terralocal.server.domain.mission_roster import reconcile as reconcile_roster
     from terralocal.server.domain.mission_stages import reconcile as reconcile_stages
+    from terralocal.server.domain.room_missions import reconcile as reconcile_rooms
+    from terralocal.server.domain.workshop_missions import reconcile as reconcile_workshop
 
     table, items = ctx.data.table("mission_table"), []
     # Each successful iteration consumes at least one unclaimed mission. New
@@ -188,7 +194,9 @@ def auto_confirm(ctx: Context, category: str) -> dict:
     for _ in range(len(table["missions"]) + 1):
         reconcile_roster(ctx)
         reconcile_guide(ctx)
+        reconcile_rooms(ctx)
         reconcile_stages(ctx)
+        reconcile_workshop(ctx)
         count = 0
         for row in sorted(ctx.rows(m.MissionProgress), key=lambda r: r.mission_id):
             if row.period != "permanent" or row.claimed:

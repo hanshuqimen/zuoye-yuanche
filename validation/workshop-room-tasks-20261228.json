@@ -1,0 +1,550 @@
+{
+  "passed": true,
+  "distinct_passed": 73,
+  "new_distinct_checks": 67,
+  "affected_old_checks": 6,
+  "executions": 76,
+  "historical_failed_executions": 3,
+  "runs": [
+    {
+      "run": "checks-v1",
+      "passed": 37,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "checks-v2",
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "legacy-v1",
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "checks-room-v1",
+      "passed": 15,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "checks-room-v2",
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "run": "checks-room-dependency-v1",
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "tests.test_building_workshop_missions.test_unstaffed_multiple_primary_outputs_count_items_and_project_the_complete_delta",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_staffed_secondary_units_are_occurrences_and_not_primary_material_credit",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_cash_or_other_inventory_rewards_do_not_adopt_or_increment_workshop_tasks",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_cached_retry_and_repeated_internal_delivery_keep_one_credit_and_one_payment",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_parallel_same_key_has_one_source_and_parallel_new_keys_have_distinct_real_crafts",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_stage_and_group_gates_remain_locked_and_individual_predecessor_needs_a_new_craft",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_sub_claim_and_auto_claim_do_not_retroactively_count_a_locked_successor",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_failure_after_task_credit_rolls_back_all_tables_and_same_key_retry_counts_once",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_rejected_material_cost_does_not_create_a_task_source_or_baseline",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_fabricated_or_changed_crafts_cannot_credit_tasks[account]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_fabricated_or_changed_crafts_cannot_credit_tasks[time]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_fabricated_or_changed_crafts_cannot_credit_tasks[id]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_fabricated_or_changed_crafts_cannot_credit_tasks[definition]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_old_crafts_remain_legacy_and_are_never_replayed_from_reads_or_baseline_adoption",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params0-0-SUB]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params1-0-SUB]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params2-1-SUB]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params3-0-SUB]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params4-1-SUB]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopSynthesis-params5-0-DAILY]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopExBonus-params6-0-GUIDE]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_unknown_task_layouts_never_use_a_default_count[WorkshopExBonus-params7-0-GUIDE]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_cold_start_preserves_complete_user_all_tables_and_cached_source_response",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_observation_and_cold_start_never_adopt_or_credit_a_task_baseline",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[baseline-missing]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[count-missing]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[all-events-missing]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[flag-missing]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[flag-source]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[catalog]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[before]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[after]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[amount]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[facts]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[sequence-bool]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[account-bool]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[duplicate]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[progress]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_damaged_task_ledgers_fail_cold_start_without_repairing_the_save[zero-row-missing]",
+      "status": "passed",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_furniture_decomposition_never_counts_material_synthesis_and_does_not_break_later_credit",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_other_account_cannot_observe_or_advance_the_owners_task_ledger",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_synthesis_does_not_increment_periodic_manufacture_or_other_daily_sources",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_counter_guaranteed_byproduct_advances_the_same_occurrence_task_once",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[unknown-item]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[missing-group]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[bad-id]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[missing-prior]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[mission-cycle]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_missions.test_catalog_rejects_unknown_targets_and_broken_prerequisites_without_defaulting[group-cycle]",
+      "status": "passed",
+      "run": "checks-v2"
+    },
+    {
+      "id": "tests.test_building_workshop_player.test_cached_retry_keeps_identical_results_and_never_draws_or_charges_again",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_bonus_recovery.test_cold_and_new_local_SQL_keep_bank_complete_user_all_tables_and_cached_response",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_native_mission_claim.test_concurrent_claim_retry_new_session_delta_and_restart",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_roster_mission_sources.test_native_growth_counts_exact_rarity_profession_promotion_and_claim_successors[roster]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_permanent_mission_groups.test_individual_batch_does_not_grant_group_and_group_uses_normal_acquisition[guide]",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_meeting_missions.test_complete_exchange_start_advances_one_guide_unit_and_the_complete_delta",
+      "status": "passed",
+      "run": "legacy-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_main_sub_guide_count_matching_room_kind_level_and_current_slot_only",
+      "status": "passed",
+      "run": "checks-room-v2"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_native_upgrades_advance_exact_level_and_keep_one_room_despite_three_versions",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_missing_native_base_is_not_replaced_with_a_successful_legacy_default",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_late_room_predicate_failure_rolls_back_upgrade_resources_and_all_tables",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_corrupt_room_history_is_rejected_instead_of_skipped_or_used_for_progress",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_room_predicates_and_claim_state_survive_cold_without_extra_progress",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_each_supported_category_uses_the_same_explicit_count_and_minimum_level[MAIN]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_each_supported_category_uses_the_same_explicit_count_and_minimum_level[SUB]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_each_supported_category_uses_the_same_explicit_count_and_minimum_level[GUIDE]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params0-SUB-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params1-SUB-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params2-SUB-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params3-SUB-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params4-DAILY-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params5-MAIN-0]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_unknown_room_layouts_are_explicitly_rejected[params6-SUB-1]",
+      "status": "passed",
+      "run": "checks-room-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_two_matching_completed_facilities_satisfy_a_two_room_target",
+      "status": "passed",
+      "run": "checks-room-v2"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_real_room_predicate_claim_unlocks_only_later_synthesis_progress",
+      "status": "passed",
+      "run": "checks-room-dependency-v1"
+    }
+  ],
+  "failed_executions_preserved": [
+    {
+      "id": "tests.test_building_workshop_missions.test_stage_and_group_gates_remain_locked_and_individual_predecessor_needs_a_new_craft",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_workshop_mission_recovery.test_cold_start_preserves_complete_user_all_tables_and_cached_source_response",
+      "run": "checks-v1"
+    },
+    {
+      "id": "tests.test_building_room_missions.test_main_sub_guide_count_matching_room_kind_level_and_current_slot_only",
+      "run": "checks-room-v1"
+    }
+  ],
+  "ruff_python_files": 14,
+  "ruff_findings": 0,
+  "ruff_paths": [
+    "terralocal/server/domain/building_workshop.py",
+    "terralocal/server/domain/building_workshop_staffed.py",
+    "terralocal/server/domain/guide_missions.py",
+    "terralocal/server/domain/mission_rules.py",
+    "terralocal/server/domain/missions.py",
+    "terralocal/server/domain/room_missions.py",
+    "terralocal/server/domain/workshop_missions.py",
+    "terralocal/server/gamedata/room_missions.py",
+    "terralocal/server/gamedata/workshop_missions.py",
+    "terralocal/server/services/runtime.py",
+    "tests/test_building_room_missions.py",
+    "tests/test_building_workshop_mission_recovery.py",
+    "tests/test_building_workshop_missions.py",
+    "tests/workshop_mission_fixture.py"
+  ],
+  "task_rules": 31,
+  "synthesis_task_rules": 30,
+  "byproduct_task_rules": 1,
+  "room_predicate_rules": 22,
+  "room_predicate_categories": {
+    "GUIDE": 7,
+    "MAIN": 5,
+    "SUB": 10
+  },
+  "actual_data_verified": true,
+  "actual_data": {
+    "passed": true,
+    "actor": 94,
+    "schema": "0086 unchanged",
+    "tables": 151,
+    "room_predicate_rules": 22,
+    "task_rules": 31,
+    "synthesis_rules": 30,
+    "byproduct_rules": 1,
+    "game_ASGI_requests": 13,
+    "new_crafts": 5,
+    "task_source_records": 5,
+    "old_forty_four_receipts_preserved": true,
+    "GUIDE_bonus_and_specific_primary": true,
+    "SUB_primary_quantities_and_parts": true,
+    "furniture_decomposition_excluded_authored_test_only": true,
+    "actual_furniture_decomposition_repeated": false,
+    "complete_wallet_AP_and_delta": true,
+    "late_failure_all_tables_rollback_and_retry_once": true,
+    "native_claim_cached_and_new_key_no_double_reward": true,
+    "cold_and_new_local_SQL_complete_user_all_tables": true,
+    "source_SQL_unchanged": true,
+    "failed_v1_SQL_unchanged": true,
+    "original_NCD_SQL_unchanged": true,
+    "other_account_rows_preserved": true,
+    "clock_unchanged": true,
+    "explicit_QA_upstream_guide_and_sub_prerequisites_and_materials": true,
+    "natural_progression_accepted": false,
+    "native_client_acceptance": false,
+    "android_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "full_goal_complete": false
+  },
+  "catalog_actual": {
+    "passed": true,
+    "recorded_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "task_rules": 31,
+    "synthesis": 30,
+    "byproduct": 1,
+    "missing_formula_targets": [],
+    "game_requests": 0,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "room_catalog_actual": {
+    "passed": true,
+    "recorded_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+    "task_rules": 22,
+    "categories": {
+      "GUIDE": 7,
+      "MAIN": 5,
+      "SUB": 10
+    },
+    "all_room_kinds_and_levels_exist_in_matched_data": true,
+    "game_requests": 0,
+    "native_client_acceptance": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "schema": "0086 unchanged",
+  "tables": 151,
+  "remaining_special_workshop_player_rules_unimplemented": 1,
+  "global_fixed_catalog_supported": 216,
+  "global_fixed_catalog_unsupported": 539,
+  "base_fixed_catalog_supported": 82,
+  "base_fixed_catalog_unsupported": 23,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "full_goal_complete": false,
+  "actual_failure_preserved": "actual-v1: before first game ASGI, prepared MAIN/SUB HasRoom progress could not be projected; v2 preserves SQL and continues from a new copy after family implementation",
+  "fixture_and_verifier_failures_preserved": [
+    "native claim needed seqnum",
+    "test Runtime.mutate call missed uid position",
+    "authored HIRE was present; absent MEETING used as negative",
+    "manual task total 30/five room rows corrected to 31/four room rows"
+  ],
+  "policy_limits": [
+    "forward-only adoption preserves legacy progress without replaying past crafts",
+    "primary output quantity and separate byproduct occurrences; no generic inventory source",
+    "current validated completed zero-duration native construction; no legacy default-room inference",
+    "original-client and full mode/Golden/offline/two-hour/performance/HarmonyOS acceptance incomplete"
+  ],
+  "source_commit": "888ba07cd71dafa75dcca214ff4c74fdaa3529a7",
+  "old_exe_schema": "0042_squad_templates"
+}

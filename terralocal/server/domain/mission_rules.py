@@ -36,9 +36,17 @@ def upgrade_char_rule(definition) -> dict:
 
 
 def target(definition) -> int:
+    from terralocal.server.gamedata.room_missions import applies as room_applies
+    from terralocal.server.gamedata.room_missions import rule as room_rule
     from terralocal.server.gamedata.roster_missions import applies
     from terralocal.server.gamedata.roster_missions import rule as roster_rule
+    from terralocal.server.gamedata.workshop_missions import applies as workshop_applies
+    from terralocal.server.gamedata.workshop_missions import rule as workshop_rule
 
+    if room_applies(definition):
+        return room_rule(definition)["target"]
+    if workshop_applies(definition):
+        return workshop_rule(definition)["target"]
     if definition.get("type") in {"GUIDE", "SUB"} and applies(definition):
         return roster_rule(definition)["target"]
     if definition.get("type") == "GUIDE":

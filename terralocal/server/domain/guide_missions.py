@@ -41,6 +41,10 @@ def _state(ctx, parsed, definition, operators, formations, auxiliary):
     if applies(definition):
         return value(ctx, definition, operators=operators, auxiliary=auxiliary)
     template = parsed["template"]
+    if template == "HasRoom":
+        from terralocal.server.domain.room_missions import value as room_value
+
+        return room_value(ctx, definition, auxiliary=auxiliary)
     if template == "SquadFormation":
         # The positive scope is regular owned slots; selected alternate-form
         # profession qualification remains unverified and is not inferred.
