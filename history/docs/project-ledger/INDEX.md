@@ -2552,3 +2552,12 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-30 卫戍初始同步阶段已核，待提交上传：卫戍同版11字段初始玩家投影及syncInfo局部delta已接；全量保留既有活动/头像，旧QA结果和明确放弃不转为通关，旧进度/未核正常结果拒绝覆盖。33不同检查（32新/1受影响旧）全过，33执行0测试失败，8Python最终静态无告警，4初始导入告警已修正保留。V077两季7/9模式、旧activities基线完整user仅增新状态、155表只读、2游戏ASGI均200、局部delta保留其他赛季/活动、冷启/新本地SQL及两原源保持有据。0新训练/结算/原版输入/新EXE；正常胜负仍501，模式解锁/奖励/多人及完整目标未完ACTIVE。无文件SHA/下载校验或保护层读取，只按实际上传回执记录，不冒称下载恢复。 [范围与证据](../sentry-initial-sync-2026-12-30.md)。
+
+
+2026-12-30 卫戍初始同步源码45d2b38已由[PR #36](https://github.com/hanshuqimen/zuoye-yuanche/pull/36)合入公开main7c65cfe。33不同定向检查/33执行全过、8Python静态无告警，4初始导入问题已修正保留；V077两季7/9模式、完整旧user仅增新字段、2游戏ASGI均200、155表只读/冷启/新本地SQL及两原源保持有据。35项上传/35成功响应、1树及双父合并Git元数据已核；2004自有文件/611源码提交，39051字节历史增量只追加本轮1提交，依赖保留9536efb及其前置历史。0新训练/结算/原版输入/新EXE；正常胜负/完成记录/解锁/奖励/多人及原版消费仍未完成。仅实际上传与Git元数据，无文件SHA/下载校验/下载恢复或强推。 [报告](../sentry-initial-sync-2026-12-30.md)。回执索引.cache/sentry-state-20261230/public-checkpoint-state-v1/publication-result.json；未做下载恢复，本段晚到回执随下一实质点收录。
+
+
+2026-12-30 卫戍正常结果研究及采集前置：上一回合45d2b38/PR36已完成实质进展并公开。继续卫戍正常训练结算研究；REA明文声明仅确认独立gameWin/finishRound，未证原族结束报文映射。新参考Stronghold-Protocol为GPL Windows私有桥接，README明确不承诺官方封包兼容，未导入其代码或替代原族协议。实际AndroidTransport.identify/file_matches及Bootstrap.document/text_document仍有文件SHA调用，与用户禁算文件SHA冲突，未执行该启动链。先修本地回调字节核对，APK/启动配置无散列准入另待完成；原正常胜负501保持，不冒称原版训练通关或原生采集已通过。 本轮公开精确词搜索空与泛词噪声、GitHub候选版本限制分别保留，不以阴性证明接口不存在。
+
+
+2026-12-30 卫戍正常结果明文调查7类型/40字段/114签名仍未证gameWin/finishRound到原族报文的映射，Windows GPL桥接候选未导入或当作Android封包。发现受控启动链仍算APK/回调/启动文件SHA，未执行启动。已改本地两回调为有界规范Base64及原始字节核对，保留临时写入/重命名/失败和8秒ADB边界。19不同合成检查最终通过/20用例尝试，1超长参数名引发2个setup/teardown错误，短名后只补失败项；2Python静态通过。0真实ADB/原版输入/游戏ASGI/实际GameData或SQL检查/新EXE；正常胜负仍501，APK及Bootstrap无散列准入待完成。无文件SHA/下载校验/保护层读取，完整模式及最终交付目标未完ACTIVE。 [详细报告](../sentry-result-observation-2026-12-30.md)。待提交上传。

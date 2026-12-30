@@ -1027,3 +1027,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 卫戍原族source 9536efb3d002055d21a7b573733a7cc1f2367c3a；public main 09cd667548ac7fef583f8cb2602308f046107c69；tree 36aaade89d906e21ac5d83f3f0ed6952d273f6ab；checkpoint 2487d6d4c5b344c42bcf351db241ea5ffad05b6b；[PR #35](https://github.com/hanshuqimen/zuoye-yuanche/pull/35)。34项/34成功响应，1992文件/610源码提交，35575字节增量依赖d9a53dd及前置历史；回执.cache/sentry-native-20261230/public-checkpoint-native-v1/publication-result.json，upload-latest更新/旧指针保留，readback_verified=false。
+
+
+2026-12-30 卫戍初始同步源码45d2b38已由[PR #36](https://github.com/hanshuqimen/zuoye-yuanche/pull/36)合入公开main7c65cfe。33不同定向检查/33执行全过、8Python静态无告警，4初始导入问题已修正保留；V077两季7/9模式、完整旧user仅增新字段、2游戏ASGI均200、155表只读/冷启/新本地SQL及两原源保持有据。35项上传/35成功响应、1树及双父合并Git元数据已核；2004自有文件/611源码提交，39051字节历史增量只追加本轮1提交，依赖保留9536efb及其前置历史。0新训练/结算/原版输入/新EXE；正常胜负/完成记录/解锁/奖励/多人及原版消费仍未完成。仅实际上传与Git元数据，无文件SHA/下载校验/下载恢复或强推。 [报告](../sentry-initial-sync-2026-12-30.md)。回执索引.cache/sentry-state-20261230/public-checkpoint-state-v1/publication-result.json；未做下载恢复，本段晚到回执随下一实质点收录。
