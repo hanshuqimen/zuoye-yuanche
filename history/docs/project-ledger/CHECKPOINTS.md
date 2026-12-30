@@ -1015,3 +1015,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-30 训练继承来源/纯核心：source 6992962a94d6ce1dc9585a4b60321147e0334503；public main 28b3fe8f10c8c54ecd87d2b8df9322de2c95d5cd；tree 8284e9a2889fe09c740039ff18b66201270efe16；checkpoint 387d82c3171401541082c368839e7b99b6ed0a28；[PR #31](https://github.com/hanshuqimen/zuoye-yuanche/pull/31)。30次实际成功上传/1952自有文件/606源码提交；回执.cache/building-training-special-20261229/public-checkpoint-carry-core-v1/publication-result.json，upload-latest已更新，旧指针另存；无文件SHA/下载校验/恢复，readback_verified=false。
+
+
+训练继承玩家：source 4c53f7ceddda406641ad918f17ad4eaafe1ef9a1；public main cb39b55262c26fddc0a1b9cd8273f3b3767fc462；tree 58e0ae7f32a8b0301e6aab155a0c6090ad218d6e；checkpoint 914f0916ea0a9c9df268887bba3c22c6bcbd2883；[PR #32](https://github.com/hanshuqimen/zuoye-yuanche/pull/32)。40最终引用/41成功响应含1未引用QA摘要对象，1964文件/607源码提交；回执.cache/building-training-carry-player-20261230/public-checkpoint-player-v1/publication-result.json。upload-latest已更新且旧指针保留；readback_verified=false，无文件SHA/下载校验/恢复，不把本地SQL恢复当远程证明。
