@@ -9,6 +9,7 @@ from fastapi import APIRouter, Request
 from sqlalchemy import select
 
 from terralocal.server.api.schemas import Command, Identifier
+from terralocal.server.domain import autochess_activity
 from terralocal.server.domain import autochess_native_context as native
 from terralocal.server.domain import autochess_training as training
 from terralocal.server.domain.context import Context
@@ -147,15 +148,13 @@ def router(runtime):
         with runtime.maintenance, runtime.database.transaction(write=False) as session:
             account, local = authenticate_session(session, *credentials(request))
             ctx = Context(session, runtime.require_data(), account.id, local_session=local)
-            training._catalog(ctx.data).season(payload.actId)
-            training.history(ctx)
             # LOCAL runs inside the client service. Never invent an online
             # address/token/scene for an unsupported SINGLE/MULTI match.
             return {
                 "changed": [],
                 "battleInfo": None,
                 "ts": ctx.now,
-                "playerDataDelta": {"modified": {}, "deleted": {}},
+                "playerDataDelta": autochess_activity.delta(ctx, payload.actId),
             }
 
     return api

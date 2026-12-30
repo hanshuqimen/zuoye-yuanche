@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "distinct_passed": 33,
+  "new_tests": 32,
+  "affected_old_tests": 1,
+  "test_executions": 33,
+  "initial_test_failures": 0,
+  "ruff_files": 8,
+  "ruff_passed": true,
+  "initial_ruff_findings_corrected": 4,
+  "tables": 155,
+  "schema": "0089_autochess_native unchanged",
+  "actual_data": {
+    "passed": true,
+    "version": "V077/77.6.0 inherited accepted snapshot",
+    "schema": "0089_autochess_native",
+    "tables": 155,
+    "source_seasons": 2,
+    "source_modes": {
+      "act1autochess": 7,
+      "act2autochess": 9
+    },
+    "old_full_user_preserved_except_added_state": true,
+    "initial_projection_and_HTTP_SQL_read_only": true,
+    "closed_old_seasons_not_opened": true,
+    "old_QA_results_not_promoted": true,
+    "preexisting_native_abandon_zero_progress": true,
+    "game_requests": [
+      {
+        "route": "/account/syncData",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/syncInfo",
+        "status": 200
+      }
+    ],
+    "scoped_delta_preserves_unrequested_state": true,
+    "cold_all_SQL_unchanged": true,
+    "new_local_SQL_copy_unchanged": true,
+    "both_source_SQL_preserved": true,
+    "new_training_attempts": 0,
+    "new_training_finishes": 0,
+    "native_inputs": 0,
+    "native_client_consumption_verified": false,
+    "normal_victory_or_defeat_enabled": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "initial_activity_sync_enabled": true,
+  "player_loop_enabled": false,
+  "player_native_loop_enabled": false,
+  "native_client_acceptance": false,
+  "native_client_consumption_verified": false,
+  "normal_victory_or_defeat_enabled": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "45d2b383b747e5cb9571df4cb4fd5fd39c9a033f"
+}

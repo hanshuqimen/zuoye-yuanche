@@ -361,6 +361,9 @@ class StartupInputs:
         from terralocal.server.domain.autochess_training import preflight as autochess_training_preflight
 
         autochess_training_preflight(self.data, database_path)
+        from terralocal.server.domain.autochess_activity import preflight as autochess_activity_preflight
+
+        autochess_activity_preflight(self.data, database_path)
 
     def require_data(self):
         if not self.data:

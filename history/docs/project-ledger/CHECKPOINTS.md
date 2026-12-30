@@ -1024,3 +1024,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 卫戍训练source d9a53ddd3298533766a501f3e621dd20efbcc1f5；public main 3cc8052f40792faf6d9146230c168e71a64f07c4；tree 699ed89a6c4e8815578f21625f5256f20497c93c；checkpoint 970ebe9a4f230f374739924ca39050e31d4391ef；[PR #34](https://github.com/hanshuqimen/zuoye-yuanche/pull/34)。32项/32成功响应，1982文件/609源码提交，29906字节增量依赖4fbd431及前置历史。回执.cache/sentry-player-20261230/public-checkpoint-training-v1/publication-result.json，upload-latest更新/旧指针保留；readback_verified=false。
+
+
+卫戍原族source 9536efb3d002055d21a7b573733a7cc1f2367c3a；public main 09cd667548ac7fef583f8cb2602308f046107c69；tree 36aaade89d906e21ac5d83f3f0ed6952d273f6ab；checkpoint 2487d6d4c5b344c42bcf351db241ea5ffad05b6b；[PR #35](https://github.com/hanshuqimen/zuoye-yuanche/pull/35)。34项/34成功响应，1992文件/610源码提交，35575字节增量依赖d9a53dd及前置历史；回执.cache/sentry-native-20261230/public-checkpoint-native-v1/publication-result.json，upload-latest更新/旧指针保留，readback_verified=false。

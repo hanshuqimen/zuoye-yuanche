@@ -168,12 +168,15 @@ def test_sync_is_read_only_scoped_to_known_season_and_never_invents_online_prese
     before = rows(runtime.database.path)
     response = client.post(PREFIX + "/syncInfo", headers=headers(runtime), json={"actId": "season_1"})
     assert response.status_code == 200
-    assert response.json() == {
-        "changed": [],
-        "battleInfo": None,
-        "ts": 110,
-        "playerDataDelta": {"modified": {}, "deleted": {}},
-    }
+    body = response.json()
+    assert body['changed'] == [] and body['battleInfo'] is None and body['ts'] == 110
+    assert body['playerDataDelta']['deleted'] == {}
+    modified = body['playerDataDelta']['modified']
+    assert set(modified) == {'activity', 'autochessPerm'}
+    assert set(modified['activity']['AUTOCHESS_SEASON']) == {'season_1'}
+    assert modified['autochessPerm'] == {'band': {}, 'trainingModeFin': {}}
+    assert modified['activity']['AUTOCHESS_SEASON']['season_1']['mode']['training'] == {
+        'unlock': True, 'completeCnt': 0}
     assert (
         client.post(PREFIX + "/syncInfo", headers=headers(runtime), json={"actId": "season_2"}).status_code
         == 200
