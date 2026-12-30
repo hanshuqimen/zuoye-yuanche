@@ -3319,3 +3319,15 @@ PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.
 
 
 .cache/building-training-special-20261229/validation-core-v1.json、checks-carry-v1/checks-source-v2/checks-ordinary-v1 JUnit及actual-source-v1/verification.json。66新174关联旧/266执行全过，7Python；2428普通/4继承/40拒绝来源报价，153表原源保持。纯QA时段/角色/满AP，不冒称玩家持久化、冷恢复或原版。
+
+
+2026-12-30 训练继承核心6992962/PR31/main28b3fe8：.cache/building-training-special-20261229/public-checkpoint-carry-core-v1内30/30实际成功blob响应、单次树/提交/分支/合并及双父Git元数据；publication-result.json确认main_updated且player_support_enabled=false/readback_verified=false/full_goal_complete=false。无下载校验/恢复或文件SHA。全系统汇总docs/function-summary-2026-12-30.md仅复用既有240不同/266执行和实际源证据，没有新原生或旧检查重跑；源码上传后新增汇总文档待下个实质点。
+
+
+2026-12-30 训练继承玩家接线开发中：新增v10/消费者v2、保留旧95/v9。首次补丁上下文拒绝且未写入，已核Git并拆分修正；阶段.cache/building-training-carry-player-20261230，未验证不记完成，完整目标ACTIVE。
+
+
+2026-12-30 训练继承玩家组件：27新232受影响旧共259不同最终通过/269执行，10历史失败修正保留，14Python静态无告警；.cache/building-training-carry-player-20261230/component-checks-v1.json及[报告](../building-training-carry-player-2026-12-30.md)。实际V077运行未终态，不冒称已过；SQLite约束/付费格式/完整组合消费者/错误码的失败均记录。完整目标ACTIVE。
+
+
+2026-12-30 训练继承玩家实证：.cache/building-training-carry-player-20261230/validation-summary-v1.json汇总261不同最终通过/271执行（10历史失败）及14Python静态。actual-v1/verification.json、9响应、progress终态passed及实际exit0；2旧任务/14645他账号直接行保持，间接他账号OperatorSkill补证见validation-summary。真实HTTP触发M1/M3并完整delta；QA获取/精二/材料/虚拟宿舍恢复，无AP填充，不等于原版/真实两小时。未计算文件SHA、下载校验、读取受保护体或运行新EXE。

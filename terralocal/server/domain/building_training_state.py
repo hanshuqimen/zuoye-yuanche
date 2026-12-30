@@ -7,17 +7,25 @@ player transactions; this layer owns no database rows or legacy job adoption.
 import copy
 from fractions import Fraction
 
+from terralocal.server.domain import building_training_carry as carry
 from terralocal.server.domain import building_training_clock as clock
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
 
 SCHEMA = "building-training-consumer-inputs-v1"
 TRAJECTORY_SCHEMA = "building-production-morale-v9"
+CARRY_SCHEMA = "building-training-consumer-inputs-v2"
+CARRY_TRAJECTORY_SCHEMA = "building-production-morale-v10"
 POLICY = {"scope": "version-bound-ordinary-training-work-with-joint-base-AP",
     "training_work": "matched-mastery's-remaining-standard-work",
     "trainee_AP": "unchanged", "assistant_idle_AP": "zero", "completion": "exact-shared-stop-boundary",
     "unknown_active_skills": "reject", "legacy_jobs": "separate-explicit-adoption-required",
     "native_consumption_verified": False}
+CARRY_POLICY = {**POLICY, "scope": "version-bound-training-carry-and-joint-base-AP",
+    "carry_elapsed": "single-paid-lesson-working-nonfatigued-wall-seconds",
+    "carry_start": "one-initial-work-credit-then-reset-current-lesson-timer",
+    "carry_departure": "clear-future-eligibility-preserve-already-granted-work",
+    "legacy_carry": "explicit-zero-elapsed-adoption-only"}
 
 
 def bad():
@@ -28,16 +36,25 @@ def enabled(value):
     return type(value) is dict and "training_context" in value
 
 
+def carry_enabled(value):
+    return enabled(value) and type(value["training_context"]) is dict and value["training_context"].get("schema") == CARRY_SCHEMA
+
+
 def pack(data, station, room_level, members):
     station = clock.bind(data, station, members, room_level)
-    return {"schema": SCHEMA, "data_hash": clock.source(data).data_hash,
+    result = {"schema": SCHEMA, "data_hash": clock.source(data).data_hash,
         "skill_catalog_hash": clock.source(data).hash, "training_catalog_hash": clock.standard(data).hash,
-        "room_level": room_level, "station": station.definition()}
+        "room_level": room_level, "station": station.definition(data=data)}
+    if station.carry is not None:
+        result.update(schema=CARRY_SCHEMA, carry_catalog_hash=clock.carry_source(data).hash)
+    return result
 
 
-def _station(value):
-    if (type(value) is not dict or set(value) != {"schema", "slot_id", "trainer_id", "trainee_id", "work"}
-            or value["schema"] != clock.SCHEMA):
+def _station(value, *, data=None):
+    carrying = type(value) is dict and value.get("schema") == clock.CARRY_SCHEMA
+    expected = {"schema", "slot_id", "trainer_id", "trainee_id", "work"} | ({"carry"} if carrying else set())
+    if (type(value) is not dict or set(value) != expected
+            or value["schema"] != (clock.CARRY_SCHEMA if carrying else clock.SCHEMA)):
         raise bad()
     work = value["work"]
     if work is not None:
@@ -49,15 +66,19 @@ def _station(value):
                 or type(remaining["denominator"]) is not int or remaining["denominator"] < 1):
             raise bad()
         work = clock.Work(work["skill_index"], work["initial_level"], Fraction(**remaining))
-    return clock.Station(value["slot_id"], value["trainer_id"], value["trainee_id"], work)
+    meter = carry.unpack(clock.carry_source(data), value["carry"]) if carrying else None
+    return clock.Station(value["slot_id"], value["trainer_id"], value["trainee_id"], work, meter)
 
 
 def bindings(data, value, members):
     try:
-        if (type(value) is not dict or set(value) != {"schema", "data_hash", "skill_catalog_hash",
-                "training_catalog_hash", "room_level", "station"} or value["schema"] != SCHEMA):
+        carrying = type(value) is dict and value.get("schema") == CARRY_SCHEMA
+        expected = {"schema", "data_hash", "skill_catalog_hash", "training_catalog_hash", "room_level", "station"}
+        if carrying:
+            expected.add("carry_catalog_hash")
+        if (type(value) is not dict or set(value) != expected or value["schema"] != (CARRY_SCHEMA if carrying else SCHEMA)):
             raise bad()
-        canonical = pack(data, _station(value["station"]), value["room_level"], members)
+        canonical = pack(data, _station(value["station"], data=data), value["room_level"], members)
         if not same_json_value(canonical, value):
             raise bad()
         return canonical
@@ -69,7 +90,7 @@ def clock_inputs(data, frame, value, members):
     if value is None:
         return None
     value = bindings(data, value, members)
-    station = _station(value["station"])
+    station = _station(value["station"], data=data)
     if frame["rooms"].get(station.slot_id, {}).get("level") != value["room_level"]:
         raise bad()
     if any(ident not in frame["workers"] or member["char_id"] != frame["workers"][ident]["char_id"]
@@ -84,10 +105,10 @@ def projected(data, value, station, members):
         if station is not None:
             raise bad()
         return None
-    before = _station(bindings(data, value, members)["station"])
+    before = _station(bindings(data, value, members)["station"], data=data)
     if (type(station) is not clock.Station or station.slot_id != before.slot_id
             or station.trainer_id != before.trainer_id or station.trainee_id != before.trainee_id
-            or (station.work is None) != (before.work is None)):
+            or (station.work is None) != (before.work is None) or (station.carry is None) != (before.carry is None)):
         raise bad()
     if station.work is not None and (station.work.skill_index != before.work.skill_index
             or station.work.initial_level != before.work.initial_level
@@ -96,10 +117,20 @@ def projected(data, value, station, members):
     return pack(data, station, value["room_level"], members)
 
 
+def with_members(data, value, before_members, members):
+    if value is None:
+        return None
+    old = _station(bindings(data, value, before_members)["station"], data=data)
+    if old.carry is None:
+        return bindings(data, value, members)
+    updated = clock.relocate(data, old, old.trainer_id, old.trainee_id, members)
+    return pack(data, updated, value["room_level"], members)
+
+
 def rebind(data, value, frame, members):
     if value is None:
         return None
-    station = _station(bindings(data, value, members)["station"])
+    station = _station(bindings(data, value, members)["station"], data=data)
     room = frame["rooms"].get(station.slot_id)
     if room is None or room["kind"] != "TRAINING" or clock.running(station) and room["level"] != value["room_level"]:
         raise bad()
@@ -113,4 +144,9 @@ def inputs(value):
     work = result["station"]["work"]
     if work is not None:
         work.pop("remaining_work")
+    if result["schema"] == CARRY_SCHEMA:
+        # Only these values evolve under OBSERVE. Pair, job, credit and source
+        # identities remain inputs and require a replayable explicit boundary.
+        result["station"]["carry"].pop("elapsed")
+        result["station"]["carry"].pop("phase")
     return result

@@ -57,13 +57,14 @@ class Forecast:
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
-           workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False):
+           workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
         workshop_environment_enabled=workshop_environment_enabled, workshop_outcome_enabled=workshop_outcome_enabled,
         workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled,
-        workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled)
+        workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
+        training_carry_enabled=training_carry_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
@@ -164,7 +165,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       workshop_family_enabled=workshop_family_enabled, workshop_environment_enabled=workshop_environment_enabled,
                       workshop_outcome_enabled=workshop_outcome_enabled, workshop_original_cost_enabled=workshop_original_cost_enabled,
                       workshop_r6_enabled=workshop_r6_enabled, workshop_bonus_enabled=workshop_bonus_enabled,
-                      training_enabled=training_station is not None)
+                      training_enabled=training_station is not None,
+                      training_carry_enabled=training_station is not None and training_station.carry is not None)
 
     def interval_scope():
         return (control_recovery.view(rules, frame, scope, training_enabled=training_station is not None)
@@ -312,7 +314,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             overflow += charge.overflow
         tired = base.advance_morale(rules, frame, duration, rates)
         if training_station is not None:
-            training_station = training.advance(training_station, duration, training_terms)
+            training_station = training.advance(training_station, duration, training_terms, data=data)
             if training_running and not training.running(training_station):
                 training_completed_after = elapsed + duration
         for slot in hire_running:
@@ -375,6 +377,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-bonus-v1'
     if training_station is not None:
         policy = policy.removesuffix('-v1') + '-training-v1'
+        if training_station.carry is not None:
+            policy = policy.removesuffix('-v1') + '-carry-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])

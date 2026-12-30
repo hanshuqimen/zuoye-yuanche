@@ -67,7 +67,7 @@ def due_from_head(data, head, get, job_id):
         bound = head.definition["bindings"]["training"]
         if type(bound) is not dict or bound.get("job_id") != job_id:
             raise journal.bad()
-        station = state._station(head.definition["production"]["training_context"]["station"])
+        station = state._station(head.definition["production"]["training_context"]["station"], data=data)
         if station.work is None:
             raise journal.bad()
         if station.work.remaining_work > 0:
@@ -137,10 +137,11 @@ def _append(ctx, room, origin, station, *, job=None, mode=None, initial_due_at=N
     value = journal.definition(last.id, after_id, context,
         trainer_id=int(station.trainer_id) if station.trainer_id is not None else None,
         trainee_id=int(station.trainee_id) if station.trainee_id is not None else None,
-        job_id=job.id if job is not None else None, room_definition_hash=room.definition_hash)
+        job_id=job.id if job is not None else None, room_definition_hash=room.definition_hash, operation=origin)
     row = m.TrainingAssistVersion(id=version_id, account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
         sequence=previous.sequence + 1 if previous else 1, previous_id=previous.id if previous else None,
-        origin=origin, observed_at=ctx.now, event_id="", definition=value, definition_hash=fingerprint(value))
+        origin="ASSIGN" if origin == "ENABLE_CARRY" else origin, observed_at=ctx.now,
+        event_id="", definition=value, definition_hash=fingerprint(value))
     ctx.emit(journal.EVENT, **{key: item for key, item in journal.payload(row).items() if key != "value"})
     ctx.session.flush()
     events = ctx.session.scalars(select(m.DomainEvent).where(m.DomainEvent.account_id == ctx.account_id,
@@ -205,10 +206,28 @@ def ensure(ctx, room):
     history(ctx)
 
 
+def ensure_carry(ctx, room):
+    """Add an immutable, zero-retroactivity consumer boundary to old jobs."""
+    last, point, frame = _point(ctx)
+    old = state._station(point.production["training_context"]["station"], data=ctx.data)
+    if old.carry is not None:
+        return
+    members = skills.context(ctx.data, last.definition["members"])["qualifications"]
+    job_id = last.definition["bindings"]["training"]["job_id"]
+    job = ctx.session.get(m.TrainingJob, job_id) if job_id is not None else None
+    station = clock.enable_carry(ctx.data, old, members, job_id=job_id)
+    _append(ctx, room, "ENABLE_CARRY", station, job=job, point=(last, point, frame))
+    morale.history(ctx)
+    history(ctx)
+
+
 def assign(ctx, room, positions, owned):
     from terralocal.server.domain import building_staffing as staffing
     from terralocal.server.domain import building_training as training
 
+    # Unsupported independent sources must fail before trying to adopt AP or
+    # placement history; neither missing AP nor a default object substitutes it.
+    clock.source(ctx.data)
     trainee = positions[1] if len(positions) > 1 and positions[1] != -1 else None
     trainer = positions[0] if positions and positions[0] != -1 else None
     if trainee is not None:
@@ -220,9 +239,16 @@ def assign(ctx, room, positions, owned):
         raise DomainError("TRAINING_TRAINEE_LOCKED", "训练中的学员不能移出或替换", 409)
     ensure(ctx, room)
     last, point, _ = _point(ctx)
-    old = state._station(point.production["training_context"]["station"])
-    station = replace(old, trainer_id=str(trainer) if trainer is not None else None,
-        trainee_id=str(trainee) if trainee is not None else None)
+    catalog = getattr(ctx.data, "building_training_carry_catalog", None)
+    members = skills.context(ctx.data, last.definition["members"])["qualifications"]
+    if trainer is not None and catalog is not None:
+        _, rule_id = catalog.active_buffs(**members[str(trainer)])
+        if rule_id is not None and not state.carry_enabled(point.production):
+            ensure_carry(ctx, room)
+            last, point, _ = _point(ctx)
+    old = state._station(point.production["training_context"]["station"], data=ctx.data)
+    station = clock.relocate(ctx.data, old, str(trainer) if trainer is not None else None,
+        str(trainee) if trainee is not None else None, members)
     state.pack(ctx.data, station, room.level, skills.context(ctx.data, last.definition["members"])["qualifications"])
     if station == old:
         return {}
@@ -230,8 +256,9 @@ def assign(ctx, room, positions, owned):
         staffing.release_for_training(ctx, room.slot_id, operator_id)
     morale.refresh(ctx)
     last, point, frame = _point(ctx)
-    old = state._station(point.production["training_context"]["station"])
-    station = replace(old, trainer_id=station.trainer_id, trainee_id=station.trainee_id)
+    old = state._station(point.production["training_context"]["station"], data=ctx.data)
+    members = skills.context(ctx.data, last.definition["members"])["qualifications"]
+    station = clock.relocate(ctx.data, old, station.trainer_id, station.trainee_id, members)
     job_id = last.definition["bindings"]["training"]["job_id"]
     job = ctx.session.get(m.TrainingJob, job_id) if job_id is not None else None
     _append(ctx, room, "ASSIGN", station, job=job, point=(last, point, frame))
@@ -258,10 +285,12 @@ def start(ctx, room, op, skill, definition):
     from terralocal.server.domain import building_training as training
 
     last, point, frame = _point(ctx)
-    station = state._station(point.production["training_context"]["station"])
+    station = state._station(point.production["training_context"]["station"], data=ctx.data)
     if station.work is not None or station.trainee_id != str(op.id):
         raise journal.bad()
-    station = replace(station, work=clock.Work(definition["skill_index"], skill.mastery, Fraction(definition["duration"])))
+    job_id = str(uuid.uuid4())
+    station = clock.begin(ctx.data, station, job_id=job_id, skill_index=definition["skill_index"],
+        initial_level=skill.mastery, standard_work=definition["duration"])
     context = state.pack(ctx.data, station, room.level, skills.context(ctx.data, last.definition["members"])["qualifications"])
     candidate = copy.deepcopy(point.production)
     candidate["training_context"] = context
@@ -269,10 +298,10 @@ def start(ctx, room, op, skill, definition):
     due = journal.deadline(ctx.data, SimpleNamespace(observed_at=ctx.now,
         definition={"frame": morale._pack(projected.frame), "production": projected.production}))
     version_id, after_id = str(uuid.uuid4()), str(uuid.uuid4())
-    definition = {**definition, "assistance": {"schema": journal.JOB_SCHEMA, "source_version_id": version_id,
+    definition = {**definition, "assistance": {"schema": journal.job_schema(context), "source_version_id": version_id,
         "initial_due_at": due}}
     ctx.consume(definition["source"]["levelUpCost"])
-    job = m.TrainingJob(id=str(uuid.uuid4()), account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
+    job = m.TrainingJob(id=job_id, account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
         room_slot=room.slot_id, operator_id=op.id, char_id=op.char_id, skill_id=skill.skill_id,
         skill_index=definition["skill_index"], initial_level=skill.mastery, target_level=definition["target_level"],
         started_at=ctx.now, due_at=due, last_observed_at=ctx.now, state="RUNNING", completed_at=None,
@@ -302,7 +331,7 @@ def reconcile(ctx):
     running = next((row for row in jobs if row.id == job_id and row.state == "RUNNING"), None)
     if running is None:
         raise journal.bad()
-    station = state._station(point.production["training_context"]["station"])
+    station = state._station(point.production["training_context"]["station"], data=ctx.data)
     changed = changed or running.last_observed_at != ctx.now
     running.last_observed_at = room.last_observed_at = ctx.now
     refresh_eta(ctx, last)
@@ -330,7 +359,7 @@ def view(ctx):
     point, frame = cursor.read(ctx, last, root)
     at = max(ctx.now, point.observed_at)
     projected = skills.forecast(ctx.data, frame, point.production, at - point.observed_at)
-    station = state._station(projected.production["training_context"]["station"])
+    station = state._station(projected.production["training_context"]["station"], data=ctx.data)
     qualified = {ident: {key: member[key] for key in ("phase", "level")}
         for ident, member in projected.production["skill_context"]["qualifications"].items()}
     terms = clock.terms(ctx.data, projected.frame, qualified, station)
