@@ -217,8 +217,7 @@ class TrainingSkillCatalog:
     def definition(self):
         return json.loads(self._definition)
 
-    def active_buffs(self, char_id, *, phase, level):
-        """Validate a placed assistant even while no trainee or plan is present."""
+    def _selected_buffs(self, char_id, *, phase, level):
         if type(char_id) is not str or char_id not in self.instructors:
             raise DomainError("TRAINING_ASSIST_CHARACTER", "协助者没有匹配的基建定义", 501)
         source = self.instructors[char_id]
@@ -232,11 +231,16 @@ class TrainingSkillCatalog:
                 active.append(ident)
         if len(active) != len(set(active)):
             raise DomainError("TRAINING_ASSIST_SOURCE_INVALID", "同一训练技能被重复解锁组引用，不能重复叠加", 503)
+        return tuple(active)
+
+    def active_buffs(self, char_id, *, phase, level):
+        """Validate a placed assistant even while no trainee or plan is present."""
+        active = self._selected_buffs(char_id, phase=phase, level=level)
         if any(ident not in self.rules for ident in active):
             raise DomainError("TRAINING_ASSIST_SKILL_UNSUPPORTED", "协助者含尚未完整接通的训练技能，不能丢弃条件", 501)
         return tuple(active)
 
-    def quote(self, instructor, *, trainee_char_id, target_level, running):
+    def _quote_inputs(self, instructor, trainee_char_id, target_level, running):
         if type(target_level) is not int or not 1 <= target_level <= 3 or type(running) is not bool:
             raise DomainError("TRAINING_ASSIST_INPUT", "训练协助需要明确的专精阶段和运行状态", 409)
         if type(trainee_char_id) is not str or trainee_char_id not in self.trainees:
@@ -245,7 +249,7 @@ class TrainingSkillCatalog:
         if profession not in ALL:
             raise DomainError("TRAINING_ASSIST_TRAINEE", "该学员职业没有可匹配的训练规则", 501)
         if instructor is None:
-            return TrainingTerms(self.data_hash, self.hash, (), False, False, Fraction(0), Fraction(0), Fraction(0))
+            return profession, branch
         if type(instructor) is not dict or set(instructor) != {"char_id", "phase", "level", "ap"}:
             raise DomainError("TRAINING_ASSIST_INPUT", "协助者需要明确身份、养成资格和心情", 409)
         char, phase, level, ap = (instructor[key] for key in ("char_id", "phase", "level", "ap"))
@@ -256,7 +260,14 @@ class TrainingSkillCatalog:
                 or type(level) is not int or not 1 <= level <= source.level_limits[phase]
                 or type(ap) not in (int, Fraction) or not 0 <= ap <= source.maximum_ap):
             raise DomainError("TRAINING_ASSIST_INPUT", "协助者养成资格或精确心情非法", 409)
-        active = self.active_buffs(char, phase=phase, level=level)
+        return profession, branch
+
+    def _quote_rules(self, instructor, profession, branch, target_level, running, active):
+        if any(ident not in self.rules for ident in active):
+            raise DomainError("TRAINING_ASSIST_SKILL_UNSUPPORTED", "普通倍率计算缺少完整的独立技能消费者", 501)
+        if instructor is None:
+            return TrainingTerms(self.data_hash, self.hash, (), False, False, Fraction(0), Fraction(0), Fraction(0))
+        ap = instructor["ap"]
         effective = running and ap > self.tired_threshold
         speed, cost = Fraction(0), Fraction(0)
         if effective:
@@ -272,6 +283,12 @@ class TrainingSkillCatalog:
                     cost += rule.additional_ap_per_hour
         return TrainingTerms(self.data_hash, self.hash, tuple(active), running, effective,
             self.basic_speed if effective else Fraction(0), speed, cost)
+
+    def quote(self, instructor, *, trainee_char_id, target_level, running):
+        profession, branch = self._quote_inputs(instructor, trainee_char_id, target_level, running)
+        active = () if instructor is None else self.active_buffs(
+            instructor["char_id"], phase=instructor["phase"], level=instructor["level"])
+        return self._quote_rules(instructor, profession, branch, target_level, running, active)
 
 
 def catalog(data):

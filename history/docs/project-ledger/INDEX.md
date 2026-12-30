@@ -2488,3 +2488,12 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 加工历史前缀：[报告](../building-workshop-prefix-validation-2026-12-29.md)。108不同最终通过/112执行含4修复后夹具失败；完整user/153表保持，7.751→7.428秒三样本中位，未证明P95。
+
+
+加工历史前缀已公开：[PR #30](https://github.com/hanshuqimen/zuoye-yuanche/pull/30)，d597d6a/main17f95ac。108不同最终通过、同源完整user/153表；三样本性能限制见[报告](../building-workshop-prefix-validation-2026-12-29.md)，完整目标保持。
+
+
+特殊训练规则：[报告](../building-training-special-2026-12-29.md)。13完整文案/资格及REA 3类型字段仅研究，9人口/2继承/2独立累计，当前支持仍95/13。
+
+
+训练继承来源/纯核心：[报告](../building-training-special-2026-12-29.md)，validation-core-v1.json。240不同检查，普通95/13身份保持；2独立来源与规范状态/重放已验，玩家时间轴/付费/保存/同步未接。

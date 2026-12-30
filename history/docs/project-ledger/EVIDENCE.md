@@ -3310,3 +3310,12 @@ PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.
 
 
 .cache/building-workshop-prefix-20261229/validation-summary-v1.json；checks-smoke/prefixes/corrections/legacy/r6 JUnit及optimized-prefix-v1。28新/80关联旧；四次夹具失败保留。旧84cc508 optimized-v4作同源比较，不重新运行无影响基线。profile进驻53→5/get24761→15979；非原版/P95/EXE。
+
+
+加工前缀d597d6a/PR30/main17f95ac：本阶段public-checkpoint-prefix-v1有27/27成功响应、树/双父合并元数据；readback_verified=false。108不同/112执行含4已修正夹具失败、完整user及153表、7.751→7.428秒的限定范围见validation-summary-v1.json，非原版/P95/新EXE。
+
+
+.cache/building-training-special-20261229/clear-special-sources-v1.json、clear-special-declarations-v1.json、public-source-notes-v1.json。冻结108/95/13、当前REA索引与旧明文导出一致，辅助PRTS两页面注记开训初始进度；无受保护体/新玩家事务/Android/EXE或下载校验。
+
+
+.cache/building-training-special-20261229/validation-core-v1.json、checks-carry-v1/checks-source-v2/checks-ordinary-v1 JUnit及actual-source-v1/verification.json。66新174关联旧/266执行全过，7Python；2428普通/4继承/40拒绝来源报价，153表原源保持。纯QA时段/角色/满AP，不冒称玩家持久化、冷恢复或原版。
