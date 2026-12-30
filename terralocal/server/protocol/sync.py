@@ -189,7 +189,7 @@ class SyncDataAssembler:
         return limit(self.ctx)
 
     def activities(self):
-        from terralocal.server.domain import activity_checkin, activity_login
+        from terralocal.server.domain import activity_checkin, activity_login, autochess_activity
 
         ctx = self.ctx
         activity = {}
@@ -198,8 +198,14 @@ class SyncDataAssembler:
         if ctx.data.checkin_activities:
             activity["CHECKIN_ONLY"] = activity_checkin.snapshot(ctx)
         if activity:
-            return {"activity": activity, "avatar": activity_login.avatar_snapshot(ctx)}
-        return {"avatar": mainline_avatar_snapshot(ctx)} if mainline_records_available(ctx.data) else {}
+            result = {"activity": activity, "avatar": activity_login.avatar_snapshot(ctx)}
+        else:
+            result = {"avatar": mainline_avatar_snapshot(ctx)} if mainline_records_available(ctx.data) else {}
+        autochess = autochess_activity.snapshot(ctx)
+        if autochess is not None:
+            result.setdefault('activity', {})['AUTOCHESS_SEASON'] = autochess['seasons']
+            result['autochessPerm'] = autochess['permanent']
+        return result
 
     def consumables(self):
         from terralocal.server.domain.activity_supplies import snapshot as supply_snapshot
