@@ -990,6 +990,47 @@ class NativeTrainingRoom(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class AutoChessTrainingSession(Base):
+    __tablename__ = "autochess_training_sessions"
+    __table_args__ = (
+        UniqueConstraint("account_id", "request_id"),
+        UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("sequence > 0 AND started_at >= 0"),
+        CheckConstraint("state IN ('OPEN', 'FINISHED')"),
+        Index("one_open_autochess_training", "account_id", unique=True,
+              sqlite_where=text("state = 'OPEN'")),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    sequence: Mapped[int] = mapped_column(Integer)
+    request_id: Mapped[str] = mapped_column(String(128))
+    policy: Mapped[str] = mapped_column(String(64))
+    data_hash: Mapped[str] = mapped_column(String(128))
+    activity_id: Mapped[str] = mapped_column(String(128))
+    stage_id: Mapped[str] = mapped_column(String(128))
+    mode_id: Mapped[str] = mapped_column(String(128))
+    started_at: Mapped[int] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(16))
+    source: Mapped[dict] = mapped_column(JSON)
+    start_event_id: Mapped[str] = mapped_column(ForeignKey("domain_events.id", ondelete="RESTRICT"), unique=True)
+
+
+class AutoChessTrainingFinish(Base):
+    __tablename__ = "autochess_training_finishes"
+    __table_args__ = (
+        CheckConstraint("ended_at >= 0"),
+        CheckConstraint("outcome IN ('CLEAR', 'FAILED', 'ABANDONED')"),
+    )
+    session_id: Mapped[str] = mapped_column(
+        ForeignKey("autochess_training_sessions.id", ondelete="RESTRICT"), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    ended_at: Mapped[int] = mapped_column(Integer)
+    outcome: Mapped[str] = mapped_column(String(16))
+    finish_event_id: Mapped[str] = mapped_column(ForeignKey("domain_events.id", ondelete="RESTRICT"), unique=True)
+
+
 class TrainingJob(Base):
     __tablename__ = "training_jobs"
     __table_args__ = (
