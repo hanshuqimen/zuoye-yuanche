@@ -42,7 +42,7 @@ def test_0087_upgrade_only_adds_empty_training_ledgers_and_failed_upgrade_is_ato
     assert set(after) == set(before) | TABLES
     assert all(after[name] == [] for name in TABLES)
     assert all(after[name] == value for name, value in before.items() if name != "alembic_version")
-    assert after["alembic_version"] == [(migrations.AUTOCHESS_TRAINING_REVISION,)]
+    assert after["alembic_version"] == [(migrations.REVISION,)]
     preflight(None, path)
     db.close()
 

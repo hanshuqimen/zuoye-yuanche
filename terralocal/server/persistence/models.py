@@ -1014,6 +1014,7 @@ class AutoChessTrainingSession(Base):
     state: Mapped[str] = mapped_column(String(16))
     source: Mapped[dict] = mapped_column(JSON)
     start_event_id: Mapped[str] = mapped_column(ForeignKey("domain_events.id", ondelete="RESTRICT"), unique=True)
+    native_context: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class AutoChessTrainingFinish(Base):

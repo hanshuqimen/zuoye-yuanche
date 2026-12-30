@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "distinct_passed": 96,
+  "new_checks": 36,
+  "affected_old_checks": 60,
+  "test_executions": 121,
+  "historical_failures": 25,
+  "runs": [
+    {
+      "name": "native-v1",
+      "executions": 93,
+      "failures": 25
+    },
+    {
+      "name": "native-v2",
+      "executions": 25,
+      "failures": 0
+    },
+    {
+      "name": "native-auth-v1",
+      "executions": 3,
+      "failures": 0
+    }
+  ],
+  "failure_scope": "Component fixture used game-era auth expiry; wall-clock TTL fixed; only failed cases rerun",
+  "unaffected_old_checks_repeated": 0,
+  "ruff_files": 11,
+  "ruff_passed": true,
+  "schema": "0089_autochess_native",
+  "tables": 155,
+  "actual_data": {
+    "passed": true,
+    "version": "V077/77.6.0 inherited accepted snapshot",
+    "schema": "0089_autochess_native",
+    "tables": 155,
+    "old_save_new_nullable_column_only": true,
+    "old_v1_rows_and_events_preserved": true,
+    "source_SQL_preservation_against_current_source": true,
+    "fresh_independent_QA_account": true,
+    "fresh_QA_clock_in_original_act2_window": true,
+    "QA_clock_advanced_30s_for_new_local_login": true,
+    "original_start_context_used_after_new_login": true,
+    "existing_attempt_resumed_no_second_start": true,
+    "prior_ASGI_requests_before_tool_failure": 4,
+    "continuation_ASGI_requests": 3,
+    "native_family_game_requests": 7,
+    "statuses": [
+      200,
+      200,
+      501,
+      500,
+      500,
+      200,
+      200
+    ],
+    "prior_start_and_delta_passed": true,
+    "prior_sync_read_only_passed": true,
+    "prior_normal_outcome_501_passed": true,
+    "prior_tool_failure_preserved": "actual-v1/failure.json: 500 text response parsed as JSON",
+    "all_155_tables_rolled_back_after_observed_finish": true,
+    "same_key_retry_SQL_unchanged": true,
+    "abandon_full_delta_consistent": true,
+    "wallet_roster_skills_stages_unchanged_during_abandon": true,
+    "cold_all_SQL_unchanged": true,
+    "new_local_SQL_copy_unchanged": true,
+    "entire_flow_initial_raw_wallet_comparison_completed": false,
+    "synthetic_owned_finish_payload": true,
+    "native_inputs": 0,
+    "native_client_consumption_verified": false,
+    "normal_victory_or_defeat_enabled": false,
+    "native_abandon_ASGI_enabled": true,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "actual_request_metadata": [
+    {
+      "route": "/activity/autochessSeason/startGuideBattle",
+      "status": 200
+    },
+    {
+      "route": "/activity/autochessSeason/syncInfo",
+      "status": 200
+    },
+    {
+      "route": "/activity/autochessSeason/finishGuideBattle",
+      "status": 501
+    },
+    {
+      "route": "/activity/autochessSeason/finishGuideBattle",
+      "status": 500
+    },
+    {
+      "route": "/activity/autochessSeason/finishGuideBattle",
+      "status": 500
+    },
+    {
+      "route": "/activity/autochessSeason/finishGuideBattle",
+      "status": 200
+    },
+    {
+      "route": "/activity/autochessSeason/finishGuideBattle",
+      "status": 200
+    }
+  ],
+  "clear_literal_anchor_count": 3,
+  "route_basis": "Local clear substring anchors plus public original-family path list; getter body unresolved",
+  "source_literal_lengths_decoded": false,
+  "native_client_consumption_verified": false,
+  "storage_loop_enabled": true,
+  "native_start_sync_and_abandon_ASGI_enabled": true,
+  "normal_victory_or_defeat_enabled": false,
+  "player_native_loop_enabled": false,
+  "player_loop_enabled": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "9536efb3d002055d21a7b573733a7cc1f2367c3a"
+}
