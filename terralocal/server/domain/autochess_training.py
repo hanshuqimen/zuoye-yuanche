@@ -53,8 +53,8 @@ def _catalog(data):
 
 
 def _start_payload(row):
-    return {
-        "schema": POLICY,
+    result = {
+        "schema": row.policy,
         "operation": "START",
         "session_id": row.id,
         "uid": row.uid,
@@ -66,6 +66,9 @@ def _start_payload(row):
         "started_at": row.started_at,
         "source": row.source,
     }
+    if row.native_context is not None:
+        result["native_context"] = row.native_context
+    return result
 
 
 def _finish_payload(row, end):
@@ -111,11 +114,20 @@ def validate(data, account, starts, finishes, get_event):
             if (
                 row.account_id != account.id
                 or row.uid != account.uid
-                or row.policy != POLICY
                 or row.data_hash != catalog.data_hash
                 or row.state not in {"OPEN", "FINISHED"}
             ):
                 raise ValueError("训练账号或策略不同")
+            from terralocal.server.domain.autochess_native_context import POLICY as NATIVE_POLICY
+            from terralocal.server.domain.autochess_native_context import validate as validate_native
+
+            if row.policy == POLICY:
+                if row.native_context is not None:
+                    raise ValueError("旧训练不能添加未绑定原版上下文")
+            elif row.policy == NATIVE_POLICY:
+                validate_native(row.native_context, row.activity_id, row.stage_id)
+            else:
+                raise ValueError("训练策略版本不同")
             plan = catalog.load_training_plan(row.source)
             admitted = catalog.training_at(row.activity_id, row.stage_id, row.started_at)
             if not same_json_value(plan, admitted) or row.mode_id != plan["mode_id"]:
@@ -191,7 +203,7 @@ def history(ctx):
     return starts, finishes
 
 
-def start(ctx, activity_id, stage_id, request_id):
+def start(ctx, activity_id, stage_id, request_id, *, native_context=None):
     """Record one owned attempt; the caller's transaction supplies serialization."""
     try:
         _key(request_id)
@@ -205,6 +217,8 @@ def start(ctx, activity_id, stage_id, request_id):
         if row.request_id == request_id:
             if (row.activity_id, row.stage_id) != (activity_id, stage_id):
                 raise DomainError("AUTOCHESS_TRAINING_RETRY", "同一训练请求不能更换赛季或地形", 409)
+            if not same_json_value(row.native_context, native_context):
+                raise DomainError("AUTOCHESS_TRAINING_RETRY", "训练重试不能替换登录来源", 409)
             return {"session_id": row.id, "activity_id": row.activity_id, "stage_id": row.stage_id}
     plan = _catalog(ctx.data).training_at(activity_id, stage_id, ctx.now)
     if any(row.state == "OPEN" for row in starts):
@@ -214,13 +228,18 @@ def start(ctx, activity_id, stage_id, request_id):
     account = ctx.session.get(m.Account, ctx.account_id)
     if account is None:
         raise DomainError("UNKNOWN_ACCOUNT", "本地账号不存在", 404)
+    from terralocal.server.domain.autochess_native_context import POLICY as NATIVE_POLICY
+    from terralocal.server.domain.autochess_native_context import validate as validate_native
+
+    if native_context is not None:
+        validate_native(native_context, activity_id, stage_id)
     row = m.AutoChessTrainingSession(
         id=str(uuid.uuid4()),
         account_id=account.id,
         uid=account.uid,
         sequence=len(starts) + 1,
         request_id=request_id,
-        policy=POLICY,
+        policy=NATIVE_POLICY if native_context is not None else POLICY,
         data_hash=plan["data_hash"],
         activity_id=activity_id,
         stage_id=stage_id,
@@ -229,6 +248,7 @@ def start(ctx, activity_id, stage_id, request_id):
         state="OPEN",
         source=plan,
         start_event_id=str(uuid.uuid4()),
+        native_context=native_context,
     )
     ctx.session.add(
         m.DomainEvent(
@@ -308,6 +328,15 @@ def records(ctx):
     ]
 
 
+def ensure_no_native_pending(ctx):
+    from terralocal.server.domain.autochess_native_context import POLICY as NATIVE_POLICY
+
+    if ctx.rows(m.AutoChessTrainingSession):
+        starts, _ends = history(ctx)
+        if any(row.state == "OPEN" and row.policy == NATIVE_POLICY for row in starts):
+            raise DomainError("AUTOCHESS_TRAINING_PENDING", "当前卫戍训练尚未结束", 409)
+
+
 def preflight(data, path):
     """Read-only startup admission before an additive schema migration."""
     if not path.exists():
@@ -345,13 +374,25 @@ def preflight(data, path):
             def load(model, where="", parameters=()):
                 name = model.__tablename__
                 columns = {row[1] for row in db.execute('PRAGMA table_info("' + name + '")')}
-                if not set(model.__table__.columns.keys()) <= columns:
+                missing = set(model.__table__.columns.keys()) - columns
+                if missing == {"native_context"} and model is m.AutoChessTrainingSession:
+                    from terralocal.server.persistence.migrations import (
+                        AUTOCHESS_NATIVE_REVISION,
+                        revision_at_least,
+                    )
+
+                    stamp = db.execute("SELECT version_num FROM alembic_version").fetchone()
+                    if stamp and revision_at_least(stamp[0], AUTOCHESS_NATIVE_REVISION):
+                        raise ValueError("原版训练保存缺少登录上下文列")
+                elif missing:
                     raise ValueError("卫戍训练保存缺少字段")
                 result = []
                 for raw in db.execute('SELECT * FROM "' + name + '"' + where, parameters):
                     value = dict(raw)
+                    if model is m.AutoChessTrainingSession:
+                        value.setdefault("native_context", None)
                     for column in model.__table__.columns:
-                        if column.type.__class__.__name__ == "JSON":
+                        if column.type.__class__.__name__ == "JSON" and value[column.name] is not None:
                             value[column.name] = json.loads(value[column.name])
                     result.append(SimpleNamespace(**value))
                 return result

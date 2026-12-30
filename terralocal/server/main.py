@@ -246,6 +246,9 @@ def create_game_app(runtime: Runtime) -> FastAPI:
     app.include_router(friends.router(runtime))
     app.include_router(social_credit.router(runtime))
     app.include_router(social_shop.router(runtime))
+    from terralocal.server.protocol import autochess_training
+
+    app.include_router(autochess_training.router(runtime))
     app.include_router(battles.router(runtime))
     app.include_router(campaign_battles.router(runtime))
     app.include_router(campaign_claims.router(runtime))

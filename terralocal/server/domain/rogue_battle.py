@@ -163,12 +163,18 @@ def context(ctx, *, progress_out=None):
 
 
 def ensure_no_active(ctx):
+    from terralocal.server.domain.autochess_training import ensure_no_native_pending
+
+    ensure_no_native_pending(ctx)
     if ctx.session.scalar(select(m.RogueBattle.id).where(m.RogueBattle.account_id == ctx.account_id,
                                                        m.RogueBattle.state == "STARTED")):
         raise DomainError("ROGUE_BATTLE_ACTIVE", "当前探索战斗尚未结算", 409)
 
 
 def start(ctx, to, stage, slots):
+    from terralocal.server.domain.autochess_training import ensure_no_native_pending
+
+    ensure_no_native_pending(ctx)
     progress = []
     run, draft, zone, troop = context(ctx, progress_out=progress)
     tool = getattr(progress[0], "support_tool", None)
