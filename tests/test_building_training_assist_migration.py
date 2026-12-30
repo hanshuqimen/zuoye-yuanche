@@ -53,7 +53,7 @@ def test_0086_adoption_only_adds_two_empty_ledgers_or_rolls_back_every_change(tm
     assert all(after[name] == [] for name in TABLES)
     assert {key: value for key, value in after.items() if key in before and key != "alembic_version"} == {
         key: value for key, value in before.items() if key != "alembic_version"}
-    assert after["alembic_version"] == [(migrations.BUILDING_TRAINING_ASSIST_REVISION,)]
+    assert after["alembic_version"] == [(migrations.REVISION,)]
     preflight(None, path)
     db.close()
 

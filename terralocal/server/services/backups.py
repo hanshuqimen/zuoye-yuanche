@@ -442,6 +442,11 @@ class BackupService:
                 from terralocal.server.domain.battle_rules import preflight as preflight_battle_rules
 
                 preflight_battle_rules(self.runtime.data, candidate.path)
+                from terralocal.server.domain.autochess_training import (
+                    preflight as preflight_autochess_training,
+                )
+
+                preflight_autochess_training(self.runtime.data, candidate.path)
                 from terralocal.server.domain.gacha_exchange import admit as admit_exchange
                 from terralocal.server.domain.gacha_exchange import preflight as preflight_exchange
 

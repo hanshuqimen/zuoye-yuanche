@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "distinct_passed": 60,
+  "new_checks": 53,
+  "affected_old_checks": 7,
+  "test_executions": 62,
+  "historical_failures": 2,
+  "failure_scope": "0087 migration fast-path omitted; both variants fixed and selectively rerun",
+  "runs": [
+    {
+      "name": "training-v1",
+      "executions": 60,
+      "failures": 2
+    },
+    {
+      "name": "training-v2",
+      "executions": 2,
+      "failures": 0
+    }
+  ],
+  "unaffected_old_checks_repeated": 0,
+  "ruff_files": 9,
+  "ruff_passed": true,
+  "schema": "0088_autochess_training",
+  "tables": 155,
+  "actual_data": {
+    "passed": true,
+    "version": "V077/77.6.0 inherited accepted snapshot",
+    "old_tables": 153,
+    "tables": 155,
+    "added_empty_tables_only_before_QA": true,
+    "original_rows_preserved": true,
+    "source_SQL_unchanged": true,
+    "saved_server_clock_unchanged": true,
+    "current_closed_start_refused": true,
+    "QA_context_times_and_outcomes": true,
+    "season_ids": [
+      "act1autochess",
+      "act2autochess"
+    ],
+    "QA_attempts": 3,
+    "QA_finishes": 2,
+    "QA_outcomes": [
+      "CLEAR",
+      "ABANDONED"
+    ],
+    "pending_after_cold": true,
+    "all_SQL_late_rollback": true,
+    "retry_SQL_unchanged": true,
+    "cold_SQL_unchanged": true,
+    "new_local_SQL_copy_unchanged": true,
+    "unchanged_old_tables_except_revision_and_added_events": 151,
+    "currency_and_operator_and_other_account_rows_unchanged": true,
+    "new_events": 5,
+    "game_requests": 0,
+    "native_inputs": 0,
+    "native_routes_verified": false,
+    "native_outcome_mapping_verified": false,
+    "player_native_loop_enabled": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "storage_loop_enabled": true,
+  "player_loop_enabled": false,
+  "player_native_loop_enabled": false,
+  "native_routes_verified": false,
+  "native_outcome_mapping_verified": false,
+  "backup_preflight_hook_added": true,
+  "backup_service_restore_execution_verified": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "d9a53ddd3298533766a501f3e621dd20efbcc1f5",
+  "native_client_acceptance": false
+}

@@ -15,6 +15,8 @@ from terralocal.server.persistence.models import (
     AgreementConsent,
     AssistOffer,
     AssistRefreshState,
+    AutoChessTrainingFinish,
+    AutoChessTrainingSession,
     Base,
     BuildingClueBoardChange,
     BuildingClueClaim,
@@ -213,7 +215,8 @@ BUILDING_MEETING_COLLECTION_REVISION = "0084_building_meeting_collection"
 CLUE_RECYCLE_REVISION = "0085_building_clue_recycle"
 BUILDING_WORKSHOP_REVISION = "0086_building_workshop"
 BUILDING_TRAINING_ASSIST_REVISION = "0087_building_training_assist"
-REVISION = BUILDING_TRAINING_ASSIST_REVISION
+AUTOCHESS_TRAINING_REVISION = "0088_autochess_training"
+REVISION = AUTOCHESS_TRAINING_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -231,7 +234,7 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                      BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                      CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                     BUILDING_WORKSHOP_REVISION, REVISION)
+                     BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -257,7 +260,7 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                        BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                        CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                       BUILDING_WORKSHOP_REVISION, REVISION}
+                       BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -548,6 +551,8 @@ def upgrade(engine) -> None:
                     TrainingJob.__table__.create(connection, checkfirst=True)
                     TrainingAssistVersion.__table__.create(connection, checkfirst=True)
                     TrainingAssistJob.__table__.create(connection, checkfirst=True)
+                    AutoChessTrainingSession.__table__.create(connection, checkfirst=True)
+                    AutoChessTrainingFinish.__table__.create(connection, checkfirst=True)
                     for entity in (NativeBuildingAccount, NativeBuildingSlot, BuildingRoomVersion):
                         entity.__table__.create(connection, checkfirst=True)
                     BuildingSlotClearing.__table__.create(connection, checkfirst=True)
@@ -636,7 +641,7 @@ def upgrade(engine) -> None:
                                    BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                                    BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                                    CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                                   BUILDING_WORKSHOP_REVISION):
+                                   BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:
