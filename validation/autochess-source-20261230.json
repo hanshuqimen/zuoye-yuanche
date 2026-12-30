@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "distinct_passed": 57,
+  "test_executions": 58,
+  "historical_failures": 1,
+  "unaffected_old_checks_repeated": 0,
+  "runs": [
+    {
+      "name": "catalog-v1",
+      "executions": 57,
+      "failures": 1
+    },
+    {
+      "name": "catalog-v2",
+      "executions": 1,
+      "failures": 0
+    }
+  ],
+  "ruff_files": 4,
+  "ruff_passed": true,
+  "actual_data": {
+    "passed": true,
+    "matched_version": "V077/77.6.0 inherited accepted snapshot",
+    "season_ids": [
+      "act1autochess",
+      "act2autochess"
+    ],
+    "mode_counts": {
+      "act1autochess": 7,
+      "act2autochess": 9
+    },
+    "version_keys": [
+      "V1_1",
+      "V1_2",
+      "V2_1",
+      "V2_2"
+    ],
+    "training_round_counts": {
+      "act1autochess": 4,
+      "act2autochess": 4
+    },
+    "training_npc_counts": {
+      "act1autochess": 3,
+      "act2autochess": 3
+    },
+    "source_windows": {
+      "act1autochess": [
+        1763107200,
+        1765483199,
+        1765742399
+      ],
+      "act2autochess": [
+        1773475200,
+        1777060799,
+        1777319999
+      ]
+    },
+    "canonical_source_plan_roundtrip": true,
+    "generic_import_orphan_rejected": true,
+    "old_v10_save_cold_admission": true,
+    "tables": 153,
+    "source_SQL_unchanged": true,
+    "new_copy_SQL_all_rows_unchanged": true,
+    "game_requests": 0,
+    "native_inputs": 0,
+    "player_loop_enabled": false,
+    "route_mapping_verified": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "current_QA_window": {
+    "clock_scope": "Saved local QA profile, not a live emulator observation",
+    "clock_mode": "fixed",
+    "clock_at": 1802694694,
+    "current_open_seasons": [],
+    "source_exists_is_not_current_open": true,
+    "SQL_modified": false,
+    "file_sha_computed": false,
+    "download_verification": false
+  },
+  "clear_declaration_types": 18,
+  "clear_declaration_fields": 63,
+  "route_mapping_verified": false,
+  "player_loop_enabled": false,
+  "native_client_acceptance": false,
+  "new_exe": false,
+  "schema": "0087_building_training_assist unchanged",
+  "tables": 153,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "4fbd431add92d8acb094b06745f8d7b9d294ad8f"
+}

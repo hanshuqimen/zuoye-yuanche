@@ -3331,3 +3331,14 @@ PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.
 
 
 2026-12-30 训练继承玩家实证：.cache/building-training-carry-player-20261230/validation-summary-v1.json汇总261不同最终通过/271执行（10历史失败）及14Python静态。actual-v1/verification.json、9响应、progress终态passed及实际exit0；2旧任务/14645他账号直接行保持，间接他账号OperatorSkill补证见validation-summary。真实HTTP触发M1/M3并完整delta；QA获取/精二/材料/虚拟宿舍恢复，无AP填充，不等于原版/真实两小时。未计算文件SHA、下载校验、读取受保护体或运行新EXE。
+
+
+训练继承玩家4c53f7c/PR32/maincb39b55：本阶段public-checkpoint-player-v1有40最终对象/41成功响应、树/提交/分支/双父合并元数据，validation-sanitization-v1.json和索引39的attempt2证明精简摘要替代未引用QA响应对象，未称删除或下载恢复通过。261不同/271执行（10历史失败）和14Python静态、V077两提供者9游戏ASGI/153表/完整delta/冷恢复有据；原版与新EXE仍未验。
+
+
+2026-12-30 卫戍协议来源阶段启动：.cache/sentry-20261230/source-v1/summary.json与declarations.json。V077两季7/9模式/4版本/各4训练轮次，REA仅明文类型/字段，路由未证；不运行保护层解密/文件SHA工具。先接完整匹配来源与LOCAL准入，再接任务/协议；尚无可玩闭环。训练余11及全部目标仍ACTIVE。
+
+
+2026-12-30 卫戍协议赛季/模式与LOCAL训练来源已实现，仍无玩家闭环：不可变目录、完整地形/策略/领袖/角色引用、四轮候选及特殊准备、无奖励/不解锁策略条件、版本键/null原值和完整规范加载；GameData属性与通用导入预检已接。57不同新检查最终通过/58执行含1测试status属性错误修正保留，4Python静态无告警，无影响旧项0重跑。V077两季7/9模式、4版本条目、各4轮/3NPC及18明文类型/63字段已核；实际接受数据计划往返、开放边界、缺失地形通用导入拒绝及旧v10/153表冷启动保持，原源SQL未改。保存的fixed/1802694694两季均关闭，未自动改时或开放。路由未证、LOCAL会话/结算/记录、普通单人/多人实时及全部奖励未接；四个版本条目不等于恢复四份历史规则。0游戏请求/原版输入/新EXE；不执行保护层读取器，不计算文件SHA或做下载校验。训练余11、全部未完模式与完整交付仍ACTIVE。
+
+报告docs/sentry-source-2026-12-30.md；阶段.cache/sentry-20261230/validation-summary-v1.json。原样本KeyError:0和测试status_code错误均已核实修正，没有篡改表或补默认对象。源码历史将追加相对4c53f7c的增量，旧包/历史均保留；未进行下载校验或恢复。

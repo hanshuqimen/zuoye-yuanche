@@ -291,6 +291,10 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.campaigns import validate_campaigns
 
         validate_campaigns(tables)
+    if "activity_table" in tables:
+        from terralocal.server.gamedata.autochess import validate_table as validate_autochess
+
+        validate_autochess(tables["activity_table"], chars)
     if "roguelike_topic_table" in tables:
         from terralocal.server.gamedata.roguelike import validate_roguelike
 
@@ -476,6 +480,12 @@ class GameData:
         stage = self.table("stage_table")
         identity = self._accepted_snapshot.identity("stage_table", stage) if self._accepted_snapshot is not None else None
         return RetroCatalog(self.table("retro_table"), stage, self.table("activity_table"), base_identity=identity)
+
+    @cached_property
+    def autochess_catalog(self):
+        from terralocal.server.gamedata.autochess import catalog
+
+        return catalog(self)
 
     @cached_property
     def stage_catalog(self):
