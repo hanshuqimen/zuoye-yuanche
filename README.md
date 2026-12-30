@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `45d2b38`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `32b02b3`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1548,3 +1548,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sentry-initial-sync-2026-12-30.md) · [验证摘要](validation/autochess-initial-state-20261230.json)。
 
 [源码历史增量](history/source-updates-45d2b38.bundle)依赖已保留的9536efb检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 卫戍结果研究及回调字节核对
+
+源码32b02b3准备公开上传。卫戍正常结果明文调查7类型/40字段/114签名仍未证gameWin/finishRound到原族报文的映射，Windows GPL桥接候选未导入或当作Android封包。发现受控启动链仍算APK/回调/启动文件SHA，未执行启动。已改本地两回调为有界规范Base64及原始字节核对，保留临时写入/重命名/失败和8秒ADB边界。19不同合成检查最终通过/20用例尝试，1超长参数名引发2个setup/teardown错误，短名后只补失败项；2Python静态通过。0真实ADB/原版输入/游戏ASGI/实际GameData或SQL检查/新EXE；正常胜负仍501，APK及Bootstrap无散列准入待完成。无文件SHA/下载校验/保护层读取，完整模式及最终交付目标未完ACTIVE。
+
+[阶段范围](docs/sentry-result-observation-2026-12-30.md) · [验证摘要](validation/autochess-result-observation-20261230.json)。
+
+[源码历史增量](history/source-updates-32b02b3.bundle)依赖已保留的45d2b38检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

@@ -1,6 +1,8 @@
 """Frozen LDPlayer client transport. Never target the original instance 0."""
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -45,6 +47,7 @@ HOSTS = {"ak-conf.hypergryph.com", "ak-gs-gf.hypergryph.com", "ak-webview.hyperg
 MARKER = "TerraLocal isolated test routing"
 FILES = f"/sdcard/Android/data/{PACKAGE}/files"
 CA_MIRROR = "/data/local/tmp/terralocal-cacerts"
+CALLBACK_LIMIT = 64 * 1024
 
 
 @dataclass(frozen=True)
@@ -315,8 +318,33 @@ class AndroidTransport:
     def file_matches(self, name: str, path: Path) -> bool:
         if name not in {"terralocal-login.json", "terralocal-update.json"}:
             raise ClientConnectionError("INVALID_CLIENT_FILE", "客户端连接文件无效")
-        digest = self.command("shell", "sha256sum", f"{FILES}/{name}", probe=True) or ""
-        return digest.split()[:1] == [hashlib.sha256(path.read_bytes()).hexdigest()]
+        try:
+            with path.open("rb") as stream:
+                expected = stream.read(CALLBACK_LIMIT + 1)
+        except OSError:
+            return False
+        if not 0 < len(expected) <= CALLBACK_LIMIT:
+            return False
+        # These two filenames and the guest directory are fixed, so no caller
+        # input becomes shell syntax. Read only our local-server callbacks;
+        # neither a file digest nor official authentication is involved.
+        guest = f"{FILES}/{name}"
+        command = (f"test -r {guest} && test $(wc -c < {guest}) -le {CALLBACK_LIMIT} "
+                   f"&& base64 {guest}")
+        encoded = self.command("shell", command, probe=True)
+        maximum = 4 * ((CALLBACK_LIMIT + 2) // 3)
+        if (not isinstance(encoded, str) or not encoded.isascii()
+                or len(encoded) > maximum + maximum // 32 + 16):
+            return False
+        compact = encoded.replace("\r", "").replace("\n", "")
+        if not compact or len(compact) > maximum:
+            return False
+        try:
+            actual = base64.b64decode(compact, validate=True)
+        except (ValueError, binascii.Error):
+            return False
+        return (base64.b64encode(actual).decode("ascii") == compact
+                and len(actual) <= CALLBACK_LIMIT and actual == expected)
 
     def deliver(self, name: str, path: Path) -> None:
         if name not in {"terralocal-login.json", "terralocal-update.json"}:
