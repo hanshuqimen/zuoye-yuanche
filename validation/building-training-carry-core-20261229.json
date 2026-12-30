@@ -1,0 +1,1185 @@
+{
+  "passed": true,
+  "distinct_passed": 240,
+  "distinct_new_checks": 66,
+  "distinct_affected_prior_checks": 174,
+  "test_executions": 266,
+  "successful_test_executions": 266,
+  "failed_test_executions": 0,
+  "runs": [
+    {
+      "run": "checks-carry-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_training_carry_source.test_two_complete_sources_preserve_the_ordinary_catalog_identity_and_full_terms",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[0-86400-True-expected0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-86400-True-expected1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-0-True-expected2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-86400-False-expected3]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_other_unknown_active_conditions_are_rejected_even_when_a_carry_skill_is_available",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_two_active_carry_descriptions_require_an_independent_composition_rule",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[suffix]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[threshold-zero]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[immediate]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[targets]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[efficiency]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_source_and_export_are_immutable_and_have_explicit_qualification_bindings",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_an_orphan_carry_rule_has_no_provider_and_is_not_admitted",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_threshold_is_wall_assisting_seconds_not_progress_work_and_is_exact_at_the_fraction_boundary",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_one_charge_gives_next_lesson_initial_progress_and_each_lesson_can_earn_again",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_short_lessons_do_not_accumulate_into_a_future_charge",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_idle_finished_unassigned_and_explicitly_inactive_intervals_never_mint_charge",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_identical_assignment_and_level_update_preserve_charge_but_leaving_and_returning_do_not",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_replacing_either_provider_or_finished_learner_clears_the_future_charge",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_running_or_reused_job_cannot_spend_the_same_charge_twice_and_finish_requires_zero_work",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_serialization_restarts_mid_interval_and_after_charge_without_losing_exact_progress",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[schema]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[data]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[ordinary]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[source]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[extra]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[elapsed-type]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[noncanonical]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[elapsed-overflow]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[credit]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[credit-rule]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[phase]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[job]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[role]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[provider-phase]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[provider-rule]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[generation-type]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[starts-type]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[missing-lesson]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_invalid_versions_types_roles_and_credit_are_rejected_on_load[missing-pair]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_time_and_active_evidence_are_explicit_and_exact[-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_time_and_active_evidence_are_explicit_and_exact[True-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_time_and_active_evidence_are_explicit_and_exact[0.5-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_time_and_active_evidence_are_explicit_and_exact[1-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_time_and_active_evidence_are_explicit_and_exact[1-None]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_journal_replay_checks_results_beyond_merely_parsing_a_valid_shape",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_complete_plain_data_command_sequence_replays_after_every_checkpoint",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_unknown_or_partial_events_do_not_change_the_state[command0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_unknown_or_partial_events_do_not_change_the_state[command1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_unknown_or_partial_events_do_not_change_the_state[command2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_unknown_or_partial_events_do_not_change_the_state[command3]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_unknown_or_partial_events_do_not_change_the_state[command4]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry.test_direct_entrypoints_reject_wrong_objects_without_attribute_errors",
+          "passed": true
+        }
+      ],
+      "passed": 66,
+      "failed": 0
+    },
+    {
+      "run": "checks-source-v2",
+      "cases": [
+        {
+          "id": "tests.test_building_training_carry_source.test_two_complete_sources_preserve_the_ordinary_catalog_identity_and_full_terms",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[0-86400-True-expected0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-86400-True-expected1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-0-True-expected2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_qualification_AP_and_idle_do_not_turn_a_progress_grant_into_speed[2-86400-False-expected3]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[1-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[2-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-student]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-lord]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-sniper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_ordinary_quote_is_identical_when_no_carry_skill_is_active[3-caster]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_other_unknown_active_conditions_are_rejected_even_when_a_carry_skill_is_available",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_two_active_carry_descriptions_require_an_independent_composition_rule",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[suffix]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[threshold-zero]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[immediate]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[targets]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_incomplete_or_different_semantics_stay_unsupported_as_a_whole[efficiency]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_source_and_export_are_immutable_and_have_explicit_qualification_bindings",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_carry_source.test_an_orphan_carry_rule_has_no_provider_and_is_not_admitted",
+          "passed": true
+        }
+      ],
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "run": "checks-ordinary-v1",
+      "cases": [
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u5148\\u950b-PIONEER]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u8fd1\\u536b-WARRIOR]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u91cd\\u88c5-TANK]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u72d9\\u51fb-SNIPER]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u672f\\u5e08-CASTER]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u533b\\u7597-MEDIC]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u8f85\\u52a9-SUPPORT]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_all_professions_use_full_description_and_targets_instead_of_skill_id[\\u7279\\u79cd-SPECIAL]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_qualification_group_replaces_old_buff_and_separate_cost_group_adds[0-1-expected0-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_qualification_group_replaces_old_buff_and_separate_cost_group_adds[1-1-expected1-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_qualification_group_replaces_old_buff_and_separate_cost_group_adds[1-2-expected2-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_qualification_group_replaces_old_buff_and_separate_cost_group_adds[2-1-expected3-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_qualification_group_replaces_old_buff_and_separate_cost_group_adds[2-3-expected4-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_grade_only_rule_uses_requested_target_grade[1-expected0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_grade_only_rule_uses_requested_target_grade[2-expected1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_grade_only_rule_uses_requested_target_grade[3-expected2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_subclass_speed_requires_imported_branch_and_matching_profession[student-expected0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_subclass_speed_requires_imported_branch_and_matching_profession[lord-expected1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_subclass_speed_requires_imported_branch_and_matching_profession[sniper-expected2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_dual_profession_speed_does_not_narrow_separate_unconditional_morale_clause",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_explicit_cost_condition_is_separate_from_unconditional_assistant_bonus[student-3-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_explicit_cost_condition_is_separate_from_unconditional_assistant_bonus[student-2-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_explicit_cost_condition_is_separate_from_unconditional_assistant_bonus[sniper-3-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_idle_and_exact_fatigue_threshold_control_both_bonus_and_extra_cost[0-True-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_idle_and_exact_fatigue_threshold_control_both_bonus_and_extra_cost[10-True-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_idle_and_exact_fatigue_threshold_control_both_bonus_and_extra_cost[ap2-True-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_idle_and_exact_fatigue_threshold_control_both_bonus_and_extra_cost[3600-False-False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_absent_or_skillless_assistant_has_only_the_applicable_base_bonus",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_unknown_whole_skill_is_never_silently_ignored_for_mismatch_fatigue_or_idle[student-True-3600]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_unknown_whole_skill_is_never_silently_ignored_for_mismatch_fatigue_or_idle[caster-True-0]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_unknown_whole_skill_is_never_silently_ignored_for_mismatch_fatigue_or_idle[sniper-False-3600]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_partial_or_inconsistent_semantics_do_not_compile_to_a_plausible_base_speed[extra-clause]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_partial_or_inconsistent_semantics_do_not_compile_to_a_plausible_base_speed[efficiency]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_partial_or_inconsistent_semantics_do_not_compile_to_a_plausible_base_speed[target]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_partial_or_inconsistent_semantics_do_not_compile_to_a_plausible_base_speed[duplicate-target]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_partial_or_inconsistent_semantics_do_not_compile_to_a_plausible_base_speed[unmapped-branch]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_ambiguous_branch_name_and_cross_profession_reference_are_not_guessed",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_source_objects_are_immutable_detached_and_preserve_staff_identity",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_missing_or_mismatched_training_source_fails_admission[version]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_missing_or_mismatched_training_source_fails_admission[basic-bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_missing_or_mismatched_training_source_fails_admission[basic-negative]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_missing_or_mismatched_training_source_fails_admission[missing-basic]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member0-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member1-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member2-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member3-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member4-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member5-student-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member6-missing-1-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member7-student-True-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member8-student-4-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_quote_rejects_boolean_float_foreign_or_out_of_range_inputs[member9-student-1-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_universal_targets_must_be_the_complete_distinct_profession_set",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_stale_staff_catalog_cannot_hide_changed_training_source",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_malformed_trainee_identity_never_becomes_a_default_profession[profession-None]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_malformed_trainee_identity_never_becomes_a_default_profession[subProfessionId-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_skills.test_duplicate_active_skill_sources_cannot_double_the_effect",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_completion_charges_only_working_time_and_preserves_inputs",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_without_assistant_work_continues_at_one_and_has_no_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_fatigue_and_zero_are_distinct_boundaries_before_training_finishes",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_additional_cost_stops_at_fatigue_but_base_cost_continues",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_zero_base_rate_keeps_threshold_balance_after_extra_cost_turns_off",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_inactive_plan_consumes_no_AP_even_over_long_offline_time",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_fractional_completion_and_fatigue_do_not_round_or_gain_work",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_split_observations_are_equivalent_without_restarting_progress_or_restoring_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_replacing_assistant_and_external_base_rate_preserves_completed_work",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[remaining_work-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[remaining_work-0.5]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[remaining_work--1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[seconds-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[seconds--1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[seconds-0.5]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[base_ap_rate-True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[base_ap_rate-0.5]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_invalid_time_or_base_rate_is_rejected[base_ap_rate-1]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_absent_assistant_cannot_consume_a_fabricated_AP_balance",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_math.test_late_zero_horizon_validates_identity_without_advancing_or_mutating",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_completion_stops_assistant_AP_while_trainee_AP_and_inputs_stay_unchanged",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_no_assistant_preserves_standard_work_and_never_drains_the_trainee",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_idle_assistant_is_supported_without_inventing_work_or_consuming_AP[None]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_idle_assistant_is_supported_without_inventing_work_or_consuming_AP[2]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_completed_item_does_not_emit_another_completion_on_later_observation",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_assistant_fatigue_zero_and_completion_have_independent_boundaries",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_simultaneous_fatigue_and_completion_stop_cost_at_the_same_endpoint",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_extra_cost_turns_off_at_fatigue_and_never_charges_the_learner",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_control_fatigue_recomposes_the_assistant_rate_inside_one_offline_interval",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_factory_capacity_and_training_completion_share_two_distinct_fractional_cuts",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_trade_keeps_running_after_training_stops_without_resetting_order_choices",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_split_observations_preserve_fractional_work_and_complete_AP_frame",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_mid_plan_assistant_change_uses_remaining_work_and_preserves_the_old_AP_balance",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_legacy_clocks_and_composer_refuse_unbound_assistant_even_with_no_skill",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_unknown_complete_assistant_skill_is_rejected_even_when_no_training_runs[False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_unknown_complete_assistant_skill_is_rejected_even_when_no_training_runs[True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[trainer]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[trainee]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[same]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[slot]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[no-trainee]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[negative]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[float]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[over-duration]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[skill-bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[initial]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[room-level]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[phase]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[bool-phase]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[bool-level]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_bad_positions_work_or_qualification_never_execute_a_partial_clock[extra-qualification]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_changed_training_data_identity_is_refused_before_AP_or_progress",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_helper_ap_at_zero_still_allows_baseline_training_and_preserves_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_untyped_station_dictionary_cannot_bypass_source_validation",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_training_shares_office_meeting_factory_and_power_clock_without_double_charging_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_clock.test_training_assistant_and_positive_R6_control_recovery_share_one_frame",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_v9_context_is_canonical_without_changing_legacy_catalog_or_underlying_shape",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_serialized_remaining_work_and_complete_frame_continue_exactly_across_observations",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_details_and_projection_use_one_completion_boundary_and_no_idle_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_qualification_rebind_preserves_paid_work_and_changes_only_explicit_skill_members",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_running_plan_cannot_rebind_to_an_upgraded_room_mid_interval",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_idle_training_room_can_rebind_to_its_actual_new_level_without_work_or_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[version]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[data]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[skills]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[standard]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[missing]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[extra]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[room-bool]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[room-zero]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[station-extra]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[station-version]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[slot]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[helper-int]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[helper-leading-zero]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[same-role]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[work-extra]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[work-missing]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[boolean-numerator]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[float-numerator]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[negative-numerator]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[zero-denominator]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[noncanonical-fraction]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_invalid_or_downgraded_sources_are_rejected_as_whole_contexts[over-duration]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_projection_cannot_reset_work_change_roles_or_create_a_new_job[more-work]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_projection_cannot_reset_work_change_roles_or_create_a_new_job[different-skill]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_projection_cannot_reset_work_change_roles_or_create_a_new_job[different-helper]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_projection_cannot_reset_work_change_roles_or_create_a_new_job[missing]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_projection_cannot_reset_work_change_roles_or_create_a_new_job[new-job]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_role_removal_requires_an_explicit_source_transition_instead_of_silent_rebind",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_null_training_context_cannot_masquerade_as_legacy_inputs",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_state.test_idle_binding_stores_source_and_roles_without_inventing_balances",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_paid_training_helper_progress_completion_and_retry_use_one_source",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_mid_job_helper_change_preserves_paid_work_and_original_start_event",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_training_and_ordinary_rooms_release_the_same_operator_in_both_directions",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[0-260]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_empty_or_exhausted_helper_AP_has_a_real_deadline_and_no_learner_drain[100-230]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_live_legacy_job_is_adopted_at_remaining_work_without_another_payment",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_all_three_paid_masteries_keep_their_distinct_material_sources",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_concurrent_start_has_only_one_payment_and_one_job[False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[start]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_late_failure_rolls_back_materials_AP_job_versions_events_and_receipt[complete]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_unsupported_idle_helper_is_rejected_without_adopting_or_refilling_AP",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_readonly_view_never_completes_and_backwards_clock_never_advances_the_job",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_insufficient_materials_do_not_leave_a_job_or_payment_source",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_foreign_owned_operator_cannot_enter_either_training_role",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player.test_no_existing_AP_source_never_creates_a_maximum_balance",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[False]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_paid_work_AP_and_whole_user_survive_cold_or_new_local_SQL_copy[True]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[deadline]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[placement]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[work]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[event]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_corrupt_assistant_player_save_refuses_before_startup_can_repair_any_row[removed_consumer]",
+          "passed": true
+        },
+        {
+          "id": "tests.test_building_training_assist_player_recovery.test_completed_source_and_old_start_receipt_survive_cold_start",
+          "passed": true
+        }
+      ],
+      "passed": 174,
+      "failed": 0
+    }
+  ],
+  "repeat_reason": "26 source checks repeated after separating complete carry offer schema from the ordinary rate component",
+  "ruff_files": 7,
+  "ruff_passed": true,
+  "actual_source": {
+    "passed": true,
+    "ordinary_catalog_identity_matches_saved_v9": true,
+    "ordinary_rules": 95,
+    "ordinary_unsupported": 13,
+    "independent_carry_sources": 2,
+    "matrix": {
+      "ordinary_same": 2428,
+      "new_carry": 4,
+      "still_rejected": 40
+    },
+    "flows": [
+      {
+        "provider": "char_4009_irene",
+        "rule_id": "train_spd_reduceTime[000]",
+        "speed": "21/20",
+        "first_two_qualified_wall_times": [
+          {
+            "numerator": 192000,
+            "denominator": 7
+          },
+          {
+            "numerator": 192000,
+            "denominator": 7
+          }
+        ],
+        "third_standard_work": 86400,
+        "third_initial_credit": 43200,
+        "detachment_preserves_credit": true,
+        "JSON_roundtrip_preserved": true
+      },
+      {
+        "provider": "char_4133_logos",
+        "rule_id": "train_spd_reduceTime[001]",
+        "speed": "27/20",
+        "first_two_qualified_wall_times": [
+          {
+            "numerator": 64000,
+            "denominator": 3
+          },
+          {
+            "numerator": 64000,
+            "denominator": 3
+          }
+        ],
+        "third_standard_work": 86400,
+        "third_initial_credit": 43200,
+        "detachment_preserves_credit": true,
+        "JSON_roundtrip_preserved": true
+      }
+    ],
+    "source_SQL_153_tables_unchanged": true,
+    "scope": "Source and pure model only. Provider E2/full constant AP/role IDs and active intervals are explicit QA; no ownership, payment, fatigue/joint clock or player persistence acceptance",
+    "player_support_enabled": false,
+    "new_game_requests": 0,
+    "new_native_inputs": 0,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "protected_body_read": false,
+    "full_goal_complete": false
+  },
+  "carry_sources_compiled": 2,
+  "carry_core_implemented": true,
+  "ordinary_rules": 95,
+  "ordinary_unsupported": 13,
+  "player_support_enabled": false,
+  "joint_clock_integration": false,
+  "paid_job_journal_integration": false,
+  "SQLite_persistence_integration": false,
+  "protocol_sync_integration": false,
+  "native_client_acceptance": false,
+  "API_performance_verified": false,
+  "new_exe": false,
+  "schema": "0087_building_training_assist unchanged",
+  "tables": 153,
+  "global_fixed_rules_supported": 216,
+  "global_fixed_rules_uncompiled": 539,
+  "workshop_fixed_rules": 82,
+  "workshop_fixed_rules_uncompiled": 23,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_body_read": false,
+  "full_goal_complete": false,
+  "source_commit": "6992962a94d6ce1dc9585a4b60321147e0334503",
+  "old_exe_schema": "0042_squad_templates"
+}
