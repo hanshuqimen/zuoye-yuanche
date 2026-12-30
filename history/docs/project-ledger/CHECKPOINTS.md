@@ -1012,3 +1012,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 加工历史前缀：source d597d6a2a2e2773a16b51f813cf0fec36d1334bb，public main 17f95acd7c6376048895247bc0b3084431012b9b，tree ac3a0ede4c7a15ecdef36154a7f4e7c4bb915b93，checkpoint 44b5aa4124063a26471f9cb742300cfe5dc40747，PR #30。27实际上传响应/1942自有文件/605提交；回执.cache/building-workshop-prefix-20261229/public-checkpoint-prefix-v1/publication-result.json，无下载/恢复或文件SHA。
+
+
+2026-12-30 训练继承来源/纯核心：source 6992962a94d6ce1dc9585a4b60321147e0334503；public main 28b3fe8f10c8c54ecd87d2b8df9322de2c95d5cd；tree 8284e9a2889fe09c740039ff18b66201270efe16；checkpoint 387d82c3171401541082c368839e7b99b6ed0a28；[PR #31](https://github.com/hanshuqimen/zuoye-yuanche/pull/31)。30次实际成功上传/1952自有文件/606源码提交；回执.cache/building-training-special-20261229/public-checkpoint-carry-core-v1/publication-result.json，upload-latest已更新，旧指针另存；无文件SHA/下载校验/恢复，readback_verified=false。

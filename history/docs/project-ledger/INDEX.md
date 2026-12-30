@@ -2497,3 +2497,15 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 训练继承来源/纯核心：[报告](../building-training-special-2026-12-29.md)，validation-core-v1.json。240不同检查，普通95/13身份保持；2独立来源与规范状态/重放已验，玩家时间轴/付费/保存/同步未接。
+
+
+2026-12-30：[全系统当前汇总](../function-summary-2026-12-30.md)区分已有源码、未完玩法、原版与EXE。训练继承来源/纯核心6992962/PR31/main28b3fe8，240不同检查与153表保持；玩家链仍未接，报告见[训练特殊规则](../building-training-special-2026-12-29.md)。
+
+
+2026-12-30 训练继承玩家接线开发中：新增v10/消费者v2、保留旧95/v9。首次补丁上下文拒绝且未写入，已核Git并拆分修正；阶段.cache/building-training-carry-player-20261230，未验证不记完成，完整目标ACTIVE。
+
+
+2026-12-30 训练继承玩家组件：27新232受影响旧共259不同最终通过/269执行，10历史失败修正保留，14Python静态无告警；.cache/building-training-carry-player-20261230/component-checks-v1.json及[报告](../building-training-carry-player-2026-12-30.md)。实际V077运行未终态，不冒称已过；SQLite约束/付费格式/完整组合消费者/错误码的失败均记录。完整目标ACTIVE。
+
+
+2026-12-30 训练继承后台玩家：[完整报告](../building-training-carry-player-2026-12-30.md)。261不同/271执行、9实际游戏ASGI/153表/冷恢复；.cache/building-training-carry-player-20261230/validation-summary-v1.json。两条后台/余11未完，原版显示及成熟交付仍待验。

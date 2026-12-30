@@ -132,9 +132,12 @@ def _validated(data, room, jobs, get, skill_get, legacy_rooms, assignments):
         expected["room_definition_hash"] = fingerprint(job_room)
         paid = get(m.TrainingAssistJob, job.id)
         if paid is not None and paid.mode == 'NEW':
-            from terralocal.server.domain.building_training_journal import JOB_SCHEMA
+            from terralocal.server.domain.building_training_journal import job_schema
 
-            expected['assistance'] = {'schema': JOB_SCHEMA, 'source_version_id': paid.version_id,
+            version = get(m.TrainingAssistVersion, paid.version_id)
+            if version is None:
+                raise _bad()
+            expected['assistance'] = {'schema': job_schema(version.definition['context']), 'source_version_id': paid.version_id,
                 'initial_due_at': paid.initial_due_at}
         if (job.skill_id != expected["skill_id"] or _int(job.target_level, 1, 3) != expected["target_level"]
                 or job.target_level > job_room["specialization_limit"] or not same_json_value(job.definition, expected)

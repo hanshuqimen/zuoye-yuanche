@@ -17,6 +17,7 @@ HIRE_TRAJECTORY_SCHEMA = 'building-production-morale-v6'
 MEETING_TRAJECTORY_SCHEMA = 'building-production-morale-v7'
 WORKSHOP_TRAJECTORY_SCHEMA = 'building-production-morale-v8'
 TRAINING_TRAJECTORY_SCHEMA = 'building-production-morale-v9'
+TRAINING_CARRY_TRAJECTORY_SCHEMA = 'building-production-morale-v10'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -25,7 +26,8 @@ POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-z
 def is_joint(definition):
     return type(definition) is dict and definition.get('schema') in {
         TRAJECTORY_SCHEMA, TRADING_TRAJECTORY_SCHEMA, SKILL_TRAJECTORY_SCHEMA, POWER_TRAJECTORY_SCHEMA,
-        HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA, WORKSHOP_TRAJECTORY_SCHEMA, TRAINING_TRAJECTORY_SCHEMA}
+        HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA, WORKSHOP_TRAJECTORY_SCHEMA, TRAINING_TRAJECTORY_SCHEMA,
+        TRAINING_CARRY_TRAJECTORY_SCHEMA}
 
 
 def is_meeting(state):
@@ -73,6 +75,8 @@ def descriptor(state):
             raise _bad()
         underlying = {key: value for key, value in state.items() if key != 'training_context'}
         _, policy = descriptor(underlying)
+        if training.carry_enabled(state):
+            return TRAINING_CARRY_TRAJECTORY_SCHEMA, {**policy, 'training_consumer': dict(training.CARRY_POLICY)}
         return TRAINING_TRAJECTORY_SCHEMA, {**policy, 'training_consumer': dict(training.POLICY)}
     if workshop.enabled(state):
         if not is_skilled(state):

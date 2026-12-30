@@ -7,11 +7,14 @@ or update a saved skill. Those require separate version-bound transactions.
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from terralocal.server.domain import building_training_carry as carry
+from terralocal.server.domain.building_training_carry import State as CarryState
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.building_training import catalog as training_catalog
 from terralocal.server.gamedata.building_training_skills import ratio
 
 SCHEMA = "building-training-joint-work-v1"
+CARRY_SCHEMA = "building-training-joint-work-v2"
 
 
 def bad(message="训练共同时间轴的位置、工作量或技能来源不匹配"):
@@ -35,10 +38,14 @@ class Station:
     trainer_id: str | None
     trainee_id: str | None
     work: Work | None
+    carry: CarryState | None = None
 
-    def definition(self):
-        return {"schema": SCHEMA, "slot_id": self.slot_id, "trainer_id": self.trainer_id,
+    def definition(self, *, data=None):
+        result = {"schema": SCHEMA, "slot_id": self.slot_id, "trainer_id": self.trainer_id,
             "trainee_id": self.trainee_id, "work": self.work.definition() if self.work is not None else None}
+        if self.carry is not None:
+            result.update(schema=CARRY_SCHEMA, carry=carry.pack(carry_source(data), self.carry))
+        return result
 
 
 def _ident(value):
@@ -54,6 +61,59 @@ def source(data):
     if result is None:
         raise DomainError("BUILDING_TRAINING_SOURCE_REQUIRED", "训练共同时间轴缺少独立技能目录", 501)
     return result
+
+
+def carry_source(data):
+    result = getattr(data, "building_training_carry_catalog", None)
+    if result is None or result.ordinary.hash != source(data).hash:
+        raise DomainError("BUILDING_TRAINING_CARRY_SOURCE", "训练继承需要同版独立完整技能来源", 501)
+    return result
+
+
+def pair(data, station, members):
+    catalog = carry_source(data)
+    if station.trainer_id is None or station.trainee_id is None:
+        return None
+    member = members[station.trainer_id]
+    _, rule = catalog.active_buffs(**member)
+    return (carry.Pair(station.slot_id, station.trainer_id, station.trainee_id,
+        member["char_id"], member["phase"], member["level"], rule) if rule is not None else None)
+
+
+def relocate(data, station, trainer_id, trainee_id, members):
+    updated = replace(station, trainer_id=trainer_id, trainee_id=trainee_id)
+    if station.carry is not None:
+        updated = replace(updated, carry=carry.rebind(carry_source(data), station.carry, pair(data, updated, members)))
+    return updated
+
+
+def enable_carry(data, station, members, *, job_id=None):
+    """Explicit adoption starts at zero; old elapsed time is never backfilled."""
+    if station.carry is not None:
+        raise bad("训练继承消费者已经启用")
+    catalog = carry_source(data)
+    meter = carry.rebind(catalog, carry.State(), pair(data, station, members))
+    if station.work is not None:
+        raw = standard(data).skill(members[station.trainee_id]["char_id"],
+            station.work.skill_index, station.work.initial_level)
+        meter = carry.begin(catalog, meter, carry.Lesson(job_id, station.trainee_id, Fraction(raw["duration"])))
+        if station.work.remaining_work == 0:
+            meter = carry.finish(catalog, meter, job_id, remaining_work=0)
+    elif job_id is not None:
+        raise bad()
+    return replace(station, carry=meter)
+
+
+def begin(data, station, *, job_id, skill_index, initial_level, standard_work):
+    if station.work is not None:
+        raise bad("训练计划未关闭，不能重复开训")
+    meter = station.carry
+    credit = Fraction(0)
+    if meter is not None:
+        meter = carry.begin(carry_source(data), meter,
+            carry.Lesson(job_id, station.trainee_id, Fraction(standard_work)))
+        credit = meter.initial_credit
+    return replace(station, work=Work(skill_index, initial_level, Fraction(standard_work) - credit), carry=meter)
 
 
 def standard(data):
@@ -84,9 +144,18 @@ def bind(data, station, members, room_level):
             or skills.tired_threshold != morale.tired_threshold):
         raise DomainError("BUILDING_TRAINING_CLOCK_SOURCE", "训练和心情不是同版来源", 503)
     if station.trainer_id is not None:
-        skills.active_buffs(**members[station.trainer_id])
+        if station.carry is None:
+            skills.active_buffs(**members[station.trainer_id])
+        else:
+            carry_source(data).active_buffs(**members[station.trainer_id])
+    if station.carry is not None:
+        carry.validate(carry_source(data), station.carry)
+        if station.carry.pair != pair(data, station, members):
+            raise bad("训练继承累计没有绑定当前双方及完整资格")
     room = standard(data).room(station.slot_id, room_level)
     if station.work is None:
+        if station.carry is not None and station.carry.phase == "RUNNING":
+            raise bad()
         return station
     if type(station.work) is not Work or station.trainee_id is None:
         raise bad()
@@ -103,6 +172,13 @@ def bind(data, station, members, room_level):
     if (qualification["phase"] < 2
             or (qualification["phase"], qualification["level"]) < (phase, condition["level"])):
         raise bad("学员未达到匹配的精英二专精资格")
+    if station.carry is not None:
+        meter = station.carry
+        if (meter.lesson is None or meter.lesson.trainee_id != station.trainee_id
+                or meter.lesson.standard_work != definition["duration"]
+                or meter.phase != ("RUNNING" if work.remaining_work else "FINISHED")
+                or work.remaining_work + meter.initial_credit > definition["duration"]):
+            raise bad("训练继承的任务、初始工作量或完成状态不匹配")
     return replace(station, work=replace(work, remaining_work=Fraction(work.remaining_work)))
 
 
@@ -142,8 +218,12 @@ def terms(data, frame, qualifications, station):
     if station.trainer_id is not None:
         worker = frame["workers"][station.trainer_id]
         member = {"char_id": worker["char_id"], **qualifications[station.trainer_id], "ap": worker["ap"]}
-    return source(data).quote(member, trainee_char_id=frame["workers"][station.trainee_id]["char_id"],
+    catalog = carry_source(data) if station.carry is not None else source(data)
+    quoted = catalog.quote(member, trainee_char_id=frame["workers"][station.trainee_id]["char_id"],
         target_level=station.work.initial_level + 1, running=running(station))
+    # Only the rate component belongs here; the bound carry consumer owns the
+    # wall-time meter and the one-time initial credit at the next START.
+    return quoted.ordinary_terms if station.carry is not None else quoted
 
 
 def rates(data, station, quote, base_rates):
@@ -153,10 +233,16 @@ def rates(data, station, quote, base_rates):
     return result
 
 
-def advance(station, duration, quote):
+def advance(station, duration, quote, *, data=None):
     if not running(station):
         return station
     remaining = station.work.remaining_work - duration * quote.speed
     if remaining < 0:
         raise DomainError("BUILDING_TRAINING_CLOCK_BOUNDARY", "训练工作量越过完成边界", 503)
-    return replace(station, work=replace(station.work, remaining_work=remaining))
+    meter = station.carry
+    if meter is not None:
+        catalog = carry_source(data)
+        meter = carry.advance(catalog, meter, duration, assisting=quote.effective)
+        if remaining == 0:
+            meter = carry.finish(catalog, meter, meter.lesson.job_id, remaining_work=remaining)
+    return replace(station, work=replace(station.work, remaining_work=remaining), carry=meter)

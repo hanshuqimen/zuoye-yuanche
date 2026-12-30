@@ -170,11 +170,12 @@ def unpack(data, value):
 
 
 def with_members(data, value, members):
-    base, _ = unpack(data, value)
+    base, before = unpack(data, value)
     binding = context(data, members)
     instant = workshop.rebind(data, _workshop(value), binding['qualifications']) if workshop.enabled(value) else None
     return pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
-        meeting_context=_meeting(value), workshop_context=instant, training_context=_training(value))
+        meeting_context=_meeting(value), workshop_context=instant,
+        training_context=training.with_members(data, _training(value), before['qualifications'], binding['qualifications']))
 
 
 def _inputs(data, frame, value):

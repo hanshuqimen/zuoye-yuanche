@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "distinct_passed": 261,
+  "new_distinct": 29,
+  "affected_distinct": 232,
+  "test_executions": 271,
+  "historical_failures": 10,
+  "runs": [
+    {
+      "name": "clock-v1",
+      "executions": 13,
+      "failures": 5
+    },
+    {
+      "name": "clock-v2",
+      "executions": 5,
+      "failures": 0
+    },
+    {
+      "name": "player-v1",
+      "executions": 2,
+      "failures": 2
+    },
+    {
+      "name": "player-v2",
+      "executions": 2,
+      "failures": 2
+    },
+    {
+      "name": "player-v3",
+      "executions": 6,
+      "failures": 0
+    },
+    {
+      "name": "recovery-v1",
+      "executions": 6,
+      "failures": 0
+    },
+    {
+      "name": "recovery-v2",
+      "executions": 2,
+      "failures": 0
+    },
+    {
+      "name": "affected-v1",
+      "executions": 232,
+      "failures": 1
+    },
+    {
+      "name": "affected-v2",
+      "executions": 1,
+      "failures": 0
+    },
+    {
+      "name": "concurrent-v1",
+      "executions": 2,
+      "failures": 0
+    }
+  ],
+  "ruff_files": 14,
+  "ruff_passed": true,
+  "ruff_method": "14-file v2 plus one changed test file v3; unaffected checks not repeated",
+  "actual_data": {
+    "passed": true,
+    "matched_version": "V077/77.6.0 existing accepted snapshot",
+    "account_id": 94,
+    "providers": {
+      "char_4009_irene": 541,
+      "char_4133_logos": 542
+    },
+    "game_requests": 9,
+    "calls": [
+      {
+        "name": "rest-providers",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "assign-Irene",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "start-M1",
+        "route": "upgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "complete-M1",
+        "route": "completeUpgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "M3-fault",
+        "route": "upgradeSpecialization",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "name": "start-M3",
+        "route": "upgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "switch-Logos",
+        "route": "assignChar",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "complete-M3",
+        "route": "completeUpgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      },
+      {
+        "name": "Logos-start-M2",
+        "route": "upgradeSpecialization",
+        "status": 200,
+        "expected": 200,
+        "actual_HTTP_before_after_full_delta": true
+      }
+    ],
+    "tables": 153,
+    "old_jobs_preserved": 2,
+    "both_carry_rules_player_sources": true,
+    "HTTP_triggered_M1_and_M3_completion": true,
+    "full_materials_paid_once_per_start": true,
+    "Irene_43200_and_Logos_28800_initial_work": true,
+    "handoff_preserves_paid_source_and_initial_credit": true,
+    "full_153_tables_late_fault_rollback": true,
+    "whole_user_and_all_tables_cold_and_local_SQL_copy": true,
+    "other_account_rows_preserved": 14645,
+    "source_SQL_153_tables_unchanged": true,
+    "AP_refilled": false,
+    "AP_source": "Ordinary dorm recovery, virtual time",
+    "qa": "Provider acquisition/E2/material funding and virtual time are explicit; not natural growth or real-time play",
+    "file_sha_computed": false,
+    "download_verification": false,
+    "native_acceptance": false,
+    "new_exe": false,
+    "full_goal_complete": false,
+    "other_account_operator_skill_rows_preserved": 499
+  },
+  "actual_data_complete": true,
+  "actual_exit_code": 0,
+  "player_support_enabled": true,
+  "player_support_scope": "Two carry rules, versioned backend transactions and shared clock",
+  "ordinary_training_catalog_rules": 95,
+  "ordinary_training_catalog_uncompiled": 13,
+  "training_carry_backend_rules": 2,
+  "other_special_training_player_rules_pending": 11,
+  "global_fixed_rules_supported": 216,
+  "global_fixed_rules_uncompiled": 539,
+  "workshop_fixed_rules": 82,
+  "workshop_fixed_rules_uncompiled": 23,
+  "schema": "0087_building_training_assist",
+  "tables": 153,
+  "old_exe_schema": "0042_squad_templates",
+  "native_client_acceptance": false,
+  "native_reduceTimeBd_count_semantics_verified": false,
+  "training_fatigue_policy_native_verified": false,
+  "API_performance_verified": false,
+  "new_exe": false,
+  "full_goal_complete": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "protected_body_read": false,
+  "recorded_at": "2026-12-30T00:56:55.285851+00:00",
+  "source_commit": "4c53f7ceddda406641ad918f17ad4eaafe1ef9a1",
+  "publication_scope": "Validation counts and conclusions only; QA response envelopes and saves excluded"
+}

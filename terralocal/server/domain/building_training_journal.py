@@ -9,6 +9,7 @@ import json
 import sqlite3
 import uuid
 from contextlib import closing
+from dataclasses import replace
 from types import SimpleNamespace
 
 from terralocal.server.domain import building_production_state as production
@@ -21,8 +22,10 @@ from terralocal.server.json_values import same_json_value
 from terralocal.server.persistence import models as m
 
 SCHEMA = "building-training-player-boundary-v1"
+CARRY_BOUNDARY_SCHEMA = "building-training-player-boundary-v2"
 BINDING_SCHEMA = "building-training-placement-v1"
 JOB_SCHEMA = "building-training-paid-work-v1"
+CARRY_JOB_SCHEMA = "building-training-paid-work-v2"
 EVENT = "TrainingAssistVersionAppended"
 ORIGINS = {"ADOPT", "ASSIGN", "START", "COMPLETE"}
 MAX_TIME = 253_402_300_799
@@ -81,10 +84,17 @@ def payload(row):
         "origin": row.origin, "definition_hash": row.definition_hash}
 
 
-def definition(before_id, after_id, context, *, trainer_id, trainee_id, job_id, room_definition_hash):
-    return {"schema": SCHEMA, "before_morale_id": _uuid(before_id), "after_morale_id": _uuid(after_id),
+def definition(before_id, after_id, context, *, trainer_id, trainee_id, job_id, room_definition_hash, operation=None):
+    result = {"schema": SCHEMA, "before_morale_id": _uuid(before_id), "after_morale_id": _uuid(after_id),
         "slot_id": context["station"]["slot_id"], "trainer_id": trainer_id, "trainee_id": trainee_id,
         "job_id": job_id, "room_definition_hash": room_definition_hash, "context": copy.deepcopy(context)}
+    if context["schema"] == state.CARRY_SCHEMA:
+        result.update(schema=CARRY_BOUNDARY_SCHEMA, operation=operation)
+    return result
+
+
+def operation(row):
+    return row.definition["operation"] if row.definition["schema"] == CARRY_BOUNDARY_SCHEMA else row.origin
 
 
 def validate_version(data, row, get):
@@ -95,10 +105,23 @@ def validate_version(data, row, get):
     if row.previous_id is not None:
         _uuid(row.previous_id)
     value = row.definition
-    if (row.origin not in ORIGINS or type(value) is not dict or set(value) != {
+    carrying = type(value) is dict and value.get("schema") == CARRY_BOUNDARY_SCHEMA
+    keys = {
             "schema", "before_morale_id", "after_morale_id", "slot_id", "trainer_id", "trainee_id",
-            "job_id", "room_definition_hash", "context"} or value["schema"] != SCHEMA
+            "job_id", "room_definition_hash", "context"} | ({"operation"} if carrying else set())
+    if (row.origin not in ORIGINS or type(value) is not dict or set(value) != keys
+            or value["schema"] != (CARRY_BOUNDARY_SCHEMA if carrying else SCHEMA)
             or row.definition_hash != fingerprint(value)):
+        raise bad()
+    if type(value["context"]) is not dict:
+        raise bad()
+    if carrying:
+        action = value["operation"]
+        if (type(action) is not str or action not in {"ENABLE_CARRY", "ASSIGN", "START", "COMPLETE"}
+                or row.origin != ("ASSIGN" if action == "ENABLE_CARRY" else action)
+                or value["context"].get("schema") != state.CARRY_SCHEMA):
+            raise bad()
+    elif value["context"].get("schema") == state.CARRY_SCHEMA:
         raise bad()
     owner = get(m.Account, row.account_id)
     if owner is None or owner.uid != row.uid or row.data_hash != clock.standard(data).data_hash:
@@ -116,12 +139,14 @@ def validate_version(data, row, get):
     context = value["context"]
     members = after.definition["production"]["skill_context"]["qualifications"]
     canonical = state.bindings(data, context, members)
-    station = state._station(canonical["station"])
+    station = state._station(canonical["station"], data=data)
     if (station.slot_id != value["slot_id"] or station.trainer_id != (
             str(value["trainer_id"]) if value["trainer_id"] is not None else None)
             or station.trainee_id != (str(value["trainee_id"]) if value["trainee_id"] is not None else None)
             or (station.work is None) != (value["job_id"] is None)
             or not same_json_value(context, after.definition["production"]["training_context"])):
+        raise bad()
+    if station.carry is not None and station.work is not None and station.carry.lesson.job_id != value["job_id"]:
         raise bad()
     for ident in positions(binding(row)):
         op = get(m.Operator, int(ident))
@@ -157,17 +182,26 @@ def validate_version(data, row, get):
     return before, after, station
 
 
+def job_schema(context):
+    if type(context) is not dict or context.get("schema") not in {state.SCHEMA, state.CARRY_SCHEMA}:
+        raise bad()
+    return CARRY_JOB_SCHEMA if context["schema"] == state.CARRY_SCHEMA else JOB_SCHEMA
+
+
 def job_definition(data, job, version, *, mode, initial_due_at):
     if mode not in {"NEW", "LEGACY"}:
         raise bad()
-    station = state._station(version.definition["context"]["station"])
+    station = state._station(version.definition["context"]["station"], data=data)
     if station.work is None:
         raise bad()
-    return {"schema": JOB_SCHEMA, "data_hash": job.data_hash, "job_id": job.id,
+    result = {"schema": job_schema(version.definition["context"]), "data_hash": job.data_hash, "job_id": job.id,
         "job_definition_hash": job.definition_hash, "source_version_id": version.id, "mode": mode,
         "adopted_at": version.observed_at, "initial_due_at": initial_due_at,
         "training_catalog_hash": clock.standard(data).hash,
         "initial_work": station.work.definition()}
+    if station.carry is not None:
+        result["carry"] = copy.deepcopy(version.definition["context"]["station"]["carry"])
+    return result
 
 
 def validate_job(data, row, job, get):
@@ -185,7 +219,9 @@ def validate_job(data, row, job, get):
         raise bad()
     _int(row.adopted_at, job.started_at)
     _int(row.initial_due_at, row.adopted_at + 1)
-    work = state._station(version.definition["context"]["station"]).work
+    station = state._station(version.definition["context"]["station"], data=data)
+    work = station.work
+    paid_schema = job_schema(version.definition["context"])
     source = clock.standard(data).skill(job.char_id, job.skill_index, job.initial_level)
     expected_job = copy.deepcopy(source)
     expected_job["room_definition_hash"] = version.definition["room_definition_hash"]
@@ -198,7 +234,7 @@ def validate_job(data, row, job, get):
             raise bad()
         expected_job["building_version_id"] = job.definition["building_version_id"]
     if row.mode == "NEW":
-        expected_job["assistance"] = {"schema": JOB_SCHEMA, "source_version_id": row.version_id,
+        expected_job["assistance"] = {"schema": paid_schema, "source_version_id": row.version_id,
             "initial_due_at": row.initial_due_at}
     if (work.skill_index != job.skill_index or work.initial_level != job.initial_level
             or job.target_level != source["target_level"] or job.skill_id != source["skill_id"]
@@ -210,8 +246,9 @@ def validate_job(data, row, job, get):
                 or work.remaining_work != row.initial_due_at - row.adopted_at):
             raise bad()
     elif (version.origin != "START" or row.adopted_at != job.started_at
-            or work.remaining_work != source["duration"] or not same_json_value(job.definition.get("assistance"), {
-                "schema": JOB_SCHEMA, "source_version_id": row.version_id, "initial_due_at": row.initial_due_at})):
+            or work.remaining_work != source["duration"] - (station.carry.initial_credit if station.carry is not None else 0)
+            or not same_json_value(job.definition.get("assistance"), {
+                "schema": paid_schema, "source_version_id": row.version_id, "initial_due_at": row.initial_due_at})):
         raise bad()
     elif row.initial_due_at != deadline(data, get(m.BuildingMoraleVersion, version.definition["after_morale_id"])):
         raise bad()
@@ -223,7 +260,7 @@ def deadline(data, morale_version):
     from terralocal.server.domain.building_morale import _unpack
 
     value = morale_version.definition
-    work = state._station(value["production"]["training_context"]["station"]).work
+    work = state._station(value["production"]["training_context"]["station"], data=data).work
     if work is None or work.remaining_work <= 0:
         raise bad()
     frame = _unpack(data.building_morale_rules, value["frame"])
@@ -274,9 +311,12 @@ def apply(data, previous, row, frame, *, get):
         raise bad()
     if not same_json_value(old["members"], value["members"]):
         raise bad()
-    prior_station = state._station(prior["training_context"]["station"]) if state.enabled(prior) else None
-    if version.origin == "ADOPT":
-        if prior_station is not None or version.previous_id is not None:
+    prior_station = state._station(prior["training_context"]["station"], data=data) if state.enabled(prior) else None
+    members = value["production"]["skill_context"]["qualifications"]
+    expected_station = station
+    action = operation(version)
+    if action == "ADOPT":
+        if prior_station is not None or version.previous_id is not None or station.carry is not None:
             raise bad()
         expected_trainee = old_binding["trainee_id"] if old_binding is not None else None
         if new_binding["trainee_id"] != expected_trainee or new_binding["trainer_id"] is not None:
@@ -286,19 +326,25 @@ def apply(data, previous, row, frame, *, get):
                 or version.previous_id != old_binding["version_id"] or station.slot_id != prior_station.slot_id):
             raise bad()
         old_work = prior_station.work
-        if version.origin == "ASSIGN":
+        if action == "ENABLE_CARRY":
+            if prior_station.carry is not None or new_binding["job_id"] != old_binding["job_id"]:
+                raise bad()
+            expected_station = clock.enable_carry(data, prior_station, members, job_id=old_binding["job_id"])
+        elif action == "ASSIGN":
             if (station.work != old_work or new_binding["job_id"] != old_binding["job_id"]
                     or clock.running(prior_station) and station.trainee_id != prior_station.trainee_id):
                 raise bad()
-        elif version.origin == "START":
+            expected_station = clock.relocate(data, prior_station, station.trainer_id, station.trainee_id, members)
+        elif action == "START":
             if (old_work is not None or old_binding["job_id"] is not None or station.work is None
                     or station.trainer_id != prior_station.trainer_id or station.trainee_id != prior_station.trainee_id):
                 raise bad()
-        elif version.origin == "COMPLETE":
+        elif action == "COMPLETE":
             if (old_work is None or old_work.remaining_work != 0 or station.work is not None
                     or new_binding["job_id"] is not None or station.trainer_id != prior_station.trainer_id
                     or station.trainee_id != prior_station.trainee_id):
                 raise bad()
+            expected_station = replace(prior_station, work=None)
     job_id = new_binding["job_id"]
     if job_id is not None:
         job, paid = get(m.TrainingJob, job_id), get(m.TrainingAssistJob, job_id)
@@ -308,10 +354,16 @@ def apply(data, previous, row, frame, *, get):
         if (job.operator_id != new_binding["trainee_id"] or job.room_slot != station.slot_id
                 or station.work.skill_index != job.skill_index or station.work.initial_level != job.initial_level):
             raise bad()
-    if version.origin == "COMPLETE":
+        if action == "START":
+            raw = clock.standard(data).skill(job.char_id, job.skill_index, job.initial_level)
+            expected_station = clock.begin(data, prior_station, job_id=job.id, skill_index=job.skill_index,
+                initial_level=job.initial_level, standard_work=raw["duration"])
+    if action == "COMPLETE":
         job = get(m.TrainingJob, old_binding["job_id"])
         if job is None or job.state != "COMPLETED" or job.completed_at != row.observed_at:
             raise bad()
+    if station != expected_station:
+        raise bad()
     context = version.definition["context"]
     updated = copy.deepcopy(prior)
     updated["training_context"] = copy.deepcopy(context)
@@ -351,9 +403,11 @@ def validate_bound_state(data, row, get):
         if paid is None:
             raise bad()
         root = validate_job(data, paid, job, get)
-        initial = state._station(root.definition["context"]["station"]).work
+        initial = state._station(root.definition["context"]["station"], data=data).work
         if (current.trainee_id != str(job.operator_id) or current.work.skill_index != job.skill_index
                 or current.work.initial_level != job.initial_level or current.work.remaining_work > initial.remaining_work):
+            raise bad()
+        if current.carry is not None and current.carry.lesson.job_id != job.id:
             raise bad()
 
 
