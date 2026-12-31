@@ -217,7 +217,8 @@ BUILDING_WORKSHOP_REVISION = "0086_building_workshop"
 BUILDING_TRAINING_ASSIST_REVISION = "0087_building_training_assist"
 AUTOCHESS_TRAINING_REVISION = "0088_autochess_training"
 AUTOCHESS_NATIVE_REVISION = "0089_autochess_native"
-REVISION = AUTOCHESS_NATIVE_REVISION
+AUTOCHESS_RESULT_REVISION = "0090_autochess_result"
+REVISION = AUTOCHESS_RESULT_REVISION
 CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_REVISION,
                      ROGUE_BANK_AWARDS_REVISION, ROGUE_LOOT_REVISION, CRISIS_V2_REVISION,
                      CRISIS_V2_BATTLE_REVISION, MODULE_MISSION_REVISION, CHARACTER_TEMPLATE_REVISION,
@@ -235,7 +236,8 @@ CURRENT_REVISIONS = (ROGUE_DIRECT_REVISION, ROGUE_CLOSURE_REVISION, ROGUE_BANK_R
                      BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                      BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                      CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                     BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION, REVISION)
+                     BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION,
+                     AUTOCHESS_NATIVE_REVISION, REVISION)
 SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVISION,
                        RECRUIT_REVISION, HEADHUNTING_REVISION, NATIVE_BATTLE_REVISION, FURNITURE_REVISION,
                        ACQUISITION_REVISION, BANNER_REVISION, HOME_REVISION, VOUCHER_REVISION,
@@ -261,7 +263,8 @@ SUPPORTED_REVISIONS = {LEGACY_REVISION, SDK_REVISION, VOICE_REVISION, STORY_REVI
                        BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                        BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                        CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                       BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION, REVISION}
+                       BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION,
+                       AUTOCHESS_NATIVE_REVISION, REVISION}
 
 
 def revision_at_least(value, minimum):
@@ -280,6 +283,12 @@ def _autochess_native_schema(connection, operations):
     columns = {row[1] for row in connection.exec_driver_sql('PRAGMA table_info(autochess_training_sessions)')}
     if "native_context" not in columns:
         operations.add_column("autochess_training_sessions", Column("native_context", JSON, nullable=True))
+
+
+def _autochess_result_schema(connection, operations):
+    columns = {row[1] for row in connection.exec_driver_sql('PRAGMA table_info(autochess_training_finishes)')}
+    if "native_result" not in columns:
+        operations.add_column("autochess_training_finishes", Column("native_result", JSON, nullable=True))
 
 
 def _character_template_schema(connection, operations):
@@ -561,6 +570,7 @@ def upgrade(engine) -> None:
                     AutoChessTrainingSession.__table__.create(connection, checkfirst=True)
                     AutoChessTrainingFinish.__table__.create(connection, checkfirst=True)
                     _autochess_native_schema(connection, operations)
+                    _autochess_result_schema(connection, operations)
                     for entity in (NativeBuildingAccount, NativeBuildingSlot, BuildingRoomVersion):
                         entity.__table__.create(connection, checkfirst=True)
                     BuildingSlotClearing.__table__.create(connection, checkfirst=True)
@@ -649,7 +659,8 @@ def upgrade(engine) -> None:
                                    BUILDING_HIRE_REVISION, BUILDING_MEETING_REVISION, BUILDING_MEETING_BOARD_REVISION,
                                    BUILDING_MEETING_EXCHANGE_REVISION, BUILDING_VISIT_REVISION, FRIEND_LIFECYCLE_REVISION,
                                    CLUE_GIFT_REVISION, BUILDING_MEETING_COLLECTION_REVISION, CLUE_RECYCLE_REVISION,
-                                   BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION):
+                                   BUILDING_WORKSHOP_REVISION, BUILDING_TRAINING_ASSIST_REVISION, AUTOCHESS_TRAINING_REVISION,
+                                   AUTOCHESS_NATIVE_REVISION):
                         stamp_version()
                         return
                     if current == ROGUE_BANK_AWARDS_REVISION:

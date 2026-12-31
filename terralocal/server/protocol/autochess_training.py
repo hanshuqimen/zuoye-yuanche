@@ -1,4 +1,4 @@
-"""Frozen LOCAL start, sync and explicitly abandoned finish contracts.
+"""Frozen LOCAL start, sync and versioned default-path result contracts.
 
 Clear local path anchors and published route names corroborate this family;
 real-client consumption remains a separate gate. The established common wire
@@ -12,6 +12,7 @@ from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain import autochess_activity
 from terralocal.server.domain import autochess_native_context as native
 from terralocal.server.domain import autochess_training as training
+from terralocal.server.domain import autochess_training_result as result_facts
 from terralocal.server.domain.context import Context
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.domain.sessions import authenticate_session, receipt_key
@@ -40,7 +41,7 @@ class TrainingFinishRequest(FinishRequest):
 
 
 class TrainingFinishFacts(DecodedFinish):
-    """Common wire facts only; no AutoChess victory semantics are assigned."""
+    """Keep the last-round rank distinct from the default LOCAL winner flag."""
 
 
 def profile(runtime):
@@ -64,9 +65,9 @@ def begin(ctx, activity_id, stage_id, request_key):
     return {"result": 0, "battleId": result["session_id"]}
 
 
-def abandon(ctx, payload):
+def settle(ctx, payload):
     ident = signature_battle_id(payload.battleData.isCheat)
-    starts, _ends = training.history(ctx)
+    starts, ends = training.history(ctx)
     row = next((value for value in starts if value.id == ident), None)
     if row is None:
         raise DomainError("AUTOCHESS_TRAINING_UNKNOWN", "此账号没有这次卫戍训练", 404)
@@ -82,11 +83,16 @@ def abandon(ctx, payload):
     )
     if facts.battleId != row.id or facts.stageId != row.stage_id:
         raise DomainError("AUTOCHESS_TRAINING_STAGE", "训练完成身份或地形与开始不同", 409)
-    if not facts.giveUp:
-        raise DomainError(
-            "AUTOCHESS_TRAINING_OUTCOME_UNVERIFIED", "正常训练胜负映射尚未核实，未结算或发奖", 501
+    old = next((value for value in ends if value.session_id == row.id), None)
+    if old is not None and old.native_result is None and old.outcome == "ABANDONED" and facts.giveUp:
+        # Preserve old events and alternate-sequence retries. Do not fabricate
+        # new result provenance for a finish recorded by the older adapter.
+        pass
+    else:
+        result = result_facts.capture(facts, row)
+        training.finish(
+            ctx, row.id, row.activity_id, result_facts.validate(result, row), native_result=result
         )
-    training.finish(ctx, row.id, row.activity_id, "ABANDONED")
     return {
         "result": 0,
         "apFailReturn": 0,
@@ -103,6 +109,11 @@ def abandon(ctx, payload):
             )
         },
     }
+
+
+# Compatibility for existing local research callers; the old name does not
+# establish whether a giveUp flag was caused by the player or by a defeat.
+abandon = settle
 
 
 def router(runtime):
@@ -135,9 +146,9 @@ def router(runtime):
             token,
             uid,
             key,
-            "native-autochess-training-abandon",
+            "native-autochess-training-abandon",  # Keep historical receipt identities.
             payload.model_dump(),
-            lambda ctx: abandon(ctx, payload),
+            lambda ctx: settle(ctx, payload),
         )
 
     @api.post(PREFIX + "/syncInfo")

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `12053ed`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `1161fc7`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1564,3 +1564,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/bootstrap-accepted-local-2026-12-31.md) · [验证摘要](validation/bootstrap-accepted-local-20261231.json)。
 
 [源码历史增量](history/source-updates-12053ed.bundle)依赖已保留的32b02b3检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 卫戍默认LOCAL训练结束后台
+
+源码1161fc7准备公开上传。默认LOCAL训练结束的版本化布尔事实、完成模式键与限定训练前置已接；41不同检查（21新/20受影响旧）全过、9Python静态，V077完整Runtime/155表/7游戏ASGI及晚回滚/原键重试/冷启/新本地SQL保持通过。0090只追加可空结果列，旧ABANDONED与回执保持，新未获胜原因未知。完成正标志明确本地兼容策略，原版UI/Lua与跨季自动解锁/普通单人多人仍未验收；0Android/TLS/新EXE，全部模式与最终交付未完成ACTIVE。无文件SHA、下载校验或下载恢复，只记录实际上传回执。
+
+[阶段范围](docs/sentry-training-finish-2026-12-31.md) · [验证摘要](validation/autochess-training-finish-20261231.json)。
+
+[源码历史增量](history/source-updates-1161fc7.bundle)依赖已保留的12053ed检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

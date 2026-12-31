@@ -1,4 +1,4 @@
-"""Initial LOCAL activity projection from matched sources and owned history.
+"""LOCAL activity projection from matched sources and owned result history.
 
 This is not a normal-mode unlock/reward implementation. Internal QA clears and
 unproven native results cannot become client completion or strategy ownership.
@@ -36,7 +36,12 @@ def check_flags(flags):
 
 def check_results(starts, ends):
     by_id = {row.id: row for row in starts}
-    if any(by_id[end.session_id].policy == NATIVE_POLICY and end.outcome != "ABANDONED" for end in ends):
+    if any(
+        by_id[end.session_id].policy == NATIVE_POLICY
+        and end.native_result is None
+        and end.outcome != "ABANDONED"
+        for end in ends
+    ):
         raise DomainError(
             "AUTOCHESS_NATIVE_RESULT_UNVERIFIED",
             "已存原版训练正常结果没有匹配映射，不能投影为通关或补零",
@@ -44,11 +49,21 @@ def check_results(starts, ends):
         )
 
 
-def _initial(season, at):
-    # Only LOCAL's complete, compiled source admits availability. The full
-    # prerequisite strings for SINGLE/MULTI remain uncompiled and locked.
+def _initial(season, at, clears=0):
+    # Only the single, complete training prerequisite is consumed here.
+    # Hard/abyss count and cross-mode prerequisites remain unsupported.
     modes = {
-        key: {"unlock": key == season.training.mode_id and mode.start <= at < season.end, "completeCnt": 0}
+        key: {
+            "unlock": mode.start <= at < season.end and (
+                key == season.training.mode_id
+                or clears > 0
+                and mode.kind in {"SINGLE", "MULTI"}
+                and mode.difficulty == "FUNNY"
+                and mode.prerequisite_keys == (season.training.mode_id,)
+                and mode.unlock_text == "通关【入门协议】后解锁"
+            ),
+            "completeCnt": clears if key == season.training.mode_id else 0,
+        }
         for key, mode in season.modes.items()
     }
     return SeasonInitialState.model_validate(
@@ -78,9 +93,19 @@ def snapshot(ctx):
         raise DomainError("AUTOCHESS_LEGACY_STATE", "旧通用活动表含卫戍记录，不能隐式采用或覆盖", 503)
     starts, ends = training.history(ctx)
     check_results(starts, ends)
+    by_id = {row.id: row for row in starts}
+    clears = {key: 0 for key in source.seasons}
+    permanent = {}
+    for end in ends:
+        if end.native_result is not None and end.outcome == "CLEAR":
+            row = by_id[end.session_id]
+            clears[row.activity_id] += 1
+            # The observed reader tests >0. One is our explicit completion
+            # marker, not a claim about the official writer's exact value.
+            permanent[row.mode_id] = 1
     return {
-        "seasons": {key: _initial(season, ctx.now) for key, season in source.seasons.items()},
-        "permanent": PermanentInitialState(band={}, trainingModeFin={}).model_dump(),
+        "seasons": {key: _initial(season, ctx.now, clears[key]) for key, season in source.seasons.items()},
+        "permanent": PermanentInitialState(band={}, trainingModeFin=permanent).model_dump(),
     }
 
 
@@ -104,6 +129,7 @@ def preflight(data, path):
     source = catalog(data)
     if source is None or not path.exists():
         return
+    training.preflight(data, path)
     try:
         with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
@@ -118,9 +144,14 @@ def preflight(data, path):
                 ).fetchone():
                     raise ValueError("旧通用表包含未绑定的卫戍状态")
             if {"autochess_training_sessions", "autochess_training_finishes"} <= tables:
+                columns = {row[1] for row in db.execute('PRAGMA table_info(autochess_training_finishes)')}
+                unbound = (
+                    "(f.native_result IS NULL OR f.native_result='null')"
+                    if "native_result" in columns else "1"
+                )
                 if db.execute(
                     "SELECT 1 FROM autochess_training_sessions s JOIN autochess_training_finishes f "
-                    "ON f.session_id=s.id WHERE s.policy=? AND f.outcome!=? LIMIT 1",
+                    "ON f.session_id=s.id WHERE s.policy=? AND f.outcome!=? AND " + unbound + " LIMIT 1",
                     (NATIVE_POLICY, "ABANDONED"),
                 ).fetchone():
                     raise ValueError("未核原版正常结果不能投影或补零")

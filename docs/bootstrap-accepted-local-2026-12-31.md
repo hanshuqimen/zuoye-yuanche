@@ -33,3 +33,12 @@ Runtime与StartupInputs支持共享受绑定的Bootstrap提供者。启动、认
 安装APK的无文件SHA准入仍未完成，原AndroidTransport.identify不应在本次约束下直接运行；资源manifest及寻访WebView等其他路径也仍有文件SHA，不能宣称整个客户端链已经无散列。后续观察需逐项明确准入，并保留index1/0063090c、APK/资源/GameData、TLS、双栈离线和8秒Android命令边界。
 
 正常训练胜负/完成记录/解锁/奖励/多人、其他全部模式、余11特殊训练、新EXE、Golden、整机断网、真实两小时、性能/内存与HarmonyOS仍未完成。不执行下载校验或保护层读取器，不把有限检查称为全游戏零bug。
+
+
+## 实际公开回执
+
+已接受启动副本源码12053ed已由[PR #38](https://github.com/hanshuqimen/zuoye-yuanche/pull/38)合入公开main02b3864。20不同新检查/20执行全过、6Python静态通过；无GameData完整应用夹具的配置/商品/身份门槛有据。已有冻结配置组件11ASGI（9个200/版本409/刻意损坏503）、1747文本/签名原值/重开与源保持通过，该组未加载GameData、创建游戏SQL或用完整Runtime/真实TLS。29项上传/29成功响应、1树与双父合并Git元数据已核；2017自有文件/613源码提交，26224字节增量仅追加本轮1源码提交，依赖保留32b02b3及前置历史。0Android/新EXE；APK/必要资源/WebView等准入及正常训练胜负仍未完成。无文件SHA/下载校验/下载恢复/保护读取或强推，完整目标ACTIVE。
+
+读取旧会话回执函数为空后重建写入器；此前尚无上传写操作，未重传已成功对象。首次收尾准备器仍断言旧绝对阶段常量，但模板已经用Path(__file__).parent，断言在写文件前失败；保留v1并用v2修准备器映射后成功，没有重跑20检查或29次成功上传。
+
+回执目录为.cache/bootstrap-accepted-20261231/public-checkpoint-bootstrap-v1；本段在合并后登记，随下一实质源码点收录，不冒称已在本次提交中。
