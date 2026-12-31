@@ -296,7 +296,11 @@ def validate_tables(tables: dict[str, Any], *, version: str | None = None, stage
         from terralocal.server.gamedata.autochess_pool import validate_available as validate_autochess_pool
 
         season_source = validate_autochess(tables["activity_table"], chars)
-        validate_autochess_pool(season_source, tables["activity_table"], chars)
+        pool_source = validate_autochess_pool(season_source, tables["activity_table"], chars)
+        if pool_source is not None:
+            from terralocal.server.gamedata.autochess_initial_pool import AutoChessInitialPoolCatalog
+
+            AutoChessInitialPoolCatalog(pool_source, chars, tables["skin_table"], tables["uniequip_table"])
     if "roguelike_topic_table" in tables:
         from terralocal.server.gamedata.roguelike import validate_roguelike
 
@@ -492,6 +496,12 @@ class GameData:
     @cached_property
     def autochess_pool_catalog(self):
         from terralocal.server.gamedata.autochess_pool import catalog
+
+        return catalog(self)
+
+    @cached_property
+    def autochess_initial_pool_catalog(self):
+        from terralocal.server.gamedata.autochess_initial_pool import catalog
 
         return catalog(self)
 

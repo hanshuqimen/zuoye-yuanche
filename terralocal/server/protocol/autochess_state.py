@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from terralocal.server.api.schemas import Command, Identifier
 from terralocal.server.domain.clock import MAX_TIMESTAMP
@@ -59,6 +59,17 @@ class OwnedPoolSlot(Command):
     assistInfo: None
 
 
+class BuiltinPoolSlot(OwnedPoolSlot):
+    type: Annotated[int, Field(ge=1, le=4)]
+
+    @field_validator("type")
+    @classmethod
+    def fixed_source_kind(cls, value):
+        if value not in {1, 4}:
+            raise ValueError("Only BACK_UP and PRESET have a fixed-source pool consumer")
+        return value
+
+
 class SeasonInitialState(Command):
     mode: dict[Identifier, Mode]
     dailyMission: DailyMission
@@ -69,9 +80,9 @@ class SeasonInitialState(Command):
     match: Match | None
     scene: Scene
     globalBan: bool
-    # LOCAL presets remain client-local. Ordinary slots require independent
-    # ownership/configuration provenance; other source kinds are not filled.
-    chessSquad: dict[Identifier, OwnedPoolSlot]
+    # LOCAL presets remain client-local. These ordinary-season source kinds
+    # do not establish DIY or friend-assist eligibility.
+    chessSquad: dict[Identifier, OwnedPoolSlot | BuiltinPoolSlot]
 
 
 class PermanentInitialState(Command):

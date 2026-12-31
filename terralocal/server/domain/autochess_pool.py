@@ -1,8 +1,9 @@
 """Owned NORMAL pool selections with immutable, version-bound patch history.
 
-Only explicitly configured slots are projected here. PRESET/BACK_UP, DIY,
-friend assist and alternative module eligibility need their own consumers.
-This does not grant permanent operators/equipment or create a game scene.
+The optional initial catalog distinguishes OWN from fixed PRESET/BACK_UP.
+Metadata-only sources keep their explicit-selection view. DIY, friend assist
+and alternative module eligibility still need independent consumers. This
+does not grant permanent operators/equipment or create a game scene.
 """
 
 import json
@@ -149,40 +150,62 @@ def set_deploy(ctx, activity_id, requested):
     return {}
 
 
-def snapshot(ctx):
+def _owned_slot(ctx, catalog, chess_id, op, template, chosen, attributes, owned_skins):
     from terralocal.server.domain import battle_templates
     from terralocal.server.protocol.autochess_state import OwnedPoolSlot
+
+    key = op.id, template
+    if key not in attributes:
+        definition = ctx.data.characters[template or op.char_id]
+        if (type(op.evolve_phase) is not int or op.evolve_phase not in range(len(definition["phases"]))
+                or type(op.level) is not int or not 1 <= op.level <= definition["phases"][op.evolve_phase]["maxLevel"]):
+            raise ValueError("永久干员养成超出匹配版本")
+        # Mode skills are fixed-source choices. Resolving permanent skill
+        # ownership for each initial chess would add irrelevant SQL queries.
+        skin_id = op.skin if template is None else battle_templates.form(ctx, op, template).skin_id
+        skin = battle_templates._skin(ctx.data, op.char_id, template or op.char_id, skin_id, op.evolve_phase)
+        if not (skin["builtinPhases"] or skin["builtinPatchId"] or skin_id in owned_skins):
+            raise ValueError("棋子外观没有所有权")
+        attributes[key] = {"charId": op.char_id, "tmplId": template, "skin": skin_id,
+            "cultivateEffect": catalog.cultivation_effect(op.evolve_phase, op.level), "potentialRank": op.potential}
+    return OwnedPoolSlot(chessId=chess_id, **attributes[key], diyBackupChessId=None,
+        currentEquip=chosen["module_id"], type=0, skillIndex=chosen["skill_index"], assistInfo=None).model_dump()
+
+
+def snapshot(ctx):
+    from terralocal.server.protocol.autochess_state import BuiltinPoolSlot
 
     catalog = source(ctx.data, required=False)
     _changes, current, operators = history(ctx)
     if catalog is None:
         return {}
-    result = {}
-    for activity_id, entries in current.items():
-        result[activity_id] = {}
-        for chess_id, entry in entries.items():
-            op = operators[entry["operator_id"]]
-            plan = entry["source"]
-            template = plan["template_id"]
-            try:
-                definition = ctx.data.characters[template or op.char_id]
-                if (type(op.evolve_phase) is not int or op.evolve_phase not in range(len(definition["phases"]))
-                        or type(op.level) is not int or not 1 <= op.level <= definition["phases"][op.evolve_phase]["maxLevel"]):
-                    raise ValueError("永久干员养成超出匹配版本")
-                resolved = battle_templates.form(ctx, op, template)
-                skin = battle_templates._skin(ctx.data, op.char_id, template or op.char_id,
-                    resolved.skin_id, op.evolve_phase)
-                if not (skin["builtinPhases"] or skin["builtinPatchId"] or ctx.session.get(
-                        m.OwnedSkin, (ctx.account_id, resolved.skin_id))):
-                    raise ValueError("棋子外观没有所有权")
-                slot = OwnedPoolSlot(chessId=chess_id, charId=op.char_id, tmplId=template,
-                    diyBackupChessId=None, cultivateEffect=catalog.cultivation_effect(op.evolve_phase, op.level),
-                    currentEquip=entry["module_id"], skin=resolved.skin_id, type=0,
-                    potentialRank=op.potential, skillIndex=entry["skill_index"], assistInfo=None)
-                result[activity_id][chess_id] = slot.model_dump()
-            except (DomainError, ValueError, KeyError, TypeError, AttributeError) as error:
-                raise bad() from error
-    return result
+    attributes = {}
+    owned_skins = {row.skin_id for row in ctx.rows(m.OwnedSkin)}
+    try:
+        initial = getattr(ctx.data, "autochess_initial_pool_catalog", None)
+        if initial is None:
+            return {activity_id: {chess_id: _owned_slot(ctx, catalog, chess_id,
+                operators[entry["operator_id"]], entry["source"]["template_id"], entry, attributes, owned_skins)
+                for chess_id, entry in entries.items()} for activity_id, entries in current.items()}
+        if initial.pool_hash != catalog.hash or initial.data_hash != catalog.data_hash:
+            raise ValueError("初始棋子池与配置保存不属于同版来源")
+        by_char = {row.char_id: row for row in operators.values()}
+        result = {}
+        for activity_id, slots in initial.seasons.items():
+            result[activity_id] = {}
+            overrides = current.get(activity_id, {})
+            if set(overrides) - set(slots):
+                raise ValueError("已保存部署不能在初始池中被丢弃")
+            for chess_id, slot in slots.items():
+                op = by_char.get(slot.char_id) if slot.kind == "NORMAL" else None
+                if op is None:
+                    result[activity_id][chess_id] = BuiltinPoolSlot.model_validate(dict(slot.builtin)).model_dump()
+                else:
+                    chosen = overrides.get(chess_id, {"skill_index": slot.default_skill, "module_id": slot.default_module})
+                    result[activity_id][chess_id] = _owned_slot(ctx, catalog, chess_id, op, None, chosen, attributes, owned_skins)
+        return result
+    except (DomainError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise bad() from error
 
 
 def preflight(data, path):
