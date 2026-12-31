@@ -1,7 +1,7 @@
 # 当前状态与按需入口
 
-卫戍正常结果明文调查7类型/40字段/114签名仍未证gameWin/finishRound到原族报文的映射，Windows GPL桥接候选未导入或当作Android封包。发现受控启动链仍算APK/回调/启动文件SHA，未执行启动。已改本地两回调为有界规范Base64及原始字节核对，保留临时写入/重命名/失败和8秒ADB边界。19不同合成检查最终通过/20用例尝试，1超长参数名引发2个setup/teardown错误，短名后只补失败项；2Python静态通过。0真实ADB/原版输入/游戏ASGI/实际GameData或SQL检查/新EXE；正常胜负仍501，APK及Bootstrap无散列准入待完成。无文件SHA/下载校验/保护层读取，完整模式及最终交付目标未完ACTIVE。
+本回合为实质进展：已接受启动副本入口已接：显式目录/配置/GameData绑定、独立文件逐字节复核、签名文档原值及默认校验保持，Runtime/配置认证路由/SDK商品共享提供者，商品对象与旧来源身份同次读取绑定。20不同新检查/20执行全过，6Python静态通过；完整应用无GameData夹具配置200/商品200/身份401。已有冻结配置组件11ASGI（9个200/版本409/刻意损坏503）、1747文本/原签名字段/重开及源文件保持通过。实际配置检查未加载GameData、创建游戏SQL、用完整Runtime/真实TLS或原版；0Android/新EXE。APK、资源及WebView等无文件SHA准入仍未完成，正常训练仍501，完整模式及最终交付ACTIVE。无文件SHA重算/下载校验/保护层读取，旧保存/失败/发行/Git历史保持。
 
-阶段.cache/sentry-result-20261230；[详细范围及失败](../sentry-result-observation-2026-12-30.md)。本阶段待提交上传，上一已公开源码45d2b38/PR36/main7c65cfe；先保存新检查点，再继续无散列观察入口和训练报文证据。不要把声明、普通星级、内部QA或外部桥接当作已证训练胜负。
+阶段.cache/bootstrap-accepted-20261231；[范围与证据](../bootstrap-accepted-local-2026-12-31.md)。当前改动待提交上传；上一已公开源码32b02b3/PR37/main93b441c，实际回执在.cache/sentry-result-20261230。下一保存检查点，继续APK和必要资源的无文件SHA观察入口，再取得同版训练正常结果；不跳过现有守卫或推断胜负。
 
-仅项目新增，Python先env.ps1，保持index1/0063090c、APK/资源/数据/TLS/双栈离线/8秒边界；未启动Android或控制界面，不绕过访问拒绝。旧保存/失败/发行/Git历史保持。全部模式、余11训练、新EXE/Golden/断网/真实两小时/P95内存/HarmonyOS继续ACTIVE。
+新增仅项目，Python先env.ps1；不重跑未受影响通过项，不算文件SHA/下载校验或保护读取。原index0/旧保存/失败/发行/Git历史保留，未启动Android或操作界面。全部模式、余11训练、新EXE/Golden/断网/真实两小时/P95内存/HarmonyOS未完成ACTIVE。

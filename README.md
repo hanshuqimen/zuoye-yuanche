@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `32b02b3`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `12053ed`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1556,3 +1556,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sentry-result-observation-2026-12-30.md) · [验证摘要](validation/autochess-result-observation-20261230.json)。
 
 [源码历史增量](history/source-updates-32b02b3.bundle)依赖已保留的45d2b38检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 已接受启动配置副本入口
+
+源码12053ed准备公开上传。已接受启动副本入口已接：显式目录/配置/GameData绑定、独立文件逐字节复核、签名文档原值及默认校验保持，Runtime/配置认证路由/SDK商品共享提供者，商品对象与旧来源身份同次读取绑定。20不同新检查/20执行全过，6Python静态通过；完整应用无GameData夹具配置200/商品200/身份401。已有冻结配置组件11ASGI（9个200/版本409/刻意损坏503）、1747文本/原签名字段/重开及源文件保持通过。实际配置检查未加载GameData、创建游戏SQL、用完整Runtime/真实TLS或原版；0Android/新EXE。APK、资源及WebView等无文件SHA准入仍未完成，正常训练仍501，完整模式及最终交付ACTIVE。无文件SHA重算/下载校验/保护层读取，旧保存/失败/发行/Git历史保持。
+
+[阶段范围](docs/bootstrap-accepted-local-2026-12-31.md) · [验证摘要](validation/bootstrap-accepted-local-20261231.json)。
+
+[源码历史增量](history/source-updates-12053ed.bundle)依赖已保留的32b02b3检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

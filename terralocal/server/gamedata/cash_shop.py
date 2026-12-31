@@ -97,13 +97,13 @@ class CashShopCatalog(Command):
                 "endTime": self.endTime}
 
 
-def frozen_products(settings):
+def frozen_products(settings, *, bootstrap=None):
     from terralocal.server.protocol.bootstrap import Bootstrap
 
-    bootstrap = Bootstrap(settings)
-    products = bootstrap.document("sdk_products")
-    digest = hashlib.sha256((bootstrap.root / "sdk_products.json").read_bytes()).hexdigest()
-    return products, digest
+    provider = Bootstrap(settings) if bootstrap is None else bootstrap
+    if not isinstance(provider, Bootstrap) or provider.settings is not settings:
+        raise ValueError("SDK冻结目录提供者不属于当前配置")
+    return provider.frozen_document("sdk_products")
 
 
 def read_catalog(path: Path, data, client_profile, products, sdk_hash):

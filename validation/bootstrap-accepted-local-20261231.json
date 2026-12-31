@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "distinct_passed": 20,
+  "new_tests": 20,
+  "old_tests_repeated": 0,
+  "test_executions": 20,
+  "test_failures": 0,
+  "ruff_files": 6,
+  "ruff_passed": true,
+  "accepted_bootstrap_enabled": true,
+  "signed_document_values_preserved": true,
+  "default_verifier_retained": true,
+  "SDK_object_and_recorded_identity_bound_to_one_body": true,
+  "actual_configuration": {
+    "passed": true,
+    "source_profile": "cn-android-2.7.71-local-cash",
+    "source_documents": 6,
+    "text_bytes": 1747,
+    "requests": [
+      {
+        "route": "/config/prod/official/network_config",
+        "status": 200
+      },
+      {
+        "route": "/api/remote_config/1/prod/default/Android/network_config",
+        "status": 200
+      },
+      {
+        "route": "/config/prod/official/remote_config",
+        "status": 200
+      },
+      {
+        "route": "/api/remote_config/1/prod/default/Android/remote_config",
+        "status": 200
+      },
+      {
+        "route": "/config/prod/official/Android/version",
+        "status": 200
+      },
+      {
+        "route": "/app/v1/config",
+        "status": 200
+      },
+      {
+        "route": "/u8/pay/getAllProductList",
+        "status": 200
+      },
+      {
+        "route": "/protocol/cadpa-age.txt",
+        "status": 200
+      },
+      {
+        "route": "/account/login",
+        "status": 409
+      },
+      {
+        "route": "/api/remote_config/1/prod/default/Android/network_config",
+        "status": 503
+      },
+      {
+        "route": "/config/prod/official/network_config",
+        "status": 200
+      }
+    ],
+    "request_count": 11,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      409,
+      503,
+      200
+    ],
+    "signed_network_values_preserved": true,
+    "both_android_documents_preserved_except_existing_telemetry_policy": true,
+    "SDK_products_same_bytes_and_recorded_identity": true,
+    "version_gate_retained": true,
+    "candidate_change_503_no_hash_fallback": true,
+    "fresh_component_reopen_passed": true,
+    "source_local_files_unchanged": true,
+    "candidate_files_restored": true,
+    "game_SQL_created": false,
+    "actual_GameData_loaded": false,
+    "full_Runtime_used": false,
+    "real_TLS_used": false,
+    "native_inputs": 0,
+    "APK_admission_without_file_digest": false,
+    "normal_training_outcome_enabled": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "download_restore_performed": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "actual_configuration_flow_passed": true,
+  "actual_data_flow_passed": false,
+  "real_Android_transport_verified": false,
+  "normal_victory_or_defeat_enabled": false,
+  "APK_without_file_digest_admission_complete": false,
+  "whole_client_without_file_digest_ready": false,
+  "native_client_acceptance": false,
+  "player_loop_enabled": false,
+  "player_native_loop_enabled": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "12053ed4724459e41a448348ea5bbf39b93212b5"
+}

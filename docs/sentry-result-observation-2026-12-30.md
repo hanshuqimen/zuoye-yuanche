@@ -33,3 +33,10 @@ AndroidTransport.file_matches只允许既有terralocal-login.json及terralocal-u
 ## 下一步
 
 保存本阶段源码检查点，再继续建立保留既有身份边界的无文件SHA客户端观察入口，取得同版正常训练结果证据后接通胜负与完成记录。训练余11、其他完整模式、新EXE、Golden、断网、真实两小时、性能/内存与HarmonyOS仍未完成；不下载校验、不计算文件SHA，不将有限检查称为全游戏零bug。
+
+
+## 实际公开回执
+
+本地回调字节核对源码32b02b3已由[PR #37](https://github.com/hanshuqimen/zuoye-yuanche/pull/37)合入公开main93b441c。19不同合成检查最终通过/20用例尝试，1超长参数名导致同例setup/teardown两错误，短显式名后只补失败项；2Python静态通过。REA明文7类型/40字段/114签名及Windows桥接候选边界有据，未导入第三方代码或推断原族正常胜负。25项上传/25成功响应、1树及双父Git合并元数据已核；2010自有文件/612源码提交，21299字节增量仅追加本轮1源码提交，依赖保留45d2b38及前置历史。0真实ADB/原版输入/游戏ASGI/本轮实际GameData或SQL检查/新EXE；正常训练仍501，APK及Bootstrap无散列准入未完成。无文件SHA/下载校验/下载恢复、保护层读取或强推，完整目标仍ACTIVE。
+
+回执目录为.cache/sentry-result-20261230/public-checkpoint-result-v1；本段在合并后登记，随下一实质源码点收录，不冒称已存在于本次提交。

@@ -29,8 +29,16 @@ from terralocal.server.protocol.sync import SyncDataAssembler
 class StartupInputs:
     """Validate startup data and bindings against the supplied save path."""
 
-    def __init__(self, settings: Settings, database_path: Path, *, accepted_snapshot: AcceptedDataSnapshot | None = None):
+    def __init__(self, settings: Settings, database_path: Path, *, accepted_snapshot: AcceptedDataSnapshot | None = None,
+                 bootstrap=None):
+        from terralocal.server.protocol.bootstrap import Bootstrap
+
         self.settings = settings
+        self.bootstrap = Bootstrap(settings) if bootstrap is None else bootstrap
+        if not isinstance(self.bootstrap, Bootstrap) or self.bootstrap.settings is not settings:
+            raise ValueError("启动配置提供者不属于当前启动参数")
+        if self.bootstrap.accepted_snapshot is not None:
+            self.bootstrap.profile()
         if accepted_snapshot is not None and not settings.gamedata_hash:
             raise ValueError("已验数据快照必须绑定明确的 GameData 配置")
         self.protocol_profile = native_profile(settings.client_profile)
@@ -115,7 +123,7 @@ class StartupInputs:
             from terralocal.server.gamedata.cash_shop import frozen_products, read_catalog
 
             self.cash_shop_catalog = read_catalog(path, self.require_data(), self.protocol_profile,
-                                                *frozen_products(settings))
+                                                *frozen_products(settings, bootstrap=self.bootstrap))
         if self.data:
             self.data.cash_shop_catalog = self.cash_shop_catalog
         self.gift_pack_catalog = None
@@ -127,7 +135,7 @@ class StartupInputs:
             from terralocal.server.gamedata.gift_packs import read_catalog
 
             self.gift_pack_catalog = read_catalog(path, self.require_data(), self.protocol_profile,
-                                                  *frozen_products(settings))
+                                                  *frozen_products(settings, bootstrap=self.bootstrap))
             if self.cash_shop_catalog:
                 cash_ids = {o.goodId for o in self.cash_shop_catalog.offers}
                 pack_ids = {o.goodId for o in self.gift_pack_catalog.all_offers()}
@@ -435,9 +443,13 @@ class StartupInputs:
 
 
 class Runtime(StartupInputs):
-    def __init__(self, settings: Settings, *, accepted_snapshot: AcceptedDataSnapshot | None = None):
+    def __init__(self, settings: Settings, *, accepted_snapshot: AcceptedDataSnapshot | None = None,
+                 accepted_bootstrap_snapshot=None):
+        from terralocal.server.protocol.bootstrap import Bootstrap
+
         settings.prepare()
-        super().__init__(settings, settings.database_path, accepted_snapshot=accepted_snapshot)
+        super().__init__(settings, settings.database_path, accepted_snapshot=accepted_snapshot,
+                         bootstrap=Bootstrap(settings, accepted_snapshot=accepted_bootstrap_snapshot))
         self.maintenance = RLock()
         self.backup_files = Lock()
         # Reject incompatible policies before upgrading or touching a save.

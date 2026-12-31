@@ -15,7 +15,7 @@ from terralocal.server.api.schemas import Command, Identifier, Login
 from terralocal.server.domain import accounts
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.persistence import models as m
-from terralocal.server.protocol.bootstrap import Bootstrap
+from terralocal.server.protocol.bootstrap import runtime_bootstrap
 
 
 class Grant(Command):
@@ -79,12 +79,13 @@ def authenticate_kind(session, token: str, uid: str | None, expected: str):
 def router(runtime) -> APIRouter:
     api = APIRouter()
     settings = runtime.settings
+    bootstrap = runtime_bootstrap(runtime)
 
     @api.post("/u8/pay/getAllProductList")
     def product_catalog(payload: ProductCatalog):
         if (payload.appId, payload.channelId, payload.worldId, payload.platform) != ("1", "1", 1, 1):
             raise DomainError("UNSUPPORTED_CHANNEL", "商品目录与客户端渠道不匹配", 409)
-        return Bootstrap(settings).document("sdk_products")
+        return bootstrap.document("sdk_products")
 
     @api.post("/local/v1/sdk/login")
     def sdk_login(payload: Login):
@@ -128,7 +129,7 @@ def router(runtime) -> APIRouter:
     def game_login(payload: GameLogin):
         if payload.platform != 1:
             raise DomainError("UNSUPPORTED_PLATFORM", "此配置仅支持 Android", 409)
-        Bootstrap(settings).check_version(payload.clientVersion, payload.assetsVersion, payload.networkVersion)
+        bootstrap.check_version(payload.clientVersion, payload.assetsVersion, payload.networkVersion)
         with runtime.maintenance, runtime.database.transaction() as session:
             authenticate_kind(session, payload.token, payload.uid, "u8")
             return accounts.login(session, settings, uid=payload.uid, token=payload.token, kind="game")
