@@ -49,7 +49,7 @@ def check_results(starts, ends):
         )
 
 
-def _initial(season, at, clears=0):
+def _initial(season, at, clears=0, chess_squad=None):
     # Only the single, complete training prerequisite is consumed here.
     # Hard/abyss count and cross-mode prerequisites remain unsupported.
     modes = {
@@ -77,7 +77,7 @@ def _initial(season, at, clears=0):
             "match": None,
             "scene": {"lastMate": []},
             "globalBan": False,
-            "chessSquad": {},
+            "chessSquad": chess_squad or {},
         }
     ).model_dump()
 
@@ -103,8 +103,11 @@ def snapshot(ctx):
             # The observed reader tests >0. One is our explicit completion
             # marker, not a claim about the official writer's exact value.
             permanent[row.mode_id] = 1
+    from terralocal.server.domain.autochess_pool import snapshot as pool_snapshot
+
+    pools = pool_snapshot(ctx)
     return {
-        "seasons": {key: _initial(season, ctx.now, clears[key]) for key, season in source.seasons.items()},
+        "seasons": {key: _initial(season, ctx.now, clears[key], pools.get(key)) for key, season in source.seasons.items()},
         "permanent": PermanentInitialState(band={}, trainingModeFin=permanent).model_dump(),
     }
 

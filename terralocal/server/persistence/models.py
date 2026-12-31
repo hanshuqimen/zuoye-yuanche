@@ -990,6 +990,25 @@ class NativeTrainingRoom(Base):
     definition_hash: Mapped[str] = mapped_column(String(64))
 
 
+class AutoChessPoolChange(Base):
+    __tablename__ = "autochess_pool_changes"
+    __table_args__ = (
+        UniqueConstraint("account_id", "sequence"),
+        CheckConstraint("sequence > 0 AND changed_at >= 0"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id", ondelete="CASCADE"), index=True)
+    uid: Mapped[str] = mapped_column(String(32))
+    sequence: Mapped[int] = mapped_column(Integer)
+    activity_id: Mapped[str] = mapped_column(String(128))
+    policy: Mapped[str] = mapped_column(String(64))
+    data_hash: Mapped[str] = mapped_column(String(128))
+    source_hash: Mapped[str] = mapped_column(String(64))
+    changed_at: Mapped[int] = mapped_column(Integer)
+    patch: Mapped[dict] = mapped_column(JSON)
+    event_id: Mapped[str] = mapped_column(ForeignKey("domain_events.id", ondelete="RESTRICT"), unique=True)
+
+
 class AutoChessTrainingSession(Base):
     __tablename__ = "autochess_training_sessions"
     __table_args__ = (
