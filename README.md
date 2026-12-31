@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `f85534b`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `f59edbc`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1604,3 +1604,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sentry-single-2026-12-31.md) · [验证摘要](validation/autochess-initial-pool-20261231.json)。
 
 [源码历史增量](history/source-updates-f85534b.bundle)依赖已保留0e0b32b检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 冻结客户端Socket帧组件
+
+源码f59edbc准备公开上传。2026-12-31冻结Socket帧组件：确认默认普通C#分支8字节大端头、正文长度不含头，新增有界解析/async收发/整帧时限/取消和失败关闭。42不同新检查/42执行、2Python静态、真实TCP双向及异常连接隔离通过，0旧检查重复。无游戏Socket端点/消息正文或编号/匹配成功，无Runtime/数据库变更/原版/新EXE；CommonJoin普通业务体有缺口，未做保护处理或猜响应。本次准备及时公开上传，完整目标ACTIVE。
+
+[阶段范围](docs/sentry-network-2026-12-31.md) · [验证摘要](validation/socket-frames-20261231.json)。
+
+[源码历史增量](history/source-updates-f59edbc.bundle)依赖已保留f85534b检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

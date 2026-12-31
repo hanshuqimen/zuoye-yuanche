@@ -3501,3 +3501,21 @@ PR #29合并后继续读取既有optimized-v4分析器数据，未重新同步/�
 2026-12-31：卫戍初始棋子池新增OWN/BACK_UP/PRESET独立投影：同版三个V077来源均编译第一季95项（66NORMAL/29PRESET）、第二季112项（53NORMAL/59PRESET）；可见普通棋子按本账号永久所有权选择OWN或表内后备，PRESET固定，不补DIY/助战/隐藏项，不发永久角色/装备。固定备用外观采用资源0阶段默认映射、培养采用明确最低效果，是本地初始化策略，尚未原版视觉核对。旧部署/训练来源身份保持，0091/156表不变；22新加5受影响旧共27不同检查/27执行及6Python静态通过。完整Runtime独立新副本读取旧历史、初始投影全SQL只读、新QA获得干员转OWN、2游戏ASGI200、改一项保留其余111项、完整delta/冷启及原源SQL保持有据。普通单人多人/其他模组/DIY/助战/奖励任务与原版消费仍未完，0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取；完整目标ACTIVE。
 
 证据：.cache/sentry-single-20261231/initial-validation-summary-v1.json、initial-pool-compile-v1.json、pool-initial-source-v15.json、pool-initial-defaults-v16.json、pytest-initial-v1.xml、pytest-initial-integration-v1.xml、actual-initial-v1/result.json。
+
+
+卫戍初始池源码f85534b已由[PR43](https://github.com/hanshuqimen/zuoye-yuanche/pull/43)合入公开main913d27d/tree035db5b；26项上传/26成功响应、1树及双父合并Git元数据已核。2061自有文件/618源码提交，23309字节增量仅本轮1提交，依赖0e0b32b及前置历史。27不同检查/27执行（22新/5受影响旧）、6Python静态、三V077来源95/112可见NORMAL/PRESET默认项与完整Runtime旧记录/初始投影只读/2游戏ASGI/完整delta/冷启有据。固定备用默认皮肤和最低培养仍属本地兼容策略，原版消费未验；DIY/助战、其他模组、普通单人多人/奖励任务未完。0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
+
+实际回执.cache/sentry-single-20261231/public-checkpoint-initial-v1/publication-result.json；指针.cache/github-checkpoints/upload-latest.json。
+
+
+2026-12-31模组资格复核：默认C#分支使用棋子固定equipLevel构造临时装备信息，并比较showEvolvePhase/showLevel；89角色239索引含14特殊，只是候选。GetShopCharLimitEquipStr原始范围没有完整业务解码，未尝试保护层处理或据名猜规则；其他模组维持501，没有新增资格源码。[模组记录](../sentry-modules-2026-12-31.md)，证据.cache/sentry-modules-20261231。
+
+2026-12-31普通启动复核：6个未变换业务入口（StartBattle/_StartBattle/_DoBattleStart/GetSceneParam/_IsMultiServiceMode/GetValidServiceTeamInfo）有界连续反汇编；_IsMultiServiceMode默认体对整数1/2为真，_DoBattleStart该支选StartMultiBattleServiceConfig/MultiBattleFinishServiceConfig，另一支选训练配置。清晰索引没有枚举常量表，枚举字段offset有异常大值，不能把该offset或字段顺序当取值。SINGLE完整场景与网络生产者/消费者仍未核全，不能只凭DTO断言每种模式架构，更不能用LOCAL替代普通模式。下一读SoloMatch query响应与SocketNetwork声明/序列化；没有新匹配成功或地址响应。证据.cache/sentry-single-20261231/single-start-branch-declarations-v17.json、single-start-raw-business-v18.json、single-start-call-context-v19.json、single-scene-param-v20.json。
+
+
+本次goal续行核对f85534b/PR43已存在源码与上传回执，上一turn分类为progress（两次源码实现、独立Runtime证据及公开合并），非状态重述。会话78488本轮实际poll仍live，保持现场；继续冻结SINGLE场景/SocketNetwork声明，不重跑已过玩法或改变游戏/时钟。新阶段.cache/sentry-network-20261231，完整目标ACTIVE。
+
+
+2026-12-31冻结Socket帧组件：确认默认普通C#分支8字节大端头、正文长度不含头，新增有界解析/async收发/整帧时限/取消和失败关闭。42不同新检查/42执行、2Python静态、真实TCP双向及异常连接隔离通过，0旧检查重复。无游戏Socket端点/消息正文或编号/匹配成功，无Runtime/数据库变更/原版/新EXE；CommonJoin普通业务体有缺口，未做保护处理或猜响应。源码待提交公开，完整目标ACTIVE。
+
+[阶段报告](../sentry-network-2026-12-31.md)；证据.cache/sentry-network-20261231/validation-summary-v1.json、pytest-frames-v1/v2.xml、frame-raw-business-v2.json、byte-array-raw-business-v4.json、byte-offset-raw-business-v7.json、tcp-constructors-raw-v8.json、common-join-raw-v11.json（原始业务范围仅本地）。

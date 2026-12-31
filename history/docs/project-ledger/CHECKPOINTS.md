@@ -1057,3 +1057,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 卫戍自有棋子部署源码0e0b32b已由[PR42](https://github.com/hanshuqimen/zuoye-yuanche/pull/42)合入公开main115a880/tree8ed160e，34项上传/34成功响应、1树及双父合并Git元数据已核；2056自有文件/617源码提交，38613字节历史增量只追加本轮1提交，依赖4e21ea9及前置历史。70不同检查最终通过/76执行含5已修正夹具或预期失败，12Python最终静态、三V077各119可见NORMAL计划、155→156表旧行保持与两次完整delta/晚回滚/冷启有据。仅明确保存的自有NORMAL及默认/无模组，完整初始池、其他来源/模组和普通单人多人尚未完成；0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
 
 实际回执：.cache/sentry-single-20261231/public-checkpoint-pool-v1/publication-result.json，权威上传指针.cache/github-checkpoints/upload-latest.json。
+
+
+卫戍初始池源码f85534b已由[PR43](https://github.com/hanshuqimen/zuoye-yuanche/pull/43)合入公开main913d27d/tree035db5b；26项上传/26成功响应、1树及双父合并Git元数据已核。2061自有文件/618源码提交，23309字节增量仅本轮1提交，依赖0e0b32b及前置历史。27不同检查/27执行（22新/5受影响旧）、6Python静态、三V077来源95/112可见NORMAL/PRESET默认项与完整Runtime旧记录/初始投影只读/2游戏ASGI/完整delta/冷启有据。固定备用默认皮肤和最低培养仍属本地兼容策略，原版消费未验；DIY/助战、其他模组、普通单人多人/奖励任务未完。0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
+
+实际回执.cache/sentry-single-20261231/public-checkpoint-initial-v1/publication-result.json；指针.cache/github-checkpoints/upload-latest.json。
