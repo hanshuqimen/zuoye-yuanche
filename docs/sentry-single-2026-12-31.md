@@ -44,3 +44,18 @@
 本阶段22新/5受影响旧共27不同检查/27执行通过，6Python静态通过，三实际来源95/112项编译通过且旧池身份保持。完整Runtime从前阶段156表与两条部署历史做新的本地QA副本：构造/初始投影全SQL保持、既有训练与部署准入、新副本获得一个普通干员后无需手动设池即转OWN、2个游戏ASGI200、改一项保留其余111项、完整delta及冷启通过；永久干员/技能/模组/钱包不被部署额外改写，原源SQL保持。与前阶段70检查分开计数，5项旧投影回归有重叠，不合计冒充97个不同检查。
 
 此补充不启用普通对局/地址/结算、其他模组、DIY/好友助战或奖励任务，没有原版输入或新EXE。手动服务78488的0004新响应仍waiting/EMULATOR_NOT_READY但listener_alive=true，0游戏动作；保留旧0090现场，不热更新用户环境。当前补充待提交公开，完整目标ACTIVE。
+
+
+卫戍初始池源码f85534b已由[PR43](https://github.com/hanshuqimen/zuoye-yuanche/pull/43)合入公开main913d27d/tree035db5b；26项上传/26成功响应、1树及双父合并Git元数据已核。2061自有文件/618源码提交，23309字节增量仅本轮1提交，依赖0e0b32b及前置历史。27不同检查/27执行（22新/5受影响旧）、6Python静态、三V077来源95/112可见NORMAL/PRESET默认项与完整Runtime旧记录/初始投影只读/2游戏ASGI/完整delta/冷启有据。固定备用默认皮肤和最低培养仍属本地兼容策略，原版消费未验；DIY/助战、其他模组、普通单人多人/奖励任务未完。0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
+
+
+## 普通启动架构复核的边界
+
+2026-12-31普通启动复核：6个未变换业务入口（StartBattle/_StartBattle/_DoBattleStart/GetSceneParam/_IsMultiServiceMode/GetValidServiceTeamInfo）有界连续反汇编；_IsMultiServiceMode默认体对整数1/2为真，_DoBattleStart该支选StartMultiBattleServiceConfig/MultiBattleFinishServiceConfig，另一支选训练配置。清晰索引没有枚举常量表，枚举字段offset有异常大值，不能把该offset或字段顺序当取值。SINGLE完整场景与网络生产者/消费者仍未核全，不能只凭DTO断言每种模式架构，更不能用LOCAL替代普通模式。下一读SoloMatch query响应与SocketNetwork声明/序列化；没有新匹配成功或地址响应。证据.cache/sentry-single-20261231/single-start-branch-declarations-v17.json、single-start-raw-business-v18.json、single-start-call-context-v19.json、single-scene-param-v20.json。
+
+前文据匹配/同步DTO提到team/scene/address/token，现明确它只证明存在这些网络分支，不能独立证明每种模式的完整架构。默认业务体已补上述分支证据，但仍需生产者和场景消费串联；没有因此打开普通对局或返回虚构地址。模组来源缺口见[独立记录](sentry-modules-2026-12-31.md)。
+
+
+2026-12-31冻结Socket帧组件：确认默认普通C#分支8字节大端头、正文长度不含头，新增有界解析/async收发/整帧时限/取消和失败关闭。42不同新检查/42执行、2Python静态、真实TCP双向及异常连接隔离通过，0旧检查重复。无游戏Socket端点/消息正文或编号/匹配成功，无Runtime/数据库变更/原版/新EXE；CommonJoin普通业务体有缺口，未做保护处理或猜响应。源码待提交公开，完整目标ACTIVE。
+
+[本阶段范围及下一步](sentry-network-2026-12-31.md)。
