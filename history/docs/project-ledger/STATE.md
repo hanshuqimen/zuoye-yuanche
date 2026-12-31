@@ -1,13 +1,17 @@
 # 当前状态与按需入口
 
-完整目标ACTIVE，未完整复刻、未完成原版全部接口研究或成熟稳定交付。全系统已有实现与缺口见[当前功能盘点](../function-summary-current.md)，不以自动检查或HTTP200代替原版验收。
+完整目标ACTIVE；当前已由用户手动重开确认旧QA进入主页；新QA及精确根因继续复查。[排查报告](../client-version-recovery-2026-12-31.md)，阶段.cache/client-version-20261231。
 
-2026-12-31 已接受APK观察准入通过限定验证：41不同检查（35新/6受影响旧）/69执行、5Python静态通过；真实index1 SDKv3 1882326158字节/57块完整一致，最长命令4.016秒且8秒上限保持、0 push/设备参考数据文件，原index0行保持。device-v1/v2超时和Windows二进制stdin截断等失败保留；公开证书改用规范DER比较，X509验证保持。0游戏输入/游戏SQL/真实TLS/新EXE，未证明资源全量/整机断网或卫戍原版消费；无文件SHA/下载校验/下载恢复或保护读取，完整目标ACTIVE。
+手动连接源码已接auto_launch=False，完整设备/版本/路由/有限期回调仍准备，游戏的stop/launch由用户决定；默认自动行为保持。13不同定向检查/13执行（10新/3受影响旧）及2Python静态通过。旧/新两路由搭配旧/新两配置的8次版本HTTP均200且相同，旧08d34bb版本函数AST体与当前相同；这不是完整旧代码或旧EXE原版复验。旧CrisisSnapshotNative1存档独立副本由当前完整Runtime真实TLS完成7个200（health、版本、SDK、grant、U8、登录、sync），原源82表列/行保持。先前U8响应error字符串被观察脚本误当字典的失败保留，v2沿同一副本继续；不是U8接口500。
 
-当前源码HEAD1161fc7/公开main8b5318f（PR39），新增AcceptedApkReference、Android流式整包准入及公开证书字节比较已验证，待提交上传。上一阶段默认LOCAL训练正常/未获胜结束、版本化事实、完成键及限定训练前置有后台证据；UI交接/Lua与自然训练尚未原版验收，普通单人多人/完整奖励任务未完成。[APK阶段](../client-apk-accepted-2026-12-31.md)，本地.cache/apk-admission-20261231/validation-summary-v1.json及device-v3/verification.json；[训练结束](../sentry-training-finish-2026-12-31.md)。
+旧QA独立副本的手动连接已实际准备好：S4/614、原服务端口55426，57/57 APK块/1882326158字节、TLS/hosts/reverse/NAT/双栈UID规则和有限期回调全过，原index0行保持；会话78488最近实际poll仍活跃。GuardedManualTransport禁止game stop/launch及模拟器launch/quit/reboot，0原版UI输入，不绕过用户Escape。随后用户已手动确认主页，ready后版本/登录/同步200也已核；这只证明当前代码下该旧QA原版入口恢复，不证明新QA或全游戏完成。
 
-下一：保存本阶段自有源码检查点并仅核上传/Git元数据；继续冻结Cash/f441具体训练来源与开放状态，准备独立QA存档，真实TLS/双栈离线准入后只做一个新的LOCAL训练原版代表。不重打已过关卡或恢复取消的剿灭。
+当前源码HEADf41421c/公开PR40 main3f8e6ed；新手动连接源码、13检查及对照记录待提交上传。PR40的30项成功上传/1树/双父Git元数据已核，2039自有文件/615历史，110632字节增量依赖1161fc7。当前upload-latest仍正确指PR40，不提前冒称新代码已上传。
 
-源码schema0090/155表；旧EXE仍0042，不含近期功能。全部未完模式、训练余11、完整管理面板、新EXE/Golden Playthrough/整机断网/真实连续两小时/P95内存/HarmonyOS仍待完成；普通sync旧三样本中位7.428秒，未达到或证明300ms目标。
+下一：保持已恢复的手动接线会话可用，保存新源码检查点；继续新QA同条件及精确错误分支的复查，功能严格按冻结2.7.71/190、V070网络与V077资源推进。旧版本处理体及后台链已过不能排除客户端资源问题，也不以根目录旧适配配置推断本次实际根因。Computer Use保持停止，不恢复自动游戏输入；原失败/旧保存/发行/Git历史保持。
 
-只在项目新增，Python先env.ps1；不计算文件SHA或做下载校验，不执行保护读取器/变换异常偏移。仅index1/0063090c，保留APK/资源/数据/TLS/双栈离线/8秒边界与旧保存/失败/发行/Git历史。旧状态与本次功能/FEATURES长历史保存在state-archive；上一实际上传回执.cache/github-checkpoints/upload-latest.json仍指PR39，不能提前冒称本阶段已上传。
+源码0090/155表，旧EXE0042；卫戍LOCAL结果只有后台证据，完整单人多人/奖励任务及全部未完模式、新EXE/Golden/整机断网/真实两小时/P95内存/HarmonyOS均未完。[全功能清单](../function-summary-current.md)。仅项目新增，Python先env.ps1；不计算文件SHA/下载校验，不执行保护读取器。仅index1/0063090c，APK/资源/数据/TLS/双栈离线与8秒Android边界保持。
+
+用户已手动重开并确认进入主页；ready之后的新请求确有网络配置、资源版本、游戏登录、syncData200，与早先打印的合成历史请求分开。运行仍为当前最新服务端源码，并未回滚旧代码；旧QA S4/614副本、完整接线/回调和手动重开一同变化，不能据此单独认定新功能或客户端版本为根因。客户端固定2.7.71/190、API V070、资源V077/26-09-22-07-47-20_6c71fa。
+
+另外对新Cash/f441 QA存档只做独立后台复查：真实TLS的health/版本/SDK/grant/U8/游戏登录/sync共7次200，新QA源保存155表列/行保持；与旧QA完整后台链合计14次200。两QA版本响应一致、当前代码均能走完后台登录同步，但新QA原版完整接线后的资源检查仍未做，不把后台结果扩写为新QA原版通过。当前模型0Computer Use/游戏stop/launch输入，旧QA已接线服务继续保持，未打断用户主页。

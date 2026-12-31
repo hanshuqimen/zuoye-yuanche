@@ -1039,3 +1039,11 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-31 默认LOCAL训练结束源码1161fc7已由[PR #39](https://github.com/hanshuqimen/zuoye-yuanche/pull/39)合入公开main8b5318f。41不同检查/41执行全过（21新/20受影响旧）、9Python静态；V077完整Runtime/155表/7游戏ASGI（6正常200/1刻意409）、完整delta/晚回滚/原键重试/冷启/新本地SQL与原源保持有据。新结果保存布尔胜负及未知原因，旧ABANDONED/回执不改写；0090只追加可空结果列，完成模式键正标志为明确本地兼容策略，只消费本季单训练前置。36项上传/36成功响应、1树及双父合并Git元数据已核；本检查点2029自有文件/614源码提交，40704字节历史增量仅追加本轮1源码提交，依赖保留12053ed及其前置历史。0Android/原版输入/真实TLS/新EXE；UI状态交接/Lua/跨季自动解锁、普通单人多人及完整模式和最终交付仍未完ACTIVE。无文件SHA、下载校验/下载恢复、保护读取或强推。 [阶段报告](../sentry-training-finish-2026-12-31.md)。实际回执.cache/sentry-plain-20261231/public-checkpoint-training-finish-v1/publication-result.json及.cache/github-checkpoints/upload-latest.json。仅核上传及Git元数据，不冒称下载或恢复验证；本段晚于该源码提交，随下一实质源码点收录。
+
+
+本阶段自有源码已提交f41421c（23文件），41不同检查/69执行及真实APK门槛范围保持。GitHub元数据连接随后连续3次传输错误，未尝试blob写入，现有GitHub CLI未安装；失败响应保存在.cache/apk-admission-20261231/public-checkpoint-apk-v1/responses，upload-pending-v1.json如实记录未上传。最后确认公开基线仍PR39/source1161fc7/main8b5318f；upload-latest指针未提前改写。下一恢复连接后核对新main再继续上传，不重复本阶段已过检查。完整目标保持ACTIVE，不把远程网络失败当全部开发阻塞。
+
+
+已接受APK准入源码f41421c已由PR40合入公开main3f8e6ed，30项上传/30成功响应、1树、提交/分支/PR合并和双父Git元数据已核；2039自有文件/615源码提交，110632字节历史增量只追加本轮1源码提交，依赖保留1161fc7及前置历史。此前3次连接器传输失败已恢复，失败回执保持；upload-latest已按实际回执更新。无文件SHA、下载校验/下载恢复或强推，不能把Git元数据核对称下载恢复验收。
+
+用户新增资源检查过时提示及旧/新环境对照要求；18表完整Runtime、真实HTTPS及两次观察器退出/原版中断等见[排查报告](../client-version-recovery-2026-12-31.md)。0脚本游戏启动，停止后的会话已实际终止；后台证据不替代原版A/B。

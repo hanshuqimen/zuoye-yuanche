@@ -22,8 +22,12 @@ class ConnectionStatus:
 
 
 class ClientConnection:
-    def __init__(self, runtime, *, transport_factory=AndroidTransport, poll_seconds: float = 5):
+    def __init__(self, runtime, *, transport_factory=AndroidTransport, poll_seconds: float = 5,
+                 auto_launch: bool = True):
+        if type(auto_launch) is not bool:
+            raise ValueError("auto_launch 必须为布尔值")
         self.runtime = runtime
+        self.auto_launch = auto_launch
         self.store = BindingStore(runtime.settings)
         self.cancel, self.stopping, self.wake = threading.Event(), threading.Event(), threading.Event()
         self.transport = transport_factory(runtime.settings, self.cancel)
@@ -179,11 +183,18 @@ class ClientConnection:
             if not self.transport.file_matches(name, path):
                 self.transport.deliver(name, path)
         self._check_cancel()
-        if self._restart_game:
-            self.transport.stop_game()
+        if self.auto_launch:
+            if self._restart_game:
+                self.transport.stop_game()
+                self._restart_game = False
+            self.transport.launch_game()
+        else:
+            # Manual mode still prepares the complete guarded connection and
+            # rotates finite callbacks, while app lifetime stays with its user.
             self._restart_game = False
-        self.transport.launch_game()
-        self._publish("connected", "客户端连接已准备 · 登录凭据自动续期中", account_name=account_name,
+        message = ("客户端连接已准备 · 登录凭据自动续期中" if self.auto_launch
+                   else "本地连接已准备 · 请手动打开游戏，登录凭据自动续期中")
+        self._publish("connected", message, account_name=account_name,
                       expires_at=self._credential.expires_at)
 
     def _worker(self):

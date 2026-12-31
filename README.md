@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `f41421c`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `4e21ea9`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1580,3 +1580,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/client-apk-accepted-2026-12-31.md) · [验证摘要](validation/accepted-apk-admission-20261231.json)。
 
 [源码历史增量](history/source-updates-f41421c.bundle)依赖已保留1161fc7检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 手动游戏连接与冻结版本故障复查
+
+源码4e21ea9准备公开上传。新增auto_launch=False手动游戏生命周期模式，完整版本/设备/路由/有限期凭据门槛保持；13不同检查（10新/3受影响旧）全过、2Python静态通过。旧/新版本路由及两套配置8次ASGI响应一致；当前完整Runtime在旧、新QA独立副本各7次真实TLS登录同步全200，两原源保存保持。57块APK和真实Android TLS/双栈离线接线通过后，用户手动重开确认旧QA主页，ready后新版本/登录/sync请求均200；0模型游戏stop/launch或Computer Use输入。未回滚服务端代码，精确过时分支未证明、新QA同条件原版未验；固定应用2.7.71/190、网络V070及资源V077/26-09-22-07-47-20_6c71fa。无文件SHA、下载校验/恢复、保护读取或新EXE；完整功能和最终交付仍ACTIVE。
+
+[阶段范围](docs/client-version-recovery-2026-12-31.md) · [验证摘要](validation/manual-client-version-recovery-20261231.json)。
+
+[源码历史增量](history/source-updates-4e21ea9.bundle)依赖已保留f41421c检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

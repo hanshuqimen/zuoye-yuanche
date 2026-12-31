@@ -3407,3 +3407,21 @@ PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.
 2026-12-31 已接受APK观察准入通过限定验证：41不同检查（35新/6受影响旧）/69执行、5Python静态通过；真实index1 SDKv3 1882326158字节/57块完整一致，最长命令4.016秒且8秒上限保持、0 push/设备参考数据文件，原index0行保持。device-v1/v2超时和Windows二进制stdin截断等失败保留；公开证书改用规范DER比较，X509验证保持。0游戏输入/游戏SQL/真实TLS/新EXE，未证明资源全量/整机断网或卫戍原版消费；无文件SHA/下载校验/下载恢复或保护读取，完整目标ACTIVE。
 
 [完整报告](../client-apk-accepted-2026-12-31.md)，本地.cache/apk-admission-20261231/validation-summary-v1.json、device-v3/verification.json、四份pytest XML与ruff记录；device-v1/v2及stdin/流式探测失败保留。当前用户功能总结已按源码、既有原版代表和发行范围重整，未新增业务完成声明。
+
+
+本阶段自有源码已提交f41421c（23文件），41不同检查/69执行及真实APK门槛范围保持。GitHub元数据连接随后连续3次传输错误，未尝试blob写入，现有GitHub CLI未安装；失败响应保存在.cache/apk-admission-20261231/public-checkpoint-apk-v1/responses，upload-pending-v1.json如实记录未上传。最后确认公开基线仍PR39/source1161fc7/main8b5318f；upload-latest指针未提前改写。下一恢复连接后核对新main再继续上传，不重复本阶段已过检查。完整目标保持ACTIVE，不把远程网络失败当全部开发阻塞。
+
+
+已接受APK准入源码f41421c已由PR40合入公开main3f8e6ed，30项上传/30成功响应、1树、提交/分支/PR合并和双父Git元数据已核；2039自有文件/615源码提交，110632字节历史增量只追加本轮1源码提交，依赖保留1161fc7及前置历史。此前3次连接器传输失败已恢复，失败回执保持；upload-latest已按实际回执更新。无文件SHA、下载校验/下载恢复或强推，不能把Git元数据核对称下载恢复验收。
+
+用户新增资源检查过时提示及旧/新环境对照要求；18表完整Runtime、真实HTTPS及两次观察器退出/原版中断等见[排查报告](../client-version-recovery-2026-12-31.md)。0脚本游戏启动，停止后的会话已实际终止；后台证据不替代原版A/B。
+
+
+手动连接源码已接auto_launch=False，完整设备/版本/路由/有限期回调仍准备，游戏的stop/launch由用户决定；默认自动行为保持。13不同定向检查/13执行（10新/3受影响旧）及2Python静态通过。旧/新两路由搭配旧/新两配置的8次版本HTTP均200且相同，旧08d34bb版本函数AST体与当前相同；这不是完整旧代码或旧EXE原版复验。旧CrisisSnapshotNative1存档独立副本由当前完整Runtime真实TLS完成7个200（health、版本、SDK、grant、U8、登录、sync），原源82表列/行保持。先前U8响应error字符串被观察脚本误当字典的失败保留，v2沿同一副本继续；不是U8接口500。
+
+旧QA独立副本的手动连接已实际准备好：S4/614、原服务端口55426，57/57 APK块/1882326158字节、TLS/hosts/reverse/NAT/双栈UID规则和有限期回调全过，原index0行保持；会话78488最近实际poll仍活跃。GuardedManualTransport禁止game stop/launch及模拟器launch/quit/reboot，0原版UI输入，不绕过用户Escape。当前等待用户手动重开后的现象和新的客户端请求，尚未证明过时提示消失或旧环境当前原版可用；不凭准备好标记完成。 [报告](../client-version-recovery-2026-12-31.md)。
+
+
+用户已手动重开并确认进入主页；ready之后的新请求确有网络配置、资源版本、游戏登录、syncData200，与早先打印的合成历史请求分开。运行仍为当前最新服务端源码，并未回滚旧代码；旧QA S4/614副本、完整接线/回调和手动重开一同变化，不能据此单独认定新功能或客户端版本为根因。客户端固定2.7.71/190、API V070、资源V077/26-09-22-07-47-20_6c71fa。
+
+另外对新Cash/f441 QA存档只做独立后台复查：真实TLS的health/版本/SDK/grant/U8/游戏登录/sync共7次200，新QA源保存155表列/行保持；与旧QA完整后台链合计14次200。两QA版本响应一致、当前代码均能走完后台登录同步，但新QA原版完整接线后的资源检查仍未做，不把后台结果扩写为新QA原版通过。当前模型0Computer Use/游戏stop/launch输入，旧QA已接线服务继续保持，未打断用户主页。 [复查总结](../client-version-recovery-2026-12-31.md)。
