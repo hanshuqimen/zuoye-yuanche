@@ -1672,3 +1672,9 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-30 卫戍正常结果明文调查7类型/40字段/114签名仍未证gameWin/finishRound到原族报文的映射，Windows GPL桥接候选未导入或当作Android封包。发现受控启动链仍算APK/回调/启动文件SHA，未执行启动。已改本地两回调为有界规范Base64及原始字节核对，保留临时写入/重命名/失败和8秒ADB边界。19不同合成检查最终通过/20用例尝试，1超长参数名引发2个setup/teardown错误，短名后只补失败项；2Python静态通过。0真实ADB/原版输入/游戏ASGI/实际GameData或SQL检查/新EXE；正常胜负仍501，APK及Bootstrap无散列准入待完成。无文件SHA/下载校验/保护层读取，完整模式及最终交付目标未完ACTIVE。 [阶段范围](docs/sentry-result-observation-2026-12-30.md)。待提交上传。
+
+
+2026-12-30 本地回调字节核对源码32b02b3已由[PR #37](https://github.com/hanshuqimen/zuoye-yuanche/pull/37)合入公开main93b441c。19不同合成检查最终通过/20用例尝试，1超长参数名导致同例setup/teardown两错误，短显式名后只补失败项；2Python静态通过。REA明文7类型/40字段/114签名及Windows桥接候选边界有据，未导入第三方代码或推断原族正常胜负。25项上传/25成功响应、1树及双父Git合并元数据已核；2010自有文件/612源码提交，21299字节增量仅追加本轮1源码提交，依赖保留45d2b38及前置历史。0真实ADB/原版输入/游戏ASGI/本轮实际GameData或SQL检查/新EXE；正常训练仍501，APK及Bootstrap无散列准入未完成。无文件SHA/下载校验/下载恢复、保护层读取或强推，完整目标仍ACTIVE。 [范围与证据](docs/sentry-result-observation-2026-12-30.md)。
+
+
+2026-12-31 已接受启动副本入口已接：显式目录/配置/GameData绑定、独立文件逐字节复核、签名文档原值及默认校验保持，Runtime/配置认证路由/SDK商品共享提供者，商品对象与旧来源身份同次读取绑定。20不同新检查/20执行全过，6Python静态通过；完整应用无GameData夹具配置200/商品200/身份401。已有冻结配置组件11ASGI（9个200/版本409/刻意损坏503）、1747文本/原签名字段/重开及源文件保持通过。实际配置检查未加载GameData、创建游戏SQL、用完整Runtime/真实TLS或原版；0Android/新EXE。APK、资源及WebView等无文件SHA准入仍未完成，正常训练仍501，完整模式及最终交付ACTIVE。无文件SHA重算/下载校验/保护层读取，旧保存/失败/发行/Git历史保持。 [阶段范围](docs/bootstrap-accepted-local-2026-12-31.md)。待提交上传。

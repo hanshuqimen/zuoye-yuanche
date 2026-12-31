@@ -1030,3 +1030,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-30 卫戍初始同步源码45d2b38已由[PR #36](https://github.com/hanshuqimen/zuoye-yuanche/pull/36)合入公开main7c65cfe。33不同定向检查/33执行全过、8Python静态无告警，4初始导入问题已修正保留；V077两季7/9模式、完整旧user仅增新字段、2游戏ASGI均200、155表只读/冷启/新本地SQL及两原源保持有据。35项上传/35成功响应、1树及双父合并Git元数据已核；2004自有文件/611源码提交，39051字节历史增量只追加本轮1提交，依赖保留9536efb及其前置历史。0新训练/结算/原版输入/新EXE；正常胜负/完成记录/解锁/奖励/多人及原版消费仍未完成。仅实际上传与Git元数据，无文件SHA/下载校验/下载恢复或强推。 [报告](../sentry-initial-sync-2026-12-30.md)。回执索引.cache/sentry-state-20261230/public-checkpoint-state-v1/publication-result.json；未做下载恢复，本段晚到回执随下一实质点收录。
+
+
+2026-12-30 本地回调字节核对源码32b02b3已由[PR #37](https://github.com/hanshuqimen/zuoye-yuanche/pull/37)合入公开main93b441c。19不同合成检查最终通过/20用例尝试，1超长参数名导致同例setup/teardown两错误，短显式名后只补失败项；2Python静态通过。REA明文7类型/40字段/114签名及Windows桥接候选边界有据，未导入第三方代码或推断原族正常胜负。25项上传/25成功响应、1树及双父Git合并元数据已核；2010自有文件/612源码提交，21299字节增量仅追加本轮1源码提交，依赖保留45d2b38及前置历史。0真实ADB/原版输入/游戏ASGI/本轮实际GameData或SQL检查/新EXE；正常训练仍501，APK及Bootstrap无散列准入未完成。无文件SHA/下载校验/下载恢复、保护层读取或强推，完整目标仍ACTIVE。 [报告](../sentry-result-observation-2026-12-30.md)。回执索引.cache/sentry-result-20261230/public-checkpoint-result-v1/publication-result.json；本段晚于该公开提交，随下一实质源码点收录。

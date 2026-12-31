@@ -11,6 +11,7 @@ from types import MappingProxyType
 from fastapi import APIRouter
 from fastapi.responses import Response
 
+from terralocal.server.compatibility.accepted_bootstrap import AcceptedBootstrapSnapshot
 from terralocal.server.compatibility.profile import ClientCompatibilityProfile
 from terralocal.server.domain.errors import DomainError
 
@@ -21,30 +22,55 @@ TEXT_DOCUMENT_LIMIT = 64 * 1024
 
 
 class Bootstrap:
-    def __init__(self, settings):
+    def __init__(self, settings, *, accepted_snapshot: AcceptedBootstrapSnapshot | None = None):
         self.settings = settings
         self.root = settings.data_dir / "client" / "bootstrap" / settings.client_profile
         self.profile_path = settings.data_dir / "profiles" / f"{settings.client_profile}.json"
+        self.accepted_snapshot = accepted_snapshot
+        if accepted_snapshot is not None:
+            if not isinstance(accepted_snapshot, AcceptedBootstrapSnapshot):
+                raise ValueError("启动配置副本类型无效")
+            accepted_snapshot.require_binding(settings)
 
     def profile(self) -> ClientCompatibilityProfile:
         if not self.profile_path.is_file():
             raise DomainError("CLIENT_PROFILE_MISSING", "尚未冻结客户端兼容配置", 503)
-        profile = ClientCompatibilityProfile.load(self.profile_path)
+        if self.accepted_snapshot is None:
+            profile = ClientCompatibilityProfile.load(self.profile_path)
+        else:
+            try:
+                self.accepted_snapshot.require_binding(self.settings)
+                profile = self.accepted_snapshot.profile()
+            except (OSError, ValueError, TypeError) as error:
+                raise DomainError("BOOTSTRAP_INVALID", "冻结启动副本已改变或与当前配置不符", 503) from error
         if profile.id != self.settings.client_profile or profile.gamedata_hash != self.settings.gamedata_hash:
             raise DomainError("CLIENT_PROFILE_MISMATCH", "客户端配置与已启用 GameData 不一致", 503)
         return profile
 
     def document(self, name: str) -> dict:
+        return self.frozen_document(name)[0]
+
+    def frozen_document(self, name: str) -> tuple[dict, str]:
         self.profile()
+        if self.accepted_snapshot is not None:
+            try:
+                source = self.accepted_snapshot.sources().get(name)
+                body = self.accepted_snapshot.body(name)
+                return json.loads(body), source["sha256"]
+            except FileNotFoundError as error:
+                raise DomainError("BOOTSTRAP_MISSING", f"缺少冻结的启动配置 {name}", 503) from error
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                raise DomainError("BOOTSTRAP_INVALID", "冻结启动副本已改变或文档来源不完整", 503) from error
         sources_path = self.root / "sources.json"
         path = self.root / f"{name}.json"
         if not path.is_file() or not sources_path.is_file():
             raise DomainError("BOOTSTRAP_MISSING", f"缺少冻结的启动配置 {name}", 503)
         sources = json.loads(sources_path.read_bytes())
         body = path.read_bytes()
-        if sources.get(name, {}).get("sha256") != hashlib.sha256(body).hexdigest():
+        digest = hashlib.sha256(body).hexdigest()
+        if sources.get(name, {}).get("sha256") != digest:
             raise DomainError("BOOTSTRAP_INVALID", "启动配置指纹校验失败", 503)
-        return json.loads(body)
+        return json.loads(body), digest
 
     def text_document(self, name: str) -> bytes:
         """Return exact frozen UTF-8 bytes; never fetch or generate a substitute."""
@@ -55,11 +81,14 @@ class Bootstrap:
         try:
             if any(not candidate.resolve().is_relative_to(root) for candidate in (path, sources_path)):
                 raise ValueError("Frozen text leaves its bootstrap directory")
-            with sources_path.open("rb") as stream:
-                source_bytes = stream.read(256 * 1024 + 1)
-            if len(source_bytes) > 256 * 1024:
-                raise ValueError("Oversized bootstrap manifest")
-            sources = json.loads(source_bytes)
+            if self.accepted_snapshot is None:
+                with sources_path.open("rb") as stream:
+                    source_bytes = stream.read(256 * 1024 + 1)
+                if len(source_bytes) > 256 * 1024:
+                    raise ValueError("Oversized bootstrap manifest")
+                sources = json.loads(source_bytes)
+            else:
+                sources = self.accepted_snapshot.sources()
             if not isinstance(sources, dict):
                 raise ValueError("Invalid bootstrap manifest")
             if name not in sources:
@@ -69,10 +98,13 @@ class Bootstrap:
                     or type(source.get("size")) is not int
                     or not 0 < source["size"] <= TEXT_DOCUMENT_LIMIT):
                 raise ValueError("Invalid frozen text source")
-            with path.open("rb") as stream:
-                body = stream.read(TEXT_DOCUMENT_LIMIT + 1)
+            if self.accepted_snapshot is None:
+                with path.open("rb") as stream:
+                    body = stream.read(TEXT_DOCUMENT_LIMIT + 1)
+            else:
+                body = self.accepted_snapshot.body(name)
             if (len(body) != source["size"]
-                    or hashlib.sha256(body).hexdigest() != source.get("sha256")):
+                    or (self.accepted_snapshot is None and hashlib.sha256(body).hexdigest() != source.get("sha256"))):
                 raise ValueError("Frozen text fingerprint mismatch")
             body.decode("utf-8-sig")
             return body
@@ -89,9 +121,18 @@ class Bootstrap:
             raise DomainError("CLIENT_VERSION_MISMATCH", "客户端、资源或网络配置版本不匹配", 409)
 
 
+def runtime_bootstrap(runtime) -> Bootstrap:
+    value = getattr(runtime, "bootstrap", None)
+    if value is None:
+        return Bootstrap(runtime.settings)
+    if not isinstance(value, Bootstrap) or value.settings is not runtime.settings:
+        raise ValueError("启动配置提供者不属于当前运行环境")
+    return value
+
+
 def router(runtime) -> APIRouter:
     api = APIRouter()
-    bootstrap = Bootstrap(runtime.settings)
+    bootstrap = runtime_bootstrap(runtime)
 
     @api.get("/protocol/cadpa-age.txt")
     def age_tip():
