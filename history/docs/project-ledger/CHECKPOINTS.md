@@ -1052,3 +1052,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 手动连接及固定版本复查源码4e21ea9已由[PR41](https://github.com/hanshuqimen/zuoye-yuanche/pull/41)合入公开mainf11834a/treeea284ba，29项上传/29成功响应、1树及双父合并Git元数据已核；2047自有文件/616源码提交，38159字节历史增量只追加本轮1提交，依赖f41421c及前置历史。13不同检查/13执行（10新/3受影响旧）、2Python静态、8版本对照与两QA各7真实TLS请求有据；旧QA用户手动确认主页和ready后新版本/登录/sync200有据。精确过时分支与新QA同条件原版仍未验，不因恢复旧QA缩减全部模式/最终交付目标。无文件SHA、下载校验/下载恢复、保护读取、强推或新EXE。
 
 本轮已对既有会话78488实际poll，随后新投递0001-status并取得connected/null错误/57块/listener_alive=true/game_app_actions=0的新响应；服务继续保持，不凭旧标记启动或停止。Computer Use及模型游戏输入保持0，用户自己控制当前主页。新源码/回执已保存，晚到本段随下一实质检查点收录，不递归制造纯回执提交。
+
+
+卫戍自有棋子部署源码0e0b32b已由[PR42](https://github.com/hanshuqimen/zuoye-yuanche/pull/42)合入公开main115a880/tree8ed160e，34项上传/34成功响应、1树及双父合并Git元数据已核；2056自有文件/617源码提交，38613字节历史增量只追加本轮1提交，依赖4e21ea9及前置历史。70不同检查最终通过/76执行含5已修正夹具或预期失败，12Python最终静态、三V077各119可见NORMAL计划、155→156表旧行保持与两次完整delta/晚回滚/冷启有据。仅明确保存的自有NORMAL及默认/无模组，完整初始池、其他来源/模组和普通单人多人尚未完成；0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
+
+实际回执：.cache/sentry-single-20261231/public-checkpoint-pool-v1/publication-result.json，权威上传指针.cache/github-checkpoints/upload-latest.json。
