@@ -3425,3 +3425,16 @@ PR29后续：cold-validation-callers-v1.json、cold-workshop-prefix-analysis-v1.
 用户已手动重开并确认进入主页；ready之后的新请求确有网络配置、资源版本、游戏登录、syncData200，与早先打印的合成历史请求分开。运行仍为当前最新服务端源码，并未回滚旧代码；旧QA S4/614副本、完整接线/回调和手动重开一同变化，不能据此单独认定新功能或客户端版本为根因。客户端固定2.7.71/190、API V070、资源V077/26-09-22-07-47-20_6c71fa。
 
 另外对新Cash/f441 QA存档只做独立后台复查：真实TLS的health/版本/SDK/grant/U8/游戏登录/sync共7次200，新QA源保存155表列/行保持；与旧QA完整后台链合计14次200。两QA版本响应一致、当前代码均能走完后台登录同步，但新QA原版完整接线后的资源检查仍未做，不把后台结果扩写为新QA原版通过。当前模型0Computer Use/游戏stop/launch输入，旧QA已接线服务继续保持，未打断用户主页。 [复查总结](../client-version-recovery-2026-12-31.md)。
+
+
+手动连接及固定版本复查源码4e21ea9已由[PR41](https://github.com/hanshuqimen/zuoye-yuanche/pull/41)合入公开mainf11834a/treeea284ba，29项上传/29成功响应、1树及双父合并Git元数据已核；2047自有文件/616源码提交，38159字节历史增量只追加本轮1提交，依赖f41421c及前置历史。13不同检查/13执行（10新/3受影响旧）、2Python静态、8版本对照与两QA各7真实TLS请求有据；旧QA用户手动确认主页和ready后新版本/登录/sync200有据。精确过时分支与新QA同条件原版仍未验，不因恢复旧QA缩减全部模式/最终交付目标。无文件SHA、下载校验/下载恢复、保护读取、强推或新EXE。
+
+本轮已对既有会话78488实际poll，随后新投递0001-status并取得connected/null错误/57块/listener_alive=true/game_app_actions=0的新响应；服务继续保持，不凭旧标记启动或停止。Computer Use及模型游戏输入保持0，用户自己控制当前主页。新源码/回执已保存，晚到本段随下一实质检查点收录，不递归制造纯回执提交。
+
+
+2026-12-31转回未完成的卫戍普通单人流程：先核同版SINGLE模式/棋组/战斗计划和既有REA明文服务声明，不猜联网地址或成功响应。已读当前活跃旧QA时钟；其游戏服务会话78488本轮实际poll仍live，保持用户主页，不重开、不调该保存时间或更换接线。当前阶段.cache/sentry-single-20261231/source-survey-v1.json，完整目标仍ACTIVE；2.7.71/190、V070与V077冻结边界保持。
+
+
+2026-12-31：卫戍普通对局前置新增自有NORMAL棋子局部部署：匹配来源/永久干员所有权、固定技能、默认模组或明确不装备、完整审计/来源绑定、账号与赛季隔离、并发/重试、同步与冷启动；0091只新增一张历史表，不改既有训练身份或发角色/装备/奖励。70不同检查最终通过（33新/37受影响旧）、76执行含5已修正夹具/预期失败，12Python最终静态通过。三个V077来源各119个可见NORMAL计划通过；初次3次因第二季sort=-1而失败的证据保留，按实表修正。完整Runtime独立副本155→156表旧行保持，4游戏ASGI含3个200与1个刻意409、两次完整delta、晚回滚/原键重试/重复SQL稳定/冷启通过，源SQL保持。当前仅投影明确保存的自有NORMAL；完整池初始化、预置/后备/DIY/好友助战、其他模组及单人/多人/奖励任务仍未实现，0新原版输入/新EXE。当前手动接线会话78488的新0003响应为waiting/EMULATOR_NOT_READY，但TLS监听仍活；不能把早先connected当当前状态。不自动重启游戏或调用户时钟；仅独立副本使用新代码，活跃手动服务未热更新。固定2.7.71/190、V070与V077，无文件SHA、下载校验/恢复或保护读取，完整目标ACTIVE。
+
+证据：.cache/sentry-single-20261231/validation-summary-v1.json；compile-pool-v1/v2.json；pytest-pool-v1/v2/v3.xml、pytest-integration-v1.xml；actual-pool-v1/result.json；final-admission-v2.json。明文研究入口pool-ui-contract-v8、pool-raw-business-v9/v11/v13/v14；不发布原始客户端指令或表。

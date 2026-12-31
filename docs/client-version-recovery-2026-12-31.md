@@ -55,3 +55,8 @@ connection-only-v1的首轮日志读取从0开始，曾输出同一QA副本在�
 按ready时刻与原请求timestamp过滤的新范围共有52条请求，非200数量0；只记录该范围，不从HTTP200证明其他系统无bug。证据native-home-confirmed-v1.json、new-QA-runtime-v1/verification.json及validation-summary-v2.json。原来validation-summary-v1的未确认状态保留为历史。
 
 当前总结：已恢复当前代码下的旧QA原版主页；未发现版本端点被新代码升级的证据，也未证明所有新增业务正确。首轮新QA尚无完整接线即被手动打开，且没有版本/登录请求到达该QA服务，这构成明确的启动前置证据缺口。原提示的精确分支、新QA原版同条件复查及完整资源变化仍保留未完成。
+
+
+手动连接及固定版本复查源码4e21ea9已由[PR41](https://github.com/hanshuqimen/zuoye-yuanche/pull/41)合入公开mainf11834a/treeea284ba，29项上传/29成功响应、1树及双父合并Git元数据已核；2047自有文件/616源码提交，38159字节历史增量只追加本轮1提交，依赖f41421c及前置历史。13不同检查/13执行（10新/3受影响旧）、2Python静态、8版本对照与两QA各7真实TLS请求有据；旧QA用户手动确认主页和ready后新版本/登录/sync200有据。精确过时分支与新QA同条件原版仍未验，不因恢复旧QA缩减全部模式/最终交付目标。无文件SHA、下载校验/下载恢复、保护读取、强推或新EXE。
+
+本轮已对既有会话78488实际poll，随后新投递0001-status并取得connected/null错误/57块/listener_alive=true/game_app_actions=0的新响应；服务继续保持，不凭旧标记启动或停止。Computer Use及模型游戏输入保持0，用户自己控制当前主页。新源码/回执已保存，晚到本段随下一实质检查点收录，不递归制造纯回执提交。

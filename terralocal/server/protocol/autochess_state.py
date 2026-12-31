@@ -45,6 +45,20 @@ class Scene(Command):
     lastMate: list[Identifier]
 
 
+class OwnedPoolSlot(Command):
+    chessId: Identifier
+    charId: Identifier
+    tmplId: Identifier | None
+    diyBackupChessId: None
+    cultivateEffect: Identifier
+    currentEquip: Identifier | None
+    skin: Annotated[str, Field(min_length=1, max_length=128)]
+    type: Annotated[int, Field(ge=0, le=0)]
+    potentialRank: Annotated[int, Field(ge=0, le=5)]
+    skillIndex: Annotated[int, Field(ge=0, le=100)]
+    assistInfo: None
+
+
 class SeasonInitialState(Command):
     mode: dict[Identifier, Mode]
     dailyMission: DailyMission
@@ -55,8 +69,9 @@ class SeasonInitialState(Command):
     match: Match | None
     scene: Scene
     globalBan: bool
-    # A LOCAL preset is held by the client's local service, not an owned pool.
-    chessSquad: dict[Identifier, dict]
+    # LOCAL presets remain client-local. Ordinary slots require independent
+    # ownership/configuration provenance; other source kinds are not filled.
+    chessSquad: dict[Identifier, OwnedPoolSlot]
 
 
 class PermanentInitialState(Command):
