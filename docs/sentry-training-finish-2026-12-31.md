@@ -30,3 +30,10 @@ schema0090只给完成表追加可空native_result列，不增加表或重建旧
 实际V077独立副本使用AcceptedDataSnapshot，无重新导入或文件SHA。155表从0089追加列至0090，旧行/事件保持；旧固定QA时钟下act2开放，没有自动开放现在关闭的赛季。完整Runtime及游戏ASGI共7请求（6个正常200、1个刻意故障409），合成开始/结束产生1次CLEAR和1次FAILED，来源旧ABANDONED保持。HTTP内部保存后155表回滚、原键重试、重复不改SQL、完整delta/全量一致、局部同步、直接标准模式/无困难解锁、无货币/策略/每日任务奖励、其他SQL和原源保持通过。重新构建Runtime及新的本地SQLite备份副本后完整user保持。
 
 本地证据：result-v1.xml/result-v2.xml、ruff-v1.json/ruff-v2.json、actual-v1/{migration,clear,non-win,verification}.json。实际助手仅在本地QA保存和历史时钟、合成结束报文上运行，0Android/原版输入/真实TLS/新EXE。这不是原版自然训练通关、真实连续两小时或下载恢复证明。旧EXE仍schema0042；源码现在0090。原版UI交接/Lua覆盖、正常单人多人、完整奖励任务及其他全部未完模式/最终交付继续ACTIVE。提交和上传前状态，实际新回执另追加。
+
+
+## 实际公开回执
+
+默认LOCAL训练结束源码1161fc7已由[PR #39](https://github.com/hanshuqimen/zuoye-yuanche/pull/39)合入公开main8b5318f。41不同检查/41执行全过（21新/20受影响旧）、9Python静态；V077完整Runtime/155表/7游戏ASGI（6正常200/1刻意409）、完整delta/晚回滚/原键重试/冷启/新本地SQL与原源保持有据。新结果保存布尔胜负及未知原因，旧ABANDONED/回执不改写；0090只追加可空结果列，完成模式键正标志为明确本地兼容策略，只消费本季单训练前置。36项上传/36成功响应、1树及双父合并Git元数据已核；本检查点2029自有文件/614源码提交，40704字节历史增量仅追加本轮1源码提交，依赖保留12053ed及其前置历史。0Android/原版输入/真实TLS/新EXE；UI状态交接/Lua/跨季自动解锁、普通单人多人及完整模式和最终交付仍未完ACTIVE。无文件SHA、下载校验/下载恢复、保护读取或强推。
+
+实际回执.cache/sentry-plain-20261231/public-checkpoint-training-finish-v1/publication-result.json及.cache/github-checkpoints/upload-latest.json。仅核上传及Git元数据，不冒称下载或恢复验证；本段晚于该源码提交，随下一实质源码点收录。
