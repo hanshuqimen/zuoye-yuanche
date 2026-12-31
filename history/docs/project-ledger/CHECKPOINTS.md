@@ -1033,3 +1033,6 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 
 2026-12-30 本地回调字节核对源码32b02b3已由[PR #37](https://github.com/hanshuqimen/zuoye-yuanche/pull/37)合入公开main93b441c。19不同合成检查最终通过/20用例尝试，1超长参数名导致同例setup/teardown两错误，短显式名后只补失败项；2Python静态通过。REA明文7类型/40字段/114签名及Windows桥接候选边界有据，未导入第三方代码或推断原族正常胜负。25项上传/25成功响应、1树及双父Git合并元数据已核；2010自有文件/612源码提交，21299字节增量仅追加本轮1源码提交，依赖保留45d2b38及前置历史。0真实ADB/原版输入/游戏ASGI/本轮实际GameData或SQL检查/新EXE；正常训练仍501，APK及Bootstrap无散列准入未完成。无文件SHA/下载校验/下载恢复、保护层读取或强推，完整目标仍ACTIVE。 [报告](../sentry-result-observation-2026-12-30.md)。回执索引.cache/sentry-result-20261230/public-checkpoint-result-v1/publication-result.json；本段晚于该公开提交，随下一实质源码点收录。
+
+
+2026-12-31 已接受启动副本源码12053ed已由[PR #38](https://github.com/hanshuqimen/zuoye-yuanche/pull/38)合入公开main02b3864。20不同新检查/20执行全过、6Python静态通过；无GameData完整应用夹具的配置/商品/身份门槛有据。已有冻结配置组件11ASGI（9个200/版本409/刻意损坏503）、1747文本/签名原值/重开与源保持通过，该组未加载GameData、创建游戏SQL或用完整Runtime/真实TLS。29项上传/29成功响应、1树与双父合并Git元数据已核；2017自有文件/613源码提交，26224字节增量仅追加本轮1源码提交，依赖保留32b02b3及前置历史。0Android/新EXE；APK/必要资源/WebView等准入及正常训练胜负仍未完成。无文件SHA/下载校验/下载恢复/保护读取或强推，完整目标ACTIVE。 [报告](../bootstrap-accepted-local-2026-12-31.md)。回执索引.cache/bootstrap-accepted-20261231/public-checkpoint-bootstrap-v1/publication-result.json。读取旧会话回执函数为空后重建写入器；此前尚无上传写操作，未重传已成功对象。首次收尾准备器仍断言旧绝对阶段常量，但模板已经用Path(__file__).parent，断言在写文件前失败；保留v1并用v2修准备器映射后成功，没有重跑20检查或29次成功上传。 本段晚于该提交，随下一实质源码点收录。

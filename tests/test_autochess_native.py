@@ -67,7 +67,7 @@ def test_native_start_retains_private_source_and_repeat_request_is_byte_stable(r
 
 
 @pytest.mark.parametrize("state", [1, 2, 3])
-def test_explicit_give_up_retains_rank_as_a_fact_and_closes_without_rewards(ready, state):
+def test_give_up_flag_retains_rank_and_closes_as_non_win_without_claiming_cause(ready, state):
     runtime, client = ready
     ident = begin(runtime, client).json()["battleId"]
     payload = wire(ident, state=state)
@@ -82,19 +82,23 @@ def test_explicit_give_up_retains_rank_as_a_fact_and_closes_without_rewards(read
     assert finish(runtime, client, payload, key="new-sequence").status_code == 200
     with runtime.database.transaction(write=False) as session:
         ends = training.records(Context(session, runtime.data, 1))
-        assert len(ends) == 1 and ends[0]["outcome"] == "ABANDONED"
+        assert len(ends) == 1 and ends[0]["outcome"] == "FAILED"
+        end = session.get(m.AutoChessTrainingFinish, ident)
+        assert end.native_result["give_up"] is True and end.native_result["cause"] is None
+        assert end.native_result["complete_state"] == state
     assert begin(runtime, client, key="next-attempt").status_code == 200
 
 
 @pytest.mark.parametrize("state", [1, 2, 3])
-def test_unverified_normal_victory_or_defeat_cannot_be_turned_into_completion(ready, state):
+def test_normal_training_win_is_independent_of_the_last_round_rank(ready, state):
     runtime, client = ready
     ident = begin(runtime, client).json()["battleId"]
-    before = rows(runtime.database.path)
     response = finish(runtime, client, wire(ident, state=state, give_up=0))
-    assert response.status_code == 501
-    assert response.json()["error"]["code"] == "AUTOCHESS_TRAINING_OUTCOME_UNVERIFIED"
-    assert rows(runtime.database.path) == before
+    assert response.status_code == 200
+    with runtime.database.transaction(write=False) as session:
+        end = session.get(m.AutoChessTrainingFinish, ident)
+        assert end.outcome == "CLEAR" and end.native_result["give_up"] is False
+        assert end.native_result["complete_state"] == state
 
 
 @pytest.mark.parametrize("change", [{"activity": "season_2"}, {"stage": "different"}, {"login_time": 99}])

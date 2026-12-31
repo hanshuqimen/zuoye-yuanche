@@ -1030,6 +1030,7 @@ class AutoChessTrainingFinish(Base):
     ended_at: Mapped[int] = mapped_column(Integer)
     outcome: Mapped[str] = mapped_column(String(16))
     finish_event_id: Mapped[str] = mapped_column(ForeignKey("domain_events.id", ondelete="RESTRICT"), unique=True)
+    native_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class TrainingJob(Base):

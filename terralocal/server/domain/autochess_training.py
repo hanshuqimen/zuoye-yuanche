@@ -72,7 +72,7 @@ def _start_payload(row):
 
 
 def _finish_payload(row, end):
-    return {
+    result = {
         "schema": POLICY,
         "operation": "FINISH",
         "session_id": row.id,
@@ -86,6 +86,12 @@ def _finish_payload(row, end):
         "currency_rewards": False,
         "band_unlock": False,
     }
+    if end.native_result is not None:
+        from terralocal.server.domain.autochess_training_result import EVENT_SCHEMA
+
+        result["schema"] = EVENT_SCHEMA
+        result["native_result"] = end.native_result
+    return result
 
 
 def validate(data, account, starts, finishes, get_event):
@@ -162,6 +168,11 @@ def validate(data, account, starts, finishes, get_event):
                 or end.ended_at < row.started_at
             ):
                 raise ValueError("训练完成身份、结果或时刻不同")
+            if end.native_result is not None:
+                from terralocal.server.domain.autochess_training_result import validate as validate_result
+
+                if row.policy != NATIVE_POLICY or validate_result(end.native_result, row) != end.outcome:
+                    raise ValueError("原族训练结果与版本或布尔胜负不符")
             finish = get_event(end.finish_event_id)
             if finish is not None:
                 _at(finish.occurred_at)
@@ -266,7 +277,7 @@ def start(ctx, activity_id, stage_id, request_id, *, native_context=None):
     return {"session_id": row.id, "activity_id": row.activity_id, "stage_id": row.stage_id}
 
 
-def finish(ctx, session_id, activity_id, outcome):
+def finish(ctx, session_id, activity_id, outcome, *, native_result=None):
     """Persist a validated internal outcome; native wire mapping is still external."""
     if type(outcome) is not str or outcome not in OUTCOMES:
         raise DomainError("AUTOCHESS_TRAINING_OUTCOME", "训练结果尚未匹配", 409)
@@ -276,9 +287,18 @@ def finish(ctx, session_id, activity_id, outcome):
         raise DomainError("AUTOCHESS_TRAINING_UNKNOWN", "此账号没有这次入门训练", 404)
     if type(activity_id) is not str or row.activity_id != activity_id:
         raise DomainError("AUTOCHESS_TRAINING_ACTIVITY", "训练完成赛季与开始不同", 409)
+    if native_result is not None:
+        from terralocal.server.domain.autochess_native_context import POLICY as NATIVE_POLICY
+        from terralocal.server.domain.autochess_training_result import validate as validate_result
+
+        try:
+            if row.policy != NATIVE_POLICY or validate_result(native_result, row) != outcome:
+                raise ValueError("结果与训练来源不同")
+        except ValueError as error:
+            raise DomainError("AUTOCHESS_TRAINING_OUTCOME", "训练完成事实尚未匹配", 409) from error
     end = next((value for value in ends if value.session_id == row.id), None)
     if end is not None:
-        if end.outcome != outcome:
+        if end.outcome != outcome or not same_json_value(end.native_result, native_result):
             raise DomainError("AUTOCHESS_TRAINING_RETRY", "已保存训练不能更换结算结果", 409)
         return _finish_payload(row, end)
     try:
@@ -294,6 +314,7 @@ def finish(ctx, session_id, activity_id, outcome):
         ended_at=ctx.now,
         outcome=outcome,
         finish_event_id=str(uuid.uuid4()),
+        native_result=native_result,
     )
     payload = _finish_payload(row, end)
     ctx.session.add(
@@ -384,6 +405,15 @@ def preflight(data, path):
                     stamp = db.execute("SELECT version_num FROM alembic_version").fetchone()
                     if stamp and revision_at_least(stamp[0], AUTOCHESS_NATIVE_REVISION):
                         raise ValueError("原版训练保存缺少登录上下文列")
+                elif missing == {"native_result"} and model is m.AutoChessTrainingFinish:
+                    from terralocal.server.persistence.migrations import (
+                        AUTOCHESS_RESULT_REVISION,
+                        revision_at_least,
+                    )
+
+                    stamp = db.execute("SELECT version_num FROM alembic_version").fetchone()
+                    if stamp and revision_at_least(stamp[0], AUTOCHESS_RESULT_REVISION):
+                        raise ValueError("原版训练保存缺少完成事实列")
                 elif missing:
                     raise ValueError("卫戍训练保存缺少字段")
                 result = []
@@ -391,6 +421,8 @@ def preflight(data, path):
                     value = dict(raw)
                     if model is m.AutoChessTrainingSession:
                         value.setdefault("native_context", None)
+                    if model is m.AutoChessTrainingFinish:
+                        value.setdefault("native_result", None)
                     for column in model.__table__.columns:
                         if column.type.__class__.__name__ == "JSON" and value[column.name] is not None:
                             value[column.name] = json.loads(value[column.name])

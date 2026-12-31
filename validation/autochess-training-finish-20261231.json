@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "distinct_passed": 41,
+  "new_tests": 21,
+  "affected_prior_tests": 20,
+  "test_executions": 41,
+  "test_failures": 0,
+  "test_errors": 0,
+  "test_skipped": 0,
+  "ruff_files": 9,
+  "ruff_passed": true,
+  "versioned_default_LOCAL_result_enabled": true,
+  "rank_not_used_as_training_stars": true,
+  "non_win_cause_unknown": true,
+  "old_events_and_receipts_preserved": true,
+  "additive_nullable_result_schema": "0090_autochess_result",
+  "no_new_tables": true,
+  "training_completion_mode_key_enabled": true,
+  "positive_one_is_local_compatibility_marker": true,
+  "direct_training_prerequisite_only": true,
+  "cross_season_mode_auto_unlock_unverified": true,
+  "actual_data_flow_passed": true,
+  "actual_V077": {
+    "passed": true,
+    "requests": [
+      {
+        "route": "/activity/autochessSeason/startGuideBattle",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/finishGuideBattle",
+        "status": 409
+      },
+      {
+        "route": "/activity/autochessSeason/finishGuideBattle",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/finishGuideBattle",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/syncInfo",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/startGuideBattle",
+        "status": 200
+      },
+      {
+        "route": "/activity/autochessSeason/finishGuideBattle",
+        "status": 200
+      }
+    ],
+    "tables": 155,
+    "new_training_attempts": 2,
+    "new_clear": 1,
+    "new_non_win": 1,
+    "legacy_abandon_preserved": 1,
+    "cold_runtime_full_user_preserved": true,
+    "new_local_SQL_restored_full_user_preserved": true,
+    "source_SQL_preserved": true,
+    "source_data": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+    "native_inputs": 0,
+    "real_TLS": false,
+    "new_exe": false,
+    "file_sha_computed": false,
+    "download_verification": false,
+    "download_restore_performed": false,
+    "protected_reader_run": false,
+    "full_goal_complete": false
+  },
+  "normal_victory_or_defeat_backend_enabled": true,
+  "native_UI_and_Lua_result_mapping_verified": false,
+  "real_Android_transport_verified": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification": false,
+  "download_restore_performed": false,
+  "protected_reader_run": false,
+  "full_goal_complete": false,
+  "source_commit": "1161fc7abd12389fbac1e2bf01c375aea70a5a79",
+  "native_client_acceptance": false
+}
