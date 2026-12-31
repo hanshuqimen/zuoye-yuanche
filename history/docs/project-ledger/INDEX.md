@@ -2577,3 +2577,14 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 2026-12-31 09:56 用户要求总结全部已实现和未实现功能：[本次盘点](../function-summary-2026-12-31-0956.md)。先读账本三入口，核对HEAD12053ed、当前协议正常训练501、本地PR38上传回执与旧EXE实物；无新游戏实现、测试、Android、存档修改、文件SHA或下载校验。卫戍giveUp分支实现与自然失败/主动放弃语义仍需分开，局部明文研究不能计为完整结算。最新STATE和功能清单旧文已归档state-archive/*20261231-095600.md；本次文档和晚到回执未新上传，后续随实质源码点保存，完整目标ACTIVE。
 
 2026-12-31默认LOCAL训练结束已完成限定后台验证，待提交上传：[版本化训练结果](../sentry-training-finish-2026-12-31.md)。41不同/41执行（21新20受影响旧）全过、9Python静态通过；V077155表/7游戏ASGI、1次刻意409晚回滚、原键重试/完整delta/cold/新本地SQL与原源保持通过。旧ABANDONED不改写，新FAILED只表示未获胜/原因未知；训练模式键正值标志明确本地兼容策略，仅本季单训练前置消费。0090只加可空结果列，0原版输入/TLS/EXE；UI状态交接、Lua/跨季及普通单人多人和完整交付仍未完ACTIVE。原生业务范围和泛型明文可读证据、不可读入口/异常偏移及读路径失败保留在.cache/sentry-plain-20261231，不执行保护解码或文件SHA/下载校验。本次STATE和旧功能清单已归档，不重跑未受影响通过项。
+
+
+2026-12-31 默认LOCAL训练结束源码1161fc7已由[PR #39](https://github.com/hanshuqimen/zuoye-yuanche/pull/39)合入公开main8b5318f。41不同检查/41执行全过（21新/20受影响旧）、9Python静态；V077完整Runtime/155表/7游戏ASGI（6正常200/1刻意409）、完整delta/晚回滚/原键重试/冷启/新本地SQL与原源保持有据。新结果保存布尔胜负及未知原因，旧ABANDONED/回执不改写；0090只追加可空结果列，完成模式键正标志为明确本地兼容策略，只消费本季单训练前置。36项上传/36成功响应、1树及双父合并Git元数据已核；本检查点2029自有文件/614源码提交，40704字节历史增量仅追加本轮1源码提交，依赖保留12053ed及其前置历史。0Android/原版输入/真实TLS/新EXE；UI状态交接/Lua/跨季自动解锁、普通单人多人及完整模式和最终交付仍未完ACTIVE。无文件SHA、下载校验/下载恢复、保护读取或强推。 [阶段报告](../sentry-training-finish-2026-12-31.md)。实际回执.cache/sentry-plain-20261231/public-checkpoint-training-finish-v1/publication-result.json及.cache/github-checkpoints/upload-latest.json。仅核上传及Git元数据，不冒称下载或恢复验证；本段晚于该源码提交，随下一实质源码点收录。
+
+
+2026-12-31继续原版训练观察前置：工作区新增显式AcceptedApkReference及整包分块字节比较，尚未验证；不执行旧identify文件SHA路径，不修改原APK/保存或放宽设备/资源/TLS/8秒边界。V077副本的独立观察配置尚未匹配，不能将其后台检查当原版通过。[本阶段](../client-apk-accepted-2026-12-31.md)，.cache/apk-admission-20261231。上一阶段1161fc7/PR39为实质进展，完整目标ACTIVE。
+
+
+2026-12-31 已接受APK观察准入通过限定验证：41不同检查（35新/6受影响旧）/69执行、5Python静态通过；真实index1 SDKv3 1882326158字节/57块完整一致，最长命令4.016秒且8秒上限保持、0 push/设备参考数据文件，原index0行保持。device-v1/v2超时和Windows二进制stdin截断等失败保留；公开证书改用规范DER比较，X509验证保持。0游戏输入/游戏SQL/真实TLS/新EXE，未证明资源全量/整机断网或卫戍原版消费；无文件SHA/下载校验/下载恢复或保护读取，完整目标ACTIVE。
+
+[完整报告](../client-apk-accepted-2026-12-31.md)，本地.cache/apk-admission-20261231/validation-summary-v1.json、device-v3/verification.json、四份pytest XML与ruff记录；device-v1/v2及stdin/流式探测失败保留。当前用户功能总结已按源码、既有原版代表和发行范围重整，未新增业务完成声明。

@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
 import time
 from dataclasses import dataclass
@@ -15,8 +16,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from cryptography import x509
-from cryptography.hazmat.primitives import hashes
 
+from terralocal.launcher.accepted_apk import AcceptedApkReference
 from terralocal.launcher.adb_server import OwnedAdbServer, adb_environment
 from terralocal.launcher.client_binding import (
     CAMPAIGN_CLIENT_PROFILE,
@@ -37,6 +38,7 @@ from terralocal.server.compatibility.profile import (
     ROGUE_DATA_HASH,
 )
 from terralocal.server.protocol.bootstrap import Bootstrap
+from terralocal.server.services.tls import same_certificate
 
 ORIGINAL_APK = "0b79b85383e21a6343283bc6bfd7a9d24eb4134abf901115f757da6a5d50f6db"
 FROZEN_DATA = "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406"
@@ -48,6 +50,17 @@ MARKER = "TerraLocal isolated test routing"
 FILES = f"/sdcard/Android/data/{PACKAGE}/files"
 CA_MIRROR = "/data/local/tmp/terralocal-cacerts"
 CALLBACK_LIMIT = 64 * 1024
+APK_BLOCK_SIZE = 32 * 1024 * 1024
+APK_READ_UNIT = 1024 * 1024
+
+
+def _certificate_matches(pem, expected):
+    if not isinstance(pem, str) or not pem:
+        return False
+    try:
+        return same_certificate(x509.load_pem_x509_certificate(pem.encode()), expected)
+    except ValueError:
+        return False
 
 
 @dataclass(frozen=True)
@@ -95,19 +108,20 @@ class InstanceLease:
 
 
 class AndroidTransport:
-    def __init__(self, settings, cancel: threading.Event):
+    def __init__(self, settings, cancel: threading.Event, *, accepted_apk: AcceptedApkReference | None = None):
         self.settings, self.cancel = settings, cancel
         self.adb = settings.emulator_dir / "adb.exe"
         self.console = settings.emulator_dir / "ldconsole.exe"
         self.lease = InstanceLease()
         self._verified = None
         self._launch_retry_at = 0.0
+        self._accepted_apk = accepted_apk
         self._adb_server = OwnedAdbServer(self.adb, private_directory(settings) / "adb-home", SERIAL, cancel)
 
     def adb_arguments(self, *args: str) -> tuple[str, ...]:
         return ("-H", "127.0.0.1", "-P", str(self._adb_server.ensure()), "-s", SERIAL, *args)
 
-    def _run(self, executable: Path, args: tuple[str, ...], *, probe: bool = False) -> str | None:
+    def _run(self, executable: Path, args: tuple[str, ...], *, probe: bool = False, stdin=None) -> str | None:
         if self.cancel.is_set():
             raise ClientConnectionError("CLIENT_CANCELLED", "连接已停止")
         adb_home = private_directory(self.settings) / "adb-home"
@@ -115,7 +129,8 @@ class AndroidTransport:
         try:
             result = subprocess.run([str(executable), *args], capture_output=True, text=True,
                                     encoding="utf-8", errors="replace", timeout=8, env=environment,
-                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+                                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                                    **({"stdin": stdin} if stdin is not None else {}))
         except subprocess.TimeoutExpired:
             if executable == self.adb:
                 # Only terminate our Popen child; never kill a shared daemon or
@@ -187,6 +202,10 @@ class AndroidTransport:
         self._launch_retry_at = 0.0
 
     def identify(self) -> AndroidIdentity:
+        try:
+            accepted = self._accepted_apk.require_binding(self.settings) if self._accepted_apk is not None else None
+        except (OSError, ValueError):
+            raise ClientConnectionError("CLIENT_APK_REFERENCE_INVALID", "已选择的本地客户端参考发生变化") from None
         serial = self.command("shell", "getprop", "ro.serialno")
         if serial != DEVICE_SERIAL:
             raise ClientConnectionError("EMULATOR_IDENTITY_MISMATCH", "测试实例身份不匹配，连接已停止")
@@ -204,16 +223,118 @@ class AndroidTransport:
             raise ClientConnectionError("CLIENT_PACKAGE_INVALID", "无法确认测试客户端的安装身份")
         identity = AndroidIdentity(boot, path, int(uid.group(1)))
         key = (identity, update.group(1) if update else package, expected_apk(self.settings.client_profile))
+        if accepted is not None:
+            key = (*key, accepted)
         if self._verified != key:
-            digest = self.command("shell", "sha256sum", path) or ""
-            if digest.split()[:1] != [expected_apk(self.settings.client_profile)]:
-                raise ClientConnectionError("UNSUPPORTED_CLIENT_APK", "客户端安装包已变化，请准备经过验证的适配版本")
+            if self._accepted_apk is not None:
+                self._compare_accepted_apk(identity, update.group(1) if update else package)
+            else:
+                digest = self.command("shell", "sha256sum", path) or ""
+                if digest.split()[:1] != [expected_apk(self.settings.client_profile)]:
+                    raise ClientConnectionError("UNSUPPORTED_CLIENT_APK", "客户端安装包已变化，请准备经过验证的适配版本")
             if self.command("shell", "test", "-f", f"{FILES}/Bundles/{RESOURCE_INDEX}", probe=True) is None:
                 raise ClientConnectionError("CLIENT_RESOURCES_MISSING", "测试客户端资源不完整，请重新准备资源")
             if not (self.root("id") or "").startswith("uid=0(root)"):
                 raise ClientConnectionError("EMULATOR_ROOT_REQUIRED", "独立测试实例需要已准备的 root 环境")
             self._verified = key
         return identity
+
+    def _apk_shell(self, command, *, probe=False):
+        # Read/compare in the shell account before any privileged client setup.
+        guard = f'[ "$(getprop ro.serialno)" = "{DEVICE_SERIAL}" ] || exit 97; '
+        return self.command("shell", guard + command, probe=probe)
+
+    def _apk_file_state(self, path):
+        value = self._apk_shell(f"test -f {path} && test ! -L {path} && stat -c %s:%Y:%i {path}") or ""
+        if re.fullmatch(r"[1-9][0-9]*:[0-9]+:[0-9]+", value) is None:
+            raise ClientConnectionError("CLIENT_APK_COMPARE_UNAVAILABLE", "无法只读确认测试客户端安装文件")
+        return value
+
+    def _apk_stream(self, command, path, *, probe=False):
+        # A file handle keeps subprocess timeout effective even for a large
+        # input. Send canonical ASCII Base64: this Windows ADB treats raw
+        # file stdin as text and otherwise stops at a binary Ctrl-Z byte.
+        guard = f'[ "$(getprop ro.serialno)" = "{DEVICE_SERIAL}" ] || exit 97; '
+        with path.open("rb") as incoming:
+            return self._run(
+                self.adb, self.adb_arguments("shell", "-T", guard + command), probe=probe, stdin=incoming
+            )
+
+    def _compare_accepted_apk(self, identity, package_epoch):
+        path = identity.apk_path
+        if re.fullmatch(r"/data/app/[A-Za-z0-9_./+=~-]+\.apk", path) is None:
+            raise ClientConnectionError("CLIENT_APK_MISSING", "测试客户端安装路径无效")
+        tools = (
+            "set -o pipefail || exit 96; "
+            "command -v toybox >/dev/null && toybox dd </dev/null >/dev/null 2>&1 "
+            "&& command -v cmp >/dev/null && command -v mkfifo >/dev/null "
+            "&& printf eA== | base64 -d >/dev/null "
+            "&& cmp -s /dev/null /dev/null && echo TL_APK_TOOLS"
+        )
+        if self._apk_shell(tools, probe=True) != "TL_APK_TOOLS":
+            raise ClientConnectionError("CLIENT_APK_COMPARE_UNAVAILABLE", "测试环境缺少只读字节比较工具")
+        stage = private_directory(self.settings) / "apk-compare"
+        if stage.is_symlink() or stage.is_junction():
+            raise ClientConnectionError("CLIENT_APK_REFERENCE_INVALID", "客户端比较目录不能使用链接")
+        directory = None
+        try:
+            with self._accepted_apk.open(self.settings) as (stream, size):
+                before = self._apk_file_state(path)
+                if int(before.split(":")[0]) != size:
+                    raise ClientConnectionError("UNSUPPORTED_CLIENT_APK", "测试客户端与已接受参考的长度不同")
+                stage.mkdir(parents=True, exist_ok=True)
+                directory = Path(tempfile.mkdtemp(prefix="apk-", dir=stage))
+                block_file = directory / "reference.b64"
+                remote = "/data/local/tmp/terralocal-" + directory.name + ".pipe"
+                if self._apk_shell(f"test ! -e {remote} && echo TL_APK_NEW", probe=True) != "TL_APK_NEW":
+                    raise ClientConnectionError("CLIENT_APK_REFERENCE_INVALID", "客户端比较临时位置已存在")
+                offset = 0
+                while offset < size:
+                    if self.cancel.is_set():
+                        raise ClientConnectionError("CLIENT_CANCELLED", "连接已停止")
+                    requested = min(APK_BLOCK_SIZE, size - offset)
+                    block = stream.read(requested)
+                    if len(block) != requested:
+                        raise ValueError("已接受APK参考在比较时截断")
+                    with block_file.open("wb") as target:
+                        target.write(base64.b64encode(block))
+                    units = (len(block) + APK_READ_UNIT - 1) // APK_READ_UNIT
+                    compare = (
+                        f"set -o pipefail || exit 96; test ! -e {remote} && mkfifo {remote} || exit 98; "
+                        f"trap 'rm -f {remote}' EXIT; "
+                        f"toybox dd if={path} bs={APK_READ_UNIT} skip={offset // APK_READ_UNIT} count={units} "
+                        f"status=none 2>/dev/null >{remote} & tl_reader=$!; "
+                        f"trap 'kill $tl_reader 2>/dev/null; rm -f {remote}; exit 129' HUP INT TERM; "
+                        f"base64 -d | cmp -s {remote} -; tl_cmp=$?; wait $tl_reader; tl_read=$?; "
+                        'trap - HUP INT TERM; [ "$tl_cmp" = 0 ] && [ "$tl_read" = 0 ] && echo TL_APK_MATCH'
+                    )
+                    if self._apk_stream(compare, block_file, probe=True) != "TL_APK_MATCH":
+                        raise ClientConnectionError("UNSUPPORTED_CLIENT_APK", "测试客户端与已接受参考的字节不同")
+                    offset += len(block)
+                if stream.read(1) or self._apk_file_state(path) != before:
+                    raise ValueError("APK参考或安装文件在比较期间改变")
+                if self._apk_shell(f"test ! -e {remote} && echo TL_APK_CLEAN", probe=True) != "TL_APK_CLEAN":
+                    raise ValueError("本次客户端比较管道未清理")
+                boot = self.command("shell", "cat", "/proc/sys/kernel/random/boot_id")
+                installed = self.command("shell", "pm", "path", PACKAGE)
+                package = self.command("shell", "dumpsys", "package", PACKAGE) or ""
+                uid = re.search(r"\buserId=(\d+)\b", package)
+                update = re.search(r"\blastUpdateTime=([^\r\n]+)", package)
+                if (
+                    boot != identity.boot_id or installed != "package:" + path
+                    or uid is None or int(uid.group(1)) != identity.application_uid
+                    or (update.group(1) if update else package) != package_epoch
+                ):
+                    raise ValueError("测试设备或安装身份在比较期间改变")
+            # Only remove this successful attempt's own single staging file.
+            if not directory.resolve().is_relative_to(stage.resolve()):
+                raise ValueError("客户端比较暂存离开所选目录")
+            block_file.unlink()
+            directory.rmdir()
+        except (OSError, ValueError):
+            # Keep the failing attempt and its last block; do not fall back to
+            # hashing, install another APK, or change a game's saved data.
+            raise ClientConnectionError("CLIENT_APK_REFERENCE_INVALID", "客户端参考或比较现场发生变化") from None
 
     def routes_ready(self, identity: AndroidIdentity) -> bool:
         reverse = self.command("reverse", "--list", probe=True) or ""
@@ -226,11 +347,7 @@ class AndroidTransport:
         ca = x509.load_pem_x509_certificate((self.settings.data_dir / "certs/ca.pem").read_bytes())
         subject_hash = int.from_bytes(hashlib.md5(ca.subject.public_bytes()).digest()[:4], "little")
         visible = self.command("shell", "cat", f"/system/etc/security/cacerts/{subject_hash:08x}.0", probe=True)
-        try:
-            if not visible or x509.load_pem_x509_certificate(visible.encode()).fingerprint(hashes.SHA256()) != (
-                    ca.fingerprint(hashes.SHA256())):
-                return False
-        except ValueError:
+        if not _certificate_matches(visible, ca):
             return False
         for tool, loopback in (("iptables", "127.0.0.0/8"), ("ip6tables", "::1/128")):
             rules = (self.root(f"{tool} -S TL_OFFLINE", probe=True) or "").splitlines()
@@ -259,8 +376,7 @@ class AndroidTransport:
         if "/system/etc/hosts" in mounted and MARKER not in current:
             raise ClientConnectionError("ANDROID_HOSTS_BUSY", "测试实例的网络配置被其他工具占用")
         existing = self.command("shell", "cat", target, probe=True)
-        if existing and x509.load_pem_x509_certificate(existing.encode()).fingerprint(hashes.SHA256()) != (
-                ca.fingerprint(hashes.SHA256())):
+        if existing and not _certificate_matches(existing, ca):
             raise ClientConnectionError("ANDROID_CA_COLLISION", "测试实例已有不同证书，请检查客户端准备状态")
         if "/system/etc/security/cacerts" in mounted and not existing:
             raise ClientConnectionError("ANDROID_CA_BUSY", "测试实例的证书配置被其他工具占用")
@@ -302,8 +418,7 @@ class AndroidTransport:
         self.command("push", str(install), "/data/local/tmp/terralocal-install-routing.sh")
         self.root("sh /data/local/tmp/terralocal-install-routing.sh")
         visible = self.command("shell", "cat", target) or ""
-        if x509.load_pem_x509_certificate(visible.encode()).fingerprint(hashes.SHA256()) != ca.fingerprint(
-                hashes.SHA256()):
+        if not _certificate_matches(visible, ca):
             raise ClientConnectionError("ANDROID_CA_NOT_VISIBLE", "本地证书未成功加载，请重新连接测试实例")
         self.command("reverse", "tcp:8443", f"tcp:{self.settings.game_port}")
         self.root("iptables -t nat -N TL_HTTPS", probe=True)

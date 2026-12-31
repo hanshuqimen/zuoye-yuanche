@@ -19,6 +19,11 @@ class CertificateError(ValueError):
     """Local TLS material needs attention before starting the service."""
 
 
+def same_certificate(first: x509.Certificate, second: x509.Certificate) -> bool:
+    """Compare canonical public certificates directly, without a file digest."""
+    return first.public_bytes(serialization.Encoding.DER) == second.public_bytes(serialization.Encoding.DER)
+
+
 def _server_names(settings) -> list[x509.GeneralName]:
     names = [x509.DNSName("localhost"), x509.IPAddress(ipaddress.ip_address("127.0.0.1")),
              x509.IPAddress(ipaddress.ip_address("10.0.2.2"))]
@@ -64,7 +69,7 @@ def _can_reuse_leaf(certificate: Path, key_path: Path, ca: x509.Certificate,
     try:
         leaf, *chain = x509.load_pem_x509_certificates(certificate.read_bytes())
         leaf.verify_directly_issued_by(ca)
-        if chain and (len(chain) != 1 or chain[0].fingerprint(hashes.SHA256()) != ca.fingerprint(hashes.SHA256())):
+        if chain and (len(chain) != 1 or not same_certificate(chain[0], ca)):
             return False
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         context.load_cert_chain(str(certificate), str(key_path), password="")

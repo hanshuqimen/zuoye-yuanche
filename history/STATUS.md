@@ -1,5 +1,9 @@
 # 实际状态
 
+2026-12-31 已接受APK观察准入通过限定验证：41不同检查（35新/6受影响旧）/69执行、5Python静态通过；真实index1 SDKv3 1882326158字节/57块完整一致，最长命令4.016秒且8秒上限保持、0 push/设备参考数据文件，原index0行保持。device-v1/v2超时和Windows二进制stdin截断等失败保留；公开证书改用规范DER比较，X509验证保持。0游戏输入/游戏SQL/真实TLS/新EXE，未证明资源全量/整机断网或卫戍原版消费；无文件SHA/下载校验/下载恢复或保护读取，完整目标ACTIVE。 [功能清单](docs/function-summary-current.md) · [阶段报告](docs/client-apk-accepted-2026-12-31.md)。本阶段待提交上传，实际PR39基线及旧历史保留。
+
+默认LOCAL训练结束源码1161fc7已由[PR #39](https://github.com/hanshuqimen/zuoye-yuanche/pull/39)合入公开main8b5318f。41不同检查/41执行全过（21新/20受影响旧）、9Python静态；V077完整Runtime/155表/7游戏ASGI（6正常200/1刻意409）、完整delta/晚回滚/原键重试/冷启/新本地SQL与原源保持有据。新结果保存布尔胜负及未知原因，旧ABANDONED/回执不改写；0090只追加可空结果列，完成模式键正标志为明确本地兼容策略，只消费本季单训练前置。36项上传/36成功响应、1树及双父合并Git元数据已核；本检查点2029自有文件/614源码提交，40704字节历史增量仅追加本轮1源码提交，依赖保留12053ed及其前置历史。0Android/原版输入/真实TLS/新EXE；UI状态交接/Lua/跨季自动解锁、普通单人多人及完整模式和最终交付仍未完ACTIVE。无文件SHA、下载校验/下载恢复、保护读取或强推。 实际回执.cache/sentry-plain-20261231/public-checkpoint-training-finish-v1/publication-result.json及.cache/github-checkpoints/upload-latest.json。仅核上传及Git元数据，不冒称下载或恢复验证；本段晚于该源码提交，随下一实质源码点收录。 以下保留先前阶段记录。
+
 2026-12-31：[默认LOCAL训练结束后台](docs/sentry-training-finish-2026-12-31.md)已通过41不同检查、V077155表与7游戏ASGI（含一刻意409）、完整delta/晚回滚/冷启/新本地SQL保持；新事实与旧结果分开，完成键与直接训练前置有范围限制。源码0090待提交上传，原版UI/热修复和正常单人多人及完整模式、新EXE/最终交付仍未完。下列旧501只代表先前基线。
 
 2026-12-31 09:56：[本次全系统功能及缺口](docs/function-summary-2026-12-31-0956.md)。HEAD12053ed及既有PR38回执保持，无新增游戏实现或检查；卫戍正常训练仍501，旧EXE不含近期源码，完整模式和最终交付未完成。下列历史阶段文字不覆盖最新盘点。

@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `1161fc7`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `f41421c`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1572,3 +1572,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sentry-training-finish-2026-12-31.md) · [验证摘要](validation/autochess-training-finish-20261231.json)。
 
 [源码历史增量](history/source-updates-1161fc7.bundle)依赖已保留的12053ed检查点及其前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 已接受APK流式准入与公开证书字节比较
+
+源码f41421c准备公开上传。显式已接受APK参考、Windows安全ASCII输入及Android流式整包字节比较已接；41不同检查（35新/6受影响旧）69执行、5Python静态通过，真实index1冻结SDKv3 1882326158字节/57块完整一致，最长命令4.016秒且8秒上限保持，0 push/设备参考数据文件，原index0行保持。公开证书用规范DER比较，标准X509签名/链/密钥配对验证保持。device-v1/v2超时、二进制stdin截断和记录脚本断言失败保留。无文件SHA/下载校验/下载恢复/保护读取；0游戏输入/游戏SQL/真实TLS/新EXE，未证明全量资源/整机断网或卫戍原版消费。源码0090、旧EXE0042，全功能与最终交付未完成ACTIVE。
+
+[阶段范围](docs/client-apk-accepted-2026-12-31.md) · [验证摘要](validation/accepted-apk-admission-20261231.json)。
+
+[源码历史增量](history/source-updates-f41421c.bundle)依赖已保留1161fc7检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
