@@ -42,7 +42,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
             workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
-            worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False):
+            worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -59,6 +59,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(worldly_enabled) is not bool
             or type(training_worldly_enabled) is not bool or training_worldly_enabled and not (training_enabled and worldly_enabled)
             or type(control_training_enabled) is not bool
+            or type(control_groups_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -120,6 +121,12 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
 
         control_training = control_training_source(data)
     control_quote = control_training.quote(frame, qualifications) if control_training is not None else None
+    group_source = None
+    if control_groups_enabled:
+        from terralocal.server.domain.building_control_group_state import source as group_catalog
+
+        group_source = group_catalog(data)
+    group_quote = group_source.quote(frame, qualifications) if group_source is not None else None
     r6_quotes = r6.quotes(frame, qualifications) if r6 is not None else {}
     formulas = {} if formulas is None else formulas
     if type(formulas) is not dict or not set(formulas) <= set(frame['rooms']):
@@ -158,6 +165,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         for buff in buffs:
             if buff['roomType'] != room['kind']:
                 continue
+            if group_source is not None and buff['buffId'] in group_source.rules:
+                continue  # The independently bound full-frame source supplies these AP deltas below.
             if control_training is not None and buff['buffId'] in control_training.rules:
                 continue  # The explicit global source consumes the complete conditional effect.
             if worldly_enabled and (buff['buffId'] in worldly.rules or buff['buffId'] in recovery.rules):
@@ -243,6 +252,11 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     result.unsupported = tuple(sorted(unsupported, key=lambda pair: (int(pair[0]), pair[1])))
     if result.unsupported and require_complete:
         raise DomainError('BUILDING_SKILL_RULE_UNAVAILABLE', '当前进驻包含尚未实现的技能规则，不能按零效果结算', 501)
+    if group_quote is not None:
+        for slot, amount in group_quote.by_room.items():
+            control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount
+        for ident, amount in group_quote.by_provider.items():
+            own_control[ident] += amount * hourly_unit
     if control_quote is not None:
         if control_quote.manufacture_offer is not None:
             _highest(global_output, 'global_manufacture_speed', control_quote.manufacture_offer)

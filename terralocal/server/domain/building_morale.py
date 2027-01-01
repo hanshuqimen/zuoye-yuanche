@@ -467,6 +467,14 @@ def refresh(ctx):
         return False
     last, observed = _observe(ctx, last, frame)
     point, current_frame = read(ctx, last, frame)
+    from terralocal.server.domain import building_control_group_adoption as groups
+
+    adopted_groups = groups.bind_current(ctx, last, point, current_frame)
+    if adopted_groups is not None:
+        last = adopted_groups
+        frame = _unpack(_source(ctx.data), last.definition['frame'])
+        point, current_frame = read(ctx, last, frame)
+        observed = True
     from terralocal.server.domain import building_worldly_adoption as worldly
 
     adopted_worldly = worldly.bind_current(ctx, last, point, current_frame)
