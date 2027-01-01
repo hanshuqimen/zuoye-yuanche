@@ -322,9 +322,10 @@ def assign(ctx, slot_id, positions):
     if len(selected) != len(set(selected)):
         raise DomainError("TRAINING_DUPLICATE_OPERATOR", "同一干员不能占两个训练室位置", 409)
     owned = {ident: ctx.operator(ident) for ident in selected}
+    from terralocal.server.domain import building_control_training_state as control_training
     from terralocal.server.domain import building_training_assist as assist
 
-    if assist.active(ctx) or positions and positions[0] != -1:
+    if assist.active(ctx) or positions and positions[0] != -1 or control_training.active(ctx):
         return assist.assign(ctx, room, positions, owned)
     trainee = positions[1] if len(positions) > 1 and positions[1] != -1 else None
     if any(job.state == "RUNNING" for job in jobs) and trainee != room.trainee_id:
@@ -375,6 +376,11 @@ def start(ctx, skill_index):
         raise _bad()
     from terralocal.server.domain import building_training_assist as assist
 
+    if not assist.active(ctx):
+        from terralocal.server.domain import building_control_training_state as control_training
+
+        if control_training.active(ctx):
+            assist.ensure(ctx, room)
     if assist.active(ctx):
         return assist.start(ctx, room, op, skill, definition)
     ctx.consume(definition["source"]["levelUpCost"])

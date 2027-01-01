@@ -1091,3 +1091,7 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 人间烟火全局AP/恢复与玩家消费者源码3d88543已由[PR49](https://github.com/hanshuqimen/zuoye-yuanche/pull/49)公开至main7966ff4/tree806e2b2；39上传/成功回执及1树/双父Git元数据已核，无本次上传失败或未确认对象。2109自有文件/624源码提交、44221字节增量只追加本轮1提交，依赖ef3b13a及前置历史。31新增4受影响旧共35不同检查最终通过/40执行含5已修夹具失败，17Python最终静态通过；三V077来源及930独立156表副本6游戏ASGI、3完整delta、回滚/重试/重放/自然AP/精确分界/冷启动有据。旧4任务及14645他账号直接行、来源保持；获取/资格/虚拟时间为QA，不填AP。余训练付费消费者、武道/原版及完整目标仍未完成；旧运行后台未热更。0Android/受保护解码/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
 回执.cache/building-worldly-clock-20270101/public-checkpoint-global-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+烟火训练玩家源码f85a269已由[PR50](https://github.com/hanshuqimen/zuoye-yuanche/pull/50)公开至main86a1ffc/treed8f6e75；37上传/成功回执及1树/双父Git元数据已核，无本次上传失败或未确认对象。2116自有文件/625源码提交，32776字节增量只追加本轮1提交，依赖3d88543及前置历史。22新增9受影响旧共31不同检查最终通过/34执行含1已修夹具失败，15Python最终静态；三V077来源及930独立156表副本8ASGI/6完整delta、回滚/原键重试/重放/HTTP M3/自然耗尽及宿舍恢复/冷启动有据。旧4任务/14645他账号直接行及来源保持，收尾守卫冷准入与学员AP直接对照通过。1实际QA脚本准备失败、1生成守卫失败、7静态诊断和行尾修复均保留，未扩大为公共源码失败。仅QA材料与虚拟时间，无AP填充。武道/原版/新EXE及完整目标仍未完成，旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复，ACTIVE。
+回执.cache/training-worldly-player-20270101/public-checkpoint-player-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。

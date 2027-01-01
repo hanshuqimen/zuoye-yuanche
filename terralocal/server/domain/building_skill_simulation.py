@@ -4,7 +4,7 @@ Only effects with actual consumers are admitted. Positive control AP requires
 the separately bound R6 regime; other positive work rates remain unverified.
 """
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from terralocal.server.domain import building_base_simulation as base
@@ -60,7 +60,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False,
-           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False):
+           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
@@ -68,9 +68,10 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
         workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled,
         workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
         training_carry_enabled=training_carry_enabled, training_groups_enabled=training_groups_enabled,
-        worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled)
+        worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled,
+        control_training_enabled=control_training_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
-           or (room.meeting_speed and not meeting_enabled)
+           or (room.meeting_speed and not meeting_enabled) or (room.training_speed and not training_enabled)
            for room in result.rooms.values()):
         raise DomainError('BUILDING_SKILL_CONSUMER_UNAVAILABLE', '发电、人力或线索技能尚缺对应结算来源，不能忽略其效果', 501)
     return result
@@ -91,7 +92,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             hire_pools=None, hire_enabled=None, meeting_pools=None, meeting_enabled=None, meeting_sources=None,
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
-            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False):
+            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False,
+            control_training_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if training_station is not None and training_station.worldly and not worldly_enabled:
         raise DomainError('BUILDING_TRAINING_WORLDLY_GLOBAL_REQUIRED', '烟火训练必须绑定全局心情及恢复消费者', 501)
@@ -175,13 +177,21 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       training_carry_enabled=training_station is not None and training_station.carry is not None,
                       training_groups_enabled=training_station is not None and training_station.groups,
                       worldly_enabled=worldly_enabled,
-                      training_worldly_enabled=training_station is not None and training_station.worldly)
+                      training_worldly_enabled=training_station is not None and training_station.worldly,
+                      control_training_enabled=control_training_enabled)
 
     def interval_scope():
         if worldly_enabled:
             return worldly.view(data, frame, scope, training_enabled=training_station is not None)
         return (control_recovery.view(rules, frame, scope, training_enabled=training_station is not None)
             if workshop_r6_enabled else (frame, scope(frame)))
+
+    def training_quote():
+        if training_station is None:
+            return None
+        quote = training.terms(data, calculation_frame if training_station.worldly else frame, qualifications, training_station)
+        return (replace(quote, skill_speed=quote.skill_speed + bonuses.rooms[training_station.slot_id].training_speed)
+            if quote is not None else None)
 
     def normalize():
         if training_station is not None:
@@ -260,8 +270,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     while remaining:
         rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled,
             training_enabled=training_station is not None)
-        training_terms = training.terms(data, calculation_frame if training_station.worldly else frame,
-            qualifications, training_station) if training_station is not None else None
+        training_terms = training_quote()
         training_running = training.running(training_station)
         if training_station is not None:
             rates = training.rates(data, training_station, training_terms, rates)
@@ -398,6 +407,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-worldly-v1'
     if training_station is not None and training_station.worldly:
         policy = policy.removesuffix('-v1') + '-worldly-training-v1'
+    if control_training_enabled:
+        policy = policy.removesuffix('-v1') + '-control-training-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
@@ -405,8 +416,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if meeting_rules is not None else None)
     rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled,
         training_enabled=training_station is not None)
-    final_training_terms = (training.terms(data, calculation_frame if training_station.worldly else frame,
-        qualifications, training_station) if training_station is not None else None)
+    final_training_terms = training_quote()
     if training_station is not None:
         rates = training.rates(data, training_station, final_training_terms, rates)
     return Forecast(morale.normalise(rules, frame), rates, queues, stations,

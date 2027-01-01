@@ -311,6 +311,17 @@ def assign_native(ctx, slot_id, positions):
     last, _ = morale.history(ctx)
     if last is None:
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
+    if room.room_id == 'CONTROL':
+        from terralocal.server.domain import building_control_training_adoption as control_training
+        from terralocal.server.domain import building_control_training_state as control_training_state
+
+        source = getattr(ctx.data, 'building_control_training_catalog', None)
+        if source is not None and not control_training_state.enabled(last.definition.get('production')):
+            positions = _positions(_source(ctx.data), room, positions)
+            if any(buff in source.rules for ident in positions if ident != -1 for op in [ctx.operator(ident)]
+                    for buff in source.active(op.char_id, phase=op.evolve_phase, level=op.level)):
+                control_training.adopt(ctx, reason='Control assignment binds the complete mastery and LGD source: ' + slot_id)
+                last, _ = morale.history(ctx)
     from terralocal.server.domain import building_worldly_adoption as worldly
     from terralocal.server.domain import building_worldly_state as worldly_state
 
