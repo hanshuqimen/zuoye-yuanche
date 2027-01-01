@@ -1062,3 +1062,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 卫戍初始池源码f85534b已由[PR43](https://github.com/hanshuqimen/zuoye-yuanche/pull/43)合入公开main913d27d/tree035db5b；26项上传/26成功响应、1树及双父合并Git元数据已核。2061自有文件/618源码提交，23309字节增量仅本轮1提交，依赖0e0b32b及前置历史。27不同检查/27执行（22新/5受影响旧）、6Python静态、三V077来源95/112可见NORMAL/PRESET默认项与完整Runtime旧记录/初始投影只读/2游戏ASGI/完整delta/冷启有据。固定备用默认皮肤和最低培养仍属本地兼容策略，原版消费未验；DIY/助战、其他模组、普通单人多人/奖励任务未完。0新原版输入/新EXE/文件SHA/下载校验/恢复/保护读取，完整目标ACTIVE。
 
 实际回执.cache/sentry-single-20261231/public-checkpoint-initial-v1/publication-result.json；指针.cache/github-checkpoints/upload-latest.json。
+
+
+冻结Socket帧组件源码f59edbc已由[PR44](https://github.com/hanshuqimen/zuoye-yuanche/pull/44)合入公开mainf9f35b2/tree0749852；25项上传/25成功响应、1树及双父合并Git元数据已核。2068自有文件/619源码提交，28578字节增量仅本轮1提交，依赖f85534b及前置历史。42不同新增检查/42执行、2Python静态及真实本地TCP双向/异常连接隔离通过；无游戏端点/正文/消息ID/匹配成功/Runtime或数据库变更/原版消费/新EXE。仅上传回执，无文件SHA/下载校验/恢复/保护解码，完整目标ACTIVE。
+
+实际回执.cache/sentry-network-20261231/public-checkpoint-frames-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。

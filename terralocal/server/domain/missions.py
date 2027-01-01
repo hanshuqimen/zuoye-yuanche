@@ -57,13 +57,26 @@ def _group(table: dict, definition: dict) -> dict:
     return group
 
 
-def _claimed(ctx: Context, mission_ids: list[str]) -> bool:
-    return bool(mission_ids) and all(
-        (row := ctx.session.get(m.MissionProgress, (ctx.account_id, mission_id, "permanent"))) is not None
-        and row.claimed for mission_id in mission_ids)
+def _claimed(ctx: Context, mission_ids: list[str], *, permanent=None) -> bool:
+    """Reuse a caller's current permanent ORM rows within one reconciliation.
+
+    An empty supplied view is authoritative. Claim operations omit this view
+    and retain live primary-key reads; no result is cached on Context, Session
+    or GameData, or shared with another account/transaction.
+    """
+    for mission_id in mission_ids:
+        row = (ctx.session.get(m.MissionProgress, (ctx.account_id, mission_id, "permanent"))
+               if permanent is None else permanent.get(mission_id))
+        if row is None:
+            return False
+        if (row.account_id, row.mission_id, row.period) != (ctx.account_id, mission_id, "permanent"):
+            raise DomainError("INVALID_MISSION_PROGRESS", "任务前置视图的账号、编号或周期不匹配", 503)
+        if not row.claimed:
+            return False
+    return bool(mission_ids)
 
 
-def _prerequisites(ctx: Context, table: dict, definition: dict, group: dict) -> None:
+def _prerequisites(ctx: Context, table: dict, definition: dict, group: dict, *, permanent=None) -> None:
     if definition.get("unlockCondition") == "StageCondition":
         state, stage_id = definition["unlockParam"]
         if stage_id not in ctx.data.stages:
@@ -75,7 +88,7 @@ def _prerequisites(ctx: Context, table: dict, definition: dict, group: dict) -> 
     if required is not None:
         if not isinstance(required, list) or any(ident not in table["missions"] for ident in required):
             raise DomainError("MISSION_DEFINITION_INVALID", "任务前置定义无效", 503)
-        if required and not _claimed(ctx, required):
+        if required and not _claimed(ctx, required, permanent=permanent):
             raise DomainError("MISSION_LOCKED", "前置任务尚未领取", 409)
     predecessor = group.get("preMissionGroup")
     if predecessor is None:
@@ -91,7 +104,7 @@ def _prerequisites(ctx: Context, table: dict, definition: dict, group: dict) -> 
         claim = history(ctx).get(predecessor)
         if claim is None or claim.claimed_at > ctx.now:
             raise DomainError("MISSION_LOCKED", "前置任务组独立奖励尚未在当前时间领取", 409)
-    if not _claimed(ctx, previous["missionIds"]):
+    if not _claimed(ctx, previous["missionIds"], permanent=permanent):
         raise DomainError("MISSION_LOCKED", "前置任务组尚未完成领取", 409)
 
 

@@ -2647,3 +2647,22 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 2026-12-31冻结Socket帧组件：确认默认普通C#分支8字节大端头、正文长度不含头，新增有界解析/async收发/整帧时限/取消和失败关闭。42不同新检查/42执行、2Python静态、真实TCP双向及异常连接隔离通过，0旧检查重复。无游戏Socket端点/消息正文或编号/匹配成功，无Runtime/数据库变更/原版/新EXE；CommonJoin普通业务体有缺口，未做保护处理或猜响应。源码待提交公开，完整目标ACTIVE。
 
 [阶段报告](../sentry-network-2026-12-31.md)；证据.cache/sentry-network-20261231/validation-summary-v1.json、pytest-frames-v1/v2.xml、frame-raw-business-v2.json、byte-array-raw-business-v4.json、byte-offset-raw-business-v7.json、tcp-constructors-raw-v8.json、common-join-raw-v11.json（原始业务范围仅本地）。
+
+
+冻结Socket帧组件源码f59edbc已由[PR44](https://github.com/hanshuqimen/zuoye-yuanche/pull/44)合入公开mainf9f35b2/tree0749852；25项上传/25成功响应、1树及双父合并Git元数据已核。2068自有文件/619源码提交，28578字节增量仅本轮1提交，依赖f85534b及前置历史。42不同新增检查/42执行、2Python静态及真实本地TCP双向/异常连接隔离通过；无游戏端点/正文/消息ID/匹配成功/Runtime或数据库变更/原版消费/新EXE。仅上传回执，无文件SHA/下载校验/恢复/保护解码，完整目标ACTIVE。
+
+实际回执.cache/sentry-network-20261231/public-checkpoint-frames-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+PR44源码/回执已保存，普通单人CommonJoin消息编号/正文尚缺。本轮Web精确词与GitHub两个明文类名检索未找到相应实现；检索到另一个自有浏览器玩法项目，未拿它当原版协议，也未下载素材/复制其GPL源码。继续同版卫戍自选棋子前置；清晰索引已有DiyCharDeploy四字段、setChessPoolDiyChar及removeChessPoolChar声明，但尚未实现。追加研究.cache/sentry-diy-20261231，完整目标ACTIVE。两次本地查询失误保留：PowerShell下rg路径通配符不展开，改用-g；误用不存在compile_initial_v1.py，改查实际verify/compile脚本。未影响运行保存或源码。
+
+
+卫戍DIY研究已登记：8普通业务范围证明构造器提交跨档完整自选集合，三V077各两季4明确槽/档位5和6各2项、限制原值TIER_6；完整候选、备用所有权、服务端替换/删除合同仍缺，未解码保护或启用成功路由。v3错误短version断言已通过v4/v5精确来源复核纠正，失败保留。当前转独立QA同步性能测量，不重玩旧关，不改原版连接/用户保存；完整目标ACTIVE。
+
+[阶段报告](../sentry-diy-2026-12-31.md)。
+
+
+上一goal turn分类progress：已公开f59edbc/PR44、完成同版DIY研究与两种真实数据规模的性能测量，改变了后续热点选择；非状态重述。
+2027-01-01任务前置查询复用：14不同新检查/14执行及6Python静态通过，完整429干员Runtime SELECT453→326、响应/暖SQL一致；交错各10样本中位114.875→92.537ms，283ms第二代GC停顿仍保留，未宣称P95。实际guide_6晚回滚409/原键重试200/重复200、完整delta/冷启通过；v6错误要求本QA已开放SUB后继的夹具失败保留，0领奖请求，未重跑已过采样。旧后台句柄/进程/端口均停止后，从保留旧源新建一致SQL副本恢复隐藏后台；当前31644→29688、TLS55426健康，EMULATOR_NOT_READY且APK0/0游戏动作，设备准入未完成。源码待提交公开，完整目标ACTIVE。
+
+[实测、失败和恢复](../sync-performance-2027-01-01.md)；主摘要.cache/sync-performance-20261231/validation-summary-v1.json。
