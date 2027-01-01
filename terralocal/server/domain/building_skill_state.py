@@ -158,6 +158,8 @@ def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_
         value['training_context'] = training.bindings(data, training_context, value['skill_context']['qualifications'])
     if worldly_context is not None:
         value['worldly_context'] = worldly.bindings(data, worldly_context)
+    if training.worldly_enabled(value) and not worldly.enabled(value):
+        raise worldly.bad()
     return value
 
 

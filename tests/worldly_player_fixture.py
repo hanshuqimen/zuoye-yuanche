@@ -42,8 +42,8 @@ def tables():
     return result
 
 
-def world(tmp_path):
-    runtime = start(tmp_path, tables())
+def world(tmp_path, *, values=None):
+    runtime = start(tmp_path, tables() if values is None else values)
     ids = {}
     def prepare(ctx):
         for char in ('world_dusk','world_ling','world_chong','world_yu','world_nian','world_nothing'):

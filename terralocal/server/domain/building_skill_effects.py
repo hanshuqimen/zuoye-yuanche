@@ -41,7 +41,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
             workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
-            worldly_enabled=False):
+            worldly_enabled=False, training_worldly_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -56,6 +56,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(training_carry_enabled) is not bool or training_carry_enabled and not training_enabled
             or type(training_groups_enabled) is not bool or training_groups_enabled and not training_enabled
             or type(worldly_enabled) is not bool
+            or type(training_worldly_enabled) is not bool or training_worldly_enabled and not (training_enabled and worldly_enabled)
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -143,7 +144,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             from terralocal.server.domain.building_training_clock import assistant_source
 
             member = {'char_id': worker['char_id'], **qualification}
-            assistant_source(data, member, groups=training_groups_enabled, carrying=training_carry_enabled).active_buffs(**member)
+            assistant_source(data, member, groups=training_groups_enabled, carrying=training_carry_enabled,
+                worldly=training_worldly_enabled).active_buffs(**member)
             continue  # The bound training clock consumes every complete training effect.
         for buff in buffs:
             if buff['roomType'] != room['kind']:

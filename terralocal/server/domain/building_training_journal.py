@@ -24,10 +24,12 @@ from terralocal.server.persistence import models as m
 SCHEMA = "building-training-player-boundary-v1"
 CARRY_BOUNDARY_SCHEMA = "building-training-player-boundary-v2"
 GROUP_BOUNDARY_SCHEMA = "building-training-player-boundary-v3"
+WORLDLY_BOUNDARY_SCHEMA = "building-training-player-boundary-v4"
 BINDING_SCHEMA = "building-training-placement-v1"
 JOB_SCHEMA = "building-training-paid-work-v1"
 CARRY_JOB_SCHEMA = "building-training-paid-work-v2"
 GROUP_JOB_SCHEMA = "building-training-paid-work-v3"
+WORLDLY_JOB_SCHEMA = "building-training-paid-work-v4"
 EVENT = "TrainingAssistVersionAppended"
 ORIGINS = {"ADOPT", "ASSIGN", "START", "COMPLETE"}
 MAX_TIME = 253_402_300_799
@@ -94,11 +96,13 @@ def definition(before_id, after_id, context, *, trainer_id, trainee_id, job_id, 
         result.update(schema=CARRY_BOUNDARY_SCHEMA, operation=operation)
     if context["schema"] == state.GROUP_SCHEMA:
         result.update(schema=GROUP_BOUNDARY_SCHEMA, operation=operation)
+    if context['schema'] == state.WORLDLY_SCHEMA:
+        result.update(schema=WORLDLY_BOUNDARY_SCHEMA, operation=operation)
     return result
 
 
 def operation(row):
-    return row.definition["operation"] if row.definition["schema"] in {CARRY_BOUNDARY_SCHEMA, GROUP_BOUNDARY_SCHEMA} else row.origin
+    return row.definition["operation"] if row.definition["schema"] in {CARRY_BOUNDARY_SCHEMA, GROUP_BOUNDARY_SCHEMA, WORLDLY_BOUNDARY_SCHEMA} else row.origin
 
 
 def validate_version(data, row, get):
@@ -111,23 +115,25 @@ def validate_version(data, row, get):
     value = row.definition
     grouped = type(value) is dict and value.get("schema") == GROUP_BOUNDARY_SCHEMA
     carrying = type(value) is dict and value.get("schema") == CARRY_BOUNDARY_SCHEMA
+    worldly = type(value) is dict and value.get('schema') == WORLDLY_BOUNDARY_SCHEMA
     keys = {
             "schema", "before_morale_id", "after_morale_id", "slot_id", "trainer_id", "trainee_id",
-            "job_id", "room_definition_hash", "context"} | ({"operation"} if carrying or grouped else set())
+            "job_id", "room_definition_hash", "context"} | ({"operation"} if carrying or grouped or worldly else set())
     if (row.origin not in ORIGINS or type(value) is not dict or set(value) != keys
-            or value["schema"] != (GROUP_BOUNDARY_SCHEMA if grouped else CARRY_BOUNDARY_SCHEMA if carrying else SCHEMA)
+            or value["schema"] != (WORLDLY_BOUNDARY_SCHEMA if worldly else GROUP_BOUNDARY_SCHEMA if grouped else CARRY_BOUNDARY_SCHEMA if carrying else SCHEMA)
             or row.definition_hash != fingerprint(value)):
         raise bad()
     if type(value["context"]) is not dict:
         raise bad()
-    if carrying or grouped:
+    if carrying or grouped or worldly:
         action = value["operation"]
-        allowed = {"ENABLE_CARRY", "ASSIGN", "START", "COMPLETE"} | ({"ENABLE_GROUPS"} if grouped else set())
+        allowed = ({"ENABLE_CARRY", "ASSIGN", "START", "COMPLETE"}
+            | ({"ENABLE_GROUPS"} if grouped or worldly else set()) | ({'ENABLE_WORLDLY'} if worldly else set()))
         if (type(action) is not str or action not in allowed
-                or row.origin != ("ASSIGN" if action in {"ENABLE_CARRY", "ENABLE_GROUPS"} else action)
-                or value["context"].get("schema") != (state.GROUP_SCHEMA if grouped else state.CARRY_SCHEMA)):
+                or row.origin != ("ASSIGN" if action in {"ENABLE_CARRY", "ENABLE_GROUPS", 'ENABLE_WORLDLY'} else action)
+                or value["context"].get("schema") != (state.WORLDLY_SCHEMA if worldly else state.GROUP_SCHEMA if grouped else state.CARRY_SCHEMA)):
             raise bad()
-    elif value["context"].get("schema") in {state.CARRY_SCHEMA, state.GROUP_SCHEMA}:
+    elif value["context"].get("schema") in {state.CARRY_SCHEMA, state.GROUP_SCHEMA, state.WORLDLY_SCHEMA}:
         raise bad()
     owner = get(m.Account, row.account_id)
     if owner is None or owner.uid != row.uid or row.data_hash != clock.standard(data).data_hash:
@@ -142,6 +148,12 @@ def validate_version(data, row, get):
             or not same_json_value(after.definition.get("bindings", {}).get("training"), binding(row))
             or not state.enabled(after.definition.get("production"))):
         raise bad()
+    if worldly:
+        from terralocal.server.domain import building_worldly_state as global_worldly
+
+        if not global_worldly.enabled(after.definition['production']):
+            raise bad()
+        global_worldly.bindings(data, after.definition['production']['worldly_context'])
     context = value["context"]
     members = after.definition["production"]["skill_context"]["qualifications"]
     canonical = state.bindings(data, context, members)
@@ -189,8 +201,10 @@ def validate_version(data, row, get):
 
 
 def job_schema(context):
-    if type(context) is not dict or context.get("schema") not in {state.SCHEMA, state.CARRY_SCHEMA, state.GROUP_SCHEMA}:
+    if type(context) is not dict or context.get("schema") not in {state.SCHEMA, state.CARRY_SCHEMA, state.GROUP_SCHEMA, state.WORLDLY_SCHEMA}:
         raise bad()
+    if context['schema'] == state.WORLDLY_SCHEMA:
+        return WORLDLY_JOB_SCHEMA
     if context["schema"] == state.GROUP_SCHEMA:
         return GROUP_JOB_SCHEMA
     return CARRY_JOB_SCHEMA if context["schema"] == state.CARRY_SCHEMA else JOB_SCHEMA
@@ -211,6 +225,8 @@ def job_definition(data, job, version, *, mode, initial_due_at):
         result["carry"] = copy.deepcopy(version.definition["context"]["station"]["carry"])
     if station.groups:
         result["group_catalog_hash"] = clock.group_source(data).hash
+    if station.worldly:
+        result['worldly_catalog_hash'] = clock.worldly_source(data).hash
     return result
 
 
@@ -326,7 +342,7 @@ def apply(data, previous, row, frame, *, get):
     expected_station = station
     action = operation(version)
     if action == "ADOPT":
-        if prior_station is not None or version.previous_id is not None or station.carry is not None or station.groups:
+        if prior_station is not None or version.previous_id is not None or station.carry is not None or station.groups or station.worldly:
             raise bad()
         expected_trainee = old_binding["trainee_id"] if old_binding is not None else None
         if new_binding["trainee_id"] != expected_trainee or new_binding["trainer_id"] is not None:
@@ -344,6 +360,10 @@ def apply(data, previous, row, frame, *, get):
             if prior_station.groups or new_binding["job_id"] != old_binding["job_id"]:
                 raise bad()
             expected_station = clock.enable_groups(data, prior_station)
+        elif action == 'ENABLE_WORLDLY':
+            if prior_station.worldly or new_binding['job_id'] != old_binding['job_id']:
+                raise bad()
+            expected_station = clock.enable_worldly(data, prior_station)
         elif action == "ASSIGN":
             if (station.work != old_work or new_binding["job_id"] != old_binding["job_id"]
                     or clock.running(prior_station) and station.trainee_id != prior_station.trainee_id):

@@ -475,6 +475,14 @@ def refresh(ctx):
         frame = _unpack(_source(ctx.data), last.definition['frame'])
         point, current_frame = read(ctx, last, frame)
         observed = True
+    from terralocal.server.domain import building_training_assist as training
+
+    adopted_training = training.bind_current_worldly(ctx, last, point, current_frame)
+    if adopted_training is not None:
+        last = adopted_training
+        frame = _unpack(_source(ctx.data), last.definition['frame'])
+        point, current_frame = read(ctx, last, frame)
+        observed = True
     from terralocal.server.domain import building_workshop_adoption as workshop
 
     adopted = workshop.bind_current_selection(ctx, last, point, current_frame)
