@@ -1077,3 +1077,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 训练群体独立组件源码c590b96已由[PR46](https://github.com/hanshuqimen/zuoye-yuanche/pull/46)公开至main782a1a1/tree3934fab；26上传/26成功响应、1树及双父Git元数据已核。2080自有文件/621源码提交、26955字节增量仅1新提交，依赖3ed9718及旧历史。41不同新检查/41执行、4Python最终静态、三V077各9资格报价/旧普通95和继承2身份保持；群体共同时间轴/玩家事务/原版尚未接。0文件SHA/下载校验/恢复/新EXE，完整目标ACTIVE。
 
 回执.cache/training-special-20270101/public-checkpoint-groups-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+训练群体玩家源码153d854已由[PR47](https://github.com/hanshuqimen/zuoye-yuanche/pull/47)公开至main487dbb7/treed061b39；33上传/33成功响应、1树及双父合并Git元数据已核。2088自有文件/622源码提交、28850字节增量只追加本轮1提交，依赖c590b96及前置历史。28新增6受影响旧共34不同检查通过/60执行含26已修夹具失败保留，11Python静态；三V077各9规则进入新时钟，实际930副本10ASGI（9个200含1重放/1注入409）、8完整delta、M1/M2实际HTTP完成、自然耗尽AP0、全表回滚/原键重试/完整user冷启通过。旧两任务/53加工/14645直接他账号行和499技能保持。获取/资格/材料/虚拟时间为QA，无AP填充；旧手动连接后台未热更新本组件。武道/人间烟火、原版/计数显示、新EXE及完整目标仍未完。0文件SHA/下载校验/恢复/Android输入，完整目标ACTIVE。
+
+回执.cache/training-group-player-20270101/public-checkpoint-player-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。

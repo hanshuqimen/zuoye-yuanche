@@ -35,3 +35,6 @@
 证据在`.cache/training-special-20270101/`：pytest-joint-v1/v2、pytest-player-v1/v2/v3、pytest-affected-v1的JUnit与日志，ruff-joint-v1/ruff-player-v1/v2，actual-joint-sources-v2.json，以及actual-group-runtime-v1的verification.json、additional-preservation-v1.json、原始响应和SQL现场。安全摘要在`.cache/training-group-player-20270101/validation-summary-v1.json`；原始数据、响应、数据库和日志不提交。
 
 当前没有新的Android输入或原版画面，也没有把群体/继承状态猜填为reduceTimeBd.cnt。助手活跃枚举、完整原版显示、全部房间模式、武道/人间烟火、最新EXE、完整Golden/断网/真实两小时/P95/长期内存/HarmonyOS及其他未完玩法继续保留。旧手动后台没有热更新本组件；完整目标ACTIVE。
+
+
+训练群体玩家源码153d854已由[PR47](https://github.com/hanshuqimen/zuoye-yuanche/pull/47)公开至main487dbb7/treed061b39；33上传/33成功响应、1树及双父合并Git元数据已核。2088自有文件/622源码提交、28850字节增量只追加本轮1提交，依赖c590b96及前置历史。28新增6受影响旧共34不同检查通过/60执行含26已修夹具失败保留，11Python静态；三V077各9规则进入新时钟，实际930副本10ASGI（9个200含1重放/1注入409）、8完整delta、M1/M2实际HTTP完成、自然耗尽AP0、全表回滚/原键重试/完整user冷启通过。旧两任务/53加工/14645直接他账号行和499技能保持。获取/资格/材料/虚拟时间为QA，无AP填充；旧手动连接后台未热更新本组件。武道/人间烟火、原版/计数显示、新EXE及完整目标仍未完。0文件SHA/下载校验/恢复/Android输入，完整目标ACTIVE。
