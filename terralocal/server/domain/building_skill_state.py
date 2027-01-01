@@ -3,6 +3,7 @@ import copy
 from fractions import Fraction
 from types import SimpleNamespace
 
+from terralocal.server.domain import building_control_group_state as control_groups
 from terralocal.server.domain import building_control_training_state as control_training
 from terralocal.server.domain import building_hire_state as hire
 from terralocal.server.domain import building_meeting_work as meeting
@@ -93,6 +94,10 @@ def _worldly(value):
     return value['worldly_context'] if worldly.enabled(value) else None
 
 
+def _control_groups(value):
+    return value['control_group_context'] if control_groups.enabled(value) else None
+
+
 def _control_training(value):
     return value['control_training_context'] if control_training.enabled(value) else None
 
@@ -134,7 +139,7 @@ def _context(data, value):
 
 
 def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_context=None, workshop_context=None,
-         training_context=None, worldly_context=None, control_training_context=None):
+         training_context=None, worldly_context=None, control_training_context=None, control_group_context=None):
     if type(base) is not dict or base.get('schema') not in {production.SCHEMA, trading.SCHEMA}:
         raise _bad()
     production.unpack(data, base)
@@ -167,6 +172,8 @@ def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_
         raise worldly.bad()
     if control_training_context is not None:
         value['control_training_context'] = control_training.bindings(data, control_training_context)
+    if control_group_context is not None:
+        value['control_group_context'] = control_groups.bindings(data, control_group_context)
     return value
 
 
@@ -175,13 +182,13 @@ def unpack(data, value):
         raise _bad()
     binding = _context(data, value['skill_context'])
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     production.unpack(data, base)
     if not same_json_value(pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
             meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value),
-            worldly_context=_worldly(value), control_training_context=_control_training(value)), value):
+            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)), value):
         raise _bad()
     return base, binding
 
@@ -193,7 +200,7 @@ def with_members(data, value, members):
     return pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
         meeting_context=_meeting(value), workshop_context=instant,
         training_context=training.with_members(data, _training(value), before['qualifications'], binding['qualifications']),
-        worldly_context=_worldly(value), control_training_context=_control_training(value))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value))
 
 
 def _inputs(data, frame, value):
@@ -224,7 +231,7 @@ def details(data, frame, value, seconds):
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
         workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value),
         training_station=training.clock_inputs(data, frame, _training(value), binding['qualifications']),
-        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value))
+        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value))
 
 
 def forecast(data, frame, value, seconds):
@@ -239,7 +246,7 @@ def forecast(data, frame, value, seconds):
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
         workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value),
         training_station=training.clock_inputs(data, frame, _training(value), binding['qualifications']),
-        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value))
+        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
         if base['schema'] == trading.SCHEMA else manufacturing)
@@ -250,7 +257,7 @@ def forecast(data, frame, value, seconds):
         pack(data, underlying, binding, power_context=charging, hire_context=office, meeting_context=collection,
             workshop_context=_workshop(value),
             training_context=training.projected(data, _training(value), result.training, binding['qualifications']),
-            worldly_context=_worldly(value), control_training_context=_control_training(value)))
+            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def rebind(data, frame, value):
@@ -261,7 +268,7 @@ def rebind(data, frame, value):
     return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value),
         hire_context=office, meeting_context=collection, workshop_context=_workshop(value),
         training_context=training.rebind(data, _training(value), frame, binding['qualifications']),
-        worldly_context=_worldly(value), control_training_context=_control_training(value))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value))
 
 
 def normalize(data, frame, value):
@@ -270,7 +277,7 @@ def normalize(data, frame, value):
 
 def input_signature(value):
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     result = {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
@@ -289,6 +296,8 @@ def input_signature(value):
         result['worldly_context'] = copy.deepcopy(_worldly(value))
     if control_training.enabled(value):
         result['control_training_context'] = copy.deepcopy(_control_training(value))
+    if control_groups.enabled(value):
+        result['control_group_context'] = copy.deepcopy(_control_groups(value))
     return result
 
 
@@ -308,7 +317,7 @@ def activity(data, frame, value, changes):
     collection = meeting.activity(data, _meeting(value), changes) if is_meeting(value) else None
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=office, meeting_context=collection, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def adopt(data, frame, value, members, action):
@@ -370,7 +379,7 @@ def workshop_action(data, frame, value, members, action):
             if workshop.bonus_enabled(value) else None)
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant, training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def adopt_power(data, frame, value, members, action):
@@ -388,7 +397,7 @@ def adopt_power(data, frame, value, members, action):
         raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=action['context'],
         hire_context=hire.initial(data, frame) if office else None, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def hire_action(data, frame, value, action, *, get=None, account_id=None, at=None):
@@ -416,7 +425,7 @@ def hire_action(data, frame, value, action, *, get=None, account_id=None, at=Non
         else:
             raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value), hire_context=office,
-        meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def meeting_action(data, frame, value, action):
@@ -435,7 +444,7 @@ def meeting_action(data, frame, value, action):
         raise meeting.bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=expected, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def labor_action(data, frame, value, action, *, get, account_id, at):
@@ -475,7 +484,7 @@ def labor_action(data, frame, value, action, *, get, account_id, at):
     after = power.replace(data, charging, Battery(battery.value - cost + grant, battery.progress, capacity), **cuts)
     return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding,
         power_context=after, hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=_workshop(value),
-        training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value)))
+        training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
 
 
 def manufacture_action(data, frame, value, action):
@@ -489,7 +498,7 @@ def manufacture_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
     return production.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -504,7 +513,7 @@ def trading_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value)))
     return trading.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -536,6 +545,8 @@ def deadlines(data, frame, value):
     def worker_effects(ident, kind):
         result = []
         for buff in worker_buffs(ident, kind):
+            if control_groups.enabled(value) and buff['buffId'] in control_groups.source(data).rules:
+                continue  # Complete source already validated; nonnegative AP cannot lower the proved rate bound.
             if control_training.enabled(value) and buff['buffId'] in control_training.source(data).rules:
                 continue  # Current complete scope was already validated above; these only add positive outputs.
             if buff['buffId'] in source.supported:

@@ -10,11 +10,17 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
 
     old, value = previous.definition, row.definition
     prior_joint = production.is_joint(old)
+    from terralocal.server.domain import building_control_group_state as control_groups
     from terralocal.server.domain import building_control_training_state as control_training
     from terralocal.server.domain import building_training_state as training
     from terralocal.server.domain import building_workshop_state as workshop
     from terralocal.server.domain import building_worldly_state as worldly
 
+    if prior_joint and control_groups.enabled(old['production']) and not control_groups.enabled(value['production']):
+        raise morale._bad()
+    if (control_groups.enabled(value['production']) and not (prior_joint and control_groups.enabled(old['production']))
+            and set(value['command']) != {'control_groups'}):
+        raise morale._bad()
     if prior_joint and control_training.enabled(old['production']) and not control_training.enabled(value['production']):
         raise morale._bad()
     if (control_training.enabled(value['production']) and not (prior_joint and control_training.enabled(old['production']))
@@ -93,6 +99,13 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
             from terralocal.server.domain.building_training_journal import apply
 
             expected = apply(data, previous, row, frame, get=get)
+        elif 'control_groups' in command:
+            if (set(command) != {'control_groups'}
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            expected = control_groups.action(data, frame, old['production'] if prior_joint else None,
+                value['members'], command['control_groups'])
         elif 'control_training' in command:
             if (set(command) != {'control_training'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])
