@@ -140,7 +140,7 @@ def _append(ctx, room, origin, station, *, job=None, mode=None, initial_due_at=N
         job_id=job.id if job is not None else None, room_definition_hash=room.definition_hash, operation=origin)
     row = m.TrainingAssistVersion(id=version_id, account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
         sequence=previous.sequence + 1 if previous else 1, previous_id=previous.id if previous else None,
-        origin="ASSIGN" if origin in {"ENABLE_CARRY", "ENABLE_GROUPS"} else origin, observed_at=ctx.now,
+        origin="ASSIGN" if origin in {"ENABLE_CARRY", "ENABLE_GROUPS", 'ENABLE_WORLDLY'} else origin, observed_at=ctx.now,
         event_id="", definition=value, definition_hash=fingerprint(value))
     ctx.emit(journal.EVENT, **{key: item for key, item in journal.payload(row).items() if key != "value"})
     ctx.session.flush()
@@ -234,6 +234,44 @@ def ensure_groups(ctx, room):
     history(ctx)
 
 
+def ensure_worldly(ctx, room):
+    from terralocal.server.domain import building_worldly_adoption as adoption
+    from terralocal.server.domain import building_worldly_state as worldly
+
+    last, point, frame = _point(ctx)
+    if not worldly.enabled(point.production):
+        adoption.adopt(ctx, reason='Training Worldly assignment binds complete global AP and recovery')
+        last, point, frame = _point(ctx)
+    old = state._station(point.production['training_context']['station'], data=ctx.data)
+    if old.worldly:
+        return
+    job_id = last.definition['bindings']['training']['job_id']
+    job = ctx.session.get(m.TrainingJob, job_id) if job_id is not None else None
+    _append(ctx, room, 'ENABLE_WORLDLY', clock.enable_worldly(ctx.data, old), job=job, point=(last, point, frame))
+    morale.history(ctx)
+    history(ctx)
+
+
+def bind_current_worldly(ctx, last, point, frame):
+    """Bind the old qualification before a current helper learns this effect."""
+    if not state.enabled(point.production) or state.worldly_enabled(point.production):
+        return None
+    source = getattr(ctx.data, 'building_worldly_catalog', None)
+    old = state._station(point.production['training_context']['station'], data=ctx.data)
+    if source is None or old.trainer_id is None:
+        return None
+    op = ctx.operator(int(old.trainer_id))
+    member = {'char_id': op.char_id, 'phase': op.evolve_phase, 'level': op.level}
+    if not source.handles_training(**member):
+        return None
+    source.active_buffs(**member)
+    job_id = last.definition['bindings']['training']['job_id']
+    job = ctx.session.get(m.TrainingJob, job_id) if job_id is not None else None
+    row = _append(ctx, ctx.session.get(m.NativeTrainingRoom, ctx.account_id), 'ENABLE_WORLDLY',
+        clock.enable_worldly(ctx.data, old), job=job, point=(last, point, frame))
+    return ctx.session.get(m.BuildingMoraleVersion, row.definition['after_morale_id'])
+
+
 def assign(ctx, room, positions, owned):
     from terralocal.server.domain import building_staffing as staffing
     from terralocal.server.domain import building_training as training
@@ -255,7 +293,12 @@ def assign(ctx, room, positions, owned):
     catalog = getattr(ctx.data, "building_training_carry_catalog", None)
     groups = getattr(ctx.data, "building_training_group_catalog", None) if trainer is not None else None
     members = skills.context(ctx.data, last.definition["members"])["qualifications"]
-    if trainer is not None and groups is not None and groups.handles(**members[str(trainer)]):
+    worldly = getattr(ctx.data, 'building_worldly_catalog', None) if trainer is not None else None
+    if trainer is not None and worldly is not None and worldly.handles_training(**members[str(trainer)]):
+        worldly.active_buffs(**members[str(trainer)])
+        ensure_worldly(ctx, room)
+        last, point, _ = _point(ctx)
+    elif trainer is not None and groups is not None and groups.handles(**members[str(trainer)]):
         groups.active_buffs(**members[str(trainer)])
         ensure_groups(ctx, room)
         last, point, _ = _point(ctx)
@@ -376,10 +419,7 @@ def view(ctx):
         raise journal.bad()
     point, frame = cursor.read(ctx, last, root)
     at = max(ctx.now, point.observed_at)
-    projected = skills.forecast(ctx.data, frame, point.production, at - point.observed_at)
-    station = state._station(projected.production["training_context"]["station"], data=ctx.data)
-    qualified = {ident: {key: member[key] for key in ("phase", "level")}
-        for ident, member in projected.production["skill_context"]["qualifications"].items()}
-    terms = clock.terms(ctx.data, projected.frame, qualified, station)
-    return SimpleNamespace(at=at, station=station, frame=projected.frame,
-        speed=terms.speed if terms is not None else Fraction(1), binding=last.definition["bindings"]["training"])
+    projected = skills.details(ctx.data, frame, point.production, at - point.observed_at)
+    return SimpleNamespace(at=at, station=projected.training, frame=projected.frame,
+        speed=projected.training_terms.speed if projected.training_terms is not None else Fraction(1),
+        binding=last.definition["bindings"]["training"])

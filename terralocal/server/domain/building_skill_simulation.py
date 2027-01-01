@@ -53,13 +53,14 @@ class Forecast:
     clue_deadlines: dict | None = None
     training: TrainingStation | None = None
     training_completed_after: Fraction | None = None
+    training_terms: object | None = None
 
 
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False,
-           training_groups_enabled=False, worldly_enabled=False):
+           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
@@ -67,7 +68,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
         workshop_original_cost_enabled=workshop_original_cost_enabled, workshop_r6_enabled=workshop_r6_enabled,
         workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
         training_carry_enabled=training_carry_enabled, training_groups_enabled=training_groups_enabled,
-        worldly_enabled=worldly_enabled)
+        worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled)
            for room in result.rooms.values()):
@@ -92,6 +93,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
             workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
+    if training_station is not None and training_station.worldly and not worldly_enabled:
+        raise DomainError('BUILDING_TRAINING_WORLDLY_GLOBAL_REQUIRED', '烟火训练必须绑定全局心情及恢复消费者', 501)
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
     frame, queues, factory_workers = base.prepare(rules, manufacture, frame, queues, enabled)
@@ -171,7 +174,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       training_enabled=training_station is not None,
                       training_carry_enabled=training_station is not None and training_station.carry is not None,
                       training_groups_enabled=training_station is not None and training_station.groups,
-                      worldly_enabled=worldly_enabled)
+                      worldly_enabled=worldly_enabled,
+                      training_worldly_enabled=training_station is not None and training_station.worldly)
 
     def interval_scope():
         if worldly_enabled:
@@ -256,7 +260,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     while remaining:
         rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled,
             training_enabled=training_station is not None)
-        training_terms = training.terms(data, frame, qualifications, training_station) if training_station is not None else None
+        training_terms = training.terms(data, calculation_frame if training_station.worldly else frame,
+            qualifications, training_station) if training_station is not None else None
         training_running = training.running(training_station)
         if training_station is not None:
             rates = training.rates(data, training_station, training_terms, rates)
@@ -391,6 +396,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             policy = policy.removesuffix('-v1') + '-carry-v1'
     if worldly_enabled:
         policy = policy.removesuffix('-v1') + '-worldly-v1'
+    if training_station is not None and training_station.worldly:
+        policy = policy.removesuffix('-v1') + '-worldly-training-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
@@ -398,8 +405,10 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if meeting_rules is not None else None)
     rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled,
         training_enabled=training_station is not None)
+    final_training_terms = (training.terms(data, calculation_frame if training_station.worldly else frame,
+        qualifications, training_station) if training_station is not None else None)
     if training_station is not None:
-        rates = training.rates(data, training_station, training.terms(data, frame, qualifications, training_station), rates)
+        rates = training.rates(data, training_station, final_training_terms, rates)
     return Forecast(morale.normalise(rules, frame), rates, queues, stations,
         {slot: count for slot, count in sorted(completed.items()) if count}, dict(consumed),
         {slot: tuple(values) for slot, values in sorted(orders.items()) if values}, tuple(boundaries), bonuses,
@@ -408,4 +417,4 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         contact_deadlines=contact_deadlines if hire_rules is not None else None,
         meeting_pools=meeting_pools, clues_completed=dict(clues_completed) if meeting_rules is not None else None,
         meeting_rates=meeting_rates, clue_deadlines=clue_deadlines if meeting_rules is not None else None,
-        training=training_station, training_completed_after=training_completed_after)
+        training=training_station, training_completed_after=training_completed_after, training_terms=final_training_terms)

@@ -256,6 +256,16 @@ class WorldlyCatalog:
     def definition(self):
         return json.loads(self._definition)
 
+    def handles_training(self, char_id, *, phase, level):
+        return any(ident in self.rules and self.rules[ident].kind == 'TRAIN'
+            for ident in self.ordinary._selected_buffs(char_id, phase=phase, level=level))
+
+    def active_buffs(self, char_id, *, phase, level):
+        active = self.ordinary._selected_buffs(char_id, phase=phase, level=level)
+        if any(ident not in self.ordinary.rules and (ident not in self.rules or self.rules[ident].kind != 'TRAIN') for ident in active):
+            raise DomainError('BUILDING_WORLDLY_TRAINING_UNSUPPORTED', '训练助手还有未绑定的完整效果', 501)
+        return active
+
     def active(self, char, phase, level, room=None):
         if type(char) is not str:
             raise DomainError("BUILDING_WORLDLY_QUALIFICATION", "角色标识必须为明确字符串", 409)

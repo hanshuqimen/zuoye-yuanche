@@ -24,6 +24,11 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
         raise morale._bad()
     if prior_joint and training.carry_enabled(old['production']) and not training.carry_enabled(value['production']):
         raise morale._bad()
+    if prior_joint and training.worldly_enabled(old['production']) and not training.worldly_enabled(value['production']):
+        raise morale._bad()
+    if (training.worldly_enabled(value['production']) and not (prior_joint and training.worldly_enabled(old['production']))
+            and set(value['command']) != {'training'}):
+        raise morale._bad()
     if (training.enabled(value['production']) and not (prior_joint and training.enabled(old['production']))
             and set(value['command']) != {'training'}):
         raise morale._bad()
