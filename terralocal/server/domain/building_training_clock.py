@@ -15,6 +15,7 @@ from terralocal.server.gamedata.building_training_skills import ratio
 
 SCHEMA = "building-training-joint-work-v1"
 CARRY_SCHEMA = "building-training-joint-work-v2"
+GROUP_SCHEMA = "building-training-joint-work-v3"
 
 
 def bad(message="训练共同时间轴的位置、工作量或技能来源不匹配"):
@@ -39,12 +40,15 @@ class Station:
     trainee_id: str | None
     work: Work | None
     carry: CarryState | None = None
+    groups: bool = False
 
     def definition(self, *, data=None):
         result = {"schema": SCHEMA, "slot_id": self.slot_id, "trainer_id": self.trainer_id,
             "trainee_id": self.trainee_id, "work": self.work.definition() if self.work is not None else None}
         if self.carry is not None:
             result.update(schema=CARRY_SCHEMA, carry=carry.pack(carry_source(data), self.carry))
+        if self.groups:
+            result.update(schema=GROUP_SCHEMA, carry=carry.pack(carry_source(data), self.carry) if self.carry is not None else None)
         return result
 
 
@@ -70,11 +74,27 @@ def carry_source(data):
     return result
 
 
+def group_source(data):
+    result = getattr(data, "building_training_group_catalog", None)
+    if result is None or result.ordinary.hash != source(data).hash:
+        raise DomainError("BUILDING_TRAINING_GROUP_SOURCE", "群体训练需要同版独立术语及成员来源", 501)
+    return result
+
+
+def assistant_source(data, member, *, groups=False, carrying=False):
+    if groups and member is not None and group_source(data).handles(**member):
+        return group_source(data)
+    return carry_source(data) if carrying else source(data)
+
+
 def pair(data, station, members):
     catalog = carry_source(data)
     if station.trainer_id is None or station.trainee_id is None:
         return None
     member = members[station.trainer_id]
+    if station.groups and group_source(data).handles(**member):
+        group_source(data).active_buffs(**member)
+        return None  # A group effect never accumulates another operator's carry.
     _, rule = catalog.active_buffs(**member)
     return (carry.Pair(station.slot_id, station.trainer_id, station.trainee_id,
         member["char_id"], member["phase"], member["level"], rule) if rule is not None else None)
@@ -104,6 +124,14 @@ def enable_carry(data, station, members, *, job_id=None):
     return replace(station, carry=meter)
 
 
+def enable_groups(data, station):
+    """Adopt only at a replayable zero-time boundary; keep all paid work."""
+    if station.groups:
+        raise bad("训练群体消费者已经启用")
+    group_source(data)
+    return replace(station, groups=True)
+
+
 def begin(data, station, *, job_id, skill_index, initial_level, standard_work):
     if station.work is not None:
         raise bad("训练计划未关闭，不能重复开训")
@@ -125,7 +153,7 @@ def standard(data):
 
 def bind(data, station, members, room_level):
     """Validate source/qualification inputs without inventing an AP frame."""
-    if type(station) is not Station or type(station.slot_id) is not str:
+    if type(station) is not Station or type(station.slot_id) is not str or type(station.groups) is not bool:
         raise bad()
     _ident(station.trainer_id)
     _ident(station.trainee_id)
@@ -140,14 +168,14 @@ def bind(data, station, members, room_level):
             raise bad("训练资格需要明确整数阶段和等级")
         data.building_staff_catalog.validate_qualification(**qualification)
     skills, morale = source(data), data.building_morale_rules
+    if station.groups:
+        group_source(data)
     if (skills.data_hash != morale.data_hash or skills.display_factor != morale.display_factor
             or skills.tired_threshold != morale.tired_threshold):
         raise DomainError("BUILDING_TRAINING_CLOCK_SOURCE", "训练和心情不是同版来源", 503)
     if station.trainer_id is not None:
-        if station.carry is None:
-            skills.active_buffs(**members[station.trainer_id])
-        else:
-            carry_source(data).active_buffs(**members[station.trainer_id])
+        member = members[station.trainer_id]
+        assistant_source(data, member, groups=station.groups, carrying=station.carry is not None).active_buffs(**member)
     if station.carry is not None:
         carry.validate(carry_source(data), station.carry)
         if station.carry.pair != pair(data, station, members):
@@ -200,7 +228,10 @@ def validate(data, frame, qualifications, station):
         if type(qualification) is not dict or set(qualification) != {"phase", "level"}:
             raise bad()
         members[ident] = {"char_id": frame["workers"][ident]["char_id"], **qualification}
-    return bind(data, station, members, rooms[station.slot_id]["level"])
+    result = bind(data, station, members, rooms[station.slot_id]["level"])
+    if station.groups:
+        group_source(data).bind_frame(data.building_morale_rules, frame)
+    return result
 
 
 def running(station):
@@ -218,12 +249,16 @@ def terms(data, frame, qualifications, station):
     if station.trainer_id is not None:
         worker = frame["workers"][station.trainer_id]
         member = {"char_id": worker["char_id"], **qualifications[station.trainer_id], "ap": worker["ap"]}
-    catalog = carry_source(data) if station.carry is not None else source(data)
+    qualification = None if member is None else {key: member[key] for key in ("char_id", "phase", "level")}
+    catalog = assistant_source(data, qualification, groups=station.groups, carrying=station.carry is not None)
+    grouped = station.groups and catalog is group_source(data)
+    if grouped:
+        catalog = catalog.bind_frame(data.building_morale_rules, frame)
     quoted = catalog.quote(member, trainee_char_id=frame["workers"][station.trainee_id]["char_id"],
         target_level=station.work.initial_level + 1, running=running(station))
     # Only the rate component belongs here; the bound carry consumer owns the
     # wall-time meter and the one-time initial credit at the next START.
-    return quoted.ordinary_terms if station.carry is not None else quoted
+    return quoted.ordinary_terms if station.carry is not None and not grouped else quoted
 
 
 def rates(data, station, quote, base_rates):

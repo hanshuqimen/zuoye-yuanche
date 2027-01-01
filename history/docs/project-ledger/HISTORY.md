@@ -3553,3 +3553,21 @@ PR45源码3ed9718及实际上传回执已保存后，继续未支持的训练特
 2027-01-01训练群体来源与纯组件：从冻结termDescriptionDict补齐六群体明确成员并编译9条规则；深海术语5与阵营候选6有反例，不以战斗阵营替代基建。武道累计1/2/3、上限3及AP0条件已明确，纠正旧数值缺口；生命周期/玩家消费者仍待接。41不同新增检查/41执行、4Python最终静态通过，三V077各9资格报价/旧普通95和继承2身份保持；5静态导入诊断已修正保留。无保存/HTTP/共同群体时钟/原版/EXE，其他11条玩家口径未缩减。另一次按报告简称误查production_state.py，改用rg列举后的building_production_state.py，未影响源码/保存。源码待公开，完整目标ACTIVE。
 
 [当前来源/纯组件/下一步](../building-training-groups-2027-01-01.md)；证据.cache/training-special-20270101/groups-validation-summary-v1.json。
+
+
+训练群体独立组件源码c590b96已由[PR46](https://github.com/hanshuqimen/zuoye-yuanche/pull/46)公开至main782a1a1/tree3934fab；26上传/26成功响应、1树及双父Git元数据已核。2080自有文件/621源码提交、26955字节增量仅1新提交，依赖3ed9718及旧历史。41不同新检查/41执行、4Python最终静态、三V077各9资格报价/旧普通95和继承2身份保持；群体共同时间轴/玩家事务/原版尚未接。0文件SHA/下载校验/恢复/新EXE，完整目标ACTIVE。
+
+回执.cache/training-special-20270101/public-checkpoint-groups-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+接线检索时PowerShell传给rg的building_morale*.py及training*fixture.py未自动展开，rg返回两个路径错误；其余明确文件结果有效，后续按-g过滤具体目录，不将未读结果当作无调用点。
+
+
+训练群体玩家接线进行中，尚未提交：新增显式消费者v3/轨迹v11（服务端内部版本，客户端仍2.7.71/V077），保持旧v1/v2/v9/v10。15新增时钟+13新增玩家=28不同新增检查通过，6受影响旧定向检查通过；60执行含26已修夹具失败/错误，11Python静态最终范围中10未改后保持、1测试新增两拒绝路径后待补静态。冻结930独立实际Runtime仍在运行，OS句柄17949、目录.cache/training-special-20270101/actual-group-runtime-v1；已迁移156表并进入普通宿舍恢复阶段，不能提前标实际接口/冷启动完成。后台手动连接仍29688持有55426，0002状态等待EMULATOR_NOT_READY/ready_once=false/APK0/game_actions0。
+首个组合补丁因projected条件行上下文不匹配整体拒绝，Git确认0源码部分写入后拆分应用。共同时间轴首轮15项均在新夹具未覆盖char_guide名称映射处失败，补唯一默认名后15项通过；玩家首轮8错误/3失败均在夹具改名破坏公开招募名称引用的准入阶段，改为只改三位QA角色、保留招募名，随后11项及新增2项保存伪造拒绝通过。两次PowerShell rg路径通配符未展开、一次全.cache归档搜索范围过宽已转为明确阶段目录，不据缺失/截断输出作结论。全部失败日志/XML/现场保留；未为记录重跑已过且未受影响项。
+
+
+2027-01-01训练九条群体技能已有后台玩家消费者：显式v3/v11仅为服务器内部版本，客户端仍2.7.71/V077，旧v1/v2/v9/v10保持；其他房间换班切段、人数/速度/ETA重算、已付费工作保留，继承计时独立。28新增6受影响旧共34不同检查通过/60执行含26已修夹具失败保留，11Python静态通过。三V077各9提供者进入新共同时间轴；930独立Runtime10游戏ASGI（9个200含1重复/1注入409）、8完整delta、原键重试、真实HTTP M1/M2授予、额外心情消耗及自然耗尽到0、156表回滚/完整user冷启动通过。旧两任务/53加工/14645直接他账号行及499技能保持，来源153表不变；获取/资格/材料及虚拟宿舍恢复明确QA，无AP填充。训练特殊后台尚缺武道/人间烟火2条；原版/显示/完整P95/新EXE及完整最终目标未完。无Android/受保护解码/文件SHA/下载校验/恢复，完整目标ACTIVE。
+
+当前摘要.cache/training-group-player-20270101/validation-summary-v1.json；实际副本actual-group-runtime-v1/verification.json及additional-preservation-v1.json；三源新时钟actual-joint-sources-v2.json。
+
+三源新时钟私有脚本v1将阶段目录变量phase误用为提供者阶段整数，完成计算后写回执处TypeError；未产出可用v1回执，失败日志/脚本保持，v2改名stage并重新取得三源各9时钟证据。未重跑已通过JUnit或实际API。

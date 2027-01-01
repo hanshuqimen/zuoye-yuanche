@@ -140,7 +140,7 @@ def _append(ctx, room, origin, station, *, job=None, mode=None, initial_due_at=N
         job_id=job.id if job is not None else None, room_definition_hash=room.definition_hash, operation=origin)
     row = m.TrainingAssistVersion(id=version_id, account_id=ctx.account_id, uid=room.uid, data_hash=room.data_hash,
         sequence=previous.sequence + 1 if previous else 1, previous_id=previous.id if previous else None,
-        origin="ASSIGN" if origin == "ENABLE_CARRY" else origin, observed_at=ctx.now,
+        origin="ASSIGN" if origin in {"ENABLE_CARRY", "ENABLE_GROUPS"} else origin, observed_at=ctx.now,
         event_id="", definition=value, definition_hash=fingerprint(value))
     ctx.emit(journal.EVENT, **{key: item for key, item in journal.payload(row).items() if key != "value"})
     ctx.session.flush()
@@ -221,6 +221,19 @@ def ensure_carry(ctx, room):
     history(ctx)
 
 
+def ensure_groups(ctx, room):
+    """Bind the new source without backfilling past rates or replacing paid jobs."""
+    last, point, frame = _point(ctx)
+    old = state._station(point.production["training_context"]["station"], data=ctx.data)
+    if old.groups:
+        return
+    job_id = last.definition["bindings"]["training"]["job_id"]
+    job = ctx.session.get(m.TrainingJob, job_id) if job_id is not None else None
+    _append(ctx, room, "ENABLE_GROUPS", clock.enable_groups(ctx.data, old), job=job, point=(last, point, frame))
+    morale.history(ctx)
+    history(ctx)
+
+
 def assign(ctx, room, positions, owned):
     from terralocal.server.domain import building_staffing as staffing
     from terralocal.server.domain import building_training as training
@@ -240,8 +253,13 @@ def assign(ctx, room, positions, owned):
     ensure(ctx, room)
     last, point, _ = _point(ctx)
     catalog = getattr(ctx.data, "building_training_carry_catalog", None)
+    groups = getattr(ctx.data, "building_training_group_catalog", None) if trainer is not None else None
     members = skills.context(ctx.data, last.definition["members"])["qualifications"]
-    if trainer is not None and catalog is not None:
+    if trainer is not None and groups is not None and groups.handles(**members[str(trainer)]):
+        groups.active_buffs(**members[str(trainer)])
+        ensure_groups(ctx, room)
+        last, point, _ = _point(ctx)
+    elif trainer is not None and catalog is not None:
         _, rule_id = catalog.active_buffs(**members[str(trainer)])
         if rule_id is not None and not state.carry_enabled(point.production):
             ensure_carry(ctx, room)
