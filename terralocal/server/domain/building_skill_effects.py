@@ -40,7 +40,8 @@ def _highest(values, key, amount):
 def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
-            workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False):
+            workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
+            worldly_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -54,6 +55,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(training_enabled) is not bool
             or type(training_carry_enabled) is not bool or training_carry_enabled and not training_enabled
             or type(training_groups_enabled) is not bool or training_groups_enabled and not training_enabled
+            or type(worldly_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -101,6 +103,14 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
         raise _bad()
+    worldly = getattr(data, 'building_worldly_catalog', None) if worldly_enabled else None
+    recovery = getattr(data, 'building_worldly_recovery_catalog', None) if worldly_enabled else None
+    if worldly_enabled and (worldly is None or recovery is None or recovery.worldly is not worldly
+            or worldly.definition()['staff_hash'] != source.staff.hash or worldly.data_hash != rules.data_hash):
+        raise DomainError('BUILDING_WORLDLY_SOURCE_REQUIRED', '烟火心情消费者需要完整同版依赖和恢复比较来源', 501)
+    context = worldly.bind(frame, qualifications) if worldly_enabled else None
+    worldly_quote = context.quote() if context is not None else None
+    recovery_quote = recovery.quote(context) if context is not None else None
     r6_quotes = r6.quotes(frame, qualifications) if r6 is not None else {}
     formulas = {} if formulas is None else formulas
     if type(formulas) is not dict or not set(formulas) <= set(frame['rooms']):
@@ -114,6 +124,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         {ident: Fraction(0) for ident in frame['workers']})
     unsupported, dorm_all, control_recovery, global_output = [], {}, {}, {}
     hourly_unit = Fraction(rules.display_factor, 3600)
+    own_control = {ident: Fraction(0) for ident in frame['workers']}
     for ident, worker in frame['workers'].items():
         qualification = qualifications[ident]
         if type(qualification) is not dict or set(qualification) != {'phase', 'level'}:
@@ -136,6 +147,13 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             continue  # The bound training clock consumes every complete training effect.
         for buff in buffs:
             if buff['roomType'] != room['kind']:
+                continue
+            if worldly_enabled and (buff['buffId'] in worldly.rules or buff['buffId'] in recovery.rules):
+                if room['kind'] == 'CONTROL' and room['status'] != 'WORKING':
+                    raise DomainError('BUILDING_WORLDLY_CONTROL_STATUS_UNVERIFIED', '烟火控制室停工状态尚缺切换合同', 501)
+                if (room['kind'] == 'CONTROL' and worker['ap'] > rules.tired_threshold
+                        and buff['buffId'] in worldly.rules and worldly.rules[buff['buffId']].kind == 'LOW_CONTROL'):
+                    own_control[ident] += worldly.rules[buff['buffId']].values[0] * hourly_unit
                 continue
             if workshop is not None and room['kind'] == 'WORKSHOP' and buff['buffId'] in workshop.supported:
                 continue  # Instant fixed terms are consumed by a separately bound processing transaction.
@@ -167,6 +185,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 quote = r6_quotes[buff['buffId']]
                 if 'control_room_recovery' in quote:
                     control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + Fraction(**quote['control_room_recovery'])
+                    own_control[ident] += Fraction(**quote['control_room_recovery']) * hourly_unit
                 if 'hire_speed' in quote:
                     result.rooms[slot].hire_speed += Fraction(**quote['hire_speed'])
                 if 'meeting_speed' in quote:
@@ -197,16 +216,31 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 elif metric == 'control_room_recovery':
                     if room['status'] == 'WORKING':
                         control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount
+                        own_control[ident] += amount * hourly_unit
                 elif metric == 'self_ap_recovery':
                     result.ap_rate_delta[ident] += amount * hourly_unit
+                    if room['kind'] == 'CONTROL':
+                        own_control[ident] += amount * hourly_unit
                 elif metric == 'self_ap_cost':
                     if room['status'] == 'WORKING':
                         result.ap_rate_delta[ident] -= amount * hourly_unit
+                        if room['kind'] == 'CONTROL':
+                            own_control[ident] -= amount * hourly_unit
                 else:
                     setattr(result.rooms[slot], metric, getattr(result.rooms[slot], metric) + amount)
     result.unsupported = tuple(sorted(unsupported, key=lambda pair: (int(pair[0]), pair[1])))
     if result.unsupported and require_complete:
         raise DomainError('BUILDING_SKILL_RULE_UNAVAILABLE', '当前进驻包含尚未实现的技能规则，不能按零效果结算', 501)
+    if worldly_enabled:
+        for slot, amount in worldly_quote.control_recovery.items():
+            control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount
+        for ident, amount in worldly_quote.self_ap_cost.items():
+            result.ap_rate_delta[ident] -= amount * hourly_unit
+            own_control[ident] -= amount * hourly_unit
+        for slot, amount in recovery_quote.dorm_recovery.items():
+            _highest(dorm_all, slot, amount)
+        for slot, amount in worldly_quote.trading_speed.items():
+            result.rooms[slot].trading_speed += amount
     for ident, worker in frame['workers'].items():
         slot = worker['slot_id']
         if not slot:
@@ -216,6 +250,11 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             result.ap_rate_delta[ident] += dorm_all.get(slot, Fraction(0)) * hourly_unit
         elif room['kind'] == 'CONTROL' and room['status'] == 'WORKING':
             result.ap_rate_delta[ident] += control_recovery.get(slot, Fraction(0)) * hourly_unit
+        if worldly_enabled and room['status'] == 'WORKING' and room['kind'] in worldly.other_room_kinds:
+            result.ap_rate_delta[ident] += recovery_quote.recovery_by_kind[room['kind']] * hourly_unit
+    if worldly_enabled:
+        for ident in worldly_quote.reset_operators:
+            result.ap_rate_delta[ident] -= own_control[ident]
     for slot, room in frame['rooms'].items():
         if room['kind'] == 'MANUFACTURE':
             result.rooms[slot].manufacture_speed += global_output.get('global_manufacture_speed', Fraction(0))

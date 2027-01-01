@@ -12,6 +12,13 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
     prior_joint = production.is_joint(old)
     from terralocal.server.domain import building_training_state as training
     from terralocal.server.domain import building_workshop_state as workshop
+    from terralocal.server.domain import building_worldly_state as worldly
+
+    if prior_joint and worldly.enabled(old['production']) and not worldly.enabled(value['production']):
+        raise morale._bad()
+    if (worldly.enabled(value['production']) and not (prior_joint and worldly.enabled(old['production']))
+            and set(value['command']) != {'worldly'}):
+        raise morale._bad()
 
     if prior_joint and training.enabled(old['production']) and not training.enabled(value['production']):
         raise morale._bad()
@@ -75,6 +82,12 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
             from terralocal.server.domain.building_training_journal import apply
 
             expected = apply(data, previous, row, frame, get=get)
+        elif 'worldly' in command:
+            if (set(command) != {'worldly'} or not prior_joint
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            expected = worldly.action(data, frame, old['production'], value['members'], command['worldly'])
         elif 'workshop' in command:
             if (set(command) != {'workshop'} or not prior_joint
                     or not same_json_value(value['bindings'], old['bindings'])
