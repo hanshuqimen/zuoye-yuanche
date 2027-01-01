@@ -643,6 +643,12 @@ class GameData:
         return catalog(self)
 
     @cached_property
+    def building_worldly_catalog(self):
+        from terralocal.server.gamedata.building_worldly import catalog
+
+        return catalog(self)
+
+    @cached_property
     def building_morale_rules(self):
         from terralocal.server.gamedata.building_morale import catalog
 
