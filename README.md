@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `f59edbc`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `3ed9718`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1612,3 +1612,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sentry-network-2026-12-31.md) · [验证摘要](validation/socket-frames-20261231.json)。
 
 [源码历史增量](history/source-updates-f59edbc.bundle)依赖已保留f85534b检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 当前任务前置视图复用与同步测量
+
+源码3ed9718准备公开上传。2027-01-01任务前置查询复用：14不同新检查/14执行及6Python静态通过，完整429干员Runtime SELECT453→326、响应/暖SQL一致；交错各10样本中位114.875→92.537ms，283ms第二代GC停顿仍保留，未宣称P95。实际guide_6晚回滚409/原键重试200/重复200、完整delta/冷启通过；v6错误要求本QA已开放SUB后继的夹具失败保留，0领奖请求，未重跑已过采样。旧后台句柄/进程/端口均停止后，从保留旧源新建一致SQL副本恢复隐藏后台；当前31644→29688、TLS55426健康，EMULATOR_NOT_READY且APK0/0游戏动作，设备准入未完成。源码待提交公开，完整目标ACTIVE。
+
+[阶段范围](docs/sync-performance-2027-01-01.md) · [验证摘要](validation/mission-prerequisite-view-20270101.json)。
+
+[源码历史增量](history/source-updates-3ed9718.bundle)依赖已保留f59edbc检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

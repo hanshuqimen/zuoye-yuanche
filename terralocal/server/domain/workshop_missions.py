@@ -207,7 +207,7 @@ def _allocate(ctx):
         if definition["type"] == "GUIDE" and definition["missionGroup"] not in guides:
             continue
         try:
-            _prerequisites(ctx, table, definition, _group(table, definition))
+            _prerequisites(ctx, table, definition, _group(table, definition), permanent=saved)
         except DomainError as error:
             if error.code == "MISSION_LOCKED":
                 continue

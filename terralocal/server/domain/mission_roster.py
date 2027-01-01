@@ -96,7 +96,7 @@ def reconcile(ctx):
     for ident in source.rules:
         definition = table["missions"][ident]
         try:
-            _prerequisites(ctx, table, definition, _group(table, definition))
+            _prerequisites(ctx, table, definition, _group(table, definition), permanent=saved)
         except DomainError as error:
             if error.code == "MISSION_LOCKED":
                 continue

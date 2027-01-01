@@ -36,7 +36,7 @@ def reconcile(ctx):
         if definition["type"] == "GUIDE":
             continue  # GUIDE allocation and stage/group filtering remain in guide_missions.
         try:
-            _prerequisites(ctx, table, definition, _group(table, definition))
+            _prerequisites(ctx, table, definition, _group(table, definition), permanent=saved)
         except DomainError as error:
             if error.code == "MISSION_LOCKED":
                 continue

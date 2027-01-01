@@ -5,10 +5,10 @@ from terralocal.server.domain.mission_rules import any_stage_rule
 from terralocal.server.persistence import models as m
 
 
-def eligible(ctx, table, definition, group, progress):
+def eligible(ctx, table, definition, group, progress, *, permanent=None):
     from terralocal.server.domain.missions import _prerequisites
 
-    _prerequisites(ctx, table, definition, group)
+    _prerequisites(ctx, table, definition, group, permanent=permanent)
     if definition["type"] != "RETRO":
         return True
     # Permanent chapter missions are not timed activity missions. Derive the
@@ -60,7 +60,7 @@ def reconcile(ctx) -> bool:
         try:
             checked = _definition(table, key)
             group = _group(table, checked)
-            if not eligible(ctx, table, checked, group, stages):
+            if not eligible(ctx, table, checked, group, stages, permanent=saved):
                 continue
         except DomainError as error:
             if error.code in {"MISSION_LOCKED", "MISSION_CONFIRM_UNSUPPORTED", "MISSION_GROUP_UNSUPPORTED"}:

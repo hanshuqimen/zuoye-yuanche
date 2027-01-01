@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "recorded_at": "2027-01-01T09:06:31.356237+08:00",
+  "profile": "Frozen 2.7.71/190, V070/V077; transaction-local permanent-mission views",
+  "distinct_passed": 14,
+  "test_executions": 14,
+  "new_tests": 14,
+  "old_tests_repeated": 0,
+  "ruff_files": 6,
+  "ruff_passed": true,
+  "schema": "0091 unchanged",
+  "repeated_missing_prerequisite_SELECTs": {
+    "before": 120,
+    "after": 1
+  },
+  "actual_full_Runtime_passed": true,
+  "roster": 429,
+  "full_sync_SELECTs": {
+    "before": 453,
+    "after": 326
+  },
+  "same_full_response_under_actual_prior_source": true,
+  "warm_SQL_unchanged": true,
+  "complete_sync_ASGI_status": 200,
+  "complete_sync_ASGI_seconds": 0.1016161000000011,
+  "alternating_samples_per_strategy": 10,
+  "latency": {
+    "prior": {
+      "count": 10,
+      "minimum_seconds": 0.11057189999996808,
+      "median_seconds": 0.11487475000001268,
+      "maximum_seconds": 0.39634060000003046,
+      "SELECTs": [
+        453
+      ]
+    },
+    "optimized": {
+      "count": 10,
+      "minimum_seconds": 0.09132850000003145,
+      "median_seconds": 0.09253720000003796,
+      "maximum_seconds": 0.0989923000000772,
+      "SELECTs": [
+        326
+      ]
+    }
+  },
+  "largest_observed_GC": {
+    "cycle": 2,
+    "strategy": "prior",
+    "generation": 2,
+    "seconds": 0.28309989999991103,
+    "collected": 1742,
+    "uncollectable": 0
+  },
+  "earlier_369ms_sample_not_directly_GC_instrumented": true,
+  "retained_fixture_failure": {
+    "path": ".cache/sync-performance-20261231/latency-and-claim-v6/failure.json",
+    "scope": "Asserted a currently reachable SUB successor; actual frozen QA had no such prepared candidate; zero claim requests"
+  },
+  "corrected_actual_claim": {
+    "mission": "guide_6",
+    "template": "UpgradePlayer",
+    "category": "GUIDE",
+    "group": "guide_g_1"
+  },
+  "claim_ASGI_statuses": [
+    409,
+    200,
+    200
+  ],
+  "late_SQL_rollback": true,
+  "original_key_retry": true,
+  "duplicate_receipt_SQL_unchanged": true,
+  "full_delta_consistent": true,
+  "GUIDE_group_not_implicitly_granted": true,
+  "cold_full_Runtime_passed": true,
+  "source_SQL_preserved": true,
+  "explicit_QA_gate_fixture_not_native_clear": true,
+  "memory_after_loaded_QA": {
+    "WorkingSetSize": 474710016,
+    "PeakWorkingSetSize": 477335552,
+    "PrivateUsage": 456790016
+  },
+  "background_restored_on_new_save_copy": true,
+  "background_transport": "strict-TLS loopback 55426, emulator index1 only, manual app lifetime",
+  "background_last_observation": "Parent 31644/child 29688, port owned by child; waiting EMULATOR_NOT_READY, APK admission pending",
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "ordinary_single_playable": false,
+  "P95_or_idle_memory_claimed": false,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "protected_decoding_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "3ed9718c399f24fdedb391fcd74cb561d72cd5db",
+  "evidence_scope": "Transaction-local mission reconciliation views, actual frozen full Runtime/claim/SQL/delta and local timing only; native and complete P95 remain unverified"
+}
