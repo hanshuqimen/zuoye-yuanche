@@ -40,7 +40,7 @@ def _highest(values, key, amount):
 def compose(data, frame, qualifications, formulas=None, *, require_complete=True, workshop_enabled=False,
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
-            workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False):
+            workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -53,6 +53,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(workshop_bonus_enabled) is not bool
             or type(training_enabled) is not bool
             or type(training_carry_enabled) is not bool or training_carry_enabled and not training_enabled
+            or type(training_groups_enabled) is not bool or training_groups_enabled and not training_enabled
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -93,6 +94,10 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     training_carry = getattr(data, 'building_training_carry_catalog', None) if training_carry_enabled else None
     if training_carry_enabled and (training_carry is None or training_carry.ordinary.hash != training.hash):
         raise DomainError('BUILDING_TRAINING_CARRY_SOURCE', '训练继承消费者缺少同版独立完整来源', 501)
+    if training_groups_enabled:
+        from terralocal.server.domain.building_training_clock import group_source
+
+        group_source(data)
     frame = morale.normalise(rules, frame)
     if set(qualifications) != set(frame['workers']):
         raise _bad()
@@ -124,7 +129,10 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         if room['kind'] == 'TRAINING':
             if training is None:
                 raise DomainError('BUILDING_TRAINING_CONSUMER_REQUIRED', '训练协助技能需要明确的共同时间轴消费者', 501)
-            (training_carry if training_carry_enabled else training).active_buffs(worker['char_id'], **qualification)
+            from terralocal.server.domain.building_training_clock import assistant_source
+
+            member = {'char_id': worker['char_id'], **qualification}
+            assistant_source(data, member, groups=training_groups_enabled, carrying=training_carry_enabled).active_buffs(**member)
             continue  # The bound training clock consumes every complete training effect.
         for buff in buffs:
             if buff['roomType'] != room['kind']:

@@ -1072,3 +1072,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 任务前置优化源码3ed9718已由[PR45](https://github.com/hanshuqimen/zuoye-yuanche/pull/45)合入公开maincbfa139/treee4c037b；29项上传/29成功响应、1树及双父合并Git元数据已核。2074自有文件/620源码提交，32304字节增量只新增本轮1提交，依赖f59edbc及旧历史。14不同新检查/14执行、6Python静态、429干员完整Runtime SELECT453→326、完整响应/SQL一致及实际领奖回滚/重试/重复/delta/冷启有据；保留夹具失败与GC尖峰，原版/完整P95/长期稳定未完。后台手动模式等待index1；0原版输入/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
 
 回执.cache/sync-performance-20261231/public-checkpoint-missions-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+训练群体独立组件源码c590b96已由[PR46](https://github.com/hanshuqimen/zuoye-yuanche/pull/46)公开至main782a1a1/tree3934fab；26上传/26成功响应、1树及双父Git元数据已核。2080自有文件/621源码提交、26955字节增量仅1新提交，依赖3ed9718及旧历史。41不同新检查/41执行、4Python最终静态、三V077各9资格报价/旧普通95和继承2身份保持；群体共同时间轴/玩家事务/原版尚未接。0文件SHA/下载校验/恢复/新EXE，完整目标ACTIVE。
+
+回执.cache/training-special-20270101/public-checkpoint-groups-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。

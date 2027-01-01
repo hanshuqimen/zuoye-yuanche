@@ -23,9 +23,11 @@ from terralocal.server.persistence import models as m
 
 SCHEMA = "building-training-player-boundary-v1"
 CARRY_BOUNDARY_SCHEMA = "building-training-player-boundary-v2"
+GROUP_BOUNDARY_SCHEMA = "building-training-player-boundary-v3"
 BINDING_SCHEMA = "building-training-placement-v1"
 JOB_SCHEMA = "building-training-paid-work-v1"
 CARRY_JOB_SCHEMA = "building-training-paid-work-v2"
+GROUP_JOB_SCHEMA = "building-training-paid-work-v3"
 EVENT = "TrainingAssistVersionAppended"
 ORIGINS = {"ADOPT", "ASSIGN", "START", "COMPLETE"}
 MAX_TIME = 253_402_300_799
@@ -90,11 +92,13 @@ def definition(before_id, after_id, context, *, trainer_id, trainee_id, job_id, 
         "job_id": job_id, "room_definition_hash": room_definition_hash, "context": copy.deepcopy(context)}
     if context["schema"] == state.CARRY_SCHEMA:
         result.update(schema=CARRY_BOUNDARY_SCHEMA, operation=operation)
+    if context["schema"] == state.GROUP_SCHEMA:
+        result.update(schema=GROUP_BOUNDARY_SCHEMA, operation=operation)
     return result
 
 
 def operation(row):
-    return row.definition["operation"] if row.definition["schema"] == CARRY_BOUNDARY_SCHEMA else row.origin
+    return row.definition["operation"] if row.definition["schema"] in {CARRY_BOUNDARY_SCHEMA, GROUP_BOUNDARY_SCHEMA} else row.origin
 
 
 def validate_version(data, row, get):
@@ -105,23 +109,25 @@ def validate_version(data, row, get):
     if row.previous_id is not None:
         _uuid(row.previous_id)
     value = row.definition
+    grouped = type(value) is dict and value.get("schema") == GROUP_BOUNDARY_SCHEMA
     carrying = type(value) is dict and value.get("schema") == CARRY_BOUNDARY_SCHEMA
     keys = {
             "schema", "before_morale_id", "after_morale_id", "slot_id", "trainer_id", "trainee_id",
-            "job_id", "room_definition_hash", "context"} | ({"operation"} if carrying else set())
+            "job_id", "room_definition_hash", "context"} | ({"operation"} if carrying or grouped else set())
     if (row.origin not in ORIGINS or type(value) is not dict or set(value) != keys
-            or value["schema"] != (CARRY_BOUNDARY_SCHEMA if carrying else SCHEMA)
+            or value["schema"] != (GROUP_BOUNDARY_SCHEMA if grouped else CARRY_BOUNDARY_SCHEMA if carrying else SCHEMA)
             or row.definition_hash != fingerprint(value)):
         raise bad()
     if type(value["context"]) is not dict:
         raise bad()
-    if carrying:
+    if carrying or grouped:
         action = value["operation"]
-        if (type(action) is not str or action not in {"ENABLE_CARRY", "ASSIGN", "START", "COMPLETE"}
-                or row.origin != ("ASSIGN" if action == "ENABLE_CARRY" else action)
-                or value["context"].get("schema") != state.CARRY_SCHEMA):
+        allowed = {"ENABLE_CARRY", "ASSIGN", "START", "COMPLETE"} | ({"ENABLE_GROUPS"} if grouped else set())
+        if (type(action) is not str or action not in allowed
+                or row.origin != ("ASSIGN" if action in {"ENABLE_CARRY", "ENABLE_GROUPS"} else action)
+                or value["context"].get("schema") != (state.GROUP_SCHEMA if grouped else state.CARRY_SCHEMA)):
             raise bad()
-    elif value["context"].get("schema") == state.CARRY_SCHEMA:
+    elif value["context"].get("schema") in {state.CARRY_SCHEMA, state.GROUP_SCHEMA}:
         raise bad()
     owner = get(m.Account, row.account_id)
     if owner is None or owner.uid != row.uid or row.data_hash != clock.standard(data).data_hash:
@@ -183,8 +189,10 @@ def validate_version(data, row, get):
 
 
 def job_schema(context):
-    if type(context) is not dict or context.get("schema") not in {state.SCHEMA, state.CARRY_SCHEMA}:
+    if type(context) is not dict or context.get("schema") not in {state.SCHEMA, state.CARRY_SCHEMA, state.GROUP_SCHEMA}:
         raise bad()
+    if context["schema"] == state.GROUP_SCHEMA:
+        return GROUP_JOB_SCHEMA
     return CARRY_JOB_SCHEMA if context["schema"] == state.CARRY_SCHEMA else JOB_SCHEMA
 
 
@@ -201,6 +209,8 @@ def job_definition(data, job, version, *, mode, initial_due_at):
         "initial_work": station.work.definition()}
     if station.carry is not None:
         result["carry"] = copy.deepcopy(version.definition["context"]["station"]["carry"])
+    if station.groups:
+        result["group_catalog_hash"] = clock.group_source(data).hash
     return result
 
 
@@ -316,7 +326,7 @@ def apply(data, previous, row, frame, *, get):
     expected_station = station
     action = operation(version)
     if action == "ADOPT":
-        if prior_station is not None or version.previous_id is not None or station.carry is not None:
+        if prior_station is not None or version.previous_id is not None or station.carry is not None or station.groups:
             raise bad()
         expected_trainee = old_binding["trainee_id"] if old_binding is not None else None
         if new_binding["trainee_id"] != expected_trainee or new_binding["trainer_id"] is not None:
@@ -330,6 +340,10 @@ def apply(data, previous, row, frame, *, get):
             if prior_station.carry is not None or new_binding["job_id"] != old_binding["job_id"]:
                 raise bad()
             expected_station = clock.enable_carry(data, prior_station, members, job_id=old_binding["job_id"])
+        elif action == "ENABLE_GROUPS":
+            if prior_station.groups or new_binding["job_id"] != old_binding["job_id"]:
+                raise bad()
+            expected_station = clock.enable_groups(data, prior_station)
         elif action == "ASSIGN":
             if (station.work != old_work or new_binding["job_id"] != old_binding["job_id"]
                     or clock.running(prior_station) and station.trainee_id != prior_station.trainee_id):
@@ -371,7 +385,7 @@ def apply(data, previous, row, frame, *, get):
 
 
 def validate_bound_state(data, row, get):
-    """Check every v9 boundary, including ordinary inputs and observations."""
+    """Check each bound training version, including other-room inputs and observations."""
     value = row.definition
     placed = value["bindings"]["training"]
     enabled = state.enabled(value.get("production"))
