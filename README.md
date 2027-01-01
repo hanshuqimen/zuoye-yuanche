@@ -1,6 +1,6 @@
 # 昨夜圆车
 
-本地服务源码、存档工具与开发进度。当前源码检查点为 `3ed9718`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
+本地服务源码、存档工具与开发进度。当前源码检查点为 `c590b96`（原始历史基线 `d40aee9`），项目的入口命令保留为 `terralocal`。
 
 ## 运行
 
@@ -1620,3 +1620,11 @@ Windows结算优化候选cacf8679完成本批限定验收：干净source/业务5
 [阶段范围](docs/sync-performance-2027-01-01.md) · [验证摘要](validation/mission-prerequisite-view-20270101.json)。
 
 [源码历史增量](history/source-updates-3ed9718.bundle)依赖已保留f59edbc检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。
+
+## 冻结术语训练群体计算组件
+
+源码c590b96准备公开上传。2027-01-01训练群体来源与纯组件：从冻结termDescriptionDict补齐六群体明确成员并编译9条规则；深海术语5与阵营候选6有反例，不以战斗阵营替代基建。武道累计1/2/3、上限3及AP0条件已明确，纠正旧数值缺口；生命周期/玩家消费者仍待接。41不同新增检查/41执行、4Python最终静态通过，三V077各9资格报价/旧普通95和继承2身份保持；5静态导入诊断已修正保留。无保存/HTTP/共同群体时钟/原版/EXE，其他11条玩家口径未缩减。另一次按报告简称误查production_state.py，改用rg列举后的building_production_state.py，未影响源码/保存。源码待公开，完整目标ACTIVE。
+
+[阶段范围](docs/building-training-groups-2027-01-01.md) · [验证摘要](validation/training-group-component-20270101.json)。
+
+[源码历史增量](history/source-updates-c590b96.bundle)依赖已保留3ed9718检查点及前置历史，本包只追加本轮新对象。本次不做下载或恢复验收，旧检查点保留。

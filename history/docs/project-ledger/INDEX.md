@@ -2666,3 +2666,16 @@ PR44源码/回执已保存，普通单人CommonJoin消息编号/正文尚缺。�
 2027-01-01任务前置查询复用：14不同新检查/14执行及6Python静态通过，完整429干员Runtime SELECT453→326、响应/暖SQL一致；交错各10样本中位114.875→92.537ms，283ms第二代GC停顿仍保留，未宣称P95。实际guide_6晚回滚409/原键重试200/重复200、完整delta/冷启通过；v6错误要求本QA已开放SUB后继的夹具失败保留，0领奖请求，未重跑已过采样。旧后台句柄/进程/端口均停止后，从保留旧源新建一致SQL副本恢复隐藏后台；当前31644→29688、TLS55426健康，EMULATOR_NOT_READY且APK0/0游戏动作，设备准入未完成。源码待提交公开，完整目标ACTIVE。
 
 [实测、失败和恢复](../sync-performance-2027-01-01.md)；主摘要.cache/sync-performance-20261231/validation-summary-v1.json。
+
+
+任务前置优化源码3ed9718已由[PR45](https://github.com/hanshuqimen/zuoye-yuanche/pull/45)合入公开maincbfa139/treee4c037b；29项上传/29成功响应、1树及双父合并Git元数据已核。2074自有文件/620源码提交，32304字节增量只新增本轮1提交，依赖f59edbc及旧历史。14不同新检查/14执行、6Python静态、429干员完整Runtime SELECT453→326、完整响应/SQL一致及实际领奖回滚/重试/重复/delta/冷启有据；保留夹具失败与GC尖峰，原版/完整P95/长期稳定未完。后台手动模式等待index1；0原版输入/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
+
+回执.cache/sync-performance-20261231/public-checkpoint-missions-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+PR45源码3ed9718及实际上传回执已保存后，继续未支持的训练特殊规则。只读冻结V077的完整description及术语定义，核对9条跨房间人数/武道/人间烟火；既有两条继承不重做，不把阵营候选等于完整资格，不猜武道阈值。新阶段.cache/training-special-20270101。一次资料定位范围过宽输出被截断，后续改为具体特殊/继承报告及本阶段相关项；未据无关旧段落变更状态。完整目标ACTIVE。
+
+
+2027-01-01训练群体来源与纯组件：从冻结termDescriptionDict补齐六群体明确成员并编译9条规则；深海术语5与阵营候选6有反例，不以战斗阵营替代基建。武道累计1/2/3、上限3及AP0条件已明确，纠正旧数值缺口；生命周期/玩家消费者仍待接。41不同新增检查/41执行、4Python最终静态通过，三V077各9资格报价/旧普通95和继承2身份保持；5静态导入诊断已修正保留。无保存/HTTP/共同群体时钟/原版/EXE，其他11条玩家口径未缩减。另一次按报告简称误查production_state.py，改用rg列举后的building_production_state.py，未影响源码/保存。源码待公开，完整目标ACTIVE。
+
+[当前来源/纯组件/下一步](../building-training-groups-2027-01-01.md)；证据.cache/training-special-20270101/groups-validation-summary-v1.json。

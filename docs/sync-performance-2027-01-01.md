@@ -29,3 +29,6 @@ v6测量完成后，新QA夹具错误要求存在已准备的SUB后继候选，�
 ## 证据入口
 
 .cache/sync-performance-20261231/validation-summary-v1.json、pytest-prerequisite-v1.xml、ruff-v1.log；baseline-v1及full-roster-baseline-v1/result.json；optimized-v3/result.json；latency-and-claim-v6/latency-samples.json、GC-events.json、failure.json；actual-claims-and-latency-v7.json；actual-claim-v8/result.json。后台复制回执.cache/client-version-20261231/resume-runtime-v3/prepared.json，现场日志console.log及connection-only-v3/0001-status-response.json。只收录自有源码/测试/说明，不上传上述缓存、原版资源、数据库或凭据；不计算文件SHA、不做下载校验/恢复。
+
+
+任务前置优化源码3ed9718已由[PR45](https://github.com/hanshuqimen/zuoye-yuanche/pull/45)合入公开maincbfa139/treee4c037b；29项上传/29成功响应、1树及双父合并Git元数据已核。2074自有文件/620源码提交，32304字节增量只新增本轮1提交，依赖f59edbc及旧历史。14不同新检查/14执行、6Python静态、429干员完整Runtime SELECT453→326、完整响应/SQL一致及实际领奖回滚/重试/重复/delta/冷启有据；保留夹具失败与GC尖峰，原版/完整P95/长期稳定未完。后台手动模式等待index1；0原版输入/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
