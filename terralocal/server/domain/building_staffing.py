@@ -311,6 +311,16 @@ def assign_native(ctx, slot_id, positions):
     last, _ = morale.history(ctx)
     if last is None:
         raise DomainError('BUILDING_MORALE_PREPARATION_REQUIRED', '普通进驻需要已有明确的干员心情余额和设施状态', 501)
+    from terralocal.server.domain import building_worldly_adoption as worldly
+    from terralocal.server.domain import building_worldly_state as worldly_state
+
+    if not worldly_state.enabled(last.definition.get('production')):
+        positions = _positions(_source(ctx.data), room, positions)
+        members = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1
+            for op in [ctx.operator(ident)]]
+        if worldly.needed(ctx.data, members):
+            worldly.adopt(ctx, reason='Ordinary assignment binds the complete Worldly AP consumer: ' + slot_id)
+            last, _ = morale.history(ctx)
     if room.room_id in {'WORKSHOP', 'DORMITORY'}:
         positions = _positions(_source(ctx.data), room, positions)
     if room.room_id in {'CONTROL', 'WORKSHOP', 'HIRE', 'MANUFACTURE', 'MEETING'}:
