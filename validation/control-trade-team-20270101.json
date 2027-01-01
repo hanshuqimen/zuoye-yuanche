@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "distinct_passed": 42,
+  "new_distinct_passed": 40,
+  "affected_old_distinct_passed": 2,
+  "test_executions": 45,
+  "retained_corrected_fixture_failure_executions": 3,
+  "ruff_passed": true,
+  "ruff_files": 16,
+  "corrected_static_diagnostics": 0,
+  "actual_source_sets": [
+    {
+      "existing_identity": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "passed": true,
+      "client": "2.7.71",
+      "manifest_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+      "complete_rules": 1,
+      "Karlan_members": 10,
+      "target_counts": [
+        3,
+        1
+      ],
+      "speed_terms": [
+        "-9/20",
+        "-3/20"
+      ],
+      "capacity_terms": [
+        18,
+        6
+      ],
+      "trajectory": "building-production-morale-v16",
+      "exact_JSON_split": true,
+      "provider_natural_fatigue_removes_terms": true,
+      "paid_training_completes": true,
+      "learner_AP_unchanged": true,
+      "old_source_definitions_preserved": true,
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "training_group_rules": 9,
+      "control_group_rules": 3
+    },
+    {
+      "existing_identity": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "passed": true,
+      "client": "2.7.71",
+      "manifest_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+      "complete_rules": 1,
+      "Karlan_members": 10,
+      "target_counts": [
+        3,
+        1
+      ],
+      "speed_terms": [
+        "-9/20",
+        "-3/20"
+      ],
+      "capacity_terms": [
+        18,
+        6
+      ],
+      "trajectory": "building-production-morale-v16",
+      "exact_JSON_split": true,
+      "provider_natural_fatigue_removes_terms": true,
+      "paid_training_completes": true,
+      "learner_AP_unchanged": true,
+      "old_source_definitions_preserved": true,
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "training_group_rules": 9,
+      "control_group_rules": 3
+    },
+    {
+      "existing_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "passed": true,
+      "client": "2.7.71",
+      "manifest_version": "Stream://torappu-data/v077/rel77.0\nChange:123576 on 2026/09/17\nVersionControl:77.6.0",
+      "complete_rules": 1,
+      "Karlan_members": 10,
+      "target_counts": [
+        3,
+        1
+      ],
+      "speed_terms": [
+        "-9/20",
+        "-3/20"
+      ],
+      "capacity_terms": [
+        18,
+        6
+      ],
+      "trajectory": "building-production-morale-v16",
+      "exact_JSON_split": true,
+      "provider_natural_fatigue_removes_terms": true,
+      "paid_training_completes": true,
+      "learner_AP_unchanged": true,
+      "old_source_definitions_preserved": true,
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "training_group_rules": 9,
+      "control_group_rules": 3
+    }
+  ],
+  "Gnosis_E2_trade_consumer_enabled": true,
+  "actual_full_Runtime_passed": true,
+  "actual_HTTP_E2_payment": true,
+  "actual_game_ASGI": 12,
+  "actual_successful_HTTP_200": 10,
+  "actual_expected_late_HTTP_409": 1,
+  "actual_unsupported_dorm_HTTP_501": 1,
+  "actual_whole_HTTP_deltas": 8,
+  "actual_whole_HTTP_syncs": 1,
+  "actual_replays": 1,
+  "actual_new_login_E2_no_second_payment": true,
+  "actual_SQL_tables": 156,
+  "old_jobs_preserved": 7,
+  "other_account_direct_rows_preserved": 14645,
+  "six_old_orders_preserved": true,
+  "new_order_seven_delivered_once": true,
+  "partial_order_eight_survives_capacity_shrink": true,
+  "normal_E2_single_payment": true,
+  "all_SQL_rollback": true,
+  "cold_whole_user": true,
+  "source_unchanged": true,
+  "old_aura_group_worldly_training_contexts_preserved": true,
+  "only_future_trade_terms_changed": true,
+  "retained_actual_unsupported_dorm_failure": 1,
+  "retained_actual_qualification_QA_failure": 1,
+  "actual_trade_representative": "Aurora E0",
+  "Pramanix_Cliffheart_selected_dorm_consumer_enabled": false,
+  "Hou_extra_faction_recovery_enabled": false,
+  "passed_game_requests_repeated": 0,
+  "QA_owned_E1_level_and_materials": true,
+  "virtual_time": true,
+  "natural_dorm_seconds": 7200,
+  "AP_filled": false,
+  "martial_player_consumer_enabled": false,
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "timed_ASGI_with_QA_capture": [
+    {
+      "name": "Gnosis-E2-existing-new-login",
+      "route": "/charBuild/evolveChar",
+      "milliseconds": 17546.002,
+      "replay": false
+    },
+    {
+      "name": "remove-Gnosis",
+      "route": "/building/assignChar",
+      "milliseconds": 42621.749,
+      "replay": false
+    },
+    {
+      "name": "return-Gnosis",
+      "route": "/building/assignChar",
+      "milliseconds": 43231.173,
+      "replay": false
+    },
+    {
+      "name": "deliver-new-seven",
+      "route": "/building/deliveryOrder",
+      "milliseconds": 31775.346,
+      "replay": false
+    },
+    {
+      "name": "deliver-new-seven",
+      "route": "/building/deliveryOrder",
+      "milliseconds": 8.386,
+      "replay": true
+    },
+    {
+      "name": "fatigue-full-sync",
+      "route": "/account/syncData",
+      "milliseconds": 20454.424,
+      "replay": false
+    }
+  ],
+  "ASGI_capture_timing_scope": "TestClient request plus full audit capture; not production P95",
+  "performance_P95_verified": false,
+  "performance_issue_open": true,
+  "performance_followup": "Profile one new version-16 operation without audit capture and locate repeated history work",
+  "validation_revision": 2,
+  "source_commit": "a13995fa07f9673cdc7e707606f189ea06765f34",
+  "evidence_scope": "Frozen complete Gnosis trade terms, common clocks, normal E2 payment, retained orders and actual SQL; selected-target dorm skills, Hou, Martial, native and full delivery remain unfinished"
+}

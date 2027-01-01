@@ -314,9 +314,18 @@ def assign_native(ctx, slot_id, positions):
     if room.room_id == 'CONTROL':
         from terralocal.server.domain import building_control_group_adoption as groups
         from terralocal.server.domain import building_control_group_state as group_state
+        from terralocal.server.domain import building_control_trade_adoption as control_trade
+        from terralocal.server.domain import building_control_trade_state as control_trade_state
         from terralocal.server.domain import building_control_training_adoption as control_training
         from terralocal.server.domain import building_control_training_state as control_training_state
 
+        if not control_trade_state.enabled(last.definition.get('production')):
+            positions = _positions(_source(ctx.data), room, positions)
+            members = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1
+                for op in [ctx.operator(ident)]]
+            if control_trade.needed(ctx.data, members):
+                control_trade.adopt(ctx, reason='Ordinary control assignment binds complete Karlan trade: ' + slot_id)
+                last, _ = morale.history(ctx)
         if not group_state.enabled(last.definition.get('production')):
             positions = _positions(_source(ctx.data), room, positions)
             members = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1

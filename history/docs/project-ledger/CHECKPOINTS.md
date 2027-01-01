@@ -1099,3 +1099,7 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 中枢训练源码7394545已由[PR51](https://github.com/hanshuqimen/zuoye-yuanche/pull/51)公开至main1ce23e7/treea0775e6；37上传/成功回执、1树与双父Git元数据已核，无本次失败或未确认上传。2127自有文件/626源码提交，43085字节增量只追加本轮1提交，依赖f85a269及前置历史。27新增6受影响旧共33不同检查最终通过/37执行含4已修失败，14Python最终静态；三V077来源与资格更正、930独立156表副本累计12ASGI/10完整delta、回滚/重试/重放/HTTP M3/冷启动有据。旧5任务原始SQL/14645他账号直接行/审计输入保持，0重跑已过游戏请求。诗怀雅制造预期和任务JSON比较两次实际QA失败、两次未完整陈群体AP矩阵、三条技能索引QA失败均保留并更正范围；全套功能/陈群体AP/武道/原版/新EXE未完成，旧后台未热更。仅明确QA资格/材料/虚拟时间，两段各3600秒宿舍恢复，无AP填充；0Android/受保护解码/文件SHA/下载校验/恢复，完整目标ACTIVE。
 回执.cache/control-training-20270101/public-checkpoint-control-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。
+
+
+中枢群体恢复源码4b632bc已由[PR52](https://github.com/hanshuqimen/zuoye-yuanche/pull/52)公开至main4980cc0/tree8e4b289；39上传/成功回执、1树/双父Git元数据已核，无本次失败或未确认上传。2139自有文件/627源码提交，40390字节增量只追加本轮1提交，依赖7394545及前置历史。33新增5受影响旧共38不同检查最终通过/39执行含1已修QA时机失败，16Python最终静态；三V077成员/混合时钟与实际930独立156表副本10ASGI/8完整delta、全库回滚/重试/重放/银灰新M1/冷启动有据。旧6任务原始SQL/14645他账号直接行/原源与失败副本保持；1实际QA错误星熊额外恢复预期已更正，0重跑已过游戏请求。仅明确QA获取/资格/材料/虚拟时间、3600秒自然宿舍恢复，无AP填充。精二灵知额外贸易、吽、武道/原版/新EXE及完整交付未完成，旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复，完整目标ACTIVE。
+回执.cache/control-group-recovery-20270101/public-checkpoint-groups-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。

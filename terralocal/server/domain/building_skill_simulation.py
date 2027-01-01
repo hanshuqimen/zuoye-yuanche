@@ -60,7 +60,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False,
-           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False):
+           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
@@ -69,7 +69,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
         workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
         training_carry_enabled=training_carry_enabled, training_groups_enabled=training_groups_enabled,
         worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled,
-        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled)
+        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled)
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled) or (room.training_speed and not training_enabled)
            for room in result.rooms.values()):
@@ -93,7 +93,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
             workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False,
-            control_training_enabled=False, control_groups_enabled=False):
+            control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if training_station is not None and training_station.worldly and not worldly_enabled:
         raise DomainError('BUILDING_TRAINING_WORLDLY_GLOBAL_REQUIRED', '烟火训练必须绑定全局心情及恢复消费者', 501)
@@ -178,7 +178,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       training_groups_enabled=training_station is not None and training_station.groups,
                       worldly_enabled=worldly_enabled,
                       training_worldly_enabled=training_station is not None and training_station.worldly,
-                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled)
+                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled)
 
     def interval_scope():
         if worldly_enabled:
@@ -260,11 +260,17 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             if (room := frame['rooms'].get(worker['slot_id'])) is not None)
         regimes = (count + 1) * (1 << count)
         maximum += regimes * (1 + count * len(worldly.thresholds(data.building_worldly_catalog)) if worldly_enabled else 1)
+    external_trade_capacity = {}
+    if control_trade_enabled:
+        from terralocal.server.domain.building_control_trade_state import source as trade_source
+
+        external_trade_capacity = trade_source(data).capacity_bounds(frame, qualifications)
     for slot in slots:
         source = data.building_skill_effects_catalog
         positive = sum(int(effect.amount) for ident in trade_workers[slot]
             for buff in source.staff.active_buffs(frame['workers'][ident]['char_id'], **qualifications[ident], room_id='TRADING')
             for effect in source.supported.get(buff['buffId'], ()) if effect.metric == 'trading_limit' and effect.amount > 0)
+        positive += external_trade_capacity.get(slot, 0)
         maximum += max(0, trading.phase(frame['rooms'][slot]['level'])[0] + positive
             - (len(stations[slot].queue.stock) if stations[slot] is not None else 0))
     while remaining:
@@ -411,6 +417,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-control-training-v1'
     if control_groups_enabled:
         policy = policy.removesuffix('-v1') + '-control-groups-v1'
+    if control_trade_enabled:
+        policy = policy.removesuffix('-v1') + '-control-trade-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
