@@ -1067,3 +1067,8 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 冻结Socket帧组件源码f59edbc已由[PR44](https://github.com/hanshuqimen/zuoye-yuanche/pull/44)合入公开mainf9f35b2/tree0749852；25项上传/25成功响应、1树及双父合并Git元数据已核。2068自有文件/619源码提交，28578字节增量仅本轮1提交，依赖f85534b及前置历史。42不同新增检查/42执行、2Python静态及真实本地TCP双向/异常连接隔离通过；无游戏端点/正文/消息ID/匹配成功/Runtime或数据库变更/原版消费/新EXE。仅上传回执，无文件SHA/下载校验/恢复/保护解码，完整目标ACTIVE。
 
 实际回执.cache/sentry-network-20261231/public-checkpoint-frames-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。
+
+
+任务前置优化源码3ed9718已由[PR45](https://github.com/hanshuqimen/zuoye-yuanche/pull/45)合入公开maincbfa139/treee4c037b；29项上传/29成功响应、1树及双父合并Git元数据已核。2074自有文件/620源码提交，32304字节增量只新增本轮1提交，依赖f59edbc及旧历史。14不同新检查/14执行、6Python静态、429干员完整Runtime SELECT453→326、完整响应/SQL一致及实际领奖回滚/重试/重复/delta/冷启有据；保留夹具失败与GC尖峰，原版/完整P95/长期稳定未完。后台手动模式等待index1；0原版输入/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
+
+回执.cache/sync-performance-20261231/public-checkpoint-missions-v1/publication-result.json；最新索引.cache/github-checkpoints/upload-latest.json。

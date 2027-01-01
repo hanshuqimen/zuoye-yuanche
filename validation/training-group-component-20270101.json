@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "profile": "CN Android 2.7.71/190, V070/V077",
+  "distinct_passed": 41,
+  "test_executions": 41,
+  "new_tests": 41,
+  "old_tests_repeated": 0,
+  "ruff_files": 4,
+  "ruff_passed": true,
+  "retained_static_diagnostics": 5,
+  "source_sets": [
+    {
+      "source": "current_native_S4",
+      "existing_identity": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "compiled_rules": 9,
+      "term_member_counts": {
+        "cc.g.sm": 6,
+        "cc.g.abyssal": 5,
+        "cc.tag.knight": 11,
+        "cc.g.Defence": 4,
+        "cc.g.Attack": 4,
+        "cc.g.siracusa": 18
+      },
+      "ordinary_95_and_carry_2_identities_preserved": true,
+      "affiliation_extra_not_substituted": [
+        "char_1023_ghost2"
+      ]
+    },
+    {
+      "source": "frozen_cash",
+      "existing_identity": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "compiled_rules": 9,
+      "term_member_counts": {
+        "cc.g.sm": 6,
+        "cc.g.abyssal": 5,
+        "cc.tag.knight": 11,
+        "cc.g.Defence": 4,
+        "cc.g.Attack": 4,
+        "cc.g.siracusa": 18
+      },
+      "ordinary_95_and_carry_2_identities_preserved": true,
+      "affiliation_extra_not_substituted": [
+        "char_1023_ghost2"
+      ]
+    },
+    {
+      "source": "expanded_V077",
+      "existing_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "compiled_rules": 9,
+      "term_member_counts": {
+        "cc.g.sm": 6,
+        "cc.g.abyssal": 5,
+        "cc.tag.knight": 11,
+        "cc.g.Defence": 4,
+        "cc.g.Attack": 4,
+        "cc.g.siracusa": 18
+      },
+      "ordinary_95_and_carry_2_identities_preserved": true,
+      "affiliation_extra_not_substituted": [
+        "char_1023_ghost2"
+      ]
+    }
+  ],
+  "compiled_group_rules": 9,
+  "old_ordinary_rules": 95,
+  "old_carry_rules": 2,
+  "same_term_multiple_active_rules_rejected": true,
+  "placement_roles_are_local_not_client_enums": true,
+  "roles_excluded": [
+    "VICE",
+    "ACTIVITY",
+    "UNASSIGNED"
+  ],
+  "unknown_active_skills_rejected": true,
+  "pure_solver_AP_completion_and_fatigue_passed": true,
+  "shared_frame_adapter_passed": true,
+  "source_immutability_and_context_load_passed": true,
+  "martial_source_numbers_now_known": {
+    "M1": 1,
+    "M2": 2,
+    "M3": 3,
+    "cap": 3,
+    "AP_zero_disables": true
+  },
+  "martial_lifecycle_and_player_consumer_enabled": false,
+  "human_world_consumer_enabled": false,
+  "group_player_consumer_enabled": false,
+  "joint_clock_group_consumer_enabled": false,
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "actual_full_Runtime_passed": false,
+  "new_exe": false,
+  "schema": "0091 unchanged",
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "protected_decoding_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "c590b962acb3ed309cc99a0a14743586d6fa47ea",
+  "evidence_scope": "Pure frozen term membership and exact training/AP quotes only; joint player clock, SQL/HTTP and native consumption remain unimplemented"
+}
