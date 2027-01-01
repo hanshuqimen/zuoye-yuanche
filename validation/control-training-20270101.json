@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "distinct_passed": 33,
+  "new_distinct_passed": 27,
+  "affected_old_distinct_passed": 6,
+  "test_executions": 37,
+  "retained_failed_executions": 4,
+  "corrected_code_failure_executions": 1,
+  "corrected_fixture_failure_executions": 3,
+  "ruff_passed": true,
+  "ruff_files": 14,
+  "corrected_static_diagnostics": 4,
+  "source_sets": [
+    {
+      "existing_identity": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "passed": true,
+      "rules": 4,
+      "training_providers": 3,
+      "LGD_names": [
+        "陈",
+        "星熊",
+        "诗怀雅"
+      ],
+      "trajectory": "building-production-morale-v14",
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "group_rules": 9,
+      "legacy_definitions_preserved": true,
+      "no_helper_speed": "21/20",
+      "exact_JSON_split": true,
+      "learner_AP_unchanged": true,
+      "carry_groups_worldly_preserved": true
+    },
+    {
+      "existing_identity": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "passed": true,
+      "rules": 4,
+      "training_providers": 3,
+      "LGD_names": [
+        "陈",
+        "星熊",
+        "诗怀雅"
+      ],
+      "trajectory": "building-production-morale-v14",
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "group_rules": 9,
+      "legacy_definitions_preserved": true,
+      "no_helper_speed": "21/20",
+      "exact_JSON_split": true,
+      "learner_AP_unchanged": true,
+      "carry_groups_worldly_preserved": true
+    },
+    {
+      "existing_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "passed": true,
+      "rules": 4,
+      "training_providers": 3,
+      "LGD_names": [
+        "陈",
+        "星熊",
+        "诗怀雅"
+      ],
+      "trajectory": "building-production-morale-v14",
+      "ordinary_rules": 95,
+      "carry_rules": 2,
+      "group_rules": 9,
+      "legacy_definitions_preserved": true,
+      "no_helper_speed": "21/20",
+      "exact_JSON_split": true,
+      "learner_AP_unchanged": true,
+      "carry_groups_worldly_preserved": true
+    }
+  ],
+  "source_qualification_corrections": [
+    {
+      "existing_identity": "f44199a7d34a82bdbb232674db3a3cdf9d7958230217fce3960ccafd351b7406",
+      "passed": true,
+      "fixed_factory_provider": "char_003_kalts",
+      "qualification": {
+        "phase": 2,
+        "level": 1
+      },
+      "factory_offer": "1/50",
+      "Swire_factory_offer": 0,
+      "Swire_trade_offer": "7/100",
+      "Chen_E2_companion_AP_still_unsupported": true
+    },
+    {
+      "existing_identity": "614abf4eac4598de28f7ac425cd17f91c2c116b750c4d1b493ffc1491895bce6",
+      "passed": true,
+      "fixed_factory_provider": "char_003_kalts",
+      "qualification": {
+        "phase": 2,
+        "level": 1
+      },
+      "factory_offer": "1/50",
+      "Swire_factory_offer": 0,
+      "Swire_trade_offer": "7/100",
+      "Chen_E2_companion_AP_still_unsupported": true
+    },
+    {
+      "existing_identity": "93031bf334423678e94575e837c8f8fdfb0174b96eba68de520542c01aa1a749",
+      "passed": true,
+      "fixed_factory_provider": "char_003_kalts",
+      "qualification": {
+        "phase": 2,
+        "level": 1
+      },
+      "factory_offer": "1/50",
+      "Swire_factory_offer": 0,
+      "Swire_trade_offer": "7/100",
+      "Chen_E2_companion_AP_still_unsupported": true
+    }
+  ],
+  "source_v2_misleading_label_retracted": true,
+  "Swire_factory_offer": 0,
+  "fixed_factory_provider": "char_003_kalts",
+  "retained_incomplete_matrix_runs": 2,
+  "retained_actual_QA_assertion_failures": 2,
+  "Chen_LGD_AP_consumer_enabled": false,
+  "old_job_comparison_corrected_to_raw_SQL": true,
+  "actual_audit_source_scope": "All audit inputs unchanged; preceding QA helpers read f85 source through readonly SQLite backup",
+  "retained_actual_source_QA_failed_records": 3,
+  "corrected_actual_QA_skill_index": true,
+  "control_training_player_enabled": true,
+  "actual_full_Runtime_passed": true,
+  "actual_SQL_tables": 156,
+  "actual_game_ASGI": 12,
+  "actual_whole_HTTP_deltas": 10,
+  "actual_expected_HTTP_409": 1,
+  "actual_replay": true,
+  "actual_HTTP_M3_completion": true,
+  "source_unchanged": true,
+  "other_account_direct_rows_preserved": 14645,
+  "old_jobs_preserved": 5,
+  "all_SQL_rollback": true,
+  "cold_whole_user": true,
+  "no_helper_speed": "21/20",
+  "factory_same_kind_highest": "3% versus fixed 2%, never summed to 5%",
+  "QA_qualifications_materials": true,
+  "virtual_time": true,
+  "natural_dorm_intervals_seconds": [
+    3600,
+    3600
+  ],
+  "passed_game_requests_repeated": 0,
+  "final_audit_new_game_requests": 0,
+  "AP_filled": false,
+  "martial_player_consumer_enabled": false,
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_verification_performed": false,
+  "download_restore_performed": false,
+  "full_goal_complete": false,
+  "source_commit": "7394545c56ddd6190278904c64996dc1dfe88476",
+  "evidence_scope": "V077 control training and LGD output, real local SQL and HTTP M3; Chen group AP, Martial, native and full delivery remain unfinished"
+}

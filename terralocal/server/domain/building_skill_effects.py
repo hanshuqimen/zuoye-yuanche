@@ -18,6 +18,7 @@ class RoomEffects:
     drone_speed: Fraction = Fraction(0)
     hire_speed: Fraction = Fraction(0)
     meeting_speed: Fraction = Fraction(0)
+    training_speed: Fraction = Fraction(0)
 
 
 @dataclass
@@ -41,7 +42,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             workshop_selection_enabled=False, workshop_family_enabled=False, workshop_environment_enabled=False,
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
             workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
-            worldly_enabled=False, training_worldly_enabled=False):
+            worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -57,6 +58,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(training_groups_enabled) is not bool or training_groups_enabled and not training_enabled
             or type(worldly_enabled) is not bool
             or type(training_worldly_enabled) is not bool or training_worldly_enabled and not (training_enabled and worldly_enabled)
+            or type(control_training_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -112,6 +114,12 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     context = worldly.bind(frame, qualifications) if worldly_enabled else None
     worldly_quote = context.quote() if context is not None else None
     recovery_quote = recovery.quote(context) if context is not None else None
+    control_training = None
+    if control_training_enabled:
+        from terralocal.server.domain.building_control_training_state import source as control_training_source
+
+        control_training = control_training_source(data)
+    control_quote = control_training.quote(frame, qualifications) if control_training is not None else None
     r6_quotes = r6.quotes(frame, qualifications) if r6 is not None else {}
     formulas = {} if formulas is None else formulas
     if type(formulas) is not dict or not set(formulas) <= set(frame['rooms']):
@@ -150,6 +158,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         for buff in buffs:
             if buff['roomType'] != room['kind']:
                 continue
+            if control_training is not None and buff['buffId'] in control_training.rules:
+                continue  # The explicit global source consumes the complete conditional effect.
             if worldly_enabled and (buff['buffId'] in worldly.rules or buff['buffId'] in recovery.rules):
                 if room['kind'] == 'CONTROL' and room['status'] != 'WORKING':
                     raise DomainError('BUILDING_WORLDLY_CONTROL_STATUS_UNVERIFIED', '烟火控制室停工状态尚缺切换合同', 501)
@@ -233,6 +243,12 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
     result.unsupported = tuple(sorted(unsupported, key=lambda pair: (int(pair[0]), pair[1])))
     if result.unsupported and require_complete:
         raise DomainError('BUILDING_SKILL_RULE_UNAVAILABLE', '当前进驻包含尚未实现的技能规则，不能按零效果结算', 501)
+    if control_quote is not None:
+        if control_quote.manufacture_offer is not None:
+            _highest(global_output, 'global_manufacture_speed', control_quote.manufacture_offer)
+        for slot, room in frame['rooms'].items():
+            if room['kind'] == 'TRAINING' and room['status'] == 'WORKING':
+                result.rooms[slot].training_speed = control_quote.training_offer
     if worldly_enabled:
         for slot, amount in worldly_quote.control_recovery.items():
             control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount

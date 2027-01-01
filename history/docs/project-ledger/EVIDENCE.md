@@ -1,5 +1,7 @@
 # 验证证据登记
 
+中枢训练当前证据：`.cache/control-training-20270101/pytest-source-clock-v1.xml` 15 通过、pytest-player-v3.xml 6 通过、pytest-late-room-v5.xml 中来源不匹配通过；v2/v4/v5/v6 日志保留，晚建训练室仍失败。报告 [中枢训练](../building-control-training-2027-01-01.md)，实际 SQL/静态/公开上传尚待，不重复未受影响旧检查。
+
 休谟斯原始成本：`.cache/building-workshop-special-20261228/validation-summary-v1.json`汇总38新3关联旧41不同检查/41成功执行、20Python静态；actual-original-v1/verification.json证实13游戏/3管理ASGI四加工、精零→精一与原始2/4AP概率、151表回滚/cold/新本地SQL、旧26收据/原源保持。204真实计算、6适用62不变报价、45474秒明确QA普通宿舍恢复及无AP回填单独记录，0原版/新EXE。补丁前拒绝/初次导入I001已修并保留；7类型明文声明不当作算法恢复。源码待提交上传，无文件SHA/下载校验。[报告](../building-workshop-special-2026-12-28.md)。
 
 指定T3副产物已验证：`.cache/building-workshop-outcome-20261227/validation-summary-v1.json`据5个独立run按ID汇总52新4关联旧共56最终通过，60执行含4保留夹具失败；20Python静态无当前告警。`actual-v1/verification.json`为17游戏/3管理ASGI六加工、151表回滚/cold/新本地SQL、旧20收据/其他账号和原源SQL保持，clock-preparation.json记45474秒QA调时；actual-source-matrix.json记612 terms/2340报价（1323适用/1017不变）。详[阶段报告](../building-workshop-outcome-2026-12-27.md)。下方此前盘点时v5仅草稿的事实保留为历史，当前已接玩家事务但未原版/新EXE、尚待提交上传，无文件SHA/下载校验。
@@ -3549,3 +3551,19 @@ PR45源码3ed9718及实际上传回执已保存后，继续未支持的训练特
 
 2027-01-01烟火训练玩家后台已验证：内部v4/v13要求完整全局AP来源，继承/群体独立保留，付费工作/回执不改写，双向12点分界和训练速度读取共用精确方向；换班与资格解锁只改未来。22新增9受影响旧共31不同检查最终通过/34执行，1已修夹具失败保留；15Python最终静态通过，7早期诊断已修。三V077各95/2/9旧目录与Worldly定义保持，新v4继承+群体+烟火同时绑定完成工作且JSON分段一致。930新156表副本8游戏ASGI（7个200含1重放/1注入409）、6完整HTTP delta、晚支付全库回滚/原键重试、真实HTTP M3、额外AP1/h及自然耗尽/回宿舍恢复、只改未来ETA、完整user冷启动通过。旧4任务/14645他账号直接行及来源保持；新增边界依赖守卫定向复核实际冷准入与学员AP直接比较均过。1实际QA脚本房间返回类型失败和1生成守卫失败保留，公共源码未因此回滚；仅QA材料与虚拟时间、无AP填充。客户端仍2.7.71/V077、旧后台未热更，武道/原版/新EXE及完整目标未完成，ACTIVE；0Android/受保护解码/文件SHA/下载校验/恢复。
 报告docs/building-worldly-training-player-2027-01-01.md；证据.cache/training-worldly-player-20270101/validation-summary-v1.json、actual-player-v2/verification.json及final-admission-audit-v1.json；失败v1和生成日志保留。
+
+
+烟火训练玩家源码f85a269已由[PR50](https://github.com/hanshuqimen/zuoye-yuanche/pull/50)公开至main86a1ffc/treed8f6e75；37上传/成功回执及1树/双父Git元数据已核，无本次上传失败或未确认对象。2116自有文件/625源码提交，32776字节增量只追加本轮1提交，依赖3d88543及前置历史。22新增9受影响旧共31不同检查最终通过/34执行含1已修夹具失败，15Python最终静态；三V077来源及930独立156表副本8ASGI/6完整delta、回滚/原键重试/重放/HTTP M3/自然耗尽及宿舍恢复/冷启动有据。旧4任务/14645他账号直接行及来源保持，收尾守卫冷准入与学员AP直接对照通过。1实际QA脚本准备失败、1生成守卫失败、7静态诊断和行尾修复均保留，未扩大为公共源码失败。仅QA材料与虚拟时间，无AP填充。武道/原版/新EXE及完整目标仍未完成，旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复，ACTIVE。
+回执.cache/training-worldly-player-20270101/public-checkpoint-player-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。
+
+
+2027-01-01同版中枢训练消费者已接内部v14：三训练来源+5%同类最高，一LGD制造+3%与原固定2%取最高；明确LGD只有陈/星熊/诗怀雅，不扩展异格。26新增6受影响旧共32不同检查最终通过/36执行，4失败保留，14Python最终静态通过。首次采用联合轨迹门控为实际代码问题，已修；晚建训练室失败为QA绕过正常Runtime刷新，改真实建造HTTP后通过；另1来源阴性夹具已修。三V077来源均通过，普通95/继承2/群体9及烟火定义保持，JSON分段/无助手/学员AP通过；一次实际来源QA误选不存在的第三技能，三条失败记录保留，修正索引后通过。真实930独立Runtime/156表副本正在执行，尚未标通过。武道完整协助/离开寿命/瞬时再累计仍缺明文依据，未凭字段默认实现。客户端2.7.71/190/V070/V077不变，旧后台未热更、0Android/文件SHA/下载校验，完整目标ACTIVE。
+报告docs/building-control-training-2027-01-01.md；阶段.cache/control-training-20270101，pytest-v1至v10/actual-sources-v1-v2/ruff-v1-v3，保留失败现场。
+
+
+2027-01-01实际QA更正：诗怀雅在冻结版提供贸易+7%，不是制造+2%；凯尔希精二的control_prod_spd[000]才是本次固定制造+2%对照。三套实际来源新增只读核对通过。actual-player-v1在移走三名加速提供者后，错误期待仅留诗怀雅仍有制造2%，断言失败；此前7游戏ASGI/扣款/回滚/重放和只改未来工作检查已通过，保留原副本并从新actual-continuation-v2接续，0重跑已过请求。actual-sources-v2的3-vs-2结果字段名超出了该脚本实际证明，现撤回此字段的独立证明，原JSON保留，以作者夹具的最高规则和实际接续凯尔希对照补证。v3/v4矩阵还发现陈的LGD群体AP技能完整效果尚未支持，501是明确缺口；停止再以猜测资格规避，保留失败，不改变公共源码或假定成功。实际付费M3/冷启动仍未完成；32检查/14Python静态已过、客户端2.7.71/V077及完整目标ACTIVE。
+来源.cache/control-training-20270101/actual-source-correction-v5.json、actual-player-v1/failure.json及actual-continuation-v2。
+
+
+2027-01-01同版中枢训练消费者已验证：内部v14，三训练+5%同类最高与斩业星熊/LGD制造+3%伴随完整接入，LGD仅冻结明文陈/星熊/诗怀雅，与原固定2%取最高不叠加。27新增6受影响旧共33不同检查最终通过/37执行含4已修失败；14Python最终静态通过，4早期诊断已修。三V077各4新规则、普通95/继承2/群体9及烟火定义保持，无助手与疲劳助手/精确疲劳切段/制造实际标准工作/JSON分段/学员AP保持。930新156表副本累计12游戏ASGI（11个200含1重放/1注入409）、10完整HTTP delta、正常无助手HTTP M3、晚支付全库回滚/原键重试、换班只改未来、完整user冷启动通过；旧5任务原始SQL/14645他账号直接行/审计输入保持。仅明确QA资格/材料及虚拟时间、两段各3600秒宿舍自然恢复，无AP填充。首次采用门控为实际代码缺陷已修；晚建训练室为QA漏Runtime刷新、阴性夹具为未实际改变来源，均已修并保留；实际来源QA误选不存在第三技能的3条失败保留，修正索引后通过。实际QA的诗怀雅制造预期与旧任务JSON比较两次失败保留；诗怀雅实际贸易+7%，凯尔希精二为制造+2%对照；v2来源结果的3-vs-2独立证明已撤回并补只读来源/实际对照。两次陈群体AP未支持的矩阵失败保留，不默认成功。接续/最终审计0重跑已过游戏请求。武道/陈群体AP/原版/新EXE及完整目标未完成，ACTIVE；客户端2.7.71/190/V070/V077、旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复。
+报告docs/building-control-training-2027-01-01.md；证据.cache/control-training-20270101/validation-summary-v1.json及actual-final-audit-v3/verification.json。
