@@ -13,9 +13,10 @@ from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.building_skill_effects import plain
 from terralocal.server.gamedata.repository import fingerprint
 
-SCHEMA = 'cn-2.7.71-dorm-single-source-v1'
+SCHEMA = 'cn-2.7.71-dorm-single-source-v2'
 POLICY = {'scope': 'whole-fixed-other-recipient-with-optional-self-recovery',
-    'recipient': 'other-stationed-not-full-worker', 'same_kind': 'highest-not-sum',
+    'recipient': 'other-stationed-not-full-worker',
+    'same_kind_text': 'highest-clause-is-not-proof-of-provider-priority',
     'target_lifetime': 'independent-versioned-consumer-required-no-per-read-reselection',
     'unknown_condition': 'whole-skill-unmatched-no-known-prefix-execution',
     'legacy_fixed_catalog': 'unchanged', 'saved_trajectories_enabled': False,

@@ -16,10 +16,10 @@ WIRE_POLICY = {'scope': 'explicit-base-only', 'visit_skin': 'equipped-operator-s
     'native_consumption_verified': False}
 
 
-def snapshot(ctx):
+def snapshot(ctx, *, with_projection=False):
     last, root = morale.history(ctx)
     if last is None:
-        return None
+        return (None, None) if with_projection else None
     point, frame = cursor.read(ctx, last, root)
     at = max(ctx.now, point.observed_at)
     forecast = cursor.project(ctx.data, last, frame, at - point.observed_at, point.production)
@@ -37,4 +37,4 @@ def snapshot(ctx):
             'changeScale': maths.wire_rate_compat(forecast.rates[ident]),
             'bubble': {kind: {'add': -1} for kind in ('normal', 'assist', 'private')},
             'skinIdInVisit': skin}
-    return result
+    return (result, forecast) if with_projection else result

@@ -13,10 +13,16 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
     from terralocal.server.domain import building_control_group_state as control_groups
     from terralocal.server.domain import building_control_trade_state as control_trade
     from terralocal.server.domain import building_control_training_state as control_training
+    from terralocal.server.domain import building_dorm_single_state as dorm
     from terralocal.server.domain import building_training_state as training
     from terralocal.server.domain import building_workshop_state as workshop
     from terralocal.server.domain import building_worldly_state as worldly
 
+    if prior_joint and dorm.enabled(old['production']) and not dorm.enabled(value['production']):
+        raise morale._bad()
+    if (dorm.enabled(value['production']) and not (prior_joint and dorm.enabled(old['production']))
+            and set(value['command']) != {'dorm_single'}):
+        raise morale._bad()
     if prior_joint and control_groups.enabled(old['production']) and not control_groups.enabled(value['production']):
         raise morale._bad()
     if (control_groups.enabled(value['production']) and not (prior_joint and control_groups.enabled(old['production']))
@@ -106,6 +112,13 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
             from terralocal.server.domain.building_training_journal import apply
 
             expected = apply(data, previous, row, frame, get=get)
+        elif 'dorm_single' in command:
+            if (set(command) != {'dorm_single'}
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            expected = dorm.action(data, frame, old['production'] if prior_joint else None,
+                value['members'], command['dorm_single'])
         elif 'control_trade' in command:
             if (set(command) != {'control_trade'}
                     or not same_json_value(value['bindings'], old['bindings'])
@@ -235,7 +248,11 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
                 from terralocal.server.domain.building_skill_state import with_members
 
                 prior = with_members(data, prior, value['members'])
-            expected = production.normalize(data, frame, prior)
+            if dorm.enabled(prior):
+                records = staff[old['bindings']['staff_cut']:value['bindings']['staff_cut']]
+                expected = production.normalize(data, frame, prior, staff_steps=dorm.staff_steps(records))
+            else:
+                expected = production.normalize(data, frame, prior)
         if row.origin == 'INPUTS' and same_json_value(value, old):
             raise morale._bad()
     else:
