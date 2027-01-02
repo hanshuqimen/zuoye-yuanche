@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from terralocal.server.domain import building_control_group_state as control_groups
 from terralocal.server.domain import building_control_lda_state as control_lda
+from terralocal.server.domain import building_control_support_state as control_support
 from terralocal.server.domain import building_control_trade_state as control_trade
 from terralocal.server.domain import building_control_training_state as control_training
 from terralocal.server.domain import building_dorm_single_state as dorm
@@ -98,6 +99,10 @@ def _worldly(value):
     return value['worldly_context'] if worldly.enabled(value) else None
 
 
+def _control_support(value):
+    return value['control_support_context'] if control_support.enabled(value) else None
+
+
 def _control_lda(value):
     return value['control_lda_context'] if control_lda.enabled(value) else None
 
@@ -155,7 +160,7 @@ def _context(data, value):
 
 
 def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_context=None, workshop_context=None,
-         training_context=None, worldly_context=None, control_training_context=None, control_group_context=None, control_trade_context=None, dorm_single_context=None, control_lda_context=None):
+         training_context=None, worldly_context=None, control_training_context=None, control_group_context=None, control_trade_context=None, dorm_single_context=None, control_lda_context=None, control_support_context=None):
     if type(base) is not dict or base.get('schema') not in {production.SCHEMA, trading.SCHEMA}:
         raise _bad()
     production.unpack(data, base)
@@ -198,6 +203,8 @@ def pack(data, base, binding, *, power_context=None, hire_context=None, meeting_
         value['dorm_single_context'] = dorm.bindings(data, dorm_single_context, value['skill_context']['qualifications'])
     if control_lda_context is not None:
         value['control_lda_context'] = control_lda.bindings(data, control_lda_context)
+    if control_support_context is not None:
+        value['control_support_context'] = control_support.bindings(data, control_support_context)
     return value
 
 
@@ -206,13 +213,13 @@ def unpack(data, value):
         raise _bad()
     binding = _context(data, value['skill_context'])
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context', 'control_trade_context', 'dorm_single_context', 'control_lda_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context', 'control_trade_context', 'dorm_single_context', 'control_lda_context', 'control_support_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     production.unpack(data, base)
     if not same_json_value(pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
             meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value),
-            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)), value):
+            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)), value):
         raise _bad()
     return base, binding
 
@@ -224,7 +231,7 @@ def with_members(data, value, members):
     return pack(data, base, binding, power_context=_power(value), hire_context=_hire(value),
         meeting_context=_meeting(value), workshop_context=instant,
         training_context=training.with_members(data, _training(value), before['qualifications'], binding['qualifications']),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value))
 
 
 def _inputs(data, frame, value):
@@ -255,7 +262,7 @@ def details(data, frame, value, seconds):
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
         workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value),
         training_station=training.clock_inputs(data, frame, _training(value), binding['qualifications']),
-        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value), control_trade_enabled=control_trade.enabled(value), control_lda_enabled=control_lda.enabled(value),
+        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value), control_trade_enabled=control_trade.enabled(value), control_lda_enabled=control_lda.enabled(value), control_support_enabled=control_support.enabled(value),
         dorm_state=dorm.clock_inputs(data, frame, _dorm(value), binding['qualifications']))
 
 
@@ -272,7 +279,7 @@ def forecast(data, frame, value, seconds):
         workshop_outcome_enabled=workshop.outcome_enabled(value), workshop_original_cost_enabled=workshop.original_cost_enabled(value),
         workshop_r6_enabled=workshop.r6_enabled(value), workshop_bonus_enabled=workshop.bonus_enabled(value),
         training_station=training.clock_inputs(data, frame, _training(value), binding['qualifications']),
-        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value), control_trade_enabled=control_trade.enabled(value), control_lda_enabled=control_lda.enabled(value),
+        worldly_enabled=worldly.enabled(value), control_training_enabled=control_training.enabled(value), control_groups_enabled=control_groups.enabled(value), control_trade_enabled=control_trade.enabled(value), control_lda_enabled=control_lda.enabled(value), control_support_enabled=control_support.enabled(value),
         dorm_state=dorm.clock_inputs(data, frame, _dorm(value), binding['qualifications']))
     manufacturing = production.pack(data, result.queues, enabled)
     underlying = (trading.pack(data, manufacturing, result.trading, trading_enabled)
@@ -284,7 +291,7 @@ def forecast(data, frame, value, seconds):
         pack(data, underlying, binding, power_context=charging, hire_context=office, meeting_context=collection,
             workshop_context=_workshop(value),
             training_context=training.projected(data, _training(value), result.training, binding['qualifications']),
-            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=dorm.projected(data, _dorm(value), result.dorm, binding['qualifications']), control_lda_context=_control_lda(value)))
+            worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=dorm.projected(data, _dorm(value), result.dorm, binding['qualifications']), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
     return zero_normalization.finish(ticket, projected)
 
 
@@ -296,7 +303,7 @@ def rebind(data, frame, value, *, staff_steps=()):
     return pack(data, production.rebind(data, frame, base), binding, power_context=_power(value),
         hire_context=office, meeting_context=collection, workshop_context=_workshop(value),
         training_context=training.rebind(data, _training(value), frame, binding['qualifications']),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=dorm.rebind(data, frame, _dorm(value), binding['qualifications'], steps=staff_steps), control_lda_context=_control_lda(value))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=dorm.rebind(data, frame, _dorm(value), binding['qualifications'], steps=staff_steps), control_lda_context=_control_lda(value), control_support_context=_control_support(value))
 
 
 def normalize(data, frame, value, *, staff_steps=()):
@@ -305,7 +312,7 @@ def normalize(data, frame, value, *, staff_steps=()):
 
 def input_signature(value):
     base = {key: copy.deepcopy(item) for key, item in value.items()
-        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context', 'control_trade_context', 'dorm_single_context', 'control_lda_context'}}
+        if key not in {'skill_context', 'power_context', 'hire_context', 'meeting_context', 'workshop_context', 'training_context', 'worldly_context', 'control_training_context', 'control_group_context', 'control_trade_context', 'dorm_single_context', 'control_lda_context', 'control_support_context'}}
     base['schema'] = trading.SCHEMA if value['schema'] in {
         TRADING_SCHEMA, POWER_TRADING_SCHEMA, HIRE_TRADING_SCHEMA, MEETING_TRADING_SCHEMA} else production.SCHEMA
     result = {'schema': value['schema'], 'skill_context': copy.deepcopy(value['skill_context']),
@@ -332,6 +339,8 @@ def input_signature(value):
         result['dorm_single_context'] = dorm.input_signature(_dorm(value))
     if control_lda.enabled(value):
         result['control_lda_context'] = copy.deepcopy(_control_lda(value))
+    if control_support.enabled(value):
+        result['control_support_context'] = copy.deepcopy(_control_support(value))
     return result
 
 
@@ -351,7 +360,7 @@ def activity(data, frame, value, changes):
     collection = meeting.activity(data, _meeting(value), changes) if is_meeting(value) else None
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=office, meeting_context=collection, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def adopt(data, frame, value, members, action):
@@ -413,7 +422,7 @@ def workshop_action(data, frame, value, members, action):
             if workshop.bonus_enabled(value) else None)
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=instant, training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def adopt_power(data, frame, value, members, action):
@@ -431,7 +440,7 @@ def adopt_power(data, frame, value, members, action):
         raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=action['context'],
         hire_context=hire.initial(data, frame) if office else None, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def hire_action(data, frame, value, action, *, get=None, account_id=None, at=None):
@@ -459,7 +468,7 @@ def hire_action(data, frame, value, action, *, get=None, account_id=None, at=Non
         else:
             raise _bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value), hire_context=office,
-        meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def meeting_action(data, frame, value, action):
@@ -478,7 +487,7 @@ def meeting_action(data, frame, value, action):
         raise meeting.bad()
     return normalize(data, frame, pack(data, base, binding, power_context=_power(value),
         hire_context=_hire(value), meeting_context=expected, workshop_context=_workshop(value), training_context=_training(value),
-        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def labor_action(data, frame, value, action, *, get, account_id, at):
@@ -518,7 +527,7 @@ def labor_action(data, frame, value, action, *, get, account_id, at):
     after = power.replace(data, charging, Battery(battery.value - cost + grant, battery.progress, capacity), **cuts)
     return normalize(data, frame, pack(data, production.rebind(data, frame, base), binding,
         power_context=after, hire_context=_hire(value), meeting_context=_meeting(value), workshop_context=_workshop(value),
-        training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+        training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
 
 
 def manufacture_action(data, frame, value, action):
@@ -532,7 +541,7 @@ def manufacture_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
     return production.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -547,7 +556,7 @@ def trading_action(data, frame, value, action):
     charging = power.debit(data, value['power_context'], action['cost']) if is_power(value) and action.get('op') == 'ACCELERATE' else _power(value)
     def normalizer(data, after, underlying):
         return normalize(data, after, pack(data, underlying, binding, power_context=charging, hire_context=_hire(value),
-            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value)))
+            meeting_context=_meeting(value), workshop_context=_workshop(value), training_context=_training(value), worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=_dorm(value), control_lda_context=_control_lda(value), control_support_context=_control_support(value)))
     return trading.transition(data, frame, base, action, normalizer=normalizer, capacity_bonus=capacity)
 
 
@@ -579,6 +588,8 @@ def deadlines(data, frame, value):
     def worker_effects(ident, kind):
         result = []
         for buff in worker_buffs(ident, kind):
+            if control_support.enabled(value) and buff['buffId'] in control_support.source(data).rules:
+                continue  # Joint validation consumed full meeting/AP terms; neither lowers manufacture rate.
             if control_lda.enabled(value) and buff['buffId'] in control_lda.source(data).rules:
                 continue  # Both nonnegative AP terms were validated by the joint clock above.
             if control_trade.enabled(value) and buff['buffId'] in control_trade.source(data).rules:

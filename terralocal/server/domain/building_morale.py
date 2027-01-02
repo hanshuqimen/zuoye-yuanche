@@ -507,6 +507,14 @@ def refresh(ctx):
         frame = _unpack(_source(ctx.data), last.definition['frame'])
         point, current_frame = read(ctx, last, frame)
         observed = True
+    from terralocal.server.domain import building_control_support_adoption as control_support
+
+    adopted_support = control_support.bind_current(ctx, last, point, current_frame)
+    if adopted_support is not None:
+        last = adopted_support
+        frame = _unpack(_source(ctx.data), last.definition['frame'])
+        point, current_frame = read(ctx, last, frame)
+        observed = True
     from terralocal.server.domain import building_worldly_adoption as worldly
 
     adopted_worldly = worldly.bind_current(ctx, last, point, current_frame)
