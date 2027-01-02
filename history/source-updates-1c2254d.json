@@ -1,0 +1,13 @@
+{
+  "path": "history/source-updates-1c2254d.bundle",
+  "bytes": 48056,
+  "source_commit": "1c2254de1534757929d93bc8c1239c0742176a07",
+  "branch": "codex/development",
+  "source_files": 2191,
+  "source_history_commits": 634,
+  "requires_commit": "8c214f00445e8be3d3bdf17b0cd6e0ed2edcfc32",
+  "base_bundle": "history/source-updates-8c214f0.bundle",
+  "incremental_from": "8c214f00445e8be3d3bdf17b0cd6e0ed2edcfc32",
+  "delta_source_commits": 1,
+  "verification_method": "Prepared source-history bundle; upload receipts only, no download verification or restoration"
+}

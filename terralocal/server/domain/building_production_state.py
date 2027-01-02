@@ -25,6 +25,7 @@ CONTROL_TRAINING_TRAJECTORY_SCHEMA = 'building-production-morale-v14'
 CONTROL_GROUP_TRAJECTORY_SCHEMA = 'building-production-morale-v15'
 CONTROL_TRADE_TRAJECTORY_SCHEMA = 'building-production-morale-v16'
 DORM_SINGLE_TRAJECTORY_SCHEMA = 'building-production-morale-v17'
+CONTROL_LDA_TRAJECTORY_SCHEMA = 'building-production-morale-v18'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -36,7 +37,7 @@ def is_joint(definition):
         HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA, WORKSHOP_TRAJECTORY_SCHEMA, TRAINING_TRAJECTORY_SCHEMA,
         TRAINING_CARRY_TRAJECTORY_SCHEMA, TRAINING_GROUP_TRAJECTORY_SCHEMA, WORLDLY_TRAJECTORY_SCHEMA,
         WORLDLY_TRAINING_TRAJECTORY_SCHEMA, CONTROL_TRAINING_TRAJECTORY_SCHEMA, CONTROL_GROUP_TRAJECTORY_SCHEMA,
-        CONTROL_TRADE_TRAJECTORY_SCHEMA, DORM_SINGLE_TRAJECTORY_SCHEMA}
+        CONTROL_TRADE_TRAJECTORY_SCHEMA, DORM_SINGLE_TRAJECTORY_SCHEMA, CONTROL_LDA_TRAJECTORY_SCHEMA}
 
 
 def is_meeting(state):
@@ -77,6 +78,7 @@ def is_trading(state):
 
 def descriptor(state):
     from terralocal.server.domain import building_control_group_state as control_groups
+    from terralocal.server.domain import building_control_lda_state as control_lda
     from terralocal.server.domain import building_control_trade_state as control_trade
     from terralocal.server.domain import building_control_training_state as control_training
     from terralocal.server.domain import building_dorm_single_state as dorm
@@ -84,6 +86,12 @@ def descriptor(state):
     from terralocal.server.domain import building_workshop_state as workshop
     from terralocal.server.domain import building_worldly_state as worldly
 
+    if control_lda.enabled(state):
+        if not is_skilled(state):
+            raise _bad()
+        underlying = {key: value for key, value in state.items() if key != 'control_lda_context'}
+        _, policy = descriptor(underlying)
+        return CONTROL_LDA_TRAJECTORY_SCHEMA, {**policy, 'control_lda_consumer': copy.deepcopy(control_lda.POLICY)}
     if dorm.enabled(state):
         if not is_skilled(state):
             raise _bad()

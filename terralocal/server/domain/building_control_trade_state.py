@@ -79,5 +79,5 @@ def action(data,frame,value,members,command):
     wrapped=skills.pack(data,base,bound,power_context=skills._power(value),hire_context=skills._hire(value),
         meeting_context=skills._meeting(value),workshop_context=skills._workshop(value),training_context=skills._training(value),
         worldly_context=skills._worldly(value),control_training_context=skills._control_training(value),
-        control_group_context=group_context,control_trade_context=expected,dorm_single_context=skills._dorm(value))
+        control_group_context=group_context,control_trade_context=expected,dorm_single_context=skills._dorm(value),control_lda_context=skills._control_lda(value))
     return skills.normalize(data,frame,wrapped)
