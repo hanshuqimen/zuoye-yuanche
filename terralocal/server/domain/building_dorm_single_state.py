@@ -98,5 +98,5 @@ def action(data, frame, value, members, command):
         meeting_context=skills._meeting(value), workshop_context=skills._workshop(value),
         training_context=skills._training(value), worldly_context=skills._worldly(value),
         control_training_context=skills._control_training(value), control_group_context=skills._control_groups(value),
-        control_trade_context=skills._control_trade(value), dorm_single_context=context(data, board))
+        control_trade_context=skills._control_trade(value), dorm_single_context=context(data, board), control_lda_context=skills._control_lda(value))
     return skills.normalize(data, frame, wrapped)

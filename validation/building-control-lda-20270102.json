@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "distinct_passed": 43,
+  "new_distinct": 41,
+  "affected_old_distinct": 2,
+  "test_executions": 51,
+  "successful_executions": 43,
+  "earlier_failures": [
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_first_normal_assignment_has_whole_delta_future_AP_and_cold_preservation"
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_late_whole_adoption_failure_rolls_back_all_SQL_then_same_key_retries_and_replays"
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_concurrent_same_key_commits_one_complete_source"
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_current_qualification_adopts_both_terms_without_retroactive_balance_changes"
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_later_single_dorm_adoption_preserves_lda_context_and_saved_version"
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "class": "tests.test_building_control_lda_player",
+      "case": "test_recomputed_cursor_summary_cannot_authorize_a_changed_lda_policy"
+    },
+    {
+      "xml": "pytest-source-state-v1.xml",
+      "class": "tests.test_building_control_lda_source",
+      "case": "test_whole_effect_requires_explicit_consumer_and_legacy_fixed_catalog_is_unchanged"
+    },
+    {
+      "xml": "pytest-source-state-v1.xml",
+      "class": "tests.test_building_control_lda_state",
+      "case": "test_four_members_can_recover_in_control_with_exact_caps_and_split_observations"
+    }
+  ],
+  "all_distinct_have_final_pass": true,
+  "pytest": [
+    {
+      "xml": "pytest-affected-v1.xml",
+      "executions": 2,
+      "successes": 2
+    },
+    {
+      "xml": "pytest-parent-v3.xml",
+      "executions": 1,
+      "successes": 1
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "executions": 6,
+      "successes": 0
+    },
+    {
+      "xml": "pytest-player-v2.xml",
+      "executions": 6,
+      "successes": 6
+    },
+    {
+      "xml": "pytest-source-state-v1.xml",
+      "executions": 34,
+      "successes": 32
+    },
+    {
+      "xml": "pytest-source-state-v2.xml",
+      "executions": 2,
+      "successes": 2
+    }
+  ],
+  "failure_classification": {
+    "source_API_and_neutral_baseline_QA_errors": 2,
+    "missing_joint_QA_precondition": 1,
+    "real_same_ETA_consumer_503_in_player_checks": 5,
+    "additional_authored_diagnostic_503_outside_pytest": 1
+  },
+  "real_ETA_source_enumeration_fixed": true,
+  "ruff_passed": true,
+  "ruff_distinct_files": 18,
+  "ruff_evidence": [
+    "ruff-integrated-v1.log",
+    "ruff-import-v2.log",
+    "ruff-parent-v3.log"
+  ],
+  "control_lda_consumer_enabled": true,
+  "source_catalog_only": false,
+  "source_schema": "cn-2.7.71-control-lda-recovery-source-v1",
+  "saved_trajectory_schema": "building-production-morale-v18",
+  "historical_public_erratum_revision": 424875,
+  "official_algorithm_recovered": false,
+  "three_existing_V077_sources_checked": true,
+  "whole_rules_per_profile": 1,
+  "explicit_members_per_profile": 4,
+  "actual_data_flow_passed": true,
+  "actual_SQL_tables": 156,
+  "ASGI_requests": 5,
+  "complete_HTTP_deltas": 3,
+  "late_fault_full_SQL_rollback": true,
+  "same_key_retry_and_cached_replay": true,
+  "parent_contexts_preserved_at_adoption": 10,
+  "actual_cold_whole_typed_user_and_SQL": true,
+  "other_account_and_existing_global_rows_preserved": 14647,
+  "AP_credit": 0,
+  "natural_dorm_recovery_seconds": 60,
+  "explicit_QA_E2_acquisition": true,
+  "natural_promotion_verified": false,
+  "long_pure_projection_seconds": 60000,
+  "long_exact_boundaries": 5,
+  "all_contexts_in_long_projection": 11,
+  "full_four_member_LDA_player_flow_verified": false,
+  "all_other_LDA_skills_supported": false,
+  "unaffected_old_tests_repeated": 0,
+  "performance_goal_met": false,
+  "P95_verified": false,
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_validation": false,
+  "download_restore": false,
+  "public_upload_pending": true,
+  "full_goal_complete": false,
+  "source_commit": "1c2254de1534757929d93bc8c1239c0742176a07",
+  "evidence_scope": "Whole Hung LDA recovery under frozen pre-client public erratum policy; 43 distinct checks eventually passed, real ETA consumer 503 fixed, three V077 sources and isolated 156-table game-URL flow, rollback/retry/replay/full deltas/cold/60000s split checked. Full four-LDA team other skills, native/new EXE/P95/full goal remain unfinished. Upload receipts only, no downloads or restoration."
+}

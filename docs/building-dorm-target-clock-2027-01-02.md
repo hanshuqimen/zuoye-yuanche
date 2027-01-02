@@ -39,3 +39,6 @@ pytest共39个不同检查（36新、3受影响旧代表），44次执行、42�
 本地证据集中`.cache/dorm-target-clock-20270102/`：8份pytest XML、ruff-final-v3.json、actual-catalog-clocks-v1/verification.json、actual-player-v1/verification-v2.json、projection-v16-v2/verification-v3.json、projection-v17-v3/verification-v5.json、actual-long-projection-v1/verification.json及validation-summary-v1.json。原始QA数据/响应/官方表/日志只本地，不上传。
 
 源码验证已通过，当前待提交及公开检查点回执；上传结果另追加，不能把准备当完成。Computer Use因此前用户Escape保持停止；本轮0Android/原生/新EXE/受保护解码/文件SHA/下载校验/下载恢复，旧后台未热更。基建还有吽额外恢复、条件宿舍及大量技能，冷历史性能/长期内存、卫戍正文与自然生命周期、肉鸽全部主题、危机合约全部赛季/资源、剿灭其余接口、生息/保全、完整管理面板、发行物及Golden/整机断网/两小时/HarmonyOS均未完成。完整目标ACTIVE。
+
+
+宿舍完整单人/自身恢复与目标锁定源码8c214f0已由[PR58](https://github.com/hanshuqimen/zuoye-yuanche/pull/58)公开至mainc4ad4cb/treea0ec864，检查点4d95233/父b7920d7；41上传成功/1树/双父Git元数据已核，无失败或未确认上传。2179自有文件/633源码提交、48510字节本轮1提交增量，依赖d758d6e及旧历史。39不同检查最终过/44执行、19Python静态最终过；三V077共81完整资格场景、930/156表实际初雪游戏URL闭环4请求/2完整delta/晚失败全库回滚/原键重试与重放/冷启动通过，9父上下文及旧进度保持。60000秒纯预测分段相同、双方封顶清目标；v16完整typed user相同，v17仅正常新登录的两处时间视图前进60秒，其余完全相同。全部QA失败及纠正保留，未重复已过请求；未受影响旧玩法0重跑。多提供者/并列/wire单位为明确兼容策略，原版未验；9.3178秒单样本sync仍慢，非P95或性能前后对照。2.7.71/190/V070/V077、旧v16/DB0091及旧后台保持，0Android/新EXE/受保护解码/文件SHA/下载校验/恢复。下一同版吽等条件恢复来源及未完功能，所有模式/原版/性能/完整成熟交付仍ACTIVE。
