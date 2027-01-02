@@ -9,6 +9,7 @@ import pickle
 import re
 from fractions import Fraction
 
+from terralocal.server.domain.validation_lookups import current_rows
 from terralocal.server.json_values import same_json_value
 
 
@@ -94,12 +95,15 @@ def evaluate(ctx, name, inputs, validate):
         else:
             same_inputs = same_json_value(previous['inputs'], snapshot(inputs))
     if same_inputs:
-        def unchanged(dependency):
+        dependencies = previous['dependencies']
+        loaded = current_rows(ctx.session, dependencies)
+        def unchanged(dependency, row):
             model, ident, old, key = dependency
-            row = ctx.session.get(model, ident)
             return (_state_key(row) == key if key is not None
                 else same_json_value(old, snapshot(row)))
-        if all(unchanged(dependency) for dependency in previous['dependencies']):
+        current = (loaded if loaded is not None else
+            (ctx.session.get(model, ident) for model, ident, *_ in dependencies))
+        if all(unchanged(dependency, row) for dependency, row in zip(dependencies, current, strict=True)):
             return previous['value']
     cache.pop(name, None)
     frozen_inputs = copy.deepcopy(snapshot(inputs)) if current_key is None else None
