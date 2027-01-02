@@ -197,7 +197,9 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         if training_station is not None:
             training.normalize(frame, training_station)
         # Capacity skills depend on stationing/AP, not on the stale queue status.
-        _, bonuses = interval_scope()
+        calculation = interval_scope()
+        _, bonuses = calculation
+        prior_statuses = {slot: room['status'] for slot, room in frame['rooms'].items()}
         for slot in factory_workers:
             queue = queues[slot]
             capacity = factory._int(manufacture.phase(frame['rooms'][slot]['level'])[0]
@@ -224,6 +226,11 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 or any(frame['workers'][ident]['ap'] > rules.tired_threshold for ident in workers)))
             running = meeting_enabled[slot] and pool is not None and not pool.ready and eligible
             frame['rooms'][slot]['status'] = 'WORKING' if running else 'STOPPED'
+        # Only room activity changes in the loops above. Reuse this call's
+        # complete right-limit view when its inputs stayed the same; a changed
+        # activity must re-evaluate AP, Worldly bands and all complete effects.
+        if all(room['status'] == prior_statuses[slot] for slot, room in frame['rooms'].items()):
+            return calculation
         return interval_scope()
 
     def move_trade(slot, duration, active, bonuses):
