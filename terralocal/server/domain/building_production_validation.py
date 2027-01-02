@@ -12,6 +12,7 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
     prior_joint = production.is_joint(old)
     from terralocal.server.domain import building_control_group_state as control_groups
     from terralocal.server.domain import building_control_lda_state as control_lda
+    from terralocal.server.domain import building_control_support_state as control_support
     from terralocal.server.domain import building_control_trade_state as control_trade
     from terralocal.server.domain import building_control_training_state as control_training
     from terralocal.server.domain import building_dorm_single_state as dorm
@@ -19,6 +20,11 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
     from terralocal.server.domain import building_workshop_state as workshop
     from terralocal.server.domain import building_worldly_state as worldly
 
+    if prior_joint and control_support.enabled(old['production']) and not control_support.enabled(value['production']):
+        raise morale._bad()
+    if (control_support.enabled(value['production']) and not (prior_joint and control_support.enabled(old['production']))
+            and set(value['command']) != {'control_support'}):
+        raise morale._bad()
     if prior_joint and control_lda.enabled(old['production']) and not control_lda.enabled(value['production']):
         raise morale._bad()
     if (control_lda.enabled(value['production']) and not (prior_joint and control_lda.enabled(old['production']))
@@ -118,6 +124,13 @@ def step(data, previous, previous_frame, row, rooms, staff, diy, *, get=None):
             from terralocal.server.domain.building_training_journal import apply
 
             expected = apply(data, previous, row, frame, get=get)
+        elif 'control_support' in command:
+            if (set(command) != {'control_support'}
+                    or not same_json_value(value['bindings'], old['bindings'])
+                    or not same_json_value(value['members'], old['members'])):
+                raise morale._bad()
+            expected = control_support.action(data, frame, old['production'] if prior_joint else None,
+                value['members'], command['control_support'])
         elif 'control_lda' in command:
             if (set(command) != {'control_lda'}
                     or not same_json_value(value['bindings'], old['bindings'])

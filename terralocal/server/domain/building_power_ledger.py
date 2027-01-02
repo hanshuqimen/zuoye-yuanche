@@ -170,6 +170,7 @@ def prepare_change(ctx):
 
 def finish_change(ctx, prepared, kind, source_id):
     from terralocal.server.domain import building_morale as morale
+    from terralocal.server.domain.building_training_assist import current_binding
 
     if prepared is None:
         return
@@ -179,8 +180,7 @@ def finish_change(ctx, prepared, kind, source_id):
     latest = {row.slot_id: row for row in rooms}
     trainee = ctx.session.get(m.NativeTrainingRoom, ctx.account_id)
     bindings = {'room_cut': len(rooms), 'staff_cut': len(staff), 'diy_cut': len(diy),
-        'training': {'slot_id': trainee.slot_id, 'trainee_id': trainee.trainee_id}
-        if trainee is not None and trainee.trainee_id is not None else None}
+        'training': current_binding(trainee, ctx.rows(m.TrainingAssistVersion))}
     old = prepared.version.definition
     statuses = {slot: prepared.frame['rooms'][slot]['status'] if slot in prepared.frame['rooms']
         and prepared.frame['rooms'][slot]['kind'] == row.room_id else morale._inactive(row.room_id)

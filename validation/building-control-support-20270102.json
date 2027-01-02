@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "distinct_passed": 48,
+  "test_executions": 54,
+  "new_tests": 44,
+  "affected_old_tests": 4,
+  "unaffected_old_tests_repeated": 0,
+  "early_pytest_failures": 6,
+  "early_QA_failures": 4,
+  "pre_fix_real_bug_regressions": 2,
+  "early_failure_records": [
+    {
+      "run": "pytest-state-v1.xml",
+      "case": "tests.test_building_control_support_state::test_legacy_fixed_catalog_is_unchanged_and_old_unbound_rules_are_not_enabled"
+    },
+    {
+      "run": "pytest-player-v1.xml",
+      "case": "tests.test_building_control_support_player::test_ordinary_assignment_consumes_all_five_rules_full_delta_future_clock_and_cold"
+    },
+    {
+      "run": "pytest-player-v1.xml",
+      "case": "tests.test_building_control_support_player::test_provider_departure_keeps_other_offer_and_source_without_retroactive_work"
+    },
+    {
+      "run": "pytest-player-v1.xml",
+      "case": "tests.test_building_control_support_player::test_later_qualification_replaces_pair_rule_and_unlocks_meeting_without_resetting_progress"
+    },
+    {
+      "run": "pytest-build-before-v1.xml",
+      "case": "tests.test_building_construction_training_binding::test_another_room_build_preserves_the_assistant_trainee_paid_work_and_cold_save[False]"
+    },
+    {
+      "run": "pytest-build-before-v1.xml",
+      "case": "tests.test_building_construction_training_binding::test_another_room_build_preserves_the_assistant_trainee_paid_work_and_cold_save[True]"
+    }
+  ],
+  "ruff_files": 21,
+  "ruff_passed": true,
+  "control_support_consumer_enabled": true,
+  "source_catalog_only": false,
+  "full_source_rules": 5,
+  "actual_source_profiles": 3,
+  "actual_data_flow_passed": true,
+  "actual_SQL_tables": 156,
+  "ASGI_requests": 8,
+  "pre_fix_actual_refused_builds": 1,
+  "successful_actual_flow_requests": 7,
+  "whole_HTTP_deltas": 5,
+  "direct_failed_build_diagnostics": 1,
+  "diagnostic_all_table_rollback": true,
+  "actual_cold_whole_typed_user_and_SQL": true,
+  "old_training_7_kept": true,
+  "new_meeting_build_item_3131": 1,
+  "new_meeting_build_labor": 10,
+  "AP_credit": 0,
+  "whole_60000_seconds_split_same": true,
+  "long_exact_boundaries": 8,
+  "all_13_contexts_retained": true,
+  "natural_collection_formula_verified": false,
+  "collection_extra_source": "explicit-isolated-QA-zero",
+  "explicit_QA_E2_acquisitions": 2,
+  "natural_promotion_verified": false,
+  "Lee_with_Aak_actual_player_verified": false,
+  "full_LDA_team_verified": false,
+  "companion_fatigue_policy": "explicit-compatibility-rule-native-unverified",
+  "legacy_fixed_216_539_unchanged": true,
+  "frozen_client": "2.7.71/code190/V070/V077",
+  "DB_revision": "0091 unchanged",
+  "trajectory": "new v19; v18 and older unchanged",
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "P95_verified": false,
+  "long_memory_verified": false,
+  "file_sha_computed": false,
+  "download_validation": false,
+  "download_restore": false,
+  "performance_goal_met": false,
+  "full_goal_complete": false,
+  "goal_status": "active",
+  "public_upload_pending": true,
+  "record_preparation_failures": 1,
+  "source_commit": "ce9a4ec0b308e5ce7a5b555a41e3d60ab17812f3",
+  "evidence_scope": "Five whole control meeting/companion rules in independent v19; real construction lost trainer in legacy debit binding, fixed using canonical journal binding. 48 distinct checks, three V077 sources, isolated 156-table flow, full deltas/rollback/retry/replay/cold/60000s split pass. Collection extras are explicit QA inputs; natural collection bootstrap, Lee with Aak actual play, native/new EXE/P95/full goal remain unfinished. Upload receipts only, no downloads or restoration."
+}

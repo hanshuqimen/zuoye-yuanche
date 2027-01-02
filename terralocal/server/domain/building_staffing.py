@@ -328,6 +328,16 @@ def assign_native(ctx, slot_id, positions):
             if control_lda.needed(ctx.data, members):
                 control_lda.adopt(ctx, reason='Ordinary control assignment binds whole LDA all/extra recovery: ' + slot_id)
                 last, _ = morale.history(ctx)
+        from terralocal.server.domain import building_control_support_adoption as control_support
+        from terralocal.server.domain import building_control_support_state as control_support_state
+
+        if not control_support_state.enabled(last.definition.get('production')):
+            positions = _positions(_source(ctx.data), room, positions)
+            incoming = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1
+                for op in [ctx.operator(ident)]]
+            if control_support.needed(ctx.data, incoming):
+                control_support.adopt(ctx, reason='Ordinary control assignment binds whole meeting/companion support: ' + slot_id)
+                last, _ = morale.history(ctx)
         if not control_trade_state.enabled(last.definition.get('production')):
             positions = _positions(_source(ctx.data), room, positions)
             members = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1

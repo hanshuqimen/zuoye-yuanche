@@ -43,7 +43,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
             workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
             worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False,
-            control_trade_enabled=False, dorm_single_enabled=False, control_lda_enabled=False):
+            control_trade_enabled=False, dorm_single_enabled=False, control_lda_enabled=False, control_support_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -64,6 +64,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(control_trade_enabled) is not bool
             or type(dorm_single_enabled) is not bool
             or type(control_lda_enabled) is not bool
+            or type(control_support_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
@@ -137,6 +138,12 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
 
         group_source = group_catalog(data)
     group_quote = group_source.quote(frame, qualifications) if group_source is not None else None
+    support_source = None
+    if control_support_enabled:
+        from terralocal.server.domain.building_control_support_state import source as support_catalog
+
+        support_source = support_catalog(data)
+    support_quote = support_source.quote(frame, qualifications) if support_source is not None else None
     lda_source = None
     if control_lda_enabled:
         from terralocal.server.domain.building_control_lda_state import source as lda_catalog
@@ -189,6 +196,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
                 continue
             if dorm_single is not None and room['kind'] == 'DORMITORY' and buff['buffId'] in dorm_single.rules:
                 continue  # The bound target clock supplies both single and own terms together.
+            if support_source is not None and buff['buffId'] in support_source.rules:
+                continue  # The bound whole source supplies highest meeting speed and named recovery.
             if lda_source is not None and buff['buffId'] in lda_source.rules:
                 continue  # The bound whole source supplies all and LDA-only extra recovery together.
             if trade_source is not None and buff['buffId'] in trade_source.rules:
@@ -289,6 +298,14 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             control_recovery[slot] = control_recovery.get(slot, Fraction(0)) + amount
         for ident, amount in group_quote.by_provider.items():
             own_control[ident] += amount * hourly_unit
+    if support_quote is not None:
+        for ident, amount in support_quote.by_worker.items():
+            result.ap_rate_delta[ident] += amount * hourly_unit
+        for ident, amount in support_quote.by_provider.items():
+            own_control[ident] += amount * hourly_unit
+        for slot, room in frame['rooms'].items():
+            if room['kind'] == 'MEETING':
+                result.rooms[slot].meeting_speed += support_quote.meeting_offer
     if lda_quote is not None:
         for ident, amount in lda_quote.by_worker.items():
             result.ap_rate_delta[ident] += amount * hourly_unit

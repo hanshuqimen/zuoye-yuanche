@@ -63,7 +63,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False,
-           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None, control_lda_enabled=False):
+           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None, control_lda_enabled=False, control_support_enabled=False):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
@@ -72,7 +72,7 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
         workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
         training_carry_enabled=training_carry_enabled, training_groups_enabled=training_groups_enabled,
         worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled,
-        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_single_enabled=dorm_state is not None, control_lda_enabled=control_lda_enabled)
+        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_single_enabled=dorm_state is not None, control_lda_enabled=control_lda_enabled, control_support_enabled=control_support_enabled)
     if dorm_state is not None:
         extra, _ = dorm.quote(data, frame, qualifications, dorm_state)
         for ident, amount in extra.items():
@@ -100,7 +100,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
             workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False,
-            control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None, control_lda_enabled=False):
+            control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None, control_lda_enabled=False, control_support_enabled=False):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if training_station is not None and training_station.worldly and not worldly_enabled:
         raise DomainError('BUILDING_TRAINING_WORLDLY_GLOBAL_REQUIRED', '烟火训练必须绑定全局心情及恢复消费者', 501)
@@ -187,13 +187,13 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       training_groups_enabled=training_station is not None and training_station.groups,
                       worldly_enabled=worldly_enabled,
                       training_worldly_enabled=training_station is not None and training_station.worldly,
-                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_state=dorm_state, control_lda_enabled=control_lda_enabled)
+                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_state=dorm_state, control_lda_enabled=control_lda_enabled, control_support_enabled=control_support_enabled)
 
     def interval_scope():
         if worldly_enabled:
             return worldly.view(data, frame, scope, training_enabled=training_station is not None)
         return (control_recovery.view(rules, frame, scope, training_enabled=training_station is not None)
-            if workshop_r6_enabled or control_groups_enabled or control_lda_enabled else (frame, scope(frame)))
+            if workshop_r6_enabled or control_groups_enabled or control_lda_enabled or control_support_enabled else (frame, scope(frame)))
 
     def training_quote():
         if training_station is None:
@@ -276,7 +276,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         maximum += sum(ident is not None for _, lane in dorm_state.lanes for ident in lane.positions)
     if training_station is not None:
         maximum += 2  # Assistant zero-AP and training completion are independent exact boundaries.
-    if workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled:
+    if workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled or control_support_enabled:
         count = sum(room['kind'] == 'CONTROL' for worker in frame['workers'].values()
             if (room := frame['rooms'].get(worker['slot_id'])) is not None)
         regimes = (count + 1) * (1 << count)
@@ -295,7 +295,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         maximum += max(0, trading.phase(frame['rooms'][slot]['level'])[0] + positive
             - (len(stations[slot].queue.stock) if stations[slot] is not None else 0))
     while remaining:
-        rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled,
+        rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled or control_support_enabled,
             training_enabled=training_station is not None)
         training_terms = training_quote()
         training_running = training.running(training_station)
@@ -315,7 +315,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             room = frame['rooms'].get(worker['slot_id'])
             if room is not None and room['status'] == 'WORKING' and worker['ap'] > rules.tired_threshold and rates[ident] < 0:
                 duration = min(duration, (worker['ap'] - rules.tired_threshold) / -rates[ident])
-            if ((workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled) and room is not None and room['kind'] == 'CONTROL' and room['status'] == 'WORKING'
+            if ((workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled or control_support_enabled) and room is not None and room['kind'] == 'CONTROL' and room['status'] == 'WORKING'
                     and worker['ap'] < rules.tired_threshold < rules.characters[worker['char_id']]['maximum_ap']
                     and rates[ident] > 0):
                 duration = min(duration, (rules.tired_threshold - worker['ap']) / rates[ident])
@@ -445,6 +445,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-control-groups-v1'
     if control_trade_enabled:
         policy = policy.removesuffix('-v1') + '-control-trade-v1'
+    if control_support_enabled:
+        policy = policy.removesuffix('-v1') + '-control-support-v1'
     if control_lda_enabled:
         policy = policy.removesuffix('-v1') + '-control-lda-v1'
     if dorm_state is not None:
@@ -454,7 +456,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
         if meeting_pools[slot] is not None else Fraction(0) for slot in meeting_workers}
         if meeting_rules is not None else None)
-    rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled,
+    rates = _rates(rules, calculation_frame, bonuses, positive_control=workshop_r6_enabled or worldly_enabled or control_groups_enabled or control_lda_enabled or control_support_enabled,
         training_enabled=training_station is not None)
     final_training_terms = training_quote()
     if training_station is not None:

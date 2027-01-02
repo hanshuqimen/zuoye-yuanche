@@ -1131,3 +1131,7 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 吽完整LDA恢复及ETA修复源码1c2254d已由[PR59](https://github.com/hanshuqimen/zuoye-yuanche/pull/59)公开至main8a175e5/tree6ca94e7，检查点56deba3/父c4ad4cb；41当前对象上传确认/42次blob请求/1树/双父Git元数据已核。STATUS对象首次工具HTTP500明确retryable，仅相同内容寻址对象定点重试成功；首个服务端是否已完成未知，原请求/错误和重试决策保留，当前所有41引用已确认、无未知当前内容，不重传成功对象。2191自有文件/634源码提交、48056字节本轮1提交增量，依赖8c214f0及旧历史。43不同检查最终过/51执行，18Python静态最终过；三V077完整来源/四人成员报价与双人时钟、930/156表实际副本5ASGI/3完整delta/晚失败全库回滚/原键重试与重放/冷启动、60000秒整段与分段相同/11上下文有据。所有早期失败及制造ETA漏认已消费技能导致的503修复记录保留。不把四人身份当其余LDA控制技能或完整原版通过；历史勘误数值和疲劳/人数为明确兼容政策。客户端2.7.71/190/V070/V077、DB0091/旧v15/v17及旧后台保持，0Android/新EXE/受保护解码/文件SHA/下载校验/恢复。下一先剖析当前v18慢同步，再继续剩余角色/条件宿舍及全部模式；原版/P95/完整成熟交付仍ACTIVE。
 回执.cache/control-lda-20270102/public-checkpoint-lda-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。晚到回执随下一实质源码提交。
+
+
+2027-01-02同转换固定点优化源码561a240已由[PR60](https://github.com/hanshuqimen/zuoye-yuanche/pull/60)公开至main dd02757/treef54269f，检查点b5ccc9e/父8a175e5；29对象/29请求全部确认、1树及正常双父合并Git元数据已核，无失败或未知上传。2197自有文件/635源码提交，本轮30649字节1提交增量依赖1c2254d及旧历史，保留全部旧检查点。同v18普通sync各1样本10.0355→9.2348秒，整份typed响应/230转换/4689逐表查询相同，34不同检查与7Python静态通过；实际156表晚失败回滚/原键重试与重放/1完整delta/cold通过，11上下文/订单选择/AP/旧进度和原源保持。首次QA空槽None误判的0 HTTP失败副本保留，仅修准备断言后新副本通过。不是P95、长期内存或性能达标；9.23秒仍慢。2.7.71/190/V070/V077、DB0091/v18与旧后台不变，0Android/新EXE/受保护解码/文件SHA/下载校验/恢复；完整功能/模式和成熟交付仍ACTIVE。
+回执.cache/sync-v18-performance-20270102/public-checkpoint-zero-v1/publication-result.json；当前索引.cache/github-checkpoints/upload-latest.json。晚到文档随下一实质源码提交，不递归纯回执提交。
