@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from terralocal.server.domain import building_base_simulation as simulation
 from terralocal.server.domain import building_manufacture_math as factory
 from terralocal.server.domain import building_morale_math as morale
+from terralocal.server.domain import building_zero_normalization as zero_normalization
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
 
@@ -243,14 +244,16 @@ def forecast(data, frame, state, seconds):
         from terralocal.server.domain.building_skill_state import forecast as skill_forecast
 
         return skill_forecast(data, frame, state, seconds)
+    ticket = zero_normalization.begin(data, frame, state, seconds)
     if is_trading(state):
         from terralocal.server.domain.building_trading_state import forecast as trading_forecast
 
-        return trading_forecast(data, frame, state, seconds)
+        return zero_normalization.finish(ticket, trading_forecast(data, frame, state, seconds))
     queues, enabled = unpack(data, state)
     rules = data.building_morale_rules
     result = simulation.advance(rules, source(data), frame, queues, seconds, enabled=enabled)
-    return Projection(result.frame, morale.base_rates(rules, result.frame), pack(data, result.queues, enabled))
+    return zero_normalization.finish(ticket,
+        Projection(result.frame, morale.base_rates(rules, result.frame), pack(data, result.queues, enabled)))
 
 
 def empty(data, frame):

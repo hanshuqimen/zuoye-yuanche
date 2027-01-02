@@ -17,6 +17,7 @@ from terralocal.server.domain import building_trading_state as trading
 from terralocal.server.domain import building_training_state as training
 from terralocal.server.domain import building_workshop_state as workshop
 from terralocal.server.domain import building_worldly_state as worldly
+from terralocal.server.domain import building_zero_normalization as zero_normalization
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.json_values import same_json_value
 
@@ -259,6 +260,7 @@ def details(data, frame, value, seconds):
 
 
 def forecast(data, frame, value, seconds):
+    ticket = zero_normalization.begin(data, frame, value, seconds)
     base, binding, qualified, queues, enabled, stations, trading_enabled = _inputs(data, frame, value)
     result = clock.advance(data, frame, queues, stations, seconds, qualified,
         enabled=enabled, trading_enabled=trading_enabled,
@@ -278,11 +280,12 @@ def forecast(data, frame, value, seconds):
     charging = power.replace(data, value['power_context'], result.labor.battery) if is_power(value) else None
     office = hire.projected(data, _hire(value), result.hire_pools) if is_hire(value) else None
     collection = meeting.projected(data, _meeting(value), result.meeting_pools) if is_meeting(value) else None
-    return production.Projection(result.frame, result.rates,
+    projected = production.Projection(result.frame, result.rates,
         pack(data, underlying, binding, power_context=charging, hire_context=office, meeting_context=collection,
             workshop_context=_workshop(value),
             training_context=training.projected(data, _training(value), result.training, binding['qualifications']),
             worldly_context=_worldly(value), control_training_context=_control_training(value), control_group_context=_control_groups(value), control_trade_context=_control_trade(value), dorm_single_context=dorm.projected(data, _dorm(value), result.dorm, binding['qualifications']), control_lda_context=_control_lda(value)))
+    return zero_normalization.finish(ticket, projected)
 
 
 def rebind(data, frame, value, *, staff_steps=()):
