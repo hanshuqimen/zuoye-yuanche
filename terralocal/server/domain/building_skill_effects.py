@@ -43,7 +43,7 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             workshop_outcome_enabled=False, workshop_original_cost_enabled=False, workshop_r6_enabled=False,
             workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False, training_groups_enabled=False,
             worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False,
-            control_trade_enabled=False):
+            control_trade_enabled=False, dorm_single_enabled=False):
     source = getattr(data, 'building_skill_effects_catalog', None)
     if source is None:
         raise DomainError('BUILDING_SKILLS_UNAVAILABLE', '当前数据没有匹配的技能效果目录', 501)
@@ -62,12 +62,17 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
             or type(control_training_enabled) is not bool
             or type(control_groups_enabled) is not bool
             or type(control_trade_enabled) is not bool
+            or type(dorm_single_enabled) is not bool
             or type(qualifications) is not dict
             or (workshop_selection_enabled or workshop_family_enabled or workshop_environment_enabled
                 or workshop_outcome_enabled or workshop_original_cost_enabled or workshop_r6_enabled or workshop_bonus_enabled) and not workshop_enabled):
         raise _bad()
     if control_trade_enabled and not control_groups_enabled:
         raise DomainError('BUILDING_CONTROL_TRADE_GROUP_REQUIRED', '完整中枢贸易必须绑定群体恢复依赖', 501)
+    dorm_single = getattr(data, 'building_dorm_single_catalog', None) if dorm_single_enabled else None
+    if dorm_single_enabled and (dorm_single is None or dorm_single.staff_hash != source.staff.hash
+            or dorm_single.data_hash != data.building_morale_rules.data_hash):
+        raise DomainError('BUILDING_DORM_SINGLE_SOURCE', '单人宿舍需要完整同版独立恢复来源', 501)
     workshop = getattr(data, 'building_workshop_skill_catalog', None) if workshop_enabled else None
     if workshop_enabled and (workshop is None or workshop.staff.hash != source.staff.hash):
         raise DomainError('BUILDING_WORKSHOP_SOURCE_REQUIRED', '加工消费者需要同一版本的独立技能来源', 501)
@@ -175,6 +180,8 @@ def compose(data, frame, qualifications, formulas=None, *, require_complete=True
         for buff in buffs:
             if buff['roomType'] != room['kind']:
                 continue
+            if dorm_single is not None and room['kind'] == 'DORMITORY' and buff['buffId'] in dorm_single.rules:
+                continue  # The bound target clock supplies both single and own terms together.
             if trade_source is not None and buff['buffId'] in trade_source.rules:
                 continue  # Both the target speed penalty and capacity are supplied below.
             if group_source is not None and buff['buffId'] in group_source.rules:

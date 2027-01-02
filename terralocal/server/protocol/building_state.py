@@ -113,9 +113,17 @@ def snapshot(ctx):
         result["roomSlots"][slot_id]["charInstIds"] = list(positions)
     from terralocal.server.protocol.building_morale import snapshot as morale_snapshot
 
-    characters = morale_snapshot(ctx)
+    characters, ap_projection = morale_snapshot(ctx, with_projection=True)
     if characters is not None:
         result['chars'] = characters
+    from terralocal.server.protocol.building_dorm_single import snapshot as dorm_snapshot
+
+    dormant = dorm_snapshot(ctx, projected=ap_projection)
+    if dormant is not None:
+        if set(dormant) != set(result['rooms'].get('DORMITORY', {})):
+            raise DomainError('BUILDING_DORM_SINGLE_PROJECTION', '宿舍目标房间与当前心情来源不匹配', 503)
+        for slot, fields in dormant.items():
+            result['rooms']['DORMITORY'][slot].update(fields)
     from terralocal.server.protocol.building_manufacture import snapshot as manufacture_snapshot
 
     manufacturing = manufacture_snapshot(ctx)

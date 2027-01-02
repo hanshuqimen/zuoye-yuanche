@@ -9,6 +9,7 @@ from fractions import Fraction
 
 from terralocal.server.domain import building_base_simulation as base
 from terralocal.server.domain import building_control_recovery as control_recovery
+from terralocal.server.domain import building_dorm_single_clock as dorm
 from terralocal.server.domain import building_hire_math as hire
 from terralocal.server.domain import building_manufacture_math as factory
 from terralocal.server.domain import building_meeting_math as meeting
@@ -20,6 +21,7 @@ from terralocal.server.domain import building_trading_choices as choices
 from terralocal.server.domain import building_trading_math as trade
 from terralocal.server.domain import building_training_clock as training
 from terralocal.server.domain import building_worldly_clock as worldly
+from terralocal.server.domain.building_dorm_single_clock import Board as DormBoard
 from terralocal.server.domain.building_training_clock import Station as TrainingStation
 from terralocal.server.domain.errors import DomainError
 
@@ -54,13 +56,14 @@ class Forecast:
     training: TrainingStation | None = None
     training_completed_after: Fraction | None = None
     training_terms: object | None = None
+    dorm: DormBoard | None = None
 
 
 def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_enabled=False, meeting_enabled=False,
            workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
            workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
            workshop_r6_enabled=False, workshop_bonus_enabled=False, training_enabled=False, training_carry_enabled=False,
-           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False):
+           training_groups_enabled=False, worldly_enabled=False, training_worldly_enabled=False, control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None):
     formulas = {slot: queue.formula_id for slot, queue in queues.items() if queue is not None}
     result = effects.compose(data, frame, qualifications, formulas, workshop_enabled=workshop_enabled,
         workshop_selection_enabled=workshop_selection_enabled, workshop_family_enabled=workshop_family_enabled,
@@ -69,7 +72,11 @@ def _scope(data, frame, qualifications, queues, *, power_enabled=False, hire_ena
         workshop_bonus_enabled=workshop_bonus_enabled, training_enabled=training_enabled,
         training_carry_enabled=training_carry_enabled, training_groups_enabled=training_groups_enabled,
         worldly_enabled=worldly_enabled, training_worldly_enabled=training_worldly_enabled,
-        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled)
+        control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_single_enabled=dorm_state is not None)
+    if dorm_state is not None:
+        extra, _ = dorm.quote(data, frame, qualifications, dorm_state)
+        for ident, amount in extra.items():
+            result.ap_rate_delta[ident] += amount
     if any((room.drone_speed and not power_enabled) or (room.hire_speed and not hire_enabled)
            or (room.meeting_speed and not meeting_enabled) or (room.training_speed and not training_enabled)
            for room in result.rooms.values()):
@@ -93,13 +100,15 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             workshop_enabled=False, workshop_selection_enabled=False, workshop_family_enabled=False,
             workshop_environment_enabled=False, workshop_outcome_enabled=False, workshop_original_cost_enabled=False,
             workshop_r6_enabled=False, workshop_bonus_enabled=False, training_station=None, worldly_enabled=False,
-            control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False):
+            control_training_enabled=False, control_groups_enabled=False, control_trade_enabled=False, dorm_state=None):
     rules, manufacture, trading = data.building_morale_rules, data.building_manufacture_catalog, data.building_trading_catalog
     if training_station is not None and training_station.worldly and not worldly_enabled:
         raise DomainError('BUILDING_TRAINING_WORLDLY_GLOBAL_REQUIRED', '烟火训练必须绑定全局心情及恢复消费者', 501)
     if trading.data_hash != rules.data_hash:
         raise DomainError('BUILDING_SKILL_CLOCK_SOURCE', '技能联合计时需要一致的数据版本', 503)
     frame, queues, factory_workers = base.prepare(rules, manufacture, frame, queues, enabled)
+    if dorm_state is not None:
+        dorm_state = dorm.validate(data, frame, qualifications, dorm_state)
     if training_station is not None:
         training_station = training.validate(data, frame, qualifications, training_station)
     slots = {slot for slot, room in frame['rooms'].items() if room['kind'] == 'TRADING'}
@@ -178,7 +187,7 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                       training_groups_enabled=training_station is not None and training_station.groups,
                       worldly_enabled=worldly_enabled,
                       training_worldly_enabled=training_station is not None and training_station.worldly,
-                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled)
+                      control_training_enabled=control_training_enabled, control_groups_enabled=control_groups_enabled, control_trade_enabled=control_trade_enabled, dorm_state=dorm_state)
 
     def interval_scope():
         if worldly_enabled:
@@ -194,8 +203,11 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
             if quote is not None else None)
 
     def normalize():
+        nonlocal dorm_state
         if training_station is not None:
             training.normalize(frame, training_station)
+        if dorm_state is not None:
+            dorm_state = dorm.normalize(data, frame, qualifications, dorm_state)
         # Capacity skills depend on stationing/AP, not on the stale queue status.
         calculation = interval_scope()
         _, bonuses = calculation
@@ -260,6 +272,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
     # Legacy fixed work rates remain nonpositive. Explicit R6 control recovery
     # adds a small finite active-set budget; no numerical time step is used.
     maximum = 1 + len(frame['workers']) + len(factory_workers) + len(hire_workers) + len(meeting_workers)
+    if dorm_state is not None:
+        maximum += sum(ident is not None for _, lane in dorm_state.lanes for ident in lane.positions)
     if training_station is not None:
         maximum += 2  # Assistant zero-AP and training completion are independent exact boundaries.
     if workshop_r6_enabled or worldly_enabled or control_groups_enabled:
@@ -287,6 +301,9 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         training_running = training.running(training_station)
         if training_station is not None:
             rates = training.rates(data, training_station, training_terms, rates)
+        if dorm_state is not None and any(rate < 0 and frame['rooms'].get(frame['workers'][ident]['slot_id'], {}).get('kind') == 'DORMITORY'
+                for ident, rate in rates.items()):
+            raise DomainError('BUILDING_DORM_SINGLE_NEGATIVE_AP_UNVERIFIED', '单人宿舍的负恢复重新激活尚缺完整边界来源', 501)
         duration = remaining
         if training_running:
             duration = min(duration, training_station.work.remaining_work / training_terms.speed)
@@ -304,6 +321,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
                 duration = min(duration, (rules.tired_threshold - worker['ap']) / rates[ident])
         if worldly_enabled:
             duration = worldly.cut(data, frame, rates, duration)
+        if dorm_state is not None:
+            duration = dorm.cut(data, frame, dorm_state, rates, duration)
         factory_running = {slot for slot in factory_workers if frame['rooms'][slot]['status'] == 'WORKING'}
         trade_running = {slot for slot in slots if frame['rooms'][slot]['status'] == 'WORKING'}
         hire_running = {slot for slot in hire_workers if frame['rooms'][slot]['status'] == 'WORKING'}
@@ -426,6 +445,8 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         policy = policy.removesuffix('-v1') + '-control-groups-v1'
     if control_trade_enabled:
         policy = policy.removesuffix('-v1') + '-control-trade-v1'
+    if dorm_state is not None:
+        policy = policy.removesuffix('-v1') + '-dorm-single-v1'
     hire_rates = ({slot: hire.speed(hire_rules, rules, frame, bonuses, slot) for slot in hire_workers}
                   if hire_rules is not None else None)
     meeting_rates = ({slot: meeting.speed(meeting_rules, rules, frame, bonuses, slot, meeting_sources[slot])
@@ -444,4 +465,5 @@ def advance(data, frame, queues, stations, seconds, qualifications, *, enabled, 
         contact_deadlines=contact_deadlines if hire_rules is not None else None,
         meeting_pools=meeting_pools, clues_completed=dict(clues_completed) if meeting_rules is not None else None,
         meeting_rates=meeting_rates, clue_deadlines=clue_deadlines if meeting_rules is not None else None,
-        training=training_station, training_completed_after=training_completed_after, training_terms=final_training_terms)
+        training=training_station, training_completed_after=training_completed_after, training_terms=final_training_terms,
+        dorm=dorm_state)

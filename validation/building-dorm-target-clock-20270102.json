@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "distinct_passed": 39,
+  "new_distinct": 36,
+  "affected_old_distinct": 3,
+  "test_executions": 44,
+  "successful_executions": 42,
+  "earlier_QA_failures": [
+    {
+      "xml": "pytest-clock-v1.xml",
+      "class": "tests.test_building_dorm_single_clock",
+      "name": "test_multiple_changed_destinations_require_and_replay_ordered_staff_sources"
+    },
+    {
+      "xml": "pytest-player-v3.xml",
+      "class": "tests.test_building_dorm_single_player",
+      "name": "test_coalesced_multiple_dorm_assignments_replay_the_actual_staff_versions"
+    }
+  ],
+  "all_distinct_have_final_pass": true,
+  "pytest": [
+    {
+      "xml": "pytest-clock-v1.xml",
+      "executions": 20,
+      "successes": 19
+    },
+    {
+      "xml": "pytest-clock-v2.xml",
+      "executions": 2,
+      "successes": 2
+    },
+    {
+      "xml": "pytest-integrated-v2.xml",
+      "executions": 4,
+      "successes": 4
+    },
+    {
+      "xml": "pytest-player-v1.xml",
+      "executions": 4,
+      "successes": 4
+    },
+    {
+      "xml": "pytest-player-v3.xml",
+      "executions": 2,
+      "successes": 1
+    },
+    {
+      "xml": "pytest-player-v4.xml",
+      "executions": 2,
+      "successes": 2
+    },
+    {
+      "xml": "pytest-projection-v5.xml",
+      "executions": 1,
+      "successes": 1
+    },
+    {
+      "xml": "pytest-state-v1.xml",
+      "executions": 9,
+      "successes": 9
+    }
+  ],
+  "ruff_passed": true,
+  "ruff_distinct_files": 19,
+  "dorm_single_consumer_enabled": true,
+  "source_catalog_only": false,
+  "source_schema": "cn-2.7.71-dorm-single-source-v2",
+  "saved_trajectory_schema": "building-production-morale-v17",
+  "three_existing_V077_sources_checked": true,
+  "actual_rule_owner_scenarios": 81,
+  "actual_data_flow_passed": true,
+  "actual_SQL_tables": 156,
+  "ASGI_requests": 4,
+  "successful_complete_HTTP_deltas": 2,
+  "late_fault_full_SQL_rollback": true,
+  "same_key_retry_and_cached_replay": true,
+  "parent_contexts_preserved": 9,
+  "actual_cold_whole_user_and_SQL": true,
+  "expected_new_login_views_explicitly_accounted": 2,
+  "long_pure_projection_seconds": 60000,
+  "exact_long_boundaries": 4,
+  "evidence": [
+    "actual-catalog-clocks-v1/verification.json",
+    "actual-player-v1/verification-v2.json",
+    "projection-v16-v2/verification-v3.json",
+    "projection-v17-v3/verification-v5.json",
+    "actual-long-projection-v1/verification.json"
+  ],
+  "unaffected_old_tests_repeated": 0,
+  "compatibility_policy_native_unverified": true,
+  "performance_goal_met": false,
+  "P95_verified": false,
+  "native_verified": false,
+  "new_native_inputs": 0,
+  "new_exe": false,
+  "file_sha_computed": false,
+  "download_validation": false,
+  "download_restore": false,
+  "public_upload_pending": true,
+  "full_goal_complete": false,
+  "source_commit": "8c214f00445e8be3d3bdf17b0cd6e0ed2edcfc32",
+  "evidence_scope": "Whole fixed single/self dorm consumer v17; 39 distinct checks eventually pass, three V077 catalogs and isolated 156-table Pramanix actual game-URL flow, rollback/retry/replay/full deltas/cold preservation checked. Multi-provider priority, ties and wire semantics remain explicit native-unverified compatibility policy. New EXE/native/P95/full game remain unfinished; upload receipts only, no downloads or restoration."
+}

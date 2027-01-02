@@ -373,6 +373,15 @@ def assign_native(ctx, slot_id, positions):
                     workshop.adopt(ctx, reason='Ordinary R6 assignment binds complete shared conditions: ' + slot_id, r6=True)
                 last, _ = morale.history(ctx)
     if room.room_id == 'DORMITORY' and any(ident != -1 for ident in positions):
+        from terralocal.server.domain import building_dorm_single_adoption as dorm
+        from terralocal.server.domain import building_dorm_single_state as dorm_state
+
+        if not dorm_state.enabled(last.definition.get('production')):
+            incoming = [(op.char_id, op.evolve_phase, op.level, room.room_id) for ident in positions if ident != -1
+                for op in [ctx.operator(ident)]]
+            if dorm.needed(ctx.data, incoming):
+                dorm.adopt(ctx, reason='Ordinary dorm assignment binds future complete single/own recovery: ' + slot_id)
+                last, _ = morale.history(ctx)
         from terralocal.server.domain import building_production_state as production
         from terralocal.server.domain import building_workshop_adoption as workshop
         from terralocal.server.domain import building_workshop_state as workshop_state

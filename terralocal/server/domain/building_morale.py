@@ -146,7 +146,7 @@ def _payload(row):
             'origin': row.origin, 'definition_hash': row.definition_hash}
 
 
-def _definition(bindings, frame, members, reason, command=None, *, data=None, production=None):
+def _definition(bindings, frame, members, reason, command=None, *, data=None, production=None, staff_steps=None):
     value = {'schema': SCHEMA, 'policy': dict(POLICY), 'reason': reason, 'bindings': copy.deepcopy(bindings),
              'frame': _pack(frame), 'members': copy.deepcopy(members), 'command': command or {}}
     if production is not None:
@@ -154,7 +154,8 @@ def _definition(bindings, frame, members, reason, command=None, *, data=None, pr
             from terralocal.server.domain.building_skill_state import with_members
 
             production = with_members(data, production, members)
-        result = production_state.normalize(data, frame, production)
+        result = (production_state.normalize(data, frame, production, staff_steps=staff_steps)
+            if staff_steps is not None else production_state.normalize(data, frame, production))
         trajectory, policy = production_state.descriptor(result.production)
         value.update(schema=trajectory, policy=dict(policy),
                      frame=_pack(result.frame), production=result.production)
@@ -171,6 +172,12 @@ def validate(data, base, rooms, staff, diy, records, get):
     ordered = sorted(records, key=lambda r: _int(r.sequence, 1))
     if [row.sequence for row in ordered] != list(range(1, len(ordered) + 1)):
         raise _bad()
+    from terralocal.server.domain import building_dorm_single_state as dorm
+
+    if any(type(row.definition) is dict and dorm.enabled(row.definition.get('production')) for row in ordered):
+        from terralocal.server.domain import building_staffing as staffing
+
+        staffing.validate(data, base, rooms, staff, get)
     previous, previous_frame, references = None, None, set()
     for row in ordered:
         value = row.definition
@@ -507,10 +514,23 @@ def refresh(ctx):
         frame = _unpack(_source(ctx.data), last.definition['frame'])
         point, current_frame = read(ctx, last, frame)
         observed = True
+    from terralocal.server.domain import building_dorm_single_adoption as dorm_adoption
+    from terralocal.server.domain import building_dorm_single_state as dorm_state
+
+    adopted_dorm = dorm_adoption.bind_current(ctx, last, point, current_frame)
+    if adopted_dorm is not None:
+        last = adopted_dorm
+        frame = _unpack(_source(ctx.data), last.definition['frame'])
+        point, current_frame = read(ctx, last, frame)
+        observed = True
     balances = {ident: worker['ap'] for ident, worker in current_frame['workers'].items()}
     _, bindings, after, members = _capture(ctx, last.definition, balances=balances, allow_new_zero=True)
+    steps = None
+    if dorm_state.enabled(point.production):
+        records = sorted(ctx.rows(m.BuildingStaffVersion), key=lambda row: row.sequence)
+        steps = dorm_state.staff_steps(records[last.definition['bindings']['staff_cut']:bindings['staff_cut']])
     definition = _definition(bindings, after, members, last.definition['reason'],
-        data=ctx.data, production=point.production)
+        data=ctx.data, production=point.production, staff_steps=steps)
     if same_json_value(_inputs(definition), _inputs(last.definition)):
         return observed
     last = _freeze_observation(ctx, last, point, current_frame)

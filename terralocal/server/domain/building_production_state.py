@@ -24,6 +24,7 @@ WORLDLY_TRAINING_TRAJECTORY_SCHEMA = 'building-production-morale-v13'
 CONTROL_TRAINING_TRAJECTORY_SCHEMA = 'building-production-morale-v14'
 CONTROL_GROUP_TRAJECTORY_SCHEMA = 'building-production-morale-v15'
 CONTROL_TRADE_TRAJECTORY_SCHEMA = 'building-production-morale-v16'
+DORM_SINGLE_TRAJECTORY_SCHEMA = 'building-production-morale-v17'
 TRADING_STATE_SCHEMA = 'building-manufacture-trading-state-v1'
 POLICY = {'scope': 'base-only-joint-manufacture', 'new_operator_ap': 'explicit-zero',
           'new_facility': 'inactive-until-declared', 'skill_effects_included': False}
@@ -35,7 +36,7 @@ def is_joint(definition):
         HIRE_TRAJECTORY_SCHEMA, MEETING_TRAJECTORY_SCHEMA, WORKSHOP_TRAJECTORY_SCHEMA, TRAINING_TRAJECTORY_SCHEMA,
         TRAINING_CARRY_TRAJECTORY_SCHEMA, TRAINING_GROUP_TRAJECTORY_SCHEMA, WORLDLY_TRAJECTORY_SCHEMA,
         WORLDLY_TRAINING_TRAJECTORY_SCHEMA, CONTROL_TRAINING_TRAJECTORY_SCHEMA, CONTROL_GROUP_TRAJECTORY_SCHEMA,
-        CONTROL_TRADE_TRAJECTORY_SCHEMA}
+        CONTROL_TRADE_TRAJECTORY_SCHEMA, DORM_SINGLE_TRAJECTORY_SCHEMA}
 
 
 def is_meeting(state):
@@ -78,10 +79,17 @@ def descriptor(state):
     from terralocal.server.domain import building_control_group_state as control_groups
     from terralocal.server.domain import building_control_trade_state as control_trade
     from terralocal.server.domain import building_control_training_state as control_training
+    from terralocal.server.domain import building_dorm_single_state as dorm
     from terralocal.server.domain import building_training_state as training
     from terralocal.server.domain import building_workshop_state as workshop
     from terralocal.server.domain import building_worldly_state as worldly
 
+    if dorm.enabled(state):
+        if not is_skilled(state):
+            raise _bad()
+        underlying = {key: value for key, value in state.items() if key != 'dorm_single_context'}
+        _, policy = descriptor(underlying)
+        return DORM_SINGLE_TRAJECTORY_SCHEMA, {**policy, 'dorm_single_consumer': copy.deepcopy(dorm.POLICY)}
     if control_trade.enabled(state):
         if not is_skilled(state) or not is_trading(state) or not control_groups.enabled(state):
             raise _bad()
@@ -261,8 +269,12 @@ def rebind(data, frame, state):
     return pack(data, {slot: queues.get(slot) for slot in slots}, {slot: enabled.get(slot, False) for slot in slots})
 
 
-def normalize(data, frame, state):
+def normalize(data, frame, state, *, staff_steps=None):
     """Derive physical running status, with explicit enable flags and no elapsed time."""
+    if staff_steps is not None and is_skilled(state):
+        from terralocal.server.domain.building_skill_state import normalize as skill_normalize
+
+        return skill_normalize(data, frame, state, staff_steps=staff_steps)
     return forecast(data, frame, rebind(data, frame, state), 0)
 
 
