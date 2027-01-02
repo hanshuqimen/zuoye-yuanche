@@ -2784,3 +2784,20 @@ PR45源码3ed9718及实际上传回执已保存后，继续未支持的训练特
 
 2027-01-01灵知精二完整贸易联动后台已验证：每名进驻该站谢拉格成员同时-15%效率/+6容量，完整十人成员及群体依赖、显式内部v16；既有中枢训练/群体/烟火/训练继承等上下文保持。40新增2受影响旧共42不同检查最终通过/45执行含3已修QA准备失败，16Python Ruff通过、无早期诊断。三V077各1完整规则/十人成员、两站3/1成员、精确JSON分段、自然疲劳撤销、旧训练完成/学员AP保持有据。930独立156表实际副本累计12游戏ASGI（10个200含1重放/1跨登录精二不二次扣费/1晚注入409/1旧宿舍未支持501）、8完整HTTP delta与1完整HTTP sync；正常精二扣费、全库晚失败回滚/原键重试、6旧订单保留、扩容新7号订单正常交付一次、进行中8号在疲劳缩容时保留、撤出/返回仅改未来、完整user冷启动通过。旧7训练任务原始SQL/14645他账号直接行/原源与失败副本保持；1实际QA误要求工坊资格不更新的断言失败已修，实际仅灵知phase1→2/level80→1。首次实际初雪单人+自身宿舍恢复未支持，保留明确501及原副本，冻结表核对后换精零极光继续；0重跑已过游戏请求，不将代表选择冒称已支持初雪/崖心宿舍。仅明确QA获取/精一满级/材料和虚拟时间、7200秒宿舍自然恢复，无AP填充。吽额外派系恢复/武道/选定单人宿舍/原版/新EXE和全部模式完整目标仍未完成，ACTIVE。客户端2.7.71/190/V070/V077及数据库0091/156表不变，旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复。
 报告docs/building-control-trade-team-2027-01-01.md；证据.cache/control-trade-team-20270101/validation-summary-v1.json、actual-continuation-v3/verification.json，三次夹具失败和actual-player-v1未支持现场保留。
+
+
+灵知精二完整贸易联动源码a13995f已由[PR53](https://github.com/hanshuqimen/zuoye-yuanche/pull/53)公开至main329d5d8/treef6cedd1；37上传/成功回执、1树及双父Git元数据已核，无本轮失败或未确认上传。2149自有文件/628源码提交，43227字节增量仅追加本轮1提交，依赖4b632bc及旧历史。40新增2受影响旧共42不同检查最终通过/45执行含3已修QA准备失败、16Python静态及三套V077来源/混合时钟通过。实际930独立156表副本累计12ASGI（10个200含1缓存重放和1跨登录已精二不二次扣费、1晚注入409、1初雪旧宿舍未支持501）、8完整delta/1完整sync，正常精二扣费、全库回滚/原键重试、旧6单保留、新7单交付一次、进行中8单缩容保留、撤出/返回只改未来及完整user冷启动有据。旧7训练任务原始SQL/14645他账号直接行、原源及v1/v2失败副本保持；v2仅工坊灵知资格phase1→2/level80→1应更新，已纠正QA快照误判，0重跑已过游戏请求。仅明确QA获取/精一满级/材料/虚拟时间、7200秒自然宿舍恢复，无AP填充。6个含完整QA捕获的接续ASGI中5个非重放约17546–43231ms、缓存重放8.386ms，非正式P95；性能问题未关闭，下一剖析新v16操作的真实耗时及历史重算。初雪/崖心单人+自身宿舍、吽、武道、原版、新EXE及完整目标仍未完成，ACTIVE。客户端2.7.71/190/V070/V077及DB0091不变，旧后台未热更，0Android/受保护解码/文件SHA/下载校验/恢复。
+回执.cache/control-trade-team-20270101/public-checkpoint-trade-v1/publication-result.json；验证validation-summary-v2.json及actual-continuation-v3/verification.json、continuation-provenance.json；索引.cache/github-checkpoints/upload-latest.json。
+
+
+2027-01-01开始v16请求性能阶段：a13995f/PR53已公开37成功对象，随后独立测量性能缺口。沿performance-optimization先剖析后改源码；新独立副本取普通changeStrategy原策略空操作1样本，再同固定状态1分析器样本，去掉整份QA捕获。重复空操作只为新性能证据缺口，不重复游玩或已过玩法验收。当前未修改性能代码/未有新测量结论；保留完整映射字段、可变JSON、缺失引用与来源校验，不按版本/dirty/旧散列跳过。0Android/文件SHA/下载校验，客户端2.7.71/V077，完整目标ACTIVE。
+报告docs/building-control-trade-performance-2027-01-01.md；证据.cache/control-trade-performance-20270101/baseline-no-capture-v1。
+
+
+2027-01-01 v16性能剖析获得实测依据：无整份QA捕获的worker分析器36.522秒/93558406调用，construction冷校验1次16.526秒、morale验证14.075秒、共同advance693次；normalize1164次却interval_scope2328次（8.285秒），存在同次归一化的重复效果计算。原脚本两ASGI已过成功及完整cursor/AP断言，收尾误用inventory表名而失败，原无分析器耗时没有在异常前落盘，不重建该数字；只读audit-baseline-v2按真实inventory_items/currencies补核156表，只有本地登录、玩家revision和2收据变化，原保存重要数据保持，0重发请求。另一次只读规模查询误用workshop_jobs，输出失败不作为统计证据。
+源码现在仅在同一次normalize里、所有房间状态都未变化时复用已完整计算的右极限视图；状态改变仍重算，首次完整资格/来源校验及每个未来边界保持，无跨请求缓存或字段检查缩减。8项新增检查通过，包含疲劳/未满AP、旧房间状态修正、无AP赠送、负速度拒绝、资格破坏和下一调用重算；2Python Ruff通过。接续验证受影响旧精确边界并在同一源保存的独立副本用Git前身函数作对照；未测后改善，不标性能达标。客户端2.7.71/V077/DB0091不变，0Android/文件SHA/下载校验，完整目标ACTIVE。
+报告docs/building-control-trade-performance-2027-01-01.md；证据.cache/control-trade-performance-20270101/baseline-audit-v2/verification.json、baseline-no-capture-v1/strategy.pstats及pytest-scope-v1.xml。
+
+
+2027-01-02 v16共同计时归一化性能优化已验证：同次完整右极限效果计算后，房间状态全未改变才复用，状态改变继续重算；首次来源/资格、每个未来边界及完整行/引用检查保持，无跨请求缓存。8新增8受影响旧共16不同检查/16执行全部通过，2Python Ruff通过，无静态诊断。三套V077与Git a13995f前身的完整投影/JSON分段、自然疲劳/学员AP和原训练/继承/烟火/群体/贸易来源完全一致。同一930实际156表源保存的两个独立副本串行对照，4个无QA捕获的原生策略URL ASGI均200、两对应完整响应一致；普通单样本23.1425→19.3075秒，带分析器47.1543→34.6811秒、93541515→80490075调用，同693次advance/1164次归一化下效果计算2328→1176次，保留12次必要重新计算。订单/选择/AP/训练/干员/仓库/货币原始SQL及原源保持，只新增本地登录、2收据和revision。初测另外2 ASGI已过成功与cursor断言，收尾QA误用inventory表名失败保留；只读按真实inventory_items/currencies补核，未重跑请求或重建未落盘的普通耗时，另一次workshop_jobs只读表名错误也保留。该比较每模式仅1普通/1分析器样本，性能目标与P95仍未达到；下一继续大的冷历史重放/类型依赖检查成本及全部未完功能，不能把19秒标为成熟性能。客户端2.7.71/190/V070/V077、DB0091/156表不变，旧后台未热更；0Android/新EXE/受保护解码/文件SHA/下载校验/恢复，完整目标ACTIVE。
+报告docs/building-control-trade-performance-2027-01-01.md；证据.cache/control-trade-performance-20270101/validation-summary-v1.json、control-v3/verification.json、optimized-v3/verification.json、same-source-comparison-v4.json和baseline-audit-v2/verification.json，原失败保持。
