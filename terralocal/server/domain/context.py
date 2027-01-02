@@ -31,6 +31,10 @@ class Context:
         self.now = self.clock.now()
 
     def rows(self, entity):
+        if entity is m.BuildingMoraleVersion:
+            from terralocal.server.domain.history_reads import read
+
+            return read(self)
         return self.session.scalars(select(entity).where(entity.account_id == self.account_id)).all()
 
     def read_rows(self, entity):

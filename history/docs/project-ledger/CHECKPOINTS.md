@@ -1111,3 +1111,7 @@ R6玩家v7源码5e41f16已据38项blob/tree/commit/分支及PR #21实际合并�
 
 共同计时归一化优化源码ac4bc23已由[PR54](https://github.com/hanshuqimen/zuoye-yuanche/pull/54)公开至main4db5b6c/tree5d6284e；23上传/成功回执、1树与双父Git元数据已核，无失败或未确认上传。2153自有文件/629源码提交，28583字节增量仅追加本轮1提交，依赖a13995f及旧历史。8新增8受影响旧共16不同检查/16执行、2Python静态及三V077/Git前身完整投影和分段一致通过；同源独立156表副本4个无QA捕获ASGI、两对应完整响应一致，重要原始SQL与原源保持。普通单样本23.1425→19.3075秒、带分析器47.1543→34.6811秒，效果计算2328→1176、归一化1164/推进693不变；仍未达到性能目标/P95，下一处理大的冷历史重放与类型依赖检查，不把19秒视为成熟可用。初测收尾库存表名错误保留并只读补核，未重发请求/重建未落盘耗时；旧脚本/失败/保存/Git保持。客户端2.7.71/190/V070/V077、DB0091不变，旧后台未热更，0Android/新EXE/文件SHA/下载校验/恢复，完整目标ACTIVE。
 回执.cache/control-trade-performance-20270101/public-checkpoint-scope-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。晚到回执随下一实质源码提交。
+
+
+校验依赖批量读取源码d5e9c21已由[PR55](https://github.com/hanshuqimen/zuoye-yuanche/pull/55)公开至main031516d/treef933a7d；24上传/成功回执、1树与双父Git元数据已核，无失败或未确认上传。2158自有文件/630源码提交，27512字节增量仅追加本轮1提交，依赖ac4bc23及旧历史。14新35受影响旧共49不同检查/49执行、3Python静态通过；同源独立156表对照完整响应和重要SQL一致，普通单样本19.2238→16.4559秒、SELECT23652→7726，20683次字段比较/8824次冷验证get保持，无跨请求缓存。实际新v16删单全库晚失败回滚、原键重试/重放、1完整delta、8号部分订单/选择/AP/上下文保持和完整user冷启动通过；旧7训练任务/仓库/货币、14645他账号直接行及原源保持。合计8 ASGI（7个200/1预期409），无关游玩不重跑。每模式仅1普通/1分析器样本，16秒仍未达到性能/P95；主要冷历史重放、完整模式、原版/新EXE及成熟交付未完成，ACTIVE。客户端2.7.71/190/V070/V077、DB0091不变，旧后台未热更；0Android/受保护解码/文件SHA/下载校验/恢复。
+回执.cache/control-trade-lookups-20270102/public-checkpoint-lookups-v1/publication-result.json；索引.cache/github-checkpoints/upload-latest.json。晚到回执随下一实质源码提交。
