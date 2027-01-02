@@ -11,6 +11,7 @@ from sqlalchemy import select
 
 from terralocal.server.domain import building_morale_math as maths
 from terralocal.server.domain import building_production_state as production_state
+from terralocal.server.domain import building_zero_normalization as zero_normalization
 from terralocal.server.domain.errors import DomainError
 from terralocal.server.gamedata.building_state import TRANSPORT
 from terralocal.server.gamedata.repository import fingerprint
@@ -162,6 +163,13 @@ def _definition(bindings, frame, members, reason, command=None, *, data=None, pr
     return value
 
 
+def _validate_normal_form(data, frame, value):
+    normalized = production_state.forecast(data, frame, value['production'], 0)
+    if (not same_json_value(_pack(normalized.frame), value['frame'])
+            or not same_json_value(normalized.production, value['production'])):
+        raise _bad()
+
+
 def validate(data, base, rooms, staff, diy, records, get):
     if not records:
         return None, set()
@@ -203,10 +211,6 @@ def validate(data, base, rooms, staff, diy, records, get):
                 if (production_state.is_power(value['production'])
                         and value['production']['power_context']['room_cut'] != value['bindings']['room_cut']):
                     raise _bad()
-            normalized = production_state.forecast(data, frame, value['production'], 0)
-            if (not same_json_value(_pack(normalized.frame), value['frame'])
-                    or not same_json_value(normalized.production, value['production'])):
-                raise _bad()
         for ident, member in value['members'].items():
             if ident not in frame['workers']:
                 raise _bad()
@@ -242,7 +246,12 @@ def validate(data, base, rooms, staff, diy, records, get):
             if joint:
                 from terralocal.server.domain.building_production_validation import step
 
-                expected = step(data, previous, previous_frame, row, rooms, staff, diy, get=get)
+                with zero_normalization.capture(data) as evidence:
+                    expected = step(data, previous, previous_frame, row, rooms, staff, diy,
+                        get=evidence.reader(get))
+                    normalized_already = evidence.matches(data, frame, value['production'])
+                if not normalized_already:
+                    _validate_normal_form(data, frame, value)
             elif production_state.is_joint(old):
                 raise _bad()
             elif row.origin == 'OBSERVE':

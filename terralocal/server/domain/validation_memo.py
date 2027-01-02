@@ -56,17 +56,22 @@ class _StateWriter(pickle.Pickler):
 _NONFINITE = re.compile(rb'G[\x7f\xff][\xf0-\xff]')
 
 
-def _state_key(value):
+def _state_key(value, *, ignore_aliases=False):
     """Exact typed state bytes, not a digest or a deserialization format.
 
-    Alias topology and container ordering may cause conservative cache misses;
-    a hit still includes every mapped field and current mutable JSON value.
+    Container ordering may cause conservative cache misses; alias topology
+    also participates by default. A hit includes every mapped field and
+    current mutable JSON value, including when aliases are ignored.
     No pickle loads operation is used anywhere in this path.
     """
     output = io.BytesIO()
     writer = _StateWriter(output, protocol=3)
-    # A fresh writer reads each referenced object on every call. Its internal
-    # memo only avoids visiting aliases twice within this one encoding.
+    if ignore_aliases:
+        # Value-only evidence inside one calculation. Cycles and unsupported
+        # objects retain the original comparison; no pickle loads is used.
+        writer.fast = True
+    # A fresh writer reads current objects on every call. The default mode's
+    # internal memo only avoids visiting aliases twice within this encoding.
     try:
         writer.dump(value)
     except (_UnsupportedState, pickle.PicklingError, TypeError, ValueError, OverflowError, RecursionError):

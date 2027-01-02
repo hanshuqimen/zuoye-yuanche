@@ -17,7 +17,7 @@
 - 需求变化先更新REQUIREMENTS和下一步；实现/研究/失败/验证/提交/备份/交接前更新实际范围。STATUS/ROADMAP/CHANGELOG仍是摘要，不覆盖当前事实。
 - 区分源码、自动检查、原生、发行物、官方依据、本地策略与QA夹具；局部通过不能推广成系统完整。未受影响的通过检查不为补记录重跑。
 - 观察超时不等于任务终止；核对实际句柄/PID/会话，不凭旧标志重启。源文件、保存、发行物、失败副本与Git历史保持。
-- 远程完成须实际回读提交、内容核对及新项目内恢复。2026-12-08起按用户修订不计算文件SHA，改用直接内容比较；既有指纹/结果保留，Git标识只读引用。权威索引`.cache/github-checkpoints/heartbeat-latest.json`及[公开仓库](https://github.com/hanshuqimen/zuoye-yuanche)；核对source_commit/readback_verified及实际验证方法，后续文档不冒称已在旧包内。2026-11-19 按用户要求迁至公开仓库，旧私有回执继续保留。[本次修订](sources/objective-2026-12-08-no-file-sha.md)。
+- 远程按实际上传回执与Git元数据确认。当前索引为`.cache/github-checkpoints/upload-latest.json`；旧`heartbeat-latest.json`仅保留历史，不作为最新源码已上传的证明。核对source_commit、uploaded、git_metadata_confirmed及实际方法；不把上传冒称下载、内容回读或恢复验证。2026-12-08的比较/恢复要求自12-12修订起停止，旧证据保留。维护[公开MIT仓库](https://github.com/hanshuqimen/zuoye-yuanche)，不冒称晚到文档已在旧包内。[最新修订](sources/objective-2026-12-12-no-download-verification.md)。
 - 原始客户端/资源/GameData、保存/数据库、收据、认证/私钥、日志/缓存及原生图片/代码页仅本地，不能因记录完整而进入Git。
 
 建立账本前的全部修改无法补造追溯；[SOURCE_HISTORY](SOURCE_HISTORY.md)为建立时已提交历史。更晚以实际Git为准。
